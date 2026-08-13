@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-13T17:08:07.5165669+08:00",
+  "accepted": true,
+  "scope": "original Cocos main HUD level-10 data, compact icon layout, collapse/expand interaction and UI click penetration guard",
+  "scene": "Assets/ProjectX/Migration/Scenes/ProjectXOriginalRoleGame.unity",
+  "sceneSha256": "D08BA729CB2028A2D73E2A4F05B673AABF5948C030922C56300331D0C222550D",
+  "sceneCommitState": "local build artifact excluded from source control by user request because the YAML scene is 185157409 bytes",
+  "profileSha256": "F5EADE59D3C009C4A60F62C5143841286073163177F962255F4DB304553D9346",
+  "functionCatalogSha256": "0AF99D8985DDC9A01B95FC3E71A868D08E0421C1D4A81A95264E7F270F62D191",
+  "controllerSha256": "D4F68DCDA0FB58578ABAB6E34CDFE821C11496A92C5F851B85A21E4623ACD625",
+  "runtime": {
+    "level": 10,
+    "combatPower": 10006,
+    "vip": "VIP0",
+    "mapName": "灵雾村",
+    "coordinate": "112,144",
+    "functionEntries": 22,
+    "standaloneEnabledEntries": 17,
+    "visibleFunctionIdsAtLevel10": [210, 170, 150, 180, 111, 370, 200, 230],
+    "hiddenInventoryConditionFunctionIds": [190],
+    "excludedFunctionIds": [260, 250, 120, 390, 302]
+  },
+  "levelBoundaryEvidence": {
+    "1": [210, 180, 111, 200],
+    "28": [210, 170, 150, 160, 130, 180, 111, 370, 140, 200, 230],
+    "29": [210, 100, 170, 150, 160, 130, 180, 111, 370, 140, 200, 270, 230, 320],
+    "80": [210, 240, 100, 170, 150, 160, 130, 180, 111, 370, 140, 200, 270, 230, 320, 380]
+  },
+  "explicitlyHidden": {
+    "Panel_QuestAndTeam": true,
+    "ButtonGroup2": true,
+    "ButtonGroup7": true,
+    "xingongneng": true,
+    "ShortcutButtonGroup.Team": true,
+    "ShortcutButtonGroup": true,
+    "BuffList": true,
+    "btn_item_template": true
+  },
+  "clickPenetrationGuard": {
+    "source": "Assets/ProjectX/Migration/Runtime/CocosMapClickToMove.cs",
+    "sourceSha256": "C57B9BB89B4ABD78B7CDE2D8A4C5D11204BCA5001F5F5113F59F4789C307BDF1",
+    "testedButton": "Layer/Main_UI/ButtonGroup3/btn_xitong",
+    "uiRaycastBlocked": true,
+    "handledAsWorldClick": false,
+    "requestedTargetUnchanged": true,
+    "pathStateUnchanged": true,
+    "pathNodeCountUnchanged": true,
+    "mapCenterBlocked": false
+  },
+  "sourceLayoutEvidence": {
+    "mainUiSource": "client/ProjectX/src/View/MainUI.lua",
+    "mainUiSourceSha256": "7D99420F6D99B61C1EBD3028137AA363308BD036F10E7D89E5AE6D77733BE175",
+    "collapseFunction": "MainUI.openOrCloseBtmBtnNew",
+    "collapseGroups": [3, 4, 8],
+    "collapseDurationSeconds": 0.5,
+    "sortFunction": "MainUI.sortButtonGroup",
+    "alignSource": "client/ProjectX/src/Common/Utils.lua",
+    "alignSourceSha256": "6158D0FF7D72599D321C155486B8C5CE9A45A2E6F24D88B13144B92DE6E3B759",
+    "rightToLeftGroups": [3, 4, 8],
+    "leftToRightGroups": [1]
+  },
+  "compactLayoutEvidence": {
+    "testedLevels": [1, 10, 28, 29, 80],
+    "testedGroups": [1, 3, 4, 8],
+    "allLevelGroupPairsCompact": true,
+    "level10Positions": {
+      "ButtonGroup1": [50],
+      "ButtonGroup3": [430, 530, 630],
+      "ButtonGroup4": [430, 530, 630],
+      "ButtonGroup8": [630]
+    }
+  },
+  "collapseExpandEvidence": {
+    "control": "Layer/Main_UI/locker",
+    "component": "UnityEngine.UI.Toggle",
+    "eventSystemPointerClickHandled": true,
+    "expandedState": true,
+    "collapsedState": false,
+    "expandedGroupX": { "ButtonGroup3": 1245, "ButtonGroup4": 1325, "ButtonGroup8": 1325 },
+    "collapsedGroupX": { "ButtonGroup3": 1925, "ButtonGroup4": 2005, "ButtonGroup8": 2005 },
+    "groupWidth": 680,
+    "expandedAgainThroughPointerClick": true,
+    "lockerBlockedAsWorldClick": true,
+    "worldMoveStateUnchanged": true
+  },
+  "consoleErrors": 0,
+  "consoleWarnings": 0,
+  "notes": [
+    "Function-table rows and state-driven nodes are evaluated separately.",
+    "Team, guild, cross-server, ranking, arena, social flowers, paid/timed online groups and online buff states are excluded from the standalone HUD.",
+    "Function 190 remains hidden because owned wing id 3 does not satisfy source conditions wing id 1 or 8.",
+    "Function 200 is visible below level 48 because the real profile owns artifact id 1, satisfying the source OR condition.",
+    "Visible buttons preserve the source-authored business order and are compacted only after visibility evaluation.",
+    "The locker follows the original Toggle selected semantics: selected means expanded; unselected means collapsed.",
+    "Screenshot artifacts are intentionally excluded from source control by user request; acceptance relies on runtime state assertions and Console results."
+  ]
+}

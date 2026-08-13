@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace ProjectX.Migration
 {
@@ -25,6 +26,7 @@ namespace ProjectX.Migration
         [SerializeField] private Vector2 effectiveTarget;
 
         private readonly List<Vector2> visualPath = new List<Vector2>();
+        private readonly List<RaycastResult> uiRaycastResults = new List<RaycastResult>();
         private int waypointIndex;
 
         public bool HasPath => hasPath;
@@ -50,12 +52,7 @@ namespace ProjectX.Migration
 
         private void Update()
         {
-            if (Input.GetMouseButtonDown(0) && TryScreenPointToCocos(Input.mousePosition, out Vector2 cocosPosition))
-            {
-                RequestMoveToCocos(cocosPosition);
-                TickPath(Time.deltaTime);
-                return;
-            }
+            if (Input.GetMouseButtonDown(0) && TryHandleScreenClick(Input.mousePosition)) return;
 
             if (Input.GetAxisRaw("Horizontal") != 0f || Input.GetAxisRaw("Vertical") != 0f)
             {
@@ -63,6 +60,33 @@ namespace ProjectX.Migration
                 return;
             }
             TickPath(Time.deltaTime);
+        }
+
+        public bool TryHandleScreenClick(Vector2 screenPoint)
+        {
+            if (IsScreenPointBlockedByUi(screenPoint) || !TryScreenPointToCocos(screenPoint, out Vector2 cocosPosition))
+                return false;
+            RequestMoveToCocos(cocosPosition);
+            TickPath(Time.deltaTime);
+            return true;
+        }
+
+        public bool IsScreenPointBlockedByUi(Vector2 screenPoint)
+        {
+            EventSystem eventSystem = EventSystem.current;
+            if (eventSystem == null) return false;
+
+            uiRaycastResults.Clear();
+            var pointer = new PointerEventData(eventSystem) { position = screenPoint };
+            eventSystem.RaycastAll(pointer, uiRaycastResults);
+            foreach (RaycastResult hit in uiRaycastResults)
+            {
+                if (hit.gameObject == null) continue;
+                Transform hitTransform = hit.gameObject.transform;
+                if (mapRoot != null && (hitTransform == mapRoot || hitTransform.IsChildOf(mapRoot))) continue;
+                return true;
+            }
+            return false;
         }
 
         public bool TryScreenPointToCocos(Vector2 screenPoint, out Vector2 cocosPosition)

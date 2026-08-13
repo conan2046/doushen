@@ -913,3 +913,42 @@
 - 提交前将误导性的 `actual_pet_equipment_ui_opened` 全部改为 `acceptance_harness_pet_equipment_panel_opened`，画面说明同步改为“Unity 背包/装备验收测试面板”。修订后的 source audit/contract SHA-256=`4EA17B48DED9B5556835E8F4F37AF3D8CE4FAC202B937B94190F28B8AF36F354` / `9DE01EE83E55790C3D6496E0A8866E8B919301EC53F1D138ECCE5B7157BB7280`。
 - 修订后重新 Build-only：`Succeeded`、warning/error=`0/0`，报告 SHA-256=`7216990AD70BD59B5C633B7CA5487C4DAC565C53882C58C017761C12B9A14D7C`。重新运行两个独立 Player PID=`56304/55568`，11/11 EventSystem 动作、跨进程 SHA、restore、residual-zero 全通过；最终 Bot 报告 SHA-256=`E3C70544DF19B0582883B253BD79546DA8AD80B62BED9E720A564B81699EDF82`，本地截图 SHA-256=`29E50D9347AF475ED0E93CF5FE006708A31C2E1C2F75D7CEC329F1D5A1952666`。
 - 修订批次最后重新执行一次全量 Cocos UI 回归：Prefab `232/232`、节点 `12177/12177`、资源 `3234/3234`、截图 `696/696`、错误/警告 `0/0`、信息 `1427`；报告生成时间 `2026-08-13 15:19:06 +08:00`，SHA-256=`26BBBF85F25F20192C3E270504364DE52FBCFB48902E563631CD4E6D221D8F62`。Console `0/0`。
+
+## 2026-08-13 单机正式主界面数据与功能图标纵切
+
+- 正式界面只实例化原 Cocos 导入 Prefab `csd_UImainLayer.prefab`，源 SHA-256=`802FD8B573C7C444F1DA385A0CEF241F9D3ACC185F5A81E5BACB8DDAEE92E0EA`；没有新画主界面。新增 `ProjectXMainHudController`，绑定 `Head/Icon`、等级、总战力、VIP、经验条、地图、坐标和系统时间。运行档案为 `80级 / 战力10006 / VIP0 / 灵雾村 / 112,144`，不再使用截图值 `1149576`、`新手村` 或 `99999999` 等硬编码。
+- 主界面最小档案 `Assets/ProjectX/Migration/Data/MainHud/main_hud_profile.json` SHA-256=`FB1971572BDC99C2D2E219BB7B702FE0711A266F7AD3D6BD5768A93D399FD395`。人物数据来源绑定已发布 Unity-owned 快照 SHA-256=`4DB02754501782A23E2D9343525357672DAC2D5CCB904CD2A3EE767E8E7B8440`，地图来源 `map1_entities.json` SHA-256=`215E35B3079441AB71F3DCE24103EDFE38DDC493BF9F3A1D84F2C5436B022C7E`。没有读取、启动或修改冻结的 `steam_game`。
+- 原职业头像 `1..6_touxiang.png` 从只读 Cocos 资源复制到 Unity-owned `CocosAssets/Runtime/RoleBust`，逐文件来源/目标 SHA 一致；Source Gate 同时绑定 `MainUI.lua`、`LRoleDataMgr.lua`、`LDataConstMgr.lua`、`PreViewCheckControl.lua`、`Function_Level.xml` 和全部头像 SHA，源门禁通过。
+- 功能目录 `main_hud_function_catalog.json` SHA-256=`0AF99D8985DDC9A01B95FC3E71A868D08E0421C1D4A81A95264E7F270F62D191`，共 `22` 条原功能表入口，先执行单机范围过滤，再执行 `defaultDisplay OR 原条件满足`。等级边界实测：level 1=`210,180,111,200`；level 28=`210,170,150,160,130,180,111,370,140,200,230`；level 29 新增 `100,270,320`；level 80 可见 `16` 条。神器 `200` 因真实持有神器 1 满足 OR 条件而可提前显示；羽翼 `190` 因持有羽翼 3 不满足配置要求 1/8，保持隐藏。
+- 各组没有被错误地统一走功能表：Group1/3/4/8 和 Group6 的 `btn_wanfa` 使用功能配置；Group5 按副本/帮派/战场场景状态；Group6 的 `btn_kunlunshan` 按 `OpenedActData` 动态活动；Shortcut 的邮件/组队/帮派邀请按各自事件；BuffList 按世界、付费、经验和队伍状态。完整审计见 `Generated/OriginalRoleUi/main_hud_group_visibility_audit.md`。
+- 单机范围固定剔除：`Panel_QuestAndTeam`、`ButtonGroup2`、`ButtonGroup7`、`xingongneng`、组队入口和 Team Buff；同时排除帮派、跨服、排行、竞技、鲜花社交、在线邻近玩家、在线/付费 Buff。邮件、动态活动等没有独立本地状态服务时保持隐藏，不用等级表或模板身份制造显示数据。
+- 第一次全量回归准确发现原导入 Prefab 被直接改成 inactive 的 4 个节点，报告 SHA-256=`451D4B23946516E525D8B9E1D6E3DD95E9ACBE37B68DD64D002DEFB596AAFC95`、`VISIBILITY_MISMATCH 4`。恢复原 Prefab 源状态后，仍由运行控制器隐藏这 4 个单机节点；源资源完整性与单机运行行为不再冲突。
+- 独立运行验收报告位于 `Generated/OriginalRoleUi/main_hud_acceptance_report.json`；运行时已断言所有显式剔除节点为 false，Console `0/0`。用户在提交前明确要求截图不纳入版本控制。
+- 修复后最后执行受保护 `Run Automated Acceptance`，未运行 `Build And Run`：Prefab `232/232`、节点 `12177/12177`、资源 `3234/3234`、截图 `696/696`、问题截图 `0`、错误/警告 `0/0`、信息 `1427`；最终报告 SHA-256=`1721BDFCBCC635374EC75C023C719CE8BAE55593EC69F8D9590FBA3F9D427E75`。Editor 非 Play/非编译/非更新，场景 `ProjectXOriginalRoleGame`，Console `0/0`。
+
+## 下一步（正式主界面纵切之后）
+
+1. 当前只完成主界面数据与入口显隐，不代表尚未开发的图标点击后功能已完成；后续每个功能仍按独立纵切接入本地服务和正式 UI。
+2. 邮件、Buff、动态活动等状态型入口必须先建立各自可审计的单机状态源，再接事件显示；不得改用等级表兜底。组队、帮派、跨服、排行、竞技、鲜花社交和在线/付费状态继续冻结。
+3. Git 仍保留既有 M2/Bot/M3 未提交改动与无关 `UniversalRP.asset`；提交时必须显式 allowlist，继续排除 `UniversalRP.asset` 和本地截图，未经新的明确授权不得提交或推送。
+
+### 回归范围纠正
+
+- 用户指出每个业务模块都生成 `696` 张全量截图不合理。该判断已写入项目规则：普通功能纵切只验收当前模块的正式场景/Prefab、业务状态边界和必要状态断言；提交时按用户要求不包含主界面截图，保留等级/状态矩阵和 Console `0/0`。
+- `Run Automated Acceptance` 的 `232 Prefab × 3 分辨率 = 696` 仅保留给 Cocos UI 导入器、映射/全局资源规则修改、全量重导、版本里程碑或用户明确要求。以后业务纵切不得把它列为默认最后门禁，也不得用全量静态截图替代当前模块的真实 UI 自动化。
+- 本轮曾执行的全量回归只作为发现“原 Prefab 不应直接改显隐”的一次诊断，不纳入主界面模块交付报告；仓库中的全量报告恢复到任务前版本，主界面验收报告只绑定模块截图和模块断言。
+
+### 主界面 10 级与点击穿透修复
+
+- 用户实测功能按钮点击会同时触发角色寻路。根因是 `CocosMapClickToMove.Update()` 直接消费鼠标左键，没有查询 EventSystem。现新增 `IsScreenPointBlockedByUi` 与 `TryHandleScreenClick`：对点击位置执行 UI Raycast，地图 `mapRoot` 自身及其子节点不算遮挡，其他 UI 命中则拒绝创建寻路请求。
+- Play Mode 使用正式设置按钮 `Layer/Main_UI/ButtonGroup3/btn_xitong` 中心点验收：`uiRaycastBlocked=true`、`handledAsWorldClick=false`、请求目标/路径状态/路径节点数全部不变；同屏地图中心 `mapCenterBlocked=false`，证明没有把地图点击整体禁用。修复源码 SHA-256=`C57B9BB89B4ABD78B7CDE2D8A4C5D11204BCA5001F5F5113F59F4789C307BDF1`。
+- 主界面档案等级由 `80` 改为 `10`，档案 SHA-256=`F5EADE59D3C009C4A60F62C5143841286073163177F962255F4DB304553D9346`。10 级实际可见功能 ID=`210,170,150,180,111,370,200,230`；其中神器 `200` 仍因真实持有神器 1 满足 OR 条件显示，不是等级误开。
+- 10 级模块通过运行断言；Unity 编译与 Play Mode Console `0 error / 0 warning`，未执行 696 张全量回归。截图按用户提交要求排除。
+
+### 主界面功能图标收缩与自动紧凑排序
+
+- 用户指出红框 `locker` 无效且条件隐藏后的功能图标留有空槽。只读核对原 `MainUI.lua` 后确认两者均为 Cocos 原有行为：`openOrCloseBtmBtnNew` 用 `locker` 的 selected 状态控制 `ButtonGroup3/4/8`，0.5 秒横移各组自身宽度；`sortButtonGroup` 过滤不可见按钮后调用 `Utils.AlignNodes`，Group1 从左到右，Group3/4/8 从右到左紧凑排列。`MainUI.lua` SHA-256=`7D99420F6D99B61C1EBD3028137AA363308BD036F10E7D89E5AE6D77733BE175`，`Utils.lua` SHA-256=`6158D0FF7D72599D321C155486B8C5CE9A45A2E6F24D88B13144B92DE6E3B759`。
+- `ProjectXMainHudController` 已实现上述等价行为，保持源业务顺序，不重排 Transform 子节点。等级 `1/10/28/29/80` × Group `1/3/4/8` 全部验证无间隔；10 级 Group3/4 坐标均为 `430,530,630`，Group8 为 `630`。控制器 SHA-256=`D4F68DCDA0FB58578ABAB6E34CDFE821C11496A92C5F851B85A21E4623ACD625`。
+- 真实 EventSystem pointer click 验收：`locker` 从 expanded=true 切到 false，再由 false 切回 true；展开 X=`1245/1325/1325`，收起 X=`1925/2005/2005`，恰好各移动 `680`。点击 `locker` 同时被地图寻路 UI Raycast 拦截，目标、路径状态与节点数不变。
+- 收起/展开及紧凑排序以 EventSystem、坐标矩阵和寻路状态断言验收；Play Mode Console `0 error / 0 warning`，未执行 696 张全量回归。截图按用户要求不纳入提交；模块报告 SHA-256=`30BBE0C5DCCE7005D118FE9985C99346308C6FDC49F6C279A5E3A2341AAF0271`。
+- 提交前发现 `ProjectXOriginalRoleGame.unity` 为 `185157409` bytes（GitHub 显示约 `176.58 MB`）。用户明确要求本次不提交该场景及其 `.meta`；本地文件保留，可由 `ProjectX/Standalone Game/Build Original Role And Bag Scene` 重新生成。Prefab、构建器、控制器、运行资源、数据和无截图验收报告继续纳入提交。

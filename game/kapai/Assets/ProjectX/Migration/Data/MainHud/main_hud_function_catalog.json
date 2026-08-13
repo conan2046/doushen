@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "visibilityRule": "standaloneEnabled && (defaultDisplay || source condition is satisfied)",
+  "mainUiSourceSha256": "7D99420F6D99B61C1EBD3028137AA363308BD036F10E7D89E5AE6D77733BE175",
+  "functionReaderSourceSha256": "E43312F9B0674BB31B20A698D0F3D47D0FDE03A350F5AEFD35D62DE17ACCC2A3",
+  "conditionEvaluatorSourceSha256": "87D2B200465A223D3E737EA5B9E9FDE23E8CF6AAA550706AD9C04C743FEECEC5",
+  "functionConfigSource": "server/config/xml/Function_Level.xml",
+  "functionConfigSourceSha256": "1799C4FA2AA55260309806C7362BB1BBDA57C2C52746D017E2021354A8AA3F6D",
+  "entries": [
+    { "functionId": 210, "buttonPath": "Layer/Main_UI/ButtonGroup1/btn_shangcheng",  "standaloneEnabled": true,  "scopeReason": "local economy candidate", "defaultDisplay": true,  "matchAll": false, "conditions": [{ "type": 1, "value": 1 }] },
+    { "functionId": 240, "buttonPath": "Layer/Main_UI/ButtonGroup1/btn_fuben",        "standaloneEnabled": true,  "scopeReason": "single-player gameplay", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 33 }] },
+    { "functionId": 260, "buttonPath": "Layer/Main_UI/ButtonGroup1/btn_paihangbang", "standaloneEnabled": false, "scopeReason": "online ranking excluded", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 28 }] },
+    { "functionId": 250, "buttonPath": "Layer/Main_UI/ButtonGroup1/btn_jingji",       "standaloneEnabled": false, "scopeReason": "online arena excluded", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 31 }] },
+    { "functionId": 100, "buttonPath": "Layer/Main_UI/ButtonGroup1/btn_Auto",         "standaloneEnabled": true,  "scopeReason": "single-player gameplay", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 29 }] },
+
+    { "functionId": 170, "buttonPath": "Layer/Main_UI/ButtonGroup3/btn_jineng",       "standaloneEnabled": true,  "scopeReason": "character progression", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 8 }] },
+    { "functionId": 150, "buttonPath": "Layer/Main_UI/ButtonGroup3/btn_shenjiang",    "standaloneEnabled": true,  "scopeReason": "character progression", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 8 }] },
+    { "functionId": 160, "buttonPath": "Layer/Main_UI/ButtonGroup3/btn_chouka",       "standaloneEnabled": true,  "scopeReason": "local draw candidate", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 25 }] },
+    { "functionId": 130, "buttonPath": "Layer/Main_UI/ButtonGroup3/btn_duanzao",      "standaloneEnabled": true,  "scopeReason": "character progression", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 12 }] },
+    { "functionId": 120, "buttonPath": "Layer/Main_UI/ButtonGroup3/btn_bangpai",      "standaloneEnabled": false, "scopeReason": "guild excluded", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 32 }] },
+    { "functionId": 180, "buttonPath": "Layer/Main_UI/ButtonGroup3/btn_xitong",       "standaloneEnabled": true,  "scopeReason": "local settings", "defaultDisplay": true,  "matchAll": false, "conditions": [{ "type": 1, "value": 1 }] },
+    { "functionId": 390, "buttonPath": "Layer/Main_UI/ButtonGroup3/btn_kuafu",        "standaloneEnabled": false, "scopeReason": "cross-server excluded", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 57 }] },
+
+    { "functionId": 111, "buttonPath": "Layer/Main_UI/ButtonGroup4/btn_Bag",          "standaloneEnabled": true,  "scopeReason": "inventory", "defaultDisplay": true,  "matchAll": false, "conditions": [{ "type": 1, "value": 1 }] },
+    { "functionId": 370, "buttonPath": "Layer/Main_UI/ButtonGroup4/btn_chenghao",     "standaloneEnabled": true,  "scopeReason": "character progression", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 10 }] },
+    { "functionId": 140, "buttonPath": "Layer/Main_UI/ButtonGroup4/btn_zuoqi",        "standaloneEnabled": true,  "scopeReason": "character progression", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 14 }] },
+    { "functionId": 190, "buttonPath": "Layer/Main_UI/ButtonGroup4/btn_yuyi",         "standaloneEnabled": true,  "scopeReason": "character progression", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 60009, "value": 1 }, { "type": 60009, "value": 8 }] },
+    { "functionId": 200, "buttonPath": "Layer/Main_UI/ButtonGroup4/btn_shenqi",       "standaloneEnabled": true,  "scopeReason": "character progression", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 48 }, { "type": 60011, "value": 1 }] },
+    { "functionId": 302, "buttonPath": "Layer/Main_UI/ButtonGroup4/btn_xianhua",      "standaloneEnabled": false, "scopeReason": "social flowers excluded", "defaultDisplay": true,  "matchAll": false, "conditions": [{ "type": 1, "value": 26 }] },
+
+    { "functionId": 270, "buttonPath": "Layer/Main_UI/ButtonGroup6/btn_wanfa",        "standaloneEnabled": true,  "scopeReason": "single-player gameplay", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 29 }] },
+    { "functionId": 230, "buttonPath": "Layer/Main_UI/ButtonGroup8/btn_fuli",         "standaloneEnabled": true,  "scopeReason": "local welfare candidate", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 9 }] },
+    { "functionId": 320, "buttonPath": "Layer/Main_UI/ButtonGroup8/btn_mubiao",       "standaloneEnabled": true,  "scopeReason": "local goals", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 29 }] },
+    { "functionId": 380, "buttonPath": "Layer/Main_UI/ButtonGroup8/btn_jingjie",      "standaloneEnabled": true,  "scopeReason": "character progression", "defaultDisplay": false, "matchAll": false, "conditions": [{ "type": 1, "value": 57 }] }
+  ],
+  "excludedPaths": [
+    { "path": "Layer/Main_UI/Panel_QuestAndTeam", "reason": "user standalone exclusion" },
+    { "path": "Layer/Main_UI/ButtonGroup2", "reason": "paid and timed online state group excluded" },
+    { "path": "Layer/Main_UI/ButtonGroup7", "reason": "paid and timed online state group excluded" },
+    { "path": "Layer/Main_UI/xingongneng", "reason": "novice preview excluded" },
+    { "path": "Layer/Main_UI/ShortcutButtonGroup/Team", "reason": "team module excluded" },
+    { "path": "Layer/Main_UI/ShortcutButtonGroup", "reason": "mail/team/chat/faction state has no standalone service" },
+    { "path": "Layer/Main_UI/ButtonGroup5", "reason": "copy/faction/competitive scene state is absent in normal standalone map" },
+    { "path": "Layer/Main_UI/ButtonGroup6/btn_kunlunshan", "reason": "dynamic activity template requires OpenedActData" },
+    { "path": "Layer/Main_UI/BuffList", "reason": "world/team/paid buff states excluded" },
+    { "path": "Layer/Main_UI/WoldLevel", "reason": "buff template must not render as business data" },
+    { "path": "Layer/Main_UI/btn_Escort", "reason": "source implementation is commented out" },
+    { "path": "Layer/Main_UI/btn_item", "reason": "source MainUI has no runtime reference; imported object is a dormant template" },
+    { "path": "Layer/Main_UI/Target_One", "reason": "near-player online state excluded" },
+    { "path": "Layer/Main_UI/Target_More", "reason": "near-player online state excluded" }
+  ]
+}

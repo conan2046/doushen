@@ -19,7 +19,7 @@ namespace ProjectX.Migration
             handler = callback ?? throw new ArgumentNullException(nameof(callback));
             CallbackCount = 0;
             LastException = null;
-            button.onClick.RemoveAllListeners();
+            button.onClick.RemoveListener(InvokeBoundHandler);
             button.onClick.AddListener(InvokeBoundHandler);
         }
 

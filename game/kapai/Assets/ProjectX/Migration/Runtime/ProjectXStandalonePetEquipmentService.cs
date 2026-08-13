@@ -38,6 +38,34 @@ namespace ProjectX.Migration
         }
         public string StatePath { get; }
         public ProjectXPetEquipmentCatalog Catalog => catalog;
+        public ProjectXPetEquipmentState LoadOrCreateEmpty()
+        {
+            if (File.Exists(StatePath)) return Load();
+            var state = new ProjectXPetEquipmentState();
+            Save(state);
+            return state;
+        }
+        public ProjectXPetEquipmentState EnsureStandaloneStarterItem()
+        {
+            if (File.Exists(StatePath)) return Load();
+            var state = new ProjectXPetEquipmentState
+            {
+                items = new[] { new ProjectXPetEquipmentItem { uid = AcceptanceUid, templateId = catalog.acceptance_equipment_template_id } }
+            };
+            state.revision++; Save(state); return state;
+        }
+
+        public ProjectXPetEquipmentState EnsureAcceptanceInventory()
+        {
+            ProjectXPetEquipmentState state = File.Exists(StatePath) ? Load() : new ProjectXPetEquipmentState();
+            var rows = catalog.equipment.Where(value => value.id != catalog.acceptance_equipment_template_id).Take(8).ToArray();
+            var items = rows.Select((row, index) => new ProjectXPetEquipmentItem
+            {
+                uid = (uint)(10010001 + index), templateId = row.id
+            }).ToList();
+            items.Add(new ProjectXPetEquipmentItem { uid = AcceptanceUid, templateId = catalog.acceptance_equipment_template_id });
+            state.items = items.ToArray(); state.revision++; Save(state); return state;
+        }
         public ProjectXPetEquipmentState EnsureAcceptanceItem()
         {
             ProjectXPetEquipmentState state = File.Exists(StatePath) ? Load() : new ProjectXPetEquipmentState();
@@ -56,16 +84,27 @@ namespace ProjectX.Migration
         }
         public ProjectXPetEquipmentState EquipAcceptanceItem()
         {
+            return Equip(AcceptanceUid, catalog.acceptance_hero_id);
+        }
+
+        public ProjectXPetEquipmentState Equip(uint uid, int heroId)
+        {
             ProjectXPetEquipmentState state = Load();
-            ProjectXPetEquipmentItem item = state.items.Single(value => value.uid == AcceptanceUid);
+            ProjectXPetEquipmentItem item = state.items.Single(value => value.uid == uid);
             ProjectXPetEquipmentTemplate template = catalog.equipment.Single(value => value.id == item.templateId);
-            if (catalog.heroes.Single(value => value.id == catalog.acceptance_hero_id).recommended_suits.Contains(template.suit) == false)
-                throw new InvalidDataException("Acceptance equipment is not a source-recommended suit.");
-            item.heroId = catalog.acceptance_hero_id; item.equippedPart = template.part; state.revision++; Save(state); return state;
+            if (!catalog.heroes.Any(value => value.id == heroId)) throw new InvalidDataException("Unknown equipment hero.");
+            foreach (ProjectXPetEquipmentItem equipped in state.items.Where(value => value.heroId == heroId && value.equippedPart == template.part))
+            { equipped.heroId = 0; equipped.equippedPart = 0; }
+            item.heroId = heroId; item.equippedPart = template.part; state.revision++; Save(state); return state;
         }
         public ProjectXPetEquipmentState UnequipAcceptanceItem()
         {
-            ProjectXPetEquipmentState state = Load(); ProjectXPetEquipmentItem item = state.items.Single(value => value.uid == AcceptanceUid);
+            return Unequip(AcceptanceUid);
+        }
+
+        public ProjectXPetEquipmentState Unequip(uint uid)
+        {
+            ProjectXPetEquipmentState state = Load(); ProjectXPetEquipmentItem item = state.items.Single(value => value.uid == uid);
             item.heroId = 0; item.equippedPart = 0; state.revision++; Save(state); return state;
         }
         public void Save(ProjectXPetEquipmentState state)

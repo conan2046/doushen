@@ -45,6 +45,8 @@ namespace ProjectX.Migration
             string phase = ArgumentValue("--projectx-bot-phase=");
             string mode = ArgumentValue("--projectx-bot-mode=") ?? "safe";
             string directory = ArgumentValue("--projectx-bot-dir=");
+            if (string.IsNullOrWhiteSpace(moduleId) && string.IsNullOrWhiteSpace(phase) && string.IsNullOrWhiteSpace(directory))
+                yield break;
             ProjectXStandaloneAcceptanceBotBridge bridge = null;
             bool passed = false;
             try
