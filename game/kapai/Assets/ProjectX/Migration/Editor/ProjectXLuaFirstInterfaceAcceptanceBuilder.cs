@@ -79,7 +79,7 @@ namespace ProjectX.Migration.Editor
             AssetDatabase.Refresh();
             if (!report.success)
                 throw new InvalidOperationException(string.Join(" | ", report.errors));
-            Debug.Log("xLua first interface acceptance built: Lua files=538, requires=291, dynamic=44, C++ exports=45, imported=110, native plugins=9, errors=0, warnings=0.");
+            Debug.Log("xLua first interface acceptance built: Lua files=538, requires=291, dynamic=46, C++ exports=45, imported=116, original Lua=7, native plugins=9, errors=0, warnings=0.");
         }
 
         private static void ReadDependencyMatrix(BuildReport report, JObject root)
@@ -94,11 +94,13 @@ namespace ProjectX.Migration.Editor
             report.originalLuaSha256 = (string)selected["sha256"];
             report.csbPath = (string)selected["csb_paths"][0];
             if (report.auditedLuaFiles != 538 || report.literalRequireEdges != 291 ||
-                report.dynamicRequireCalls != 44 || report.cppExportModules != 45)
+                report.dynamicRequireCalls != 46 || report.cppExportModules != 45)
                 report.errors.Add("Lua dependency baseline changed; rerun strict audit before building.");
             if (report.originalLuaModule != "View.WelfareActivity.ReceiveTiliUI" ||
                 report.csbPath != "csd/tililingquLayer.csb" ||
-                selected["literal_requires"].HasValues || selected["dynamic_requires"].HasValues)
+                selected["literal_requires"].HasValues || selected["dynamic_requires"].HasValues ||
+                selected["protocol_references"].HasValues || selected["config_access_references"].HasValues ||
+                selected["config_path_references"].HasValues)
                 report.errors.Add("First-interface source boundary changed.");
             if (((JArray)root["strict_failures"]).Count != 0)
                 report.errors.Add("Dependency audit contains strict failures.");
@@ -120,11 +122,13 @@ namespace ProjectX.Migration.Editor
                 if (kind == "xlua-native-plugin") report.nativePlugins++;
                 if (kind == "original-lua-allowlist") report.originalLuaFiles++;
                 string destination = (string)item["destination"];
-                if (!File.Exists(destination) || !string.Equals(Sha256(destination), (string)item["sha256"], StringComparison.OrdinalIgnoreCase))
+                if ((bool?)item["copy_verified"] != true || !File.Exists(destination) ||
+                    !string.Equals(Sha256(destination), (string)item["destination_sha256"], StringComparison.OrdinalIgnoreCase) ||
+                    !string.Equals((string)item["source_sha256"], (string)item["destination_sha256"], StringComparison.OrdinalIgnoreCase))
                     report.errors.Add("Imported file missing or drifted: " + destination);
             }
             if (report.xluaTag != "v2.1.16" || report.xluaCommit != "e961a93675468fb402acbe34e42d4f559c89fc46" ||
-                report.importedFiles != 114 || report.nativePlugins != 9 || report.originalLuaFiles != 5)
+                report.importedFiles != 116 || report.nativePlugins != 9 || report.originalLuaFiles != 7)
                 report.errors.Add("Pinned xLua import coverage changed.");
         }
 
@@ -225,7 +229,7 @@ namespace ProjectX.Migration.Editor
 
         private static string FullGeneratedPath(string relative)
         {
-            return Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../Generated", relative));
+            return Path.GetFullPath(Path.Combine(Application.dataPath, "../../../Generated", relative));
         }
 
         private static void WriteReport(BuildReport report)

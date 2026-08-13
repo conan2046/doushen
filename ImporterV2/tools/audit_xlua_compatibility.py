@@ -23,6 +23,15 @@ METHOD_RE = re.compile(
     r"setSwallowTouches|setContentSize|setPosition|setScale)\s*\("
 )
 CSB_RE = re.compile(r"[\"']([^\"']+\.csb)[\"']", re.IGNORECASE)
+PROTOCOL_RE = re.compile(
+    r"\b(?:LuaNetCmd\.[A-Za-z_][A-Za-z0-9_]*|"
+    r"LuaNetSendMsg:[A-Za-z_][A-Za-z0-9_]*|"
+    r"LuaNetRecvdMsg[.:][A-Za-z_][A-Za-z0-9_]*)"
+)
+CONFIG_ACCESS_RE = re.compile(
+    r"\b(?:LDataConstMgr|JsonConfig)[.:][A-Za-z_][A-Za-z0-9_]*"
+)
+CONFIG_PATH_RE = re.compile(r"[\"']([^\"']+\.(?:dat|json|xml))[\"']", re.IGNORECASE)
 GLOBAL_RE = re.compile(r"\b(?:g_[A-Za-z_][A-Za-z0-9_]*|[A-Z][A-Za-z0-9_]{2,})\b")
 LOCAL_DECL_RE = re.compile(r"\blocal\s+([A-Za-z_][A-Za-z0-9_]*)")
 FUNC_PARAM_RE = re.compile(r"\bfunction\b[^\n(]*\(([^)]*)\)")
@@ -54,10 +63,15 @@ def module_name(relative: Path) -> str:
     return relative.with_suffix("").as_posix().replace("/", ".")
 
 
-def analyze_lua(src_root: Path) -> tuple[list[dict], Counter, Counter, list[dict]]:
+def analyze_lua(src_root: Path) -> tuple[
+    list[dict], Counter, Counter, Counter, Counter, Counter, list[dict]
+]:
     modules: list[dict] = []
     api_counts: Counter = Counter()
     global_counts: Counter = Counter()
+    protocol_counts: Counter = Counter()
+    config_access_counts: Counter = Counter()
+    config_path_counts: Counter = Counter()
     dynamic_requires: list[dict] = []
 
     for path in sorted(src_root.rglob("*.lua")):
@@ -92,6 +106,12 @@ def analyze_lua(src_root: Path) -> tuple[list[dict], Counter, Counter, list[dict
             if token not in locals_in_file and token not in BUILTIN_GLOBALS
         )
         global_counts.update(globals_for_file)
+        protocol_refs = Counter(PROTOCOL_RE.findall(text))
+        config_accesses = Counter(CONFIG_ACCESS_RE.findall(text))
+        config_paths = Counter(CONFIG_PATH_RE.findall(text))
+        protocol_counts.update(protocol_refs)
+        config_access_counts.update(config_accesses)
+        config_path_counts.update(config_paths)
 
         modules.append({
             "module": module_name(relative),
@@ -103,8 +123,19 @@ def analyze_lua(src_root: Path) -> tuple[list[dict], Counter, Counter, list[dict
             "node_methods": dict(sorted(methods.items())),
             "global_candidates": dict(globals_for_file.most_common(40)),
             "csb_paths": sorted(set(CSB_RE.findall(text))),
+            "protocol_references": dict(sorted(protocol_refs.items())),
+            "config_access_references": dict(sorted(config_accesses.items())),
+            "config_path_references": dict(sorted(config_paths.items())),
         })
-    return modules, api_counts, global_counts, dynamic_requires
+    return (
+        modules,
+        api_counts,
+        global_counts,
+        protocol_counts,
+        config_access_counts,
+        config_path_counts,
+        dynamic_requires,
+    )
 
 
 def startup_order(src_root: Path) -> dict:
@@ -181,6 +212,9 @@ def write_markdown(report: dict, path: Path) -> None:
         f"| 动态 require | {summary['dynamic_require_calls']} |",
         f"| 未解析字面 require | {summary['unresolved_literal_requires']} |",
         f"| cc/ccui API 种类 | {summary['cocos_api_kinds']} |",
+        f"| 协议引用种类 | {summary['protocol_reference_kinds']} |",
+        f"| 配置访问引用种类 | {summary['config_access_reference_kinds']} |",
+        f"| 配置路径引用种类 | {summary['config_path_reference_kinds']} |",
         f"| C++ 导出模块 | {summary['cpp_export_modules']} |",
         "",
         "## 启动顺序",
@@ -218,10 +252,18 @@ def main() -> int:
     workspace = args.workspace.resolve()
     client_root = workspace / "client/ProjectX"
     src_root = client_root / "src"
-    output_root = workspace / "Generated/LuaCompatibility/DependencyAudit"
+    output_root = workspace / "unity_game/Generated/LuaCompatibility/DependencyAudit"
     output_root.mkdir(parents=True, exist_ok=True)
 
-    modules, api_counts, global_counts, dynamic_requires = analyze_lua(src_root)
+    (
+        modules,
+        api_counts,
+        global_counts,
+        protocol_counts,
+        config_access_counts,
+        config_path_counts,
+        dynamic_requires,
+    ) = analyze_lua(src_root)
     by_name = {item["module"]: item for item in modules}
     known_modules = set(by_name)
     literal_edges = sum(len(item["literal_requires"]) for item in modules)
@@ -244,12 +286,21 @@ def main() -> int:
             "unresolved_literal_requires": len(unresolved),
             "cocos_api_kinds": len(api_counts),
             "global_candidate_kinds": len(global_counts),
+            "protocol_reference_kinds": len(protocol_counts),
+            "protocol_reference_occurrences": sum(protocol_counts.values()),
+            "config_access_reference_kinds": len(config_access_counts),
+            "config_access_reference_occurrences": sum(config_access_counts.values()),
+            "config_path_reference_kinds": len(config_path_counts),
+            "config_path_reference_occurrences": sum(config_path_counts.values()),
             "cpp_export_modules": len(cpp["module_counts"]),
         },
         "startup_order": startup_order(src_root),
         "selected_module": selected,
         "top_cocos_apis": api_counts.most_common(),
         "top_global_candidates": global_counts.most_common(),
+        "protocol_references": protocol_counts.most_common(),
+        "config_access_references": config_access_counts.most_common(),
+        "config_path_references": config_path_counts.most_common(),
         "dynamic_requires": dynamic_requires,
         "unresolved_literal_requires": unresolved,
         "cpp_exports": cpp,
@@ -262,6 +313,8 @@ def main() -> int:
     else:
         if selected["literal_requires"] or selected["dynamic_requires"]:
             failures.append("selected module unexpectedly requires another Lua module")
+        if selected["protocol_references"] or selected["config_access_references"] or selected["config_path_references"]:
+            failures.append("selected module unexpectedly references protocol or configuration data")
         if selected["csb_paths"] != ["csd/tililingquLayer.csb"]:
             failures.append(f"selected CSB drift: {selected['csb_paths']}")
         source_text = strip_comments(

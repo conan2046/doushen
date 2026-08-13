@@ -105,12 +105,14 @@ namespace ProjectX.Migration.Editor
                 if (kind == "original-lua-allowlist") report.originalLuaFiles++;
                 if (kind == "xlua-native-plugin") report.nativePlugins++;
                 string destination = (string)item["destination"];
-                if (!File.Exists(destination) || !string.Equals(Sha256(destination), (string)item["sha256"], StringComparison.OrdinalIgnoreCase))
+                if ((bool?)item["copy_verified"] != true || !File.Exists(destination) ||
+                    !string.Equals(Sha256(destination), (string)item["destination_sha256"], StringComparison.OrdinalIgnoreCase) ||
+                    !string.Equals((string)item["source_sha256"], (string)item["destination_sha256"], StringComparison.OrdinalIgnoreCase))
                     report.errors.Add("Imported file missing or drifted: " + destination);
             }
             foreach (string module in report.modules)
                 if (!allowlist.Contains(module)) report.errors.Add("Selected Lua absent from allowlist: " + module);
-            if (report.importedFiles != 114 || report.originalLuaFiles != 5 || report.nativePlugins != 9)
+            if (report.importedFiles != 116 || report.originalLuaFiles != 7 || report.nativePlugins != 9)
                 report.errors.Add("Pinned import coverage changed.");
         }
 
@@ -205,7 +207,7 @@ namespace ProjectX.Migration.Editor
             return text;
         }
 
-        private static string Generated(string relative) => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../Generated", relative));
+        private static string Generated(string relative) => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../Generated", relative));
         private static string ExistsSha(string path) => File.Exists(path) ? Sha256(path) : string.Empty;
         private static void WriteReport(BuildReport report)
         {

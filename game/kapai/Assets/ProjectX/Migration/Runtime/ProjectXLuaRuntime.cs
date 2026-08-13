@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,6 +10,17 @@ namespace ProjectX.Migration
 {
     public sealed class ProjectXLuaRuntime : MonoBehaviour
     {
+        private static readonly HashSet<string> AuditedModules = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "View.WelfareActivity.ReceiveTiliUI",
+            "View.FuBenMap.DailyFuBenUI",
+            "View.KaPaiPet.PetBagFragmentSubUI",
+            "View.Social.MasterUI",
+            "View.tmp.CultivateJiBanUI",
+            "View.Activity.LunDaoTaskDelegate",
+            "View.TouchUI",
+        };
+
         private LuaEnv luaEnv;
         private ProjectXLuaBridge bridge;
 
@@ -20,20 +32,32 @@ namespace ProjectX.Migration
         public int InteractiveMarkCount => bridge?.InteractiveMarkCount ?? 0;
         public int MessageDispatchCount => bridge?.MessageDispatchCount ?? 0;
         public string LastError { get; private set; }
+        public string LocalLogPath { get; private set; }
 
         public void Initialize(CocosUiCompatibilityRuntime compatibility)
         {
             DisposeEnvironment();
             LastError = null;
-            bridge = new ProjectXLuaBridge(compatibility);
-            luaEnv = new LuaEnv();
-            luaEnv.AddLoader(LoadAuditedModule);
-            luaEnv.Global.Set("__unityBridge", bridge);
-            ExecuteResource("ProjectXLua/Compatibility/bootstrap.lua", "@Compatibility/bootstrap.lua");
-            ExecuteResource("ProjectXLua/Acceptance/receive_tili_acceptance.lua", "@Acceptance/receive_tili_acceptance.lua");
-            ExecuteResource("ProjectXLua/Acceptance/frontend_batch_acceptance.lua", "@Acceptance/frontend_batch_acceptance.lua");
-            ExecuteResource("ProjectXLua/Acceptance/node_init_acceptance.lua", "@Acceptance/node_init_acceptance.lua");
-            ExecuteResource("ProjectXLua/Acceptance/literal_property_acceptance.lua", "@Acceptance/literal_property_acceptance.lua");
+            LocalLogPath = Path.Combine(Application.persistentDataPath, "ProjectX", "Logs", "xlua_runtime.log");
+            try
+            {
+                bridge = new ProjectXLuaBridge(compatibility);
+                luaEnv = new LuaEnv();
+                luaEnv.AddLoader(LoadAuditedModule);
+                luaEnv.Global.Set("__unityBridge", bridge);
+                ExecuteResource("ProjectXLua/Compatibility/bootstrap.lua", "@Compatibility/bootstrap.lua");
+                ExecuteResource("ProjectXLua/Acceptance/receive_tili_acceptance.lua", "@Acceptance/receive_tili_acceptance.lua");
+                ExecuteResource("ProjectXLua/Acceptance/frontend_batch_acceptance.lua", "@Acceptance/frontend_batch_acceptance.lua");
+                ExecuteResource("ProjectXLua/Acceptance/node_init_acceptance.lua", "@Acceptance/node_init_acceptance.lua");
+                ExecuteResource("ProjectXLua/Acceptance/literal_property_acceptance.lua", "@Acceptance/literal_property_acceptance.lua");
+                WriteLocalLog("INFO", "LuaEnv initialized with audited module loader.");
+            }
+            catch (Exception exception)
+            {
+                RecordFailure("Initialize", exception);
+                DisposeEnvironment();
+                throw;
+            }
         }
 
         public ProjectXLuaAcceptanceResult RunReceiveTili(LuaCocosNode previewParent, LuaCocosNode testParent)
@@ -59,7 +83,7 @@ namespace ProjectX.Migration
             }
             catch (Exception exception)
             {
-                LastError = exception.ToString();
+                RecordFailure("RunReceiveTili", exception);
                 throw;
             }
             finally
@@ -102,7 +126,7 @@ namespace ProjectX.Migration
             }
             catch (Exception exception)
             {
-                LastError = exception.ToString();
+                RecordFailure("RunFrontendBatch", exception);
                 throw;
             }
             finally
@@ -136,7 +160,7 @@ namespace ProjectX.Migration
             }
             catch (Exception exception)
             {
-                LastError = exception.ToString();
+                RecordFailure("RunNodeInit", exception);
                 throw;
             }
             finally
@@ -162,7 +186,7 @@ namespace ProjectX.Migration
             }
             catch (Exception exception)
             {
-                LastError = exception.ToString();
+                RecordFailure("RunLiteralProperties", exception);
                 throw;
             }
             finally { function.Dispose(); }
@@ -170,8 +194,14 @@ namespace ProjectX.Migration
 
         private byte[] LoadAuditedModule(ref string moduleName)
         {
+            if (!AuditedModules.Contains(moduleName))
+            {
+                WriteLocalLog("DENY", "Rejected non-allowlisted require: " + moduleName);
+                return null;
+            }
             string resourcePath = "ProjectXLua/" + moduleName.Replace('.', '/') + ".lua";
             TextAsset asset = Resources.Load<TextAsset>(resourcePath);
+            WriteLocalLog(asset != null ? "LOAD" : "ERROR", moduleName + " -> " + resourcePath);
             return asset != null ? asset.bytes : null;
         }
 
@@ -193,18 +223,53 @@ namespace ProjectX.Migration
             DisposeEnvironment();
         }
 
-        private void DisposeEnvironment()
+        public void Shutdown()
         {
-            if (luaEnv == null)
+            DisposeEnvironment();
+        }
+
+        private void RecordFailure(string operation, Exception exception)
+        {
+            LastError = operation + ": " + exception;
+            WriteLocalLog("ERROR", LastError);
+        }
+
+        private void WriteLocalLog(string level, string message)
+        {
+            if (string.IsNullOrEmpty(LocalLogPath))
                 return;
             try
             {
-                luaEnv.Global.Set<string, ProjectXLuaBridge>("__unityBridge", null);
-                luaEnv.Dispose();
+                Directory.CreateDirectory(Path.GetDirectoryName(LocalLogPath));
+                File.AppendAllText(
+                    LocalLogPath,
+                    DateTime.UtcNow.ToString("O") + " [" + level + "] " + message + Environment.NewLine,
+                    new UTF8Encoding(false));
+            }
+            catch
+            {
+                // Logging must never make Lua teardown unsafe.
+            }
+        }
+
+        private void DisposeEnvironment()
+        {
+            LuaEnv environment = luaEnv;
+            if (environment == null)
+                return;
+            luaEnv = null;
+            try
+            {
+                environment.Global.Set<string, ProjectXLuaBridge>("__unityBridge", null);
+                environment.Dispose();
+                WriteLocalLog("INFO", "LuaEnv disposed safely.");
+            }
+            catch (Exception exception)
+            {
+                RecordFailure("Dispose", exception);
             }
             finally
             {
-                luaEnv = null;
                 bridge = null;
             }
         }
@@ -397,6 +462,20 @@ namespace ProjectX.Migration
             exitHandler = null;
             clickHandler = null;
             clickKey = null;
+        }
+
+        public void releaseLuaCallbacks()
+        {
+            ReleaseClickCallback();
+            if (exitHandler != null)
+            {
+                retainedCallbacks.Remove(exitHandler);
+                exitHandler.Dispose();
+                exitHandler = null;
+            }
+            for (int i = 0; i < retainedCallbacks.Count; i++)
+                retainedCallbacks[i]?.Dispose();
+            retainedCallbacks.Clear();
         }
 
         internal void ReleaseClickCallback()

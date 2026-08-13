@@ -786,3 +786,24 @@
 2. 首批表按 `snapshot → normalize → validate → publish` 串行实施：先建立来源 manifest，再写明确格式适配器；DAT 没有样本等价解码证据时继续冻结。
 3. 业务 Lua/C# 只通过稳定逻辑表 ID 和本地服务接口访问数据；禁止硬编码 `steam_game/data`、原服务器 XML 路径或原客户端 DAT 路径。
 4. 数据发布门禁通过后再接首个单机业务功能；到真正修改 Unity 运行资产时，才执行对应独立场景验收，最后且仅最后执行受保护的 `Run Automated Acceptance`，禁止 `Build And Run`。
+
+## 2026-08-13 Unity 单机版 M1：xLua 单机兼容基础（Git 门禁重验）
+
+- Git G0 从 `main@b320f3ab3c382b9e305f9da78972080f3ab76dc4`、干净工作树开始，新建本地分支 `feature/xlua-foundation`；未提交、未推送。`client/ProjectX` 全程只读；本轮未读取、启动或修改 `steam_game`。
+- Unity G0：项目 `unity_game/game/kapai`，版本 `2022.3.62f3c1`，平台 `StandaloneWindows64`；唯一 MCP 实例 `kapai@b57f5180c2c81c7f`，起始与最终均为非 Play、非编译、idle，最终 Console `0 error / 0 warning`。
+- G1 固定腾讯官方 xLua `v2.1.16`、commit `e961a93675468fb402acbe34e42d4f559c89fc46`；原生包 SHA-256=`214F8F98F29111D965B5A544EC5F6EF66199EF647E62702A418E140D1513ECF1`，许可证 SHA-256=`3B215B8CADF25FF24A555ED59BFA240E3DE1C1A6210EDB6033C9AD351CDDDD7D`。主许可证 MIT，BSD-3-Clause/MIT 第三方声明随包保留。审计时官方 master=`59bf42685dbe36fe0e1678a6ba8597f859ef7ca3`，仓库未归档；发行包含 Windows x86/x64、Linux x64、macOS、Android armv7/arm64/x86、iOS，本轮实际运行验证为 WindowsEditor。来源审计 SHA-256=`ADEC018858DEB3A8A5B2FCC546CCE6DE425ADCDE3D6320BFF8EFEA00A88F115F`。
+- G2 严格静态审计只读 `client/ProjectX/src` 与 Cocos2d-x LuaGen/C++ 导出：Lua `538`、字面 require `291`、动态 require `46`、未解析字面模块 `7`、cc/ccui API 种类 `1099`、全局候选 `13792`、协议引用种类/出现 `925/2389`、配置访问 `240/931`、配置路径 `108/145`、C++ 导出模块 `45`，严格失败 `0`。矩阵 SHA-256=`F25627A6D9578733FC027993B67A4B253FCEE5E6BCB953BF7A1203FED4570679`。
+- G3 导入清单升级为 `projectx-xlua-import-manifest-v2`，报告与 manifest 收回 Git 仓库内 `unity_game/Generated/LuaCompatibility`。总文件 `116`：xLua 源码 `95`、原生插件 `9`、原 Lua allowlist `7`；每项记录 `source_sha256`、`destination_sha256`、`copy_verified=true`，清单 SHA-256=`CE1A0CA004037B1287C1FF5891F7A0A34B2DE92BF4496A8C1D74E533B300FB4D`。缓存只在 `unity_game/.local/xlua`，未散拷 Lua。
+- G4/G5：`ProjectXLuaRuntime` 使用单 `LuaEnv`、7 模块显式 require 白名单、初始化失败回收、调用异常隔离、本地日志 `Application.persistentDataPath/ProjectX/Logs/xlua_runtime.log`、公开安全 `Shutdown`；最小兼容面为 `cc.CSLoader:createNode`、`ccui.Helper:doLayout`、节点查询、显隐、clone/addChild、本地回调绑定/重复拒绝/解绑与 destroy。销毁顺序已修为 LuaEnv Dispose 前释放预览 Lua 回调，避免已销毁环境上的 exit handler 调用。
+- G6 首验真实原 Lua：`View.WelfareActivity.ReceiveTiliUI`，源 SHA-256=`EEFBD13B20E25EB77282DD24B1809BF2272CCF2AA17CC07C444CFE9029CC7143`，真实 CSB=`csd/tililingquLayer.csb`。该模块静态证明无字面/动态 require、协议或配置引用；没有协议、服务器、存档、地图切换或业务数据。
+- G7 独立场景 `Assets/ProjectX/Migration/Scenes/ProjectXLuaFirstInterfaceAcceptance.unity`、Prefab `Assets/ProjectX/GeneratedPrefabs/FeatureSamples/ProjectXLuaFirstInterfaceAcceptance.prefab`。构建报告 SHA-256=`E39646F62A9B012F02B9087ACFE5E41B4899DECF4624EC1FCDF3A9D36E75BBEC`；fresh Play 报告 SHA-256=`D1A2C0D390D0769F0784E2E7F0AADE08B6A8175794F32B3DA6A000DAF6E069C3`。require/create/query/hide/show/clone/addChild/local callback/重复绑定拒绝/destroy/LuaEnv dispose 全通过；回调实际调用 `1`、泄漏 `0`、协议/业务数据 `0/0`、错误/警告 `0/0`。
+- 三分辨率验收截图仅本地保留并由 `.gitignore` 排除：`1334x750` SHA-256=`D32AEC148A6A54CFD99AD30869C482A44755CC4B77929F31848C3A85F81B2B09`、`1920x1080` SHA-256=`B87572A989DB188F80D1707FB60CB88B3ECC6E25F973B806A82EEE591E43B70A`、`2340x1080` SHA-256=`613A5845D956E51BB27579A8F9D195AD4B2754AA8AD80C1BB22A3ACB7484B777`；已目视复核 1920x1080 PASS 画面。
+- G8 最后且仅最后执行一次 `ProjectX/Cocos UI Importer V2/Run Automated Acceptance`，未执行 `Build And Run`。MCP 同步会话断开后未重试，等待同一后台任务完成：Prefab `232/232`、节点 `12177/12177`、资源 `3234/3234`、截图 `696/696`、问题截图 `0`、错误/警告 `0/0`、信息 `1427`；报告生成时间 `2026-08-13 12:50:07 +08:00`，SHA-256=`642137D34C83021D47CE9435E5ECFE451EBAC80FF7A1B6C5AB5190B473AE9106`。
+- 冻结项：其余 Lua 执行扩张、`46` 个动态 require、`7` 个未解析字面 require、完整全局环境、其余 C++ 导出对象、Action/Scheduler/Event、协议、服务器、存档、地图切换、配置业务输入、真实列表与全部业务状态。7 个 allowlist 文件是可审计导入覆盖，不代表 7 个模块均在 M1 执行；M1 fresh 运行只 require `ReceiveTiliUI`。
+
+## 下一步（M1 之后）
+
+1. 新阶段先执行 `python unity_game/ImporterV2/tools/audit_xlua_compatibility.py --workspace D:\xuancai\Project-kapai --strict`；严格失败非空时停止，不导入或执行新增 Lua。
+2. 若 `.local/xlua` 缺失，重新从官方仓库检出 `e961a93675468fb402acbe34e42d4f559c89fc46`，下载 `luajit_v2.1.16.tgz` 并先核对固定 SHA；随后执行 `python unity_game/ImporterV2/tools/import_xlua_runtime.py --workspace D:\xuancai\Project-kapai --xlua-source D:\xuancai\Project-kapai\unity_game\.local\xlua\source --plugin-archive D:\xuancai\Project-kapai\unity_game\.local\xlua\luajit_v2.1.16.tgz`。
+3. 确认 manifest 为 `116/95/9/7` 且逐项双 SHA 一致，Unity idle、非 Play、非编译、Console `0/0` 后执行 `ProjectX/xLua Compatibility/Build First Interface Acceptance`，进入独立场景 Play，等待仓库内 fresh runtime JSON 并复核三分辨率本地截图。
+4. 只有上述全部通过后，最后且仅最后执行 `ProjectX/Cocos UI Importer V2/Run Automated Acceptance`；同步超时或断线不得重试，只等待同一报告刷新。禁止 `Build And Run`。

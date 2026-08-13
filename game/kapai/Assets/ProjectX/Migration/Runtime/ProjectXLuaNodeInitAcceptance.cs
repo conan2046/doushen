@@ -144,7 +144,7 @@ namespace ProjectX.Migration
 
         private void Capture(Report report, int width, int height)
         {
-            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../Generated/LuaCompatibility/NodeInit/Screenshots"));
+            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../Generated/LuaCompatibility/NodeInit/Screenshots"));
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, "ProjectXLuaNodeInit__" + width + "x" + height + ".png");
             RenderTexture oldTarget = captureCamera.targetTexture;
@@ -174,7 +174,7 @@ namespace ProjectX.Migration
 
         private static void WriteReport(Report report)
         {
-            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../Generated/LuaCompatibility/NodeInit"));
+            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../Generated/LuaCompatibility/NodeInit"));
             Directory.CreateDirectory(directory);
             File.WriteAllText(Path.Combine(directory, "projectx_xlua_node_init_runtime_report.json"),
                 JsonUtility.ToJson(report, true) + "\n", new UTF8Encoding(false));

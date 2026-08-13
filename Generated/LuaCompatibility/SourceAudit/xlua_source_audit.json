@@ -1,0 +1,38 @@
+{
+  "schema": "projectx-xlua-source-audit-v1",
+  "generated_at": "2026-08-13T12:52:39+08:00",
+  "repository": "https://github.com/Tencent/xLua",
+  "repository_archived": false,
+  "maintenance_evidence": {
+    "master_commit_at_audit": "59bf42685dbe36fe0e1678a6ba8597f859ef7ca3",
+    "pinned_tag_differs_from_current_master": true
+  },
+  "selection": {
+    "tag": "v2.1.16",
+    "commit": "e961a93675468fb402acbe34e42d4f559c89fc46",
+    "source_head_verified": true,
+    "native_archive": "luajit_v2.1.16.tgz",
+    "native_archive_sha256": "214F8F98F29111D965B5A544EC5F6EF66199EF647E62702A418E140D1513ECF1"
+  },
+  "license": {
+    "primary": "MIT",
+    "license_sha256": "3B215B8CADF25FF24A555ED59BFA240E3DE1C1A6210EDB6033C9AD351CDDDD7D",
+    "third_party_notices_retained": true,
+    "third_party_license_families": ["BSD-3-Clause", "MIT"]
+  },
+  "target_platforms": {
+    "official_repository_claim": ["Android", "iOS", "Windows", "Linux", "macOS"],
+    "archive_payloads": [
+      "Android armeabi-v7a",
+      "Android arm64-v8a",
+      "Android x86",
+      "iOS static library",
+      "Windows x86",
+      "Windows x86_64",
+      "Linux x86_64",
+      "macOS bundle"
+    ],
+    "verified_runtime": "Unity 2022.3.62f3c1 WindowsEditor"
+  },
+  "decision": "accepted for M1 with pinned source, archive SHA, retained notices, explicit import manifest, and per-platform build verification still required before shipping non-Windows targets"
+}

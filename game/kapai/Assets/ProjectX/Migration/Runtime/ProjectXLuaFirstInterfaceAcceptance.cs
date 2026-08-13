@@ -32,6 +32,9 @@ namespace ProjectX.Migration
             public string originalLuaSha256;
             public string csbPath;
             public bool luaEnvironmentInitialized;
+            public bool luaEnvironmentDisposed;
+            public bool localLogCreated;
+            public string localLogPath;
             public bool requirePassed;
             public bool created;
             public bool nodeFound;
@@ -124,9 +127,17 @@ namespace ProjectX.Migration
             if (!report.destroyCompleted) report.errors.Add("destroy did not restore the test hierarchy.");
             if (report.localCallbackLeaks != 0) report.errors.Add("local callbacks leaked after destroy.");
             if (report.protocolCalls != 0 || report.businessDataRecords != 0) report.errors.Add("frozen data boundary was crossed.");
+            report.localLogPath = luaRuntime.LocalLogPath;
+            report.localLogCreated = !string.IsNullOrEmpty(report.localLogPath) && File.Exists(report.localLogPath);
+            result?.previewRoot?.releaseLuaCallbacks();
+            luaRuntime.Shutdown();
+            report.luaEnvironmentDisposed = !luaRuntime.IsInitialized;
+            if (!report.localLogCreated) report.errors.Add("local xLua log was not created.");
+            if (!report.luaEnvironmentDisposed) report.errors.Add("LuaEnv did not dispose safely.");
 
             report.success = report.errors.Count == 0 && report.warnings.Count == 0 &&
-                             report.luaEnvironmentInitialized && report.requirePassed && report.created &&
+                             report.luaEnvironmentInitialized && report.luaEnvironmentDisposed && report.localLogCreated &&
+                             report.requirePassed && report.created &&
                              report.nodeFound && report.hidden && report.shown && report.cloneCreated &&
                              report.addChildPassed && report.firstBinding && report.duplicateBindingRejected &&
                              report.callbackInvoked && report.callbackCalls == 1 && report.destroyRequested &&
@@ -135,7 +146,7 @@ namespace ProjectX.Migration
             status.color = report.success ? new Color(.3f, 1f, .55f) : Color.red;
             details.text = "original Lua require 1/1 | real CSB create 1/1 | node lookup 1/1\n" +
                            "hide/show 1/1 | clone/addChild 1/1 | local callback 1/1\n" +
-                           "duplicate binding rejected 1/1 | destroy restored 1/1\n" +
+                           "duplicate binding rejected 1/1 | destroy restored 1/1 | LuaEnv dispose 1/1\n" +
                            "protocol 0 | business data 0 | callback leaks 0 | errors 0 | warnings 0";
             yield return null;
             Capture(report, 1334, 750);
@@ -158,7 +169,7 @@ namespace ProjectX.Migration
 
         private void Capture(Report report, int width, int height)
         {
-            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../Generated/LuaCompatibility/Runtime/Screenshots"));
+            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../Generated/LuaCompatibility/Runtime/Screenshots"));
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, "ProjectXLuaFirstInterface__" + width + "x" + height + ".png");
             RenderTexture oldTarget = captureCamera.targetTexture;
@@ -191,7 +202,7 @@ namespace ProjectX.Migration
 
         private static void WriteReport(Report report)
         {
-            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../Generated/LuaCompatibility/Runtime"));
+            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../Generated/LuaCompatibility/Runtime"));
             Directory.CreateDirectory(directory);
             File.WriteAllText(
                 Path.Combine(directory, "projectx_xlua_first_interface_runtime_report.json"),

@@ -45,11 +45,16 @@ def copy_verified(source: Path, destination: Path, entries: list[dict], kind: st
     destination.parent.mkdir(parents=True, exist_ok=True)
     if not destination.exists():
         shutil.copy2(source, destination)
+    destination_hash = sha256(destination)
+    if destination_hash != source_hash:
+        raise RuntimeError(f"copy verification failed: {source} -> {destination}")
     entries.append({
         "kind": kind,
         "source": str(source),
         "destination": str(destination),
-        "sha256": source_hash,
+        "source_sha256": source_hash,
+        "destination_sha256": destination_hash,
+        "copy_verified": True,
         "bytes": destination.stat().st_size,
     })
 
@@ -94,8 +99,8 @@ def main() -> int:
     unity_root = workspace / "unity_game/game/kapai"
     assets_root = unity_root / "Assets"
     client_lua_root = workspace / "client/ProjectX/src"
-    manifest_root = workspace / "Generated/LuaCompatibility/Import"
-    staging = workspace / ".local/xlua/plugin-extracted-v2.1.16"
+    manifest_root = workspace / "unity_game/Generated/LuaCompatibility/Import"
+    staging = workspace / "unity_game/.local/xlua/plugin-extracted-v2.1.16"
 
     if git_head(source_root, args.git) != XLUA_COMMIT:
         raise RuntimeError("xLua source commit mismatch")
@@ -145,7 +150,7 @@ def main() -> int:
 
     manifest_root.mkdir(parents=True, exist_ok=True)
     manifest = {
-        "schema": "projectx-xlua-import-manifest-v1",
+        "schema": "projectx-xlua-import-manifest-v2",
         "generated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
         "xlua": {
             "repository": SOURCE_URL,

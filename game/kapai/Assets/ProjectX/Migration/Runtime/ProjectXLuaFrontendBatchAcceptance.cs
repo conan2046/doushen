@@ -167,7 +167,7 @@ namespace ProjectX.Migration
 
         private void Capture(Report report, int width, int height)
         {
-            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../Generated/LuaCompatibility/FrontendBatch/Screenshots"));
+            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../Generated/LuaCompatibility/FrontendBatch/Screenshots"));
             Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, "ProjectXLuaFrontendBatch__" + width + "x" + height + ".png");
             RenderTexture oldTarget = captureCamera.targetTexture;
@@ -200,7 +200,7 @@ namespace ProjectX.Migration
 
         private static void WriteReport(Report report)
         {
-            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../Generated/LuaCompatibility/FrontendBatch"));
+            string directory = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../Generated/LuaCompatibility/FrontendBatch"));
             Directory.CreateDirectory(directory);
             File.WriteAllText(Path.Combine(directory, "projectx_xlua_frontend_batch_runtime_report.json"),
                 JsonUtility.ToJson(report, true) + "\n", new UTF8Encoding(false));
