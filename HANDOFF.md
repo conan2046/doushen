@@ -807,3 +807,43 @@
 2. 若 `.local/xlua` 缺失，重新从官方仓库检出 `e961a93675468fb402acbe34e42d4f559c89fc46`，下载 `luajit_v2.1.16.tgz` 并先核对固定 SHA；随后执行 `python unity_game/ImporterV2/tools/import_xlua_runtime.py --workspace D:\xuancai\Project-kapai --xlua-source D:\xuancai\Project-kapai\unity_game\.local\xlua\source --plugin-archive D:\xuancai\Project-kapai\unity_game\.local\xlua\luajit_v2.1.16.tgz`。
 3. 确认 manifest 为 `116/95/9/7` 且逐项双 SHA 一致，Unity idle、非 Play、非编译、Console `0/0` 后执行 `ProjectX/xLua Compatibility/Build First Interface Acceptance`，进入独立场景 Play，等待仓库内 fresh runtime JSON 并复核三分辨率本地截图。
 4. 只有上述全部通过后，最后且仅最后执行 `ProjectX/Cocos UI Importer V2/Run Automated Acceptance`；同步超时或断线不得重试，只等待同一报告刷新。禁止 `Build And Run`。
+
+## 2026-08-13 Unity 单机版 M1 发布与 M2：冻结来源、数据权威和本地档案基础
+
+- M1 已从 `feature/xlua-foundation` 生成提交 `343f033080e034962910f0dbff7ded85c3911e07`（`feat(unity): establish xLua standalone foundation`），并以纯快进从 `b320f3ab3c382b9e305f9da78972080f3ab76dc4` 发布到 `origin/main`；发布后 `local main == origin/main == 343f0330`。M2 从该提交新建本地分支 `feature/standalone-data-pipeline`，M2 尚未提交、未推送。
+- 冻结边界：`client/ProjectX`、`server`、`concept/data/excel`、`deploy`、`steam_game` 全部只读，所有写入只在 `unity_game`。显式排除 `server/config/config`、`server/说明文档`、`steam_game/game`、`steam_game/out`、日志和缓存；未启动旧服务、旧客户端或旧打表 EXE。
+- G1 新增 `DataPipeline/Tools/snapshot_frozen_sources.py --strict`。清单覆盖原 Lua `538`、客户端原生桥 `178`、服务端协议证据 `116`、Excel `176`、XML `76`、客户端 DAT/JSON `89/22`、冻结 WorkBuddy 数据 JSON/DAT `36/3`，关键证据文件 `10`，严格失败 `0`。来源清单 SHA-256=`ED9A332DDE46AAD8CDB80E16A9B9CD53D9C6056E8BA712F63DF635130040656A`。
+- G2 重新执行 `build_standalone_dependency_inventory.py --strict`，不是复用旧统计：功能 `46`、Lua 协议常量 `145`、发送方法 `517`、接收注册 `127`、服务端协议定义/主分发 `267/171`，严格失败 `0`；关键源证据 SHA 与上一批一致。功能矩阵 SHA-256=`781F04385BE1E314B0994623AF0036EFD586566EF2EF4E3563928CA09713384A`，表盘点 SHA-256=`D0DF43C68A29BC194C092C1E030B93B2B2108BAF079F2556D7AB4DFF7947CE2A`。
+- 首个纵切由冻结源码证明：`client/ProjectX/src/Logic/LGameLogic.lua` 的 `LoginSocketConnectedSuccess` 在账号为空时唯一写入 `singleplayer/singleplayer`，并唯一进入 `Login.LoginUI`、参数 `0`；源 SHA-256=`499C8EF4C35B9056B705DEFA236E59F04895D36972D1C2642B624952919F1A0C`。Login 功能静态矩阵没有配置表依赖，因此未复制 `player_data.json`，也未导入宠物、背包或任意业务表。
+- G3 已实现 `snapshot → normalize → validate → publish`：`normalize_login_defaults.py` 只从冻结 Lua 唯一字面构造链提取；`validate_profile.py` 校验 schema、逻辑 ID、常量、非空字段和来源 SHA；`publish_profile.py` 先写内容寻址表、最后原子替换 catalog。发布表 SHA-256=`B11CA283B5D7B15C990234CFDD003D1E1C93C0236E007DA60738893ECACF9F6C`，catalog SHA-256=`63739E92078D44F452FF09432D74ED31D0726C337687448CC4B73DDED48201B0`；验证/发布报告 SHA-256=`23C929D691EBFA7FE61CEA3E00F3EA549F2637A3DDFDE339B27631CA822EFF8C` / `5EFBCD205EDC9C26883A08D2BA944EB04206559D89E4EA6DE5369FF22971770C`。
+- 失败隔离已实际执行：缺失 profile 的 validate/publish 均非零退出，激活 catalog 前后 SHA 保持 `63739E...01B0`；负例报告 SHA-256=`63231A15B5519EB032F63D17350D8EAB6775622C313897EF60ADB77448B2AB4D` / `43A820F6FB609D19639D360F0B1002C90AD11B4D1790D147BC2116F8B0DF0AD6`。
+- G4/G5 新增 `ProjectXStandaloneDataService`：运行时只接受 catalog 逻辑表 ID，校验路径不得逃逸 profile 根，并核对逐表 SHA；不包含任何外部源路径运行依赖。本地档案使用临时文件和 `File.Replace` 原子保存。Lua 只通过 `ProjectXStandaloneAcceptanceBridge` 调用受控读取/保存/重载/恢复接口。
+- 独立验收场景 `Assets/ProjectX/Migration/Scenes/ProjectXStandaloneDataAcceptance.unity`、Prefab `Assets/ProjectX/GeneratedPrefabs/FeatureSamples/ProjectXStandaloneDataAcceptance.prefab`，构建入口 `ProjectX/Standalone Data/Build M2 Acceptance`。构建报告 SHA-256=`093DE019D2A8E52E490258E9E3C64922222045FDF18F236F77EEABA34FA2A8F2`，错误/警告 `0/0`。
+- Fresh Play 运行：逻辑表读取 `1/1`、账号/目标 UI 源身份 `2/2`、真实本地档案写入 `revision 0→1`、全新服务实例重载 `1/1`、夹具恢复 `1/1`、残留文件 `0`、协议调用 `0`、错误/警告 `0/0`。运行报告 SHA-256=`7145B67DABCB3FC5A22DB1F5501D313F43919456AC89EA579309770B40424852`。三分辨率截图仅本地保留，1920×1080 已目视复核。
+- 状态严格按四级模型记录：本纵切 `coded=true`、`protocolState=not_applicable`、`runtimePassed=true`、`accepted=false`，完成状态仅为 `runtime_passed`。当前只证明 Play 内真实写入与全新服务对象重载，尚未证明完整 Player 进程关闭/重启后的持久化，不得宣称功能完成或 accepted。
+- 最后且仅最后调用一次 `ProjectX/Cocos UI Importer V2/Run Automated Acceptance`，未执行 `Build And Run`。MCP 会话断开后未重试，等待同一后台任务完成：Prefab `232/232`、节点 `12177/12177`、资源 `3234/3234`、截图 `696/696`、问题截图 `0`、错误/警告 `0/0`、信息 `1427`；报告生成时间 `2026-08-13 13:21:38 +08:00`，SHA-256=`A4C2373F9E88493C0D130160E014E941A5CD4C5B066913EF794F022BCC238C0D`。最终 Editor idle、非 Play、非编译，清除 MCP 传输噪声后 Console `0/0`。
+
+## 下一步（M2 数据权威与本地档案基础之后）
+
+1. 先对 `runtime_passed` 的无账号入口/本地档案执行独立 Player 进程两阶段验收：阶段 A 写入并退出 Player，阶段 B 新进程读取并断言目标 UI 身份 `Login.LoginUI`，最后恢复测试前存档并断言残留 `0`；只有这一批报告绑定 Player、Lua、catalog、配置和存档前后 SHA 后，才能将 `accepted` 改为 `true`。
+2. 下一业务功能按 WorkBuddy 复盘顺序选择背包/装备，但必须先做原服务构建端、客户端写包、客户端读包三端字节矩阵；只选择真实合法 ID/位置和该功能实际表，不导入 `player_data.json` 整包，不接受空包、安全模式或 `id=0/pos=999`。
+3. DAT 继续冻结；只有建立样本等价解码器并通过旧 DAT→规范 JSON 逐字段/逐记录对照后，才能进入 normalize。`steam_game/data` 永远只作为带 SHA 的冻结迁移证据，不成为 Unity 运行时依赖。
+4. 准确恢复 M2：在 `feature/standalone-data-pipeline` 依次运行 `snapshot_frozen_sources.py --strict`、`build_standalone_dependency_inventory.py --strict`、`normalize_login_defaults.py --strict`、`validate_profile.py --strict`、`publish_profile.py --strict`；任何来源 SHA 漂移或严格失败立即停止。Unity Console `0/0` 后执行 `ProjectX/Standalone Data/Build M2 Acceptance`，打开独立场景 Play，确认报告仍为 `runtime_passed/accepted=false`；受保护全量回归只能最后执行一次，禁止 `Build And Run`。
+
+## 2026-08-13 M2 Player 跨进程持久化验收闭环
+
+- 本轮只修改 `unity_game`；`client/ProjectX`、`server`、`concept/data/excel`、`deploy` 与冻结的 `steam_game` 均未读取、启动或修改。当前分支仍为 `feature/standalone-data-pipeline`，M2 尚未提交、未推送。
+- 新增 Build-only 入口 `ProjectX/Standalone Data/Build M2 Player Acceptance`，构建独立场景与 Player，不执行 `Build And Run`、不自动启动 Player。首次构建真实停在 xLua 代码生成门禁：`InvalidOperationException: Code has not been genrated, may be not work in phone!`，Build `Failed`、warning/error=`2/2`；未绕过错误、未进入 Player 验收。
+- 通过腾讯 xLua 官方菜单 `XLua/Generate Code` 生成 `Assets/XLua/Gen` 后，重新编译为 Console `0/0`；第二次 Build-only 成功：Unity `Succeeded`、warning/error=`0/0`，Player 产物 `6724` 个、总计 `456508219` bytes。构建报告 `Generated/DataPipeline/standalone-dev-m2/player_build_report.json` SHA-256=`FF944FFC2CE26F4DF698E8050C176E73F690717B4C77F4D04568C0E3BCFE2917`；EXE SHA-256=`FA01CCDBAA5F74C777609235B99BA8988285B2BF0754445E85BBA268B2E61EB7`、`Assembly-CSharp.dll`=`DB7C817285EF673EF2134B1243355E5A3A285BCB278CBA8EA4D701BC3C8EABED`、`xlua.dll`=`FAC80FC67C565A395CB3D4C818D0943542FAA2782E94B35ABF18D047ED32F9BE`、Player 内 catalog=`63739E92078D44F452FF09432D74ED31D0726C337687448CC4B73DDED48201B0`。
+- 新增 `standalone_player_acceptance.lua.txt`、`ProjectXStandalonePlayerAcceptance`、`ProjectXStandalonePlayerAcceptanceBridge` 与 `DataPipeline/Tools/run_player_acceptance.py`。Lua 仍只经受控 C# bridge 调用 catalog/本地档案接口；A/B 报告、日志、截图与夹具备份只保留在 `.local/DataPipeline/player-acceptance`，不提交截图。
+- 两个独立 Player 进程严格串行完成：阶段 A PID=`51824`、exit=`0`，把 `revision 0→1` 后的档案写为 SHA-256=`6B579E06A570262136D70D01D9183135FC2506EE142091D06C7E60280AD7F857`；阶段 B PID=`48268`、exit=`0`，新进程加载 SHA 与阶段 A 精确一致，并断言 catalog 默认账号、`targetUiIdentity=Login.LoginUI` 与 revision `1`。两个 PID 不同，证明不是同一进程内重载。
+- 测试前 `singleplayer.json` 不存在；阶段 B `finally` 删除验收创建的档案，恢复 SHA=`MISSING`，临时文件 `0`、夹具文件 `0`，未污染用户本地存档。Player 验收报告 `Generated/DataPipeline/standalone-dev-m2/player_acceptance_report.json` SHA-256=`1FED56C2FA2F39DBCFFF9F94743A1E4CF9005E7BC82EEAA0BD59FC6C95A8C499`，状态 `coded=true / protocol_state=not_applicable / runtime_passed=true / accepted=true`。
+- `accepted=true` 仅覆盖 `standalone.login_defaults + 本地档案跨进程持久化`。验收截图与 JSON 均明确记录 `actual_login_ui_opened=false`、`actual_login_ui_status=frozen_not_claimed`；只验证目标 UI 身份字符串来自冻结源码，不宣称实际 Login UI 已迁移或已打开。
+- 最后且仅最后执行一次 `ProjectX/Cocos UI Importer V2/Run Automated Acceptance`，未执行 `Build And Run`。MCP 同步会话断开后未重试；等待同一次后台任务完成并刷新报告：Prefab `232/232`、节点 `12177/12177`、资源 `3234/3234`、截图 `696/696`、问题截图 `0`、错误/警告 `0/0`、信息 `1427`；报告生成时间 `2026-08-13 13:48:07 +08:00`，SHA-256=`2B219F8C91C6DA1E2D5828B123C98E7A9E6346DBDF56C12B0D0C3606F60FDF67`。最终 Editor 非 Play、非编译、非更新，Console `0/0`。
+
+## 下一步（M2 accepted 之后）
+
+1. M2 当前代码和生成报告仍未提交；提交前必须核对显式 allowlist，只包含 `unity_game` 的 M2 数据流水线、Player 验收、xLua 官方生成代码与报告，保留所有无关修改，未经确认不推送。
+2. 下一业务功能按复盘约束从背包/装备候选开始，但第一门禁仅做原服务构建端、客户端写包、客户端读包三端字节矩阵；协议字节、字段顺序、合法 ID/位置和表依赖未闭合前，不写本地业务服务、不执行 Lua 界面。
+3. 只导入该功能实际需要且来源可审计的最小配置表；不导入 `player_data.json` 整包、不使用 `id=0/pos=999`、空包、安全模式或制造业务数据。DAT 继续冻结，直到旧 DAT→规范 JSON 有逐字段/逐记录等价证据。
+4. 准确恢复：先核对 `feature/standalone-data-pipeline` Git 状态与上述两份 Player 报告 SHA，确认 Player 本地残留为 `0`、Unity idle、Console `0/0`；然后从新的协议矩阵 G0 开始。任何三端证据不一致即停在矩阵门禁，不进入业务实现；最终全量 UI 回归仍只能在新阶段最后执行一次，禁止 `Build And Run`。

@@ -1,0 +1,9 @@
+function RunStandalonePlayerAcceptance(phase)
+    assert(__standalonePlayer ~= nil, "standalone player bridge is missing")
+    if phase == "A" then
+        return __standalonePlayer:RunPhaseA()
+    elseif phase == "B" then
+        return __standalonePlayer:RunPhaseB()
+    end
+    error("unsupported standalone player acceptance phase: " .. tostring(phase))
+end

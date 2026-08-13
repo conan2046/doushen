@@ -1,0 +1,25 @@
+function RunStandaloneProfileAcceptance()
+    __standaloneData:BeginFixture()
+    local ok, result = xpcall(function()
+        local account = __standaloneData:GetDefaultAccount()
+        local entryUi = __standaloneData:GetDefaultEntryUi()
+        local initialRevision = __standaloneData:EnsureProfile()
+        local savedRevision = __standaloneData:IncrementRevision()
+        local reloadedRevision = __standaloneData:ReloadRevision()
+        return {
+            tableLoaded = account == "singleplayer" and entryUi == "Login.LoginUI",
+            accountSourceProven = account == "singleplayer",
+            entryUiSourceProven = entryUi == "Login.LoginUI",
+            profileLoaded = initialRevision >= 0,
+            saveMutated = savedRevision == initialRevision + 1,
+            reloadPersisted = reloadedRevision == savedRevision,
+            initialRevision = initialRevision,
+            savedRevision = savedRevision,
+            reloadedRevision = reloadedRevision,
+        }
+    end, debug.traceback)
+    local restored = __standaloneData:RestoreFixture()
+    if not ok then error(result) end
+    result.fixtureRestored = restored
+    return result
+end

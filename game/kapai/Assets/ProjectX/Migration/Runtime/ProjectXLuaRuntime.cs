@@ -23,6 +23,7 @@ namespace ProjectX.Migration
 
         private LuaEnv luaEnv;
         private ProjectXLuaBridge bridge;
+        private ProjectXStandaloneAcceptanceBridge standaloneBridge;
 
         public bool IsInitialized => luaEnv != null;
         public int NodeLookupCount => bridge?.NodeLookupCount ?? 0;
@@ -33,6 +34,11 @@ namespace ProjectX.Migration
         public int MessageDispatchCount => bridge?.MessageDispatchCount ?? 0;
         public string LastError { get; private set; }
         public string LocalLogPath { get; private set; }
+        public string StandaloneCatalogSha256 => standaloneBridge?.CatalogSha256;
+        public string StandaloneProfilePath => standaloneBridge?.ProfilePath;
+        public int StandaloneDataLoads => standaloneBridge?.DataLoads ?? 0;
+        public int StandaloneSaves => standaloneBridge?.Saves ?? 0;
+        public int StandaloneReloads => standaloneBridge?.Reloads ?? 0;
 
         public void Initialize(CocosUiCompatibilityRuntime compatibility)
         {
@@ -45,11 +51,15 @@ namespace ProjectX.Migration
                 luaEnv = new LuaEnv();
                 luaEnv.AddLoader(LoadAuditedModule);
                 luaEnv.Global.Set("__unityBridge", bridge);
+                standaloneBridge = new ProjectXStandaloneAcceptanceBridge();
+                luaEnv.Global.Set("__standaloneData", standaloneBridge);
                 ExecuteResource("ProjectXLua/Compatibility/bootstrap.lua", "@Compatibility/bootstrap.lua");
                 ExecuteResource("ProjectXLua/Acceptance/receive_tili_acceptance.lua", "@Acceptance/receive_tili_acceptance.lua");
                 ExecuteResource("ProjectXLua/Acceptance/frontend_batch_acceptance.lua", "@Acceptance/frontend_batch_acceptance.lua");
                 ExecuteResource("ProjectXLua/Acceptance/node_init_acceptance.lua", "@Acceptance/node_init_acceptance.lua");
                 ExecuteResource("ProjectXLua/Acceptance/literal_property_acceptance.lua", "@Acceptance/literal_property_acceptance.lua");
+                ExecuteResource("ProjectXLua/Acceptance/standalone_profile_acceptance.lua", "@Acceptance/standalone_profile_acceptance.lua");
+                ExecuteResource("ProjectXLua/Acceptance/standalone_player_acceptance.lua", "@Acceptance/standalone_player_acceptance.lua");
                 WriteLocalLog("INFO", "LuaEnv initialized with audited module loader.");
             }
             catch (Exception exception)
@@ -192,6 +202,51 @@ namespace ProjectX.Migration
             finally { function.Dispose(); }
         }
 
+        public ProjectXStandaloneProfileResult RunStandaloneProfile()
+        {
+            if (luaEnv == null) throw new InvalidOperationException("xLua environment is not initialized.");
+            LuaFunction function = luaEnv.Global.Get<LuaFunction>("RunStandaloneProfileAcceptance");
+            if (function == null) throw new InvalidOperationException("Standalone profile acceptance Lua was not loaded.");
+            try
+            {
+                object[] values = function.Call();
+                if (values == null || values.Length != 1 || !(values[0] is LuaTable table))
+                    throw new InvalidOperationException("Standalone profile Lua did not return one result table.");
+                try { return ProjectXStandaloneProfileResult.From(table); }
+                finally { table.Dispose(); }
+            }
+            catch (Exception exception)
+            {
+                RecordFailure("RunStandaloneProfile", exception);
+                throw;
+            }
+            finally { function.Dispose(); }
+        }
+
+        public bool RunStandalonePlayerPhase(string phase, ProjectXStandalonePlayerAcceptanceBridge playerBridge)
+        {
+            if (luaEnv == null) throw new InvalidOperationException("xLua environment is not initialized.");
+            if (playerBridge == null) throw new ArgumentNullException(nameof(playerBridge));
+            LuaFunction function = luaEnv.Global.Get<LuaFunction>("RunStandalonePlayerAcceptance");
+            if (function == null) throw new InvalidOperationException("Standalone Player acceptance Lua was not loaded.");
+            luaEnv.Global.Set("__standalonePlayer", playerBridge);
+            try
+            {
+                object[] values = function.Call(phase);
+                return values != null && values.Length == 1 && values[0] is bool passed && passed;
+            }
+            catch (Exception exception)
+            {
+                RecordFailure("RunStandalonePlayerPhase", exception);
+                throw;
+            }
+            finally
+            {
+                luaEnv.Global.Set<string, ProjectXStandalonePlayerAcceptanceBridge>("__standalonePlayer", null);
+                function.Dispose();
+            }
+        }
+
         private byte[] LoadAuditedModule(ref string moduleName)
         {
             if (!AuditedModules.Contains(moduleName))
@@ -261,6 +316,7 @@ namespace ProjectX.Migration
             try
             {
                 environment.Global.Set<string, ProjectXLuaBridge>("__unityBridge", null);
+                environment.Global.Set<string, ProjectXStandaloneAcceptanceBridge>("__standaloneData", null);
                 environment.Dispose();
                 WriteLocalLog("INFO", "LuaEnv disposed safely.");
             }
@@ -270,8 +326,46 @@ namespace ProjectX.Migration
             }
             finally
             {
+                standaloneBridge?.Dispose();
+                standaloneBridge = null;
                 bridge = null;
             }
+        }
+    }
+
+    [Serializable]
+    public sealed class ProjectXStandaloneProfileResult
+    {
+        public bool tableLoaded;
+        public bool accountSourceProven;
+        public bool entryUiSourceProven;
+        public bool profileLoaded;
+        public bool saveMutated;
+        public bool reloadPersisted;
+        public bool fixtureRestored;
+        public int initialRevision;
+        public int savedRevision;
+        public int reloadedRevision;
+
+        public bool Passed => tableLoaded && accountSourceProven && entryUiSourceProven && profileLoaded &&
+                              saveMutated && reloadPersisted && fixtureRestored &&
+                              savedRevision == initialRevision + 1 && reloadedRevision == savedRevision;
+
+        public static ProjectXStandaloneProfileResult From(LuaTable table)
+        {
+            return new ProjectXStandaloneProfileResult
+            {
+                tableLoaded = table.Get<bool>("tableLoaded"),
+                accountSourceProven = table.Get<bool>("accountSourceProven"),
+                entryUiSourceProven = table.Get<bool>("entryUiSourceProven"),
+                profileLoaded = table.Get<bool>("profileLoaded"),
+                saveMutated = table.Get<bool>("saveMutated"),
+                reloadPersisted = table.Get<bool>("reloadPersisted"),
+                fixtureRestored = table.Get<bool>("fixtureRestored"),
+                initialRevision = table.Get<int>("initialRevision"),
+                savedRevision = table.Get<int>("savedRevision"),
+                reloadedRevision = table.Get<int>("reloadedRevision"),
+            };
         }
     }
 

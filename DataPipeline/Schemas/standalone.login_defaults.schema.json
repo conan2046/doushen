@@ -1,0 +1,22 @@
+{
+  "schema_version": "projectx-table-schema-v1",
+  "logical_id": "standalone.login_defaults",
+  "required": {
+    "schema_version": "integer",
+    "logical_id": "string",
+    "account": "string",
+    "password": "string",
+    "entry_ui": "string",
+    "ui_parameter": "integer",
+    "source_path": "string",
+    "source_sha256": "sha256"
+  },
+  "constants": {
+    "schema_version": 1,
+    "logical_id": "standalone.login_defaults",
+    "entry_ui": "Login.LoginUI",
+    "ui_parameter": 0,
+    "source_path": "client/ProjectX/src/Logic/LGameLogic.lua"
+  },
+  "non_empty": ["account", "password", "entry_ui", "source_path"]
+}

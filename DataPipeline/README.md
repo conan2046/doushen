@@ -1,12 +1,12 @@
 # Unity 单机数据流水线
 
-本目录是未来 Unity 单机版的表数据治理入口。当前阶段只建立规范，不复制原表、不执行旧 EXE、不让 Unity 直接依赖 `client`、`server` 或仍在变化的 `steam_game`。
+本目录是 Unity 单机版的数据治理入口。M2 已发布首个由冻结 Lua 字面构造链提取的 `standalone.login_defaults`；未复制原业务表、未执行旧 EXE，Unity 运行时不直接依赖 `client`、`server` 或冻结的 `steam_game`。
 
 ## 固定目录
 
 ```text
 unity_game/DataPipeline/
-  Authoring/             # 门禁批准后导入的 Unity-owned 可编辑源表；当前不落数据
+  Authoring/             # 门禁批准后导入的 Unity-owned 可编辑源表；M2 首批无需手填源表
   SourceManifests/       # 来源路径、来源 SHA、导入批次和授权范围
   Schemas/               # 表字段、类型、主键、外键、枚举和版本规则
   Profiles/              # standalone-dev / acceptance / release 的产物集合
@@ -25,7 +25,7 @@ unity_game/Generated/DataPipeline/
 
 - Excel 保留为策划可编辑源格式；Unity 运行时统一消费 UTF-8 JSON，不把 XML 或 DAT 继续设为新的权威格式。
 - XML、旧 JSON、DAT 都是兼容输入。DAT 必须有经过样本对照的解码器后才能迁移，禁止仅改扩展名或手填替代数据。
-- `steam_game/data` 是迁移中的快照，不是 Unity 长期依赖。每次扫描只记录路径、大小、SHA 和差异。
+- `steam_game/data` 是已冻结的迁移快照，不是 Unity 长期依赖。每次扫描只记录路径、大小、SHA 和差异。
 - 运行时数据通过 `StreamingAssets/ProjectX/Data/<profile>` 发布；C# 负责目录、catalog、版本和错误隔离，Lua 只通过受控数据服务读取逻辑表 ID。
 - 表名不直接作为代码契约。稳定契约写入 `Catalogs`，允许未来更换物理文件名和生成格式而不改业务 Lua。
 
@@ -47,4 +47,3 @@ python unity_game/ImporterV2/tools/build_standalone_dependency_inventory.py `
 ```
 
 输出位于 `unity_game/Generated/StandalonePreparation`。该命令不执行旧打表程序，也不写入源项目。
-

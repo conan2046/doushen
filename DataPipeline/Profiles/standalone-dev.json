@@ -1,0 +1,14 @@
+{
+  "schema_version": "projectx-data-profile-v1",
+  "profile": "standalone-dev",
+  "tables": [
+    {
+      "logical_id": "standalone.login_defaults",
+      "source": "client/ProjectX/src/Logic/LGameLogic.lua",
+      "source_manifest": "unity_game/DataPipeline/SourceManifests/standalone_m2_frozen_sources.json",
+      "adapter": "unity_game/DataPipeline/Tools/normalize_login_defaults.py",
+      "schema": "unity_game/DataPipeline/Schemas/standalone.login_defaults.schema.json",
+      "staging_file": "standalone.login_defaults.json"
+    }
+  ]
+}
