@@ -1,0 +1,3696 @@
+{
+  "schemaVersion": 1,
+  "summary": {
+    "generatedAtUtc": "2026-08-12T04:07:02.371582+00:00",
+    "success": true,
+    "scope": "Constructor and initialization-order proof for simple instance fields only; no Lua execution, business data, protocols, server, save, map switching, or steam_game access.",
+    "previouslyUnresolvedCloneRecords": 56,
+    "sourceProvenInitializationOrderCalls": 12,
+    "uniqueRuntimeTemplates": 11,
+    "sourcePairedAddChildTemplates": 2,
+    "sourceViews": 7,
+    "remainingFrozenCloneRecords": 44,
+    "frozenReasonCounts": {
+      "business-data-dependent": 12,
+      "receiver-is-not-simple-instance-field": 19,
+      "root-creation-order-not-unique": 1,
+      "template-path-unresolved": 12
+    },
+    "errors": [],
+    "limitations": [
+      "Only a unique literal source path and a unique constructor/Init/assignment order are accepted.",
+      "Generic pools with partially unresolved callers, array-selected templates, runtime graphics and business data remain frozen."
+    ]
+  },
+  "cloneCalls": [
+    {
+      "cloneRecordId": "clone:0001",
+      "sourceFile": "client/ProjectX/src/cocos/cocos2d/functions.lua",
+      "line": 157,
+      "function": {
+        "name": "clone",
+        "declarationLine": 157,
+        "parameters": "object"
+      },
+      "receiverExpression": "",
+      "classification": "business_data_clone",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0008",
+      "sourceFile": "client/ProjectX/src/Common/ObjectPool.lua",
+      "line": 37,
+      "function": {
+        "name": "ObjectPool:Create",
+        "declarationLine": 36,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_object",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "root-creation-order-not-unique",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0014",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1169,
+      "function": {
+        "name": "Utils:ShowPet",
+        "declarationLine": 1135,
+        "parameters": "id, parent, item, noTouch,Petstar"
+      },
+      "receiverExpression": "star",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0015",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1174,
+      "function": {
+        "name": "Utils:ShowPet",
+        "declarationLine": 1135,
+        "parameters": "id, parent, item, noTouch,Petstar"
+      },
+      "receiverExpression": "star",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0016",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1238,
+      "function": {
+        "name": "Utils:ShowPetByData",
+        "declarationLine": 1194,
+        "parameters": "itemInfo, parent, item, noTouch,Petstar"
+      },
+      "receiverExpression": "star",
+      "classification": "business_data_driven",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0017",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1243,
+      "function": {
+        "name": "Utils:ShowPetByData",
+        "declarationLine": 1194,
+        "parameters": "itemInfo, parent, item, noTouch,Petstar"
+      },
+      "receiverExpression": "star",
+      "classification": "business_data_driven",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0065",
+      "sourceFile": "client/ProjectX/src/NetWork/LuaNetRecvdMsg.lua",
+      "line": 9920,
+      "function": {
+        "name": "LuaNetRecvdMsg.ReadAwardInfo",
+        "declarationLine": 9902,
+        "parameters": "stream"
+      },
+      "receiverExpression": "",
+      "classification": "business_data_clone",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0066",
+      "sourceFile": "client/ProjectX/src/NetWork/LuaNetRecvdMsg.lua",
+      "line": 10187,
+      "function": {
+        "name": "LuaNetRecvdMsg.ReadAwardData",
+        "declarationLine": 10178,
+        "parameters": "stream, award"
+      },
+      "receiverExpression": "",
+      "classification": "business_data_clone",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0067",
+      "sourceFile": "client/ProjectX/src/NetWork/LuaNetRecvdMsg.lua",
+      "line": 10321,
+      "function": {
+        "name": "LuaNetRecvdMsg.DealRechargeGift",
+        "declarationLine": 10286,
+        "parameters": "stream, tag"
+      },
+      "receiverExpression": "",
+      "classification": "business_data_clone",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0106",
+      "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+      "line": 163,
+      "function": {
+        "name": "DonateUI:PlayDonateAni",
+        "declarationLine": 161,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_rotateIcon[self.m_pCurQuality]",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0108",
+          "line": 166,
+          "parentExpression": "imgBg",
+          "runtimeContainerType": "",
+          "parentPaths": [
+            {
+              "csbPath": "csd/DonateLayer.csb",
+              "nodePath": "Layer/Panel/Donate/LoadingBg",
+              "evidence": [
+                {
+                  "kind": "literal-csb-root",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "expression": "CSLoader:createNode(\"csd/DonateLayer.csb\")"
+                },
+                {
+                  "kind": "literal-assignment",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "line": 36,
+                  "target": "self.m_pUILayer",
+                  "expression": "cc.CSLoader:createNode(\"csd/DonateLayer.csb\")"
+                },
+                {
+                  "kind": "literal-child-name",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "expression": ":getChildByName(\"Panel\")",
+                  "name": "Panel",
+                  "tag": null
+                },
+                {
+                  "kind": "literal-child-name",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "expression": ":getChildByName(\"Donate\")",
+                  "name": "Donate",
+                  "tag": null
+                },
+                {
+                  "kind": "literal-assignment",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "line": 164,
+                  "target": "panel",
+                  "expression": "self.m_pUILayer:getChildByName(\"Panel\"):getChildByName(\"Donate\")"
+                },
+                {
+                  "kind": "literal-child-name",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "expression": ":getChildByName(\"LoadingBg\")",
+                  "name": "LoadingBg",
+                  "tag": null
+                },
+                {
+                  "kind": "literal-assignment",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "line": 165,
+                  "target": "imgBg",
+                  "expression": "panel:getChildByName(\"LoadingBg\")"
+                }
+              ]
+            }
+          ],
+          "proofStatus": "source-proven-original-parent"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0124",
+      "sourceFile": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+      "line": 44,
+      "function": {
+        "name": "LiuJieUI:ShowListCell",
+        "declarationLine": 43,
+        "parameters": "userData,ind"
+      },
+      "receiverExpression": "self.m_pCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/LiujieLayer.csb",
+          "nodePath": "Layer/LiujieUI/bg/Desc/Name",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+              "csbPath": "csd/LiujieLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+              "expression": ":getChildByName(\"LiujieUI\")",
+              "name": "LiujieUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+              "line": 101,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"LiujieUI\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+              "expression": ":getChildByName(\"bg\")",
+              "name": "bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+              "line": 102,
+              "target": "bgPanel",
+              "expression": "panel:getChildByName(\"bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+              "expression": ":getChildByName(\"Desc\")",
+              "name": "Desc",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+              "line": 106,
+              "target": "descPanel",
+              "expression": "bgPanel:getChildByName(\"Desc\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+              "expression": ":getChildByName(\"Name\")",
+              "name": "Name",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+              "line": 107,
+              "target": "self.m_pCell",
+              "expression": "descPanel:getChildByName(\"Name\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "LiuJieUI",
+        "constructor": {
+          "newFunction": "LiuJieUI:New",
+          "newLine": 8,
+          "initCallLine": 11,
+          "returnLine": 12,
+          "initFunction": "LiuJieUI:Init",
+          "initLine": 24,
+          "initCallSequence": [
+            {
+              "line": 25,
+              "method": "RegistMsgs",
+              "text": "self:RegistMsgs()"
+            },
+            {
+              "line": 26,
+              "method": "InitData",
+              "text": "self:InitData()"
+            },
+            {
+              "line": 27,
+              "method": "InitViewSize",
+              "text": "self:InitViewSize()"
+            },
+            {
+              "line": 28,
+              "method": "InitUIControl",
+              "text": "self:InitUIControl()"
+            },
+            {
+              "line": 29,
+              "method": "AddSchedule",
+              "text": "self:AddSchedule()"
+            },
+            {
+              "line": 30,
+              "method": "UpdateData",
+              "text": "self:UpdateData(userData)"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/LiujieLayer.csb",
+          "line": 128,
+          "function": "LiuJieUI:InitViewSize"
+        },
+        "assignmentFunction": "LiuJieUI:InitUIControl",
+        "assignmentLine": 107,
+        "assignmentExpression": "descPanel:getChildByName(\"Name\")",
+        "cloneFunction": "LiuJieUI:ShowListCell",
+        "cloneLine": 44,
+        "lifecycleOrdering": "external-method-after-constructor-return",
+        "assignmentCallRoute": [
+          {
+            "line": 28,
+            "method": "InitUIControl",
+            "text": "self:InitUIControl()",
+            "function": "LiuJieUI:Init"
+          }
+        ]
+      },
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0223",
+      "sourceFile": "client/ProjectX/src/View/Battle/BattleHpTextPool.lua",
+      "line": 90,
+      "function": {
+        "name": "BattleHpTextPool:GetGreenText",
+        "declarationLine": 88,
+        "parameters": ""
+      },
+      "receiverExpression": "BattleHpTextPool._pGreenText",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0224",
+      "sourceFile": "client/ProjectX/src/View/Battle/BattleHpTextPool.lua",
+      "line": 104,
+      "function": {
+        "name": "BattleHpTextPool:GetRedText",
+        "declarationLine": 102,
+        "parameters": ""
+      },
+      "receiverExpression": "BattleHpTextPool._pRedText",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0232",
+      "sourceFile": "client/ProjectX/src/View/Battle/BattleUnitNode.lua",
+      "line": 917,
+      "function": {
+        "name": "BattleUnitNode:ShowBuffTips",
+        "declarationLine": 893,
+        "parameters": "tipLayer, buffCell, oldSize"
+      },
+      "receiverExpression": "buffCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0268",
+      "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+      "line": 1889,
+      "function": {
+        "name": "MainChatUI:addSysChat",
+        "declarationLine": 1861,
+        "parameters": "childCell, msgNode"
+      },
+      "receiverExpression": "childCell",
+      "classification": "business_data_driven",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0465",
+      "sourceFile": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+      "line": 95,
+      "function": {
+        "name": "NPCChatUI:UpdateUserData",
+        "declarationLine": 72,
+        "parameters": "data"
+      },
+      "receiverExpression": "self._awardCell",
+      "classification": "business_data_driven",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0466",
+      "sourceFile": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+      "line": 151,
+      "function": {
+        "name": "btnClicked",
+        "declarationLine": 145,
+        "parameters": "sender"
+      },
+      "receiverExpression": "self.m_pBaseBtn",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/QuestDialogLayer.csb",
+          "nodePath": "Layer/QuestDialogUI/Item",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+              "csbPath": "csd/QuestDialogLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+              "expression": ":getChildByName(\"QuestDialogUI\")",
+              "name": "QuestDialogUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+              "line": 52,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"QuestDialogUI\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+              "expression": ":getChildByName(\"Item\")",
+              "name": "Item",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+              "line": 60,
+              "target": "self.m_pBaseBtn",
+              "expression": "panel:getChildByName(\"Item\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "NPCChatUI",
+        "constructor": {
+          "newFunction": "NPCChatUI:New",
+          "newLine": 9,
+          "initCallLine": 12,
+          "returnLine": 13,
+          "initFunction": "NPCChatUI:Init",
+          "initLine": 36,
+          "initCallSequence": [
+            {
+              "line": 37,
+              "method": "RegistMsgs",
+              "text": "self:RegistMsgs()"
+            },
+            {
+              "line": 38,
+              "method": "CreateUINode",
+              "text": "self:CreateUINode(\"csd/QuestDialogLayer.csb\")"
+            },
+            {
+              "line": 41,
+              "method": "onExit",
+              "text": "self:onExit()"
+            },
+            {
+              "line": 46,
+              "method": "InitData",
+              "text": "self:InitData()"
+            },
+            {
+              "line": 47,
+              "method": "AddTouchEvt",
+              "text": "self:AddTouchEvt()"
+            },
+            {
+              "line": 48,
+              "method": "UpdateUserData",
+              "text": "self:UpdateUserData(chatData)"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/QuestDialogLayer.csb",
+          "line": 38,
+          "function": "NPCChatUI:Init"
+        },
+        "assignmentFunction": "NPCChatUI:InitData",
+        "assignmentLine": 60,
+        "assignmentExpression": "panel:getChildByName(\"Item\")",
+        "cloneFunction": "NPCChatUI:ShowOptions",
+        "cloneLine": 151,
+        "lifecycleOrdering": "external-method-after-constructor-return",
+        "assignmentCallRoute": [
+          {
+            "line": 46,
+            "method": "InitData",
+            "text": "self:InitData()",
+            "function": "NPCChatUI:Init"
+          }
+        ]
+      },
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0498",
+      "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetZhenRongUI.lua",
+      "line": 299,
+      "function": {
+        "name": "PetZhengRongUI:PetCellAtIndex",
+        "declarationLine": 294,
+        "parameters": "sender, idx"
+      },
+      "receiverExpression": "self.m_pPetCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/yingxiongListLayer.csb",
+          "nodePath": "Layer/shenjiangListUI/List/Item",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetZhenRongUI.lua",
+              "csbPath": "csd/yingxiongListLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetZhenRongUI.lua",
+              "expression": ":getChildByName(\"shenjiangListUI\")",
+              "name": "shenjiangListUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetZhenRongUI.lua",
+              "expression": ":getChildByName(\"List\")",
+              "name": "List",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetZhenRongUI.lua",
+              "line": 156,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"shenjiangListUI\"):getChildByName(\"List\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetZhenRongUI.lua",
+              "expression": ":getChildByName(\"Item\")",
+              "name": "Item",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetZhenRongUI.lua",
+              "line": 158,
+              "target": "self.m_pPetCell",
+              "expression": "panel:getChildByName(\"Item\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "PetZhengRongUI",
+        "constructor": {
+          "newFunction": "PetZhengRongUI:New",
+          "newLine": 5,
+          "initCallLine": 8,
+          "returnLine": 9,
+          "initFunction": "PetZhengRongUI:Init",
+          "initLine": 29,
+          "initCallSequence": [
+            {
+              "line": 36,
+              "method": "CreateUINode",
+              "text": "self:CreateUINode(\"csd/yingxiongListLayer.csb\")"
+            },
+            {
+              "line": 43,
+              "method": "onExit",
+              "text": "self:onExit()"
+            },
+            {
+              "line": 46,
+              "method": "RegistMsgs",
+              "text": "self:RegistMsgs()"
+            },
+            {
+              "line": 48,
+              "method": "InitData",
+              "text": "self:InitData()"
+            },
+            {
+              "line": 49,
+              "method": "InitControlUI",
+              "text": "self:InitControlUI()"
+            },
+            {
+              "line": 53,
+              "method": "SendMsg",
+              "text": "self:SendMsg(LGameMsg.m_initUIMsg)"
+            },
+            {
+              "line": 56,
+              "method": "SendMsg",
+              "text": "self:SendMsg(LGameMsg.m_baseMsgWithOne)"
+            },
+            {
+              "line": 59,
+              "method": "SendMsg",
+              "text": "self:SendMsg(LGameMsg.m_baseMsgWithOne)"
+            },
+            {
+              "line": 63,
+              "method": "showPetDetailInfo",
+              "text": "self:showPetDetailInfo(curPet)"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/yingxiongListLayer.csb",
+          "line": 36,
+          "function": "PetZhengRongUI:Init"
+        },
+        "assignmentFunction": "PetZhengRongUI:InitUICtr",
+        "assignmentLine": 158,
+        "assignmentExpression": "panel:getChildByName(\"Item\")",
+        "cloneFunction": "PetZhengRongUI:PetCellAtIndex",
+        "cloneLine": 299,
+        "lifecycleOrdering": "external-method-after-constructor-return",
+        "assignmentCallRoute": [
+          {
+            "line": 49,
+            "method": "InitControlUI",
+            "text": "self:InitControlUI()",
+            "function": "PetZhengRongUI:Init"
+          },
+          {
+            "line": 140,
+            "method": "InitUICtr",
+            "text": "self:InitUICtr()",
+            "function": "PetZhengRongUI:InitControlUI"
+          }
+        ]
+      },
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0504",
+          "line": 304,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0524",
+      "sourceFile": "client/ProjectX/src/View/LuckyDraw/LDClickAnimController.lua",
+      "line": 139,
+      "function": {
+        "name": "LDClickAnimController:setCenterIndex",
+        "declarationLine": 133,
+        "parameters": "index"
+      },
+      "receiverExpression": "",
+      "classification": "business_data_clone",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0538",
+      "sourceFile": "client/ProjectX/src/View/Mail/MailUI.lua",
+      "line": 352,
+      "function": {
+        "name": "MailUI:LeftTableViewAddCell",
+        "declarationLine": 345,
+        "parameters": "sender , index"
+      },
+      "receiverExpression": "cell_template",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0548",
+          "line": 357,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0550",
+      "sourceFile": "client/ProjectX/src/View/Main/TaskTrackSubUI.lua",
+      "line": 227,
+      "function": {
+        "name": "TeamMemberClicked",
+        "declarationLine": 209,
+        "parameters": "sender"
+      },
+      "receiverExpression": "self.m_pBaseTeamCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0551",
+      "sourceFile": "client/ProjectX/src/View/Main/TaskTrackSubUI.lua",
+      "line": 427,
+      "function": {
+        "name": "TaskTrackSubUI:InstertTaskCell",
+        "declarationLine": 414,
+        "parameters": "taskId"
+      },
+      "receiverExpression": "self.m_pBaseTaskCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0552",
+      "sourceFile": "client/ProjectX/src/View/Main/TaskTrackSubUI.lua",
+      "line": 647,
+      "function": {
+        "name": "TaskTrackSubUI:CheckTaskUpdate",
+        "declarationLine": 633,
+        "parameters": "taskId"
+      },
+      "receiverExpression": "self.m_pBaseTaskCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0694",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+      "line": 531,
+      "function": {
+        "name": "PetEquipSubUI:TableCellAtIndex",
+        "declarationLine": 524,
+        "parameters": "sender, idx"
+      },
+      "receiverExpression": "self.m_pGridCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/shenjiangEquipLayer.csb",
+          "nodePath": "Layer/EquipUI/Bg/ItemList",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "csbPath": "csd/shenjiangEquipLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"EquipUI\")",
+              "name": "EquipUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"Bg\")",
+              "name": "Bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 186,
+              "target": "node",
+              "expression": "self.m_pUILayer:getChildByName(\"EquipUI\"):getChildByName(\"Bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"ItemList\")",
+              "name": "ItemList",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 262,
+              "target": "self.m_pGridCell",
+              "expression": "node:getChildByName(\"ItemList\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "PetEquipSubUI",
+        "constructor": {
+          "newFunction": "PetEquipSubUI:New",
+          "newLine": 13,
+          "initCallLine": 16,
+          "returnLine": 17,
+          "initFunction": "PetEquipSubUI:Init",
+          "initLine": 21,
+          "initCallSequence": [
+            {
+              "line": 22,
+              "method": "RegistMsgs",
+              "text": "self:RegistMsgs()"
+            },
+            {
+              "line": 23,
+              "method": "InitMemberVariable",
+              "text": "self:InitMemberVariable()"
+            },
+            {
+              "line": 24,
+              "method": "InitViewSize",
+              "text": "self:InitViewSize()"
+            },
+            {
+              "line": 25,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()"
+            },
+            {
+              "line": 26,
+              "method": "InitEvt",
+              "text": "self:InitEvt()"
+            },
+            {
+              "line": 27,
+              "method": "SetPetData",
+              "text": "self:SetPetData(petData)"
+            },
+            {
+              "line": 28,
+              "method": "SetCurLeftTab",
+              "text": "self:SetCurLeftTab(1)"
+            },
+            {
+              "line": 29,
+              "method": "SetCurRightTab",
+              "text": "self:SetCurRightTab(1,true)"
+            },
+            {
+              "line": 35,
+              "method": "RefreshBag",
+              "text": "self:RefreshBag()"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/shenjiangEquipLayer.csb",
+          "line": 131,
+          "function": "PetEquipSubUI:InitViewSize"
+        },
+        "assignmentFunction": "PetEquipSubUI:InitUICtr",
+        "assignmentLine": 262,
+        "assignmentExpression": "node:getChildByName(\"ItemList\")",
+        "cloneFunction": "PetEquipSubUI:TableCellAtIndex",
+        "cloneLine": 531,
+        "lifecycleOrdering": "external-method-after-constructor-return",
+        "assignmentCallRoute": [
+          {
+            "line": 25,
+            "method": "InitUICtr",
+            "text": "self:InitUICtr()",
+            "function": "PetEquipSubUI:Init"
+          }
+        ]
+      },
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0700",
+          "line": 537,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0695",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+      "line": 830,
+      "function": {
+        "name": "PetEquipSubUI:ShowAttrInfo",
+        "declarationLine": 823,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_pTps1",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/shenjiangEquipLayer.csb",
+          "nodePath": "Layer/EquipUI/Bg/bg/Image_bg/Tips_1",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "csbPath": "csd/shenjiangEquipLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"EquipUI\")",
+              "name": "EquipUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"Bg\")",
+              "name": "Bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 186,
+              "target": "node",
+              "expression": "self.m_pUILayer:getChildByName(\"EquipUI\"):getChildByName(\"Bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"bg\")",
+              "name": "bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 187,
+              "target": "self.m_modelPanel",
+              "expression": "node:getChildByName(\"bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"Image_bg\")",
+              "name": "Image_bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 208,
+              "target": "attrPanel",
+              "expression": "self.m_modelPanel:getChildByName(\"Image_bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"Tips_1\")",
+              "name": "Tips_1",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 222,
+              "target": "self.m_pTps1",
+              "expression": "attrPanel:getChildByName(\"Tips_1\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "PetEquipSubUI",
+        "constructor": {
+          "newFunction": "PetEquipSubUI:New",
+          "newLine": 13,
+          "initCallLine": 16,
+          "returnLine": 17,
+          "initFunction": "PetEquipSubUI:Init",
+          "initLine": 21,
+          "initCallSequence": [
+            {
+              "line": 22,
+              "method": "RegistMsgs",
+              "text": "self:RegistMsgs()"
+            },
+            {
+              "line": 23,
+              "method": "InitMemberVariable",
+              "text": "self:InitMemberVariable()"
+            },
+            {
+              "line": 24,
+              "method": "InitViewSize",
+              "text": "self:InitViewSize()"
+            },
+            {
+              "line": 25,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()"
+            },
+            {
+              "line": 26,
+              "method": "InitEvt",
+              "text": "self:InitEvt()"
+            },
+            {
+              "line": 27,
+              "method": "SetPetData",
+              "text": "self:SetPetData(petData)"
+            },
+            {
+              "line": 28,
+              "method": "SetCurLeftTab",
+              "text": "self:SetCurLeftTab(1)"
+            },
+            {
+              "line": 29,
+              "method": "SetCurRightTab",
+              "text": "self:SetCurRightTab(1,true)"
+            },
+            {
+              "line": 35,
+              "method": "RefreshBag",
+              "text": "self:RefreshBag()"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/shenjiangEquipLayer.csb",
+          "line": 131,
+          "function": "PetEquipSubUI:InitViewSize"
+        },
+        "assignmentFunction": "PetEquipSubUI:InitUICtr",
+        "assignmentLine": 222,
+        "assignmentExpression": "attrPanel:getChildByName(\"Tips_1\")",
+        "cloneFunction": "PetEquipSubUI:ShowAttrInfo",
+        "cloneLine": 830,
+        "lifecycleOrdering": "external-method-after-constructor-return",
+        "assignmentCallRoute": [
+          {
+            "line": 25,
+            "method": "InitUICtr",
+            "text": "self:InitUICtr()",
+            "function": "PetEquipSubUI:Init"
+          }
+        ]
+      },
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0696",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+      "line": 856,
+      "function": {
+        "name": "PetEquipSubUI:ShowAttrInfo",
+        "declarationLine": 823,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_pAttrCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/shenjiangEquipLayer.csb",
+          "nodePath": "Layer/EquipUI/Bg/bg/Image_bg/Attribute_1",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "csbPath": "csd/shenjiangEquipLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"EquipUI\")",
+              "name": "EquipUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"Bg\")",
+              "name": "Bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 186,
+              "target": "node",
+              "expression": "self.m_pUILayer:getChildByName(\"EquipUI\"):getChildByName(\"Bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"bg\")",
+              "name": "bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 187,
+              "target": "self.m_modelPanel",
+              "expression": "node:getChildByName(\"bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"Image_bg\")",
+              "name": "Image_bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 208,
+              "target": "attrPanel",
+              "expression": "self.m_modelPanel:getChildByName(\"Image_bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"Attribute_1\")",
+              "name": "Attribute_1",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 225,
+              "target": "self.m_pAttrCell",
+              "expression": "attrPanel:getChildByName(\"Attribute_1\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "PetEquipSubUI",
+        "constructor": {
+          "newFunction": "PetEquipSubUI:New",
+          "newLine": 13,
+          "initCallLine": 16,
+          "returnLine": 17,
+          "initFunction": "PetEquipSubUI:Init",
+          "initLine": 21,
+          "initCallSequence": [
+            {
+              "line": 22,
+              "method": "RegistMsgs",
+              "text": "self:RegistMsgs()"
+            },
+            {
+              "line": 23,
+              "method": "InitMemberVariable",
+              "text": "self:InitMemberVariable()"
+            },
+            {
+              "line": 24,
+              "method": "InitViewSize",
+              "text": "self:InitViewSize()"
+            },
+            {
+              "line": 25,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()"
+            },
+            {
+              "line": 26,
+              "method": "InitEvt",
+              "text": "self:InitEvt()"
+            },
+            {
+              "line": 27,
+              "method": "SetPetData",
+              "text": "self:SetPetData(petData)"
+            },
+            {
+              "line": 28,
+              "method": "SetCurLeftTab",
+              "text": "self:SetCurLeftTab(1)"
+            },
+            {
+              "line": 29,
+              "method": "SetCurRightTab",
+              "text": "self:SetCurRightTab(1,true)"
+            },
+            {
+              "line": 35,
+              "method": "RefreshBag",
+              "text": "self:RefreshBag()"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/shenjiangEquipLayer.csb",
+          "line": 131,
+          "function": "PetEquipSubUI:InitViewSize"
+        },
+        "assignmentFunction": "PetEquipSubUI:InitUICtr",
+        "assignmentLine": 225,
+        "assignmentExpression": "attrPanel:getChildByName(\"Attribute_1\")",
+        "cloneFunction": "PetEquipSubUI:ShowAttrInfo",
+        "cloneLine": 856,
+        "lifecycleOrdering": "external-method-after-constructor-return",
+        "assignmentCallRoute": [
+          {
+            "line": 25,
+            "method": "InitUICtr",
+            "text": "self:InitUICtr()",
+            "function": "PetEquipSubUI:Init"
+          }
+        ]
+      },
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0697",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+      "line": 909,
+      "function": {
+        "name": "PetEquipSubUI:ShowSuitInfo",
+        "declarationLine": 892,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_pDescCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/shenjiangEquipLayer.csb",
+          "nodePath": "Layer/EquipUI/Bg/bg/Image_bg/Attr_Desc_1",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "csbPath": "csd/shenjiangEquipLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"EquipUI\")",
+              "name": "EquipUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"Bg\")",
+              "name": "Bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 186,
+              "target": "node",
+              "expression": "self.m_pUILayer:getChildByName(\"EquipUI\"):getChildByName(\"Bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"bg\")",
+              "name": "bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 187,
+              "target": "self.m_modelPanel",
+              "expression": "node:getChildByName(\"bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"Image_bg\")",
+              "name": "Image_bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 208,
+              "target": "attrPanel",
+              "expression": "self.m_modelPanel:getChildByName(\"Image_bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "expression": ":getChildByName(\"Attr_Desc_1\")",
+              "name": "Attr_Desc_1",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+              "line": 227,
+              "target": "self.m_pDescCell",
+              "expression": "attrPanel:getChildByName(\"Attr_Desc_1\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "PetEquipSubUI",
+        "constructor": {
+          "newFunction": "PetEquipSubUI:New",
+          "newLine": 13,
+          "initCallLine": 16,
+          "returnLine": 17,
+          "initFunction": "PetEquipSubUI:Init",
+          "initLine": 21,
+          "initCallSequence": [
+            {
+              "line": 22,
+              "method": "RegistMsgs",
+              "text": "self:RegistMsgs()"
+            },
+            {
+              "line": 23,
+              "method": "InitMemberVariable",
+              "text": "self:InitMemberVariable()"
+            },
+            {
+              "line": 24,
+              "method": "InitViewSize",
+              "text": "self:InitViewSize()"
+            },
+            {
+              "line": 25,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()"
+            },
+            {
+              "line": 26,
+              "method": "InitEvt",
+              "text": "self:InitEvt()"
+            },
+            {
+              "line": 27,
+              "method": "SetPetData",
+              "text": "self:SetPetData(petData)"
+            },
+            {
+              "line": 28,
+              "method": "SetCurLeftTab",
+              "text": "self:SetCurLeftTab(1)"
+            },
+            {
+              "line": 29,
+              "method": "SetCurRightTab",
+              "text": "self:SetCurRightTab(1,true)"
+            },
+            {
+              "line": 35,
+              "method": "RefreshBag",
+              "text": "self:RefreshBag()"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/shenjiangEquipLayer.csb",
+          "line": 131,
+          "function": "PetEquipSubUI:InitViewSize"
+        },
+        "assignmentFunction": "PetEquipSubUI:InitUICtr",
+        "assignmentLine": 227,
+        "assignmentExpression": "attrPanel:getChildByName(\"Attr_Desc_1\")",
+        "cloneFunction": "PetEquipSubUI:ShowSuitInfo",
+        "cloneLine": 909,
+        "lifecycleOrdering": "external-method-after-constructor-return",
+        "assignmentCallRoute": [
+          {
+            "line": 25,
+            "method": "InitUICtr",
+            "text": "self:InitUICtr()",
+            "function": "PetEquipSubUI:Init"
+          }
+        ]
+      },
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0707",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+      "line": 361,
+      "function": {
+        "name": "PetInfoSubUI:ShowSkills",
+        "declarationLine": 358,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_pSkillCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/shenjiangInfoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/Item",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "csbPath": "csd/shenjiangInfoLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "expression": ":getChildByName(\"shenjiangInfoUI\")",
+              "name": "shenjiangInfoUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "line": 658,
+              "target": "node",
+              "expression": "self.m_pUILayer:getChildByName(\"shenjiangInfoUI\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "expression": ":getChildByName(\"Info\")",
+              "name": "Info",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "line": 700,
+              "target": "infoPanel",
+              "expression": "node:getChildByName(\"Info\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "expression": ":getChildByName(\"Item\")",
+              "name": "Item",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "line": 730,
+              "target": "self.m_pSkillCell",
+              "expression": "infoPanel:getChildByName(\"Item\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "PetInfoSubUI",
+        "constructor": {
+          "newFunction": "PetInfoSubUI:New",
+          "newLine": 8,
+          "initCallLine": 11,
+          "returnLine": 12,
+          "initFunction": "PetInfoSubUI:Init",
+          "initLine": 16,
+          "initCallSequence": [
+            {
+              "line": 17,
+              "method": "RegistMsgs",
+              "text": "self:RegistMsgs()"
+            },
+            {
+              "line": 18,
+              "method": "InitMemberVariable",
+              "text": "self:InitMemberVariable(petData)"
+            },
+            {
+              "line": 19,
+              "method": "InitViewSize",
+              "text": "self:InitViewSize()"
+            },
+            {
+              "line": 20,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()"
+            },
+            {
+              "line": 21,
+              "method": "InitEvt",
+              "text": "self:InitEvt()"
+            },
+            {
+              "line": 25,
+              "method": "SetCurAttrTab",
+              "text": "self:SetCurAttrTab(1)"
+            },
+            {
+              "line": 26,
+              "method": "ShowPetInfo",
+              "text": "self:ShowPetInfo()"
+            },
+            {
+              "line": 28,
+              "method": "ShowUpLvMat",
+              "text": "self:ShowUpLvMat()"
+            },
+            {
+              "line": 30,
+              "method": "CheckTujianRedPoint",
+              "text": "self:CheckTujianRedPoint()"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/shenjiangInfoLayer.csb",
+          "line": 543,
+          "function": "PetInfoSubUI:InitViewSize"
+        },
+        "assignmentFunction": "PetInfoSubUI:InitUICtr",
+        "assignmentLine": 730,
+        "assignmentExpression": "infoPanel:getChildByName(\"Item\")",
+        "cloneFunction": "PetInfoSubUI:ShowSkills",
+        "cloneLine": 361,
+        "lifecycleOrdering": "external-method-after-constructor-return",
+        "assignmentCallRoute": [
+          {
+            "line": 20,
+            "method": "InitUICtr",
+            "text": "self:InitUICtr()",
+            "function": "PetInfoSubUI:Init"
+          }
+        ]
+      },
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0708",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+      "line": 374,
+      "function": {
+        "name": "PetInfoSubUI:ShowSkills",
+        "declarationLine": 358,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_pSkillCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/shenjiangInfoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/Item",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "csbPath": "csd/shenjiangInfoLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "expression": ":getChildByName(\"shenjiangInfoUI\")",
+              "name": "shenjiangInfoUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "line": 658,
+              "target": "node",
+              "expression": "self.m_pUILayer:getChildByName(\"shenjiangInfoUI\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "expression": ":getChildByName(\"Info\")",
+              "name": "Info",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "line": 700,
+              "target": "infoPanel",
+              "expression": "node:getChildByName(\"Info\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "expression": ":getChildByName(\"Item\")",
+              "name": "Item",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "line": 730,
+              "target": "self.m_pSkillCell",
+              "expression": "infoPanel:getChildByName(\"Item\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "PetInfoSubUI",
+        "constructor": {
+          "newFunction": "PetInfoSubUI:New",
+          "newLine": 8,
+          "initCallLine": 11,
+          "returnLine": 12,
+          "initFunction": "PetInfoSubUI:Init",
+          "initLine": 16,
+          "initCallSequence": [
+            {
+              "line": 17,
+              "method": "RegistMsgs",
+              "text": "self:RegistMsgs()"
+            },
+            {
+              "line": 18,
+              "method": "InitMemberVariable",
+              "text": "self:InitMemberVariable(petData)"
+            },
+            {
+              "line": 19,
+              "method": "InitViewSize",
+              "text": "self:InitViewSize()"
+            },
+            {
+              "line": 20,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()"
+            },
+            {
+              "line": 21,
+              "method": "InitEvt",
+              "text": "self:InitEvt()"
+            },
+            {
+              "line": 25,
+              "method": "SetCurAttrTab",
+              "text": "self:SetCurAttrTab(1)"
+            },
+            {
+              "line": 26,
+              "method": "ShowPetInfo",
+              "text": "self:ShowPetInfo()"
+            },
+            {
+              "line": 28,
+              "method": "ShowUpLvMat",
+              "text": "self:ShowUpLvMat()"
+            },
+            {
+              "line": 30,
+              "method": "CheckTujianRedPoint",
+              "text": "self:CheckTujianRedPoint()"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/shenjiangInfoLayer.csb",
+          "line": 543,
+          "function": "PetInfoSubUI:InitViewSize"
+        },
+        "assignmentFunction": "PetInfoSubUI:InitUICtr",
+        "assignmentLine": 730,
+        "assignmentExpression": "infoPanel:getChildByName(\"Item\")",
+        "cloneFunction": "PetInfoSubUI:ShowSkills",
+        "cloneLine": 374,
+        "lifecycleOrdering": "external-method-after-constructor-return",
+        "assignmentCallRoute": [
+          {
+            "line": 20,
+            "method": "InitUICtr",
+            "text": "self:InitUICtr()",
+            "function": "PetInfoSubUI:Init"
+          }
+        ]
+      },
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0709",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+      "line": 393,
+      "function": {
+        "name": "PetInfoSubUI:ShowAttrInfo",
+        "declarationLine": 389,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_pStarCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/shenjiangInfoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Star",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "csbPath": "csd/shenjiangInfoLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "expression": ":getChildByName(\"shenjiangInfoUI\")",
+              "name": "shenjiangInfoUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "line": 658,
+              "target": "node",
+              "expression": "self.m_pUILayer:getChildByName(\"shenjiangInfoUI\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "expression": ":getChildByName(\"Info\")",
+              "name": "Info",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "line": 700,
+              "target": "infoPanel",
+              "expression": "node:getChildByName(\"Info\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "expression": ":getChildByName(\"jichu\")",
+              "name": "jichu",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "line": 702,
+              "target": "self.m_pBaseAttrPanel",
+              "expression": "infoPanel:getChildByName(\"jichu\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "expression": ":getChildByName(\"Star\")",
+              "name": "Star",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+              "line": 709,
+              "target": "self.m_pStarCell",
+              "expression": "self.m_pBaseAttrPanel:getChildByName(\"Star\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "PetInfoSubUI",
+        "constructor": {
+          "newFunction": "PetInfoSubUI:New",
+          "newLine": 8,
+          "initCallLine": 11,
+          "returnLine": 12,
+          "initFunction": "PetInfoSubUI:Init",
+          "initLine": 16,
+          "initCallSequence": [
+            {
+              "line": 17,
+              "method": "RegistMsgs",
+              "text": "self:RegistMsgs()"
+            },
+            {
+              "line": 18,
+              "method": "InitMemberVariable",
+              "text": "self:InitMemberVariable(petData)"
+            },
+            {
+              "line": 19,
+              "method": "InitViewSize",
+              "text": "self:InitViewSize()"
+            },
+            {
+              "line": 20,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()"
+            },
+            {
+              "line": 21,
+              "method": "InitEvt",
+              "text": "self:InitEvt()"
+            },
+            {
+              "line": 25,
+              "method": "SetCurAttrTab",
+              "text": "self:SetCurAttrTab(1)"
+            },
+            {
+              "line": 26,
+              "method": "ShowPetInfo",
+              "text": "self:ShowPetInfo()"
+            },
+            {
+              "line": 28,
+              "method": "ShowUpLvMat",
+              "text": "self:ShowUpLvMat()"
+            },
+            {
+              "line": 30,
+              "method": "CheckTujianRedPoint",
+              "text": "self:CheckTujianRedPoint()"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/shenjiangInfoLayer.csb",
+          "line": 543,
+          "function": "PetInfoSubUI:InitViewSize"
+        },
+        "assignmentFunction": "PetInfoSubUI:InitUICtr",
+        "assignmentLine": 709,
+        "assignmentExpression": "self.m_pBaseAttrPanel:getChildByName(\"Star\")",
+        "cloneFunction": "PetInfoSubUI:ShowAttrInfo",
+        "cloneLine": 393,
+        "lifecycleOrdering": "external-method-after-constructor-return",
+        "assignmentCallRoute": [
+          {
+            "line": 20,
+            "method": "InitUICtr",
+            "text": "self:InitUICtr()",
+            "function": "PetInfoSubUI:Init"
+          }
+        ]
+      },
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0739",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetUpgradeSubUI.lua",
+      "line": 53,
+      "function": {
+        "name": "PetUpgradeSubUI:tempPetAttr",
+        "declarationLine": 51,
+        "parameters": ""
+      },
+      "receiverExpression": "",
+      "classification": "business_data_clone",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0813",
+      "sourceFile": "client/ProjectX/src/View/Shop/DiscountBagUI.lua",
+      "line": 213,
+      "function": {
+        "name": "DiscountBagUI:createModel",
+        "declarationLine": 211,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect, pid, pstar"
+      },
+      "receiverExpression": "pModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0819",
+      "sourceFile": "client/ProjectX/src/View/Shop/NewDiscountBagUI.lua",
+      "line": 238,
+      "function": {
+        "name": "NewDiscountBagUI:createModel",
+        "declarationLine": 236,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect, pid, pstar"
+      },
+      "receiverExpression": "pModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0873",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/DouShenUI.lua",
+      "line": 384,
+      "function": {
+        "name": "DouShenUI:RightTableCellAtIndex",
+        "declarationLine": 378,
+        "parameters": "sender, idx"
+      },
+      "receiverExpression": "self.m_pRightGridCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0877",
+          "line": 390,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0874",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/DouShenUI.lua",
+      "line": 411,
+      "function": {
+        "name": "DouShenUI:createModel",
+        "declarationLine": 410,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect"
+      },
+      "receiverExpression": "pModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0875",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/DouShenUI.lua",
+      "line": 631,
+      "function": {
+        "name": "DouShenUI:UpdateTopReward",
+        "declarationLine": 618,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_pItemModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0880",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+      "line": 230,
+      "function": {
+        "name": "TaskGiftUI:LeftTableCellAtIndex",
+        "declarationLine": 224,
+        "parameters": "sender, idx"
+      },
+      "receiverExpression": "self.m_pGridCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0884",
+          "line": 236,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0881",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+      "line": 359,
+      "function": {
+        "name": "TaskGiftUI:RightTableCellAtIndex",
+        "declarationLine": 353,
+        "parameters": "sender, idx"
+      },
+      "receiverExpression": "self.m_pRightGridCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0885",
+          "line": 365,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0882",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+      "line": 386,
+      "function": {
+        "name": "TaskGiftUI:createModel",
+        "declarationLine": 385,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect"
+      },
+      "receiverExpression": "pModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0883",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+      "line": 639,
+      "function": {
+        "name": "TaskGiftUI:UpdateTopReward",
+        "declarationLine": 623,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_pItemModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0906",
+      "sourceFile": "client/ProjectX/src/View/Team/TeamMemberUI.lua",
+      "line": 381,
+      "function": {
+        "name": "TeamMemberUI:ShowPetStars",
+        "declarationLine": 348,
+        "parameters": "panel, starNum"
+      },
+      "receiverExpression": "children[1]",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0909",
+          "line": 382,
+          "parentExpression": "panel",
+          "runtimeContainerType": "",
+          "parentPaths": [],
+          "proofStatus": "unresolved-parent"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0919",
+      "sourceFile": "client/ProjectX/src/View/Tower/NewTowerDelegate.lua",
+      "line": 193,
+      "function": {
+        "name": "NewTowerDelegate:createModel",
+        "declarationLine": 192,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect"
+      },
+      "receiverExpression": "pModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0923",
+      "sourceFile": "client/ProjectX/src/View/Tower/NewTowerUI.lua",
+      "line": 217,
+      "function": {
+        "name": "NewTowerUI:createModel",
+        "declarationLine": 216,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect"
+      },
+      "receiverExpression": "pModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0930",
+      "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+      "line": 218,
+      "function": {
+        "name": "NewVipUI:InitVipList",
+        "declarationLine": 202,
+        "parameters": "pListView, pItemModel"
+      },
+      "receiverExpression": "pItemModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0931",
+      "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+      "line": 291,
+      "function": {
+        "name": "NewVipUI:createModel",
+        "declarationLine": 289,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect,pid,pstar"
+      },
+      "receiverExpression": "pModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0932",
+      "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+      "line": 490,
+      "function": {
+        "name": "NewVipUI:UpdateTeQuan",
+        "declarationLine": 458,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_pTQItemModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/GuiZuLayer.csb",
+          "nodePath": "Layer/Panel/Des/Des_1",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+              "csbPath": "csd/GuiZuLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+              "line": 44,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+              "expression": ":getChildByName(\"Des\")",
+              "name": "Des",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+              "line": 56,
+              "target": "pDes",
+              "expression": "panel:getChildByName(\"Des\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+              "expression": ":getChildByName(\"Des_1\")",
+              "name": "Des_1",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+              "line": 74,
+              "target": "self.m_pTQItemModel",
+              "expression": "pDes:getChildByName(\"Des_1\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "NewVipUI",
+        "constructor": {
+          "newFunction": "NewVipUI:New",
+          "newLine": 6,
+          "initCallLine": 9,
+          "returnLine": 10,
+          "initFunction": "NewVipUI:Init",
+          "initLine": 13,
+          "initCallSequence": [
+            {
+              "line": 35,
+              "method": "InitViewSize",
+              "text": "self:InitViewSize()"
+            },
+            {
+              "line": 36,
+              "method": "setCloseCallback",
+              "text": "self:setCloseCallback()"
+            },
+            {
+              "line": 37,
+              "method": "InitUIControl",
+              "text": "self:InitUIControl()"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/GuiZuLayer.csb",
+          "line": 113,
+          "function": "NewVipUI:InitViewSize"
+        },
+        "assignmentFunction": "NewVipUI:InitUIControl",
+        "assignmentLine": 74,
+        "assignmentExpression": "pDes:getChildByName(\"Des_1\")",
+        "cloneFunction": "NewVipUI:UpdateTeQuan",
+        "cloneLine": 490,
+        "lifecycleOrdering": "external-method-after-constructor-return",
+        "assignmentCallRoute": [
+          {
+            "line": 37,
+            "method": "InitUIControl",
+            "text": "self:InitUIControl()",
+            "function": "NewVipUI:Init"
+          }
+        ]
+      },
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0936",
+      "sourceFile": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+      "line": 190,
+      "function": {
+        "name": "RechargeUI:InitRechargeBtns",
+        "declarationLine": 175,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_pCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "source-proven-initialization-order",
+      "reason": "resolved",
+      "templatePaths": [
+        {
+          "csbPath": "csd/RechargeLayer.csb",
+          "nodePath": "Layer/Panel/VIPDes/Des/Bg1",
+          "evidence": [
+            {
+              "kind": "file-literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+              "csbPath": "csd/RechargeLayer.csb"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+              "line": 84,
+              "target": "self.m_panelUI",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+              "expression": ":getChildByName(\"VIPDes\")",
+              "name": "VIPDes",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+              "line": 89,
+              "target": "vipDes",
+              "expression": "self.m_panelUI:getChildByName(\"VIPDes\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+              "expression": ":getChildByName(\"Des\")",
+              "name": "Des",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+              "line": 107,
+              "target": "des",
+              "expression": "vipDes:getChildByName(\"Des\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+              "expression": ":getChildByName(\"Bg1\")",
+              "name": "Bg1",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+              "line": 112,
+              "target": "self.m_pCell",
+              "expression": "des:getChildByName(\"Bg1\")"
+            }
+          ]
+        }
+      ],
+      "initializationOrder": {
+        "owner": "RechargeUI",
+        "constructor": {
+          "newFunction": "RechargeUI:New",
+          "newLine": 4,
+          "initCallLine": 7,
+          "returnLine": 8,
+          "initFunction": "RechargeUI:Init",
+          "initLine": 48,
+          "initCallSequence": [
+            {
+              "line": 51,
+              "method": "RegistMsgs",
+              "text": "self:RegistMsgs()"
+            },
+            {
+              "line": 52,
+              "method": "CreateUINode",
+              "text": "self:CreateUINode(\"csd/RechargeLayer.csb\")"
+            },
+            {
+              "line": 55,
+              "method": "onExit",
+              "text": "self:onExit()"
+            },
+            {
+              "line": 59,
+              "method": "InitData",
+              "text": "self:InitData()"
+            },
+            {
+              "line": 60,
+              "method": "AddTouchEvt",
+              "text": "self:AddTouchEvt()"
+            },
+            {
+              "line": 61,
+              "method": "InitCurVipExp",
+              "text": "self:InitCurVipExp()"
+            },
+            {
+              "line": 62,
+              "method": "InitRechargeBtns",
+              "text": "self:InitRechargeBtns()"
+            }
+          ]
+        },
+        "rootCreation": {
+          "csbPath": "csd/RechargeLayer.csb",
+          "line": 52,
+          "function": "RechargeUI:Init"
+        },
+        "assignmentFunction": "RechargeUI:InitData",
+        "assignmentLine": 112,
+        "assignmentExpression": "des:getChildByName(\"Bg1\")",
+        "cloneFunction": "RechargeUI:InitRechargeBtns",
+        "cloneLine": 190,
+        "lifecycleOrdering": "init-call-after-assignment",
+        "assignmentCallRoute": [
+          {
+            "line": 59,
+            "method": "InitData",
+            "text": "self:InitData()",
+            "function": "RechargeUI:Init"
+          }
+        ]
+      },
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0952",
+      "sourceFile": "client/ProjectX/src/View/Welfare/LoginGiftUIPage.lua",
+      "line": 126,
+      "function": {
+        "name": "LoginGiftUIPage:createModel",
+        "declarationLine": 125,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect,value"
+      },
+      "receiverExpression": "pModel",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0953",
+      "sourceFile": "client/ProjectX/src/View/Welfare/LoginGiftUIPage.lua",
+      "line": 168,
+      "function": {
+        "name": "LoginGiftUIPage:initData",
+        "declarationLine": 158,
+        "parameters": ""
+      },
+      "receiverExpression": "self.m_pGridCell",
+      "classification": "business_data_driven",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0960",
+      "sourceFile": "client/ProjectX/src/View/Welfare/OnlineAwardUI.lua",
+      "line": 145,
+      "function": {
+        "name": "OnlineAwardUI:NewDrawAward",
+        "declarationLine": 137,
+        "parameters": ""
+      },
+      "receiverExpression": "",
+      "classification": "business_data_clone",
+      "proofStatus": "frozen",
+      "reason": "business-data-dependent",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0966",
+      "sourceFile": "client/ProjectX/src/View/Welfare/WelfareUI.lua",
+      "line": 167,
+      "function": {
+        "name": "WelfareUI:InitLeftPanel",
+        "declarationLine": 148,
+        "parameters": ""
+      },
+      "receiverExpression": "t",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0973",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/ConsumptionGiftUI.lua",
+      "line": 239,
+      "function": {
+        "name": "giftButtonTouch",
+        "declarationLine": 200,
+        "parameters": "sender"
+      },
+      "receiverExpression": "self.m_pPetCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0974",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/ConsumptionGiftUI.lua",
+      "line": 248,
+      "function": {
+        "name": "giftButtonTouch",
+        "declarationLine": 200,
+        "parameters": "sender"
+      },
+      "receiverExpression": "self.m_pItemCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0995",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/PetDiscountUI.lua",
+      "line": 247,
+      "function": {
+        "name": "PetDiscountUI:updateItem",
+        "declarationLine": 217,
+        "parameters": "pItem, pData, ind"
+      },
+      "receiverExpression": "items[1]",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "receiver-is-not-simple-instance-field",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:1001",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+      "line": 223,
+      "function": {
+        "name": "giftButtonTouch",
+        "declarationLine": 187,
+        "parameters": "sender"
+      },
+      "receiverExpression": "self.m_pPetCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:1002",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+      "line": 233,
+      "function": {
+        "name": "giftButtonTouch",
+        "declarationLine": 187,
+        "parameters": "sender"
+      },
+      "receiverExpression": "self.m_pItemCell",
+      "classification": "unable_to_prove_statically",
+      "proofStatus": "frozen",
+      "reason": "template-path-unresolved",
+      "templatePaths": [],
+      "initializationOrder": null,
+      "pairedAddChild": []
+    }
+  ],
+  "runtimeCases": [
+    {
+      "csbPath": "csd/GuiZuLayer.csb",
+      "templatePath": "Layer/Panel/Des/Des_1",
+      "cloneRecordIds": [
+        "clone:0932"
+      ],
+      "sourceFiles": [
+        "client/ProjectX/src/View/Vip/NewVipUI.lua"
+      ],
+      "supportsAddChild": false,
+      "parentIdentity": "",
+      "orderProofs": [
+        {
+          "owner": "NewVipUI",
+          "constructor": {
+            "newFunction": "NewVipUI:New",
+            "newLine": 6,
+            "initCallLine": 9,
+            "returnLine": 10,
+            "initFunction": "NewVipUI:Init",
+            "initLine": 13,
+            "initCallSequence": [
+              {
+                "line": 35,
+                "method": "InitViewSize",
+                "text": "self:InitViewSize()"
+              },
+              {
+                "line": 36,
+                "method": "setCloseCallback",
+                "text": "self:setCloseCallback()"
+              },
+              {
+                "line": 37,
+                "method": "InitUIControl",
+                "text": "self:InitUIControl()"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/GuiZuLayer.csb",
+            "line": 113,
+            "function": "NewVipUI:InitViewSize"
+          },
+          "assignmentFunction": "NewVipUI:InitUIControl",
+          "assignmentLine": 74,
+          "assignmentExpression": "pDes:getChildByName(\"Des_1\")",
+          "cloneFunction": "NewVipUI:UpdateTeQuan",
+          "cloneLine": 490,
+          "lifecycleOrdering": "external-method-after-constructor-return",
+          "assignmentCallRoute": [
+            {
+              "line": 37,
+              "method": "InitUIControl",
+              "text": "self:InitUIControl()",
+              "function": "NewVipUI:Init"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "csbPath": "csd/LiujieLayer.csb",
+      "templatePath": "Layer/LiujieUI/bg/Desc/Name",
+      "cloneRecordIds": [
+        "clone:0124"
+      ],
+      "sourceFiles": [
+        "client/ProjectX/src/View/Activity/LiuJieUI.lua"
+      ],
+      "supportsAddChild": false,
+      "parentIdentity": "",
+      "orderProofs": [
+        {
+          "owner": "LiuJieUI",
+          "constructor": {
+            "newFunction": "LiuJieUI:New",
+            "newLine": 8,
+            "initCallLine": 11,
+            "returnLine": 12,
+            "initFunction": "LiuJieUI:Init",
+            "initLine": 24,
+            "initCallSequence": [
+              {
+                "line": 25,
+                "method": "RegistMsgs",
+                "text": "self:RegistMsgs()"
+              },
+              {
+                "line": 26,
+                "method": "InitData",
+                "text": "self:InitData()"
+              },
+              {
+                "line": 27,
+                "method": "InitViewSize",
+                "text": "self:InitViewSize()"
+              },
+              {
+                "line": 28,
+                "method": "InitUIControl",
+                "text": "self:InitUIControl()"
+              },
+              {
+                "line": 29,
+                "method": "AddSchedule",
+                "text": "self:AddSchedule()"
+              },
+              {
+                "line": 30,
+                "method": "UpdateData",
+                "text": "self:UpdateData(userData)"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/LiujieLayer.csb",
+            "line": 128,
+            "function": "LiuJieUI:InitViewSize"
+          },
+          "assignmentFunction": "LiuJieUI:InitUIControl",
+          "assignmentLine": 107,
+          "assignmentExpression": "descPanel:getChildByName(\"Name\")",
+          "cloneFunction": "LiuJieUI:ShowListCell",
+          "cloneLine": 44,
+          "lifecycleOrdering": "external-method-after-constructor-return",
+          "assignmentCallRoute": [
+            {
+              "line": 28,
+              "method": "InitUIControl",
+              "text": "self:InitUIControl()",
+              "function": "LiuJieUI:Init"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "csbPath": "csd/QuestDialogLayer.csb",
+      "templatePath": "Layer/QuestDialogUI/Item",
+      "cloneRecordIds": [
+        "clone:0466"
+      ],
+      "sourceFiles": [
+        "client/ProjectX/src/View/Interact/NPCChatUI.lua"
+      ],
+      "supportsAddChild": false,
+      "parentIdentity": "",
+      "orderProofs": [
+        {
+          "owner": "NPCChatUI",
+          "constructor": {
+            "newFunction": "NPCChatUI:New",
+            "newLine": 9,
+            "initCallLine": 12,
+            "returnLine": 13,
+            "initFunction": "NPCChatUI:Init",
+            "initLine": 36,
+            "initCallSequence": [
+              {
+                "line": 37,
+                "method": "RegistMsgs",
+                "text": "self:RegistMsgs()"
+              },
+              {
+                "line": 38,
+                "method": "CreateUINode",
+                "text": "self:CreateUINode(\"csd/QuestDialogLayer.csb\")"
+              },
+              {
+                "line": 41,
+                "method": "onExit",
+                "text": "self:onExit()"
+              },
+              {
+                "line": 46,
+                "method": "InitData",
+                "text": "self:InitData()"
+              },
+              {
+                "line": 47,
+                "method": "AddTouchEvt",
+                "text": "self:AddTouchEvt()"
+              },
+              {
+                "line": 48,
+                "method": "UpdateUserData",
+                "text": "self:UpdateUserData(chatData)"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/QuestDialogLayer.csb",
+            "line": 38,
+            "function": "NPCChatUI:Init"
+          },
+          "assignmentFunction": "NPCChatUI:InitData",
+          "assignmentLine": 60,
+          "assignmentExpression": "panel:getChildByName(\"Item\")",
+          "cloneFunction": "NPCChatUI:ShowOptions",
+          "cloneLine": 151,
+          "lifecycleOrdering": "external-method-after-constructor-return",
+          "assignmentCallRoute": [
+            {
+              "line": 46,
+              "method": "InitData",
+              "text": "self:InitData()",
+              "function": "NPCChatUI:Init"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "csbPath": "csd/RechargeLayer.csb",
+      "templatePath": "Layer/Panel/VIPDes/Des/Bg1",
+      "cloneRecordIds": [
+        "clone:0936"
+      ],
+      "sourceFiles": [
+        "client/ProjectX/src/View/Vip/RechargeUI.lua"
+      ],
+      "supportsAddChild": false,
+      "parentIdentity": "",
+      "orderProofs": [
+        {
+          "owner": "RechargeUI",
+          "constructor": {
+            "newFunction": "RechargeUI:New",
+            "newLine": 4,
+            "initCallLine": 7,
+            "returnLine": 8,
+            "initFunction": "RechargeUI:Init",
+            "initLine": 48,
+            "initCallSequence": [
+              {
+                "line": 51,
+                "method": "RegistMsgs",
+                "text": "self:RegistMsgs()"
+              },
+              {
+                "line": 52,
+                "method": "CreateUINode",
+                "text": "self:CreateUINode(\"csd/RechargeLayer.csb\")"
+              },
+              {
+                "line": 55,
+                "method": "onExit",
+                "text": "self:onExit()"
+              },
+              {
+                "line": 59,
+                "method": "InitData",
+                "text": "self:InitData()"
+              },
+              {
+                "line": 60,
+                "method": "AddTouchEvt",
+                "text": "self:AddTouchEvt()"
+              },
+              {
+                "line": 61,
+                "method": "InitCurVipExp",
+                "text": "self:InitCurVipExp()"
+              },
+              {
+                "line": 62,
+                "method": "InitRechargeBtns",
+                "text": "self:InitRechargeBtns()"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/RechargeLayer.csb",
+            "line": 52,
+            "function": "RechargeUI:Init"
+          },
+          "assignmentFunction": "RechargeUI:InitData",
+          "assignmentLine": 112,
+          "assignmentExpression": "des:getChildByName(\"Bg1\")",
+          "cloneFunction": "RechargeUI:InitRechargeBtns",
+          "cloneLine": 190,
+          "lifecycleOrdering": "init-call-after-assignment",
+          "assignmentCallRoute": [
+            {
+              "line": 59,
+              "method": "InitData",
+              "text": "self:InitData()",
+              "function": "RechargeUI:Init"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "csbPath": "csd/shenjiangEquipLayer.csb",
+      "templatePath": "Layer/EquipUI/Bg/ItemList",
+      "cloneRecordIds": [
+        "clone:0694"
+      ],
+      "sourceFiles": [
+        "client/ProjectX/src/View/Pet/PetEquipSubUI.lua"
+      ],
+      "supportsAddChild": true,
+      "parentIdentity": "cc.TableViewCell",
+      "orderProofs": [
+        {
+          "owner": "PetEquipSubUI",
+          "constructor": {
+            "newFunction": "PetEquipSubUI:New",
+            "newLine": 13,
+            "initCallLine": 16,
+            "returnLine": 17,
+            "initFunction": "PetEquipSubUI:Init",
+            "initLine": 21,
+            "initCallSequence": [
+              {
+                "line": 22,
+                "method": "RegistMsgs",
+                "text": "self:RegistMsgs()"
+              },
+              {
+                "line": 23,
+                "method": "InitMemberVariable",
+                "text": "self:InitMemberVariable()"
+              },
+              {
+                "line": 24,
+                "method": "InitViewSize",
+                "text": "self:InitViewSize()"
+              },
+              {
+                "line": 25,
+                "method": "InitUICtr",
+                "text": "self:InitUICtr()"
+              },
+              {
+                "line": 26,
+                "method": "InitEvt",
+                "text": "self:InitEvt()"
+              },
+              {
+                "line": 27,
+                "method": "SetPetData",
+                "text": "self:SetPetData(petData)"
+              },
+              {
+                "line": 28,
+                "method": "SetCurLeftTab",
+                "text": "self:SetCurLeftTab(1)"
+              },
+              {
+                "line": 29,
+                "method": "SetCurRightTab",
+                "text": "self:SetCurRightTab(1,true)"
+              },
+              {
+                "line": 35,
+                "method": "RefreshBag",
+                "text": "self:RefreshBag()"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/shenjiangEquipLayer.csb",
+            "line": 131,
+            "function": "PetEquipSubUI:InitViewSize"
+          },
+          "assignmentFunction": "PetEquipSubUI:InitUICtr",
+          "assignmentLine": 262,
+          "assignmentExpression": "node:getChildByName(\"ItemList\")",
+          "cloneFunction": "PetEquipSubUI:TableCellAtIndex",
+          "cloneLine": 531,
+          "lifecycleOrdering": "external-method-after-constructor-return",
+          "assignmentCallRoute": [
+            {
+              "line": 25,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()",
+              "function": "PetEquipSubUI:Init"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "csbPath": "csd/shenjiangEquipLayer.csb",
+      "templatePath": "Layer/EquipUI/Bg/bg/Image_bg/Attr_Desc_1",
+      "cloneRecordIds": [
+        "clone:0697"
+      ],
+      "sourceFiles": [
+        "client/ProjectX/src/View/Pet/PetEquipSubUI.lua"
+      ],
+      "supportsAddChild": false,
+      "parentIdentity": "",
+      "orderProofs": [
+        {
+          "owner": "PetEquipSubUI",
+          "constructor": {
+            "newFunction": "PetEquipSubUI:New",
+            "newLine": 13,
+            "initCallLine": 16,
+            "returnLine": 17,
+            "initFunction": "PetEquipSubUI:Init",
+            "initLine": 21,
+            "initCallSequence": [
+              {
+                "line": 22,
+                "method": "RegistMsgs",
+                "text": "self:RegistMsgs()"
+              },
+              {
+                "line": 23,
+                "method": "InitMemberVariable",
+                "text": "self:InitMemberVariable()"
+              },
+              {
+                "line": 24,
+                "method": "InitViewSize",
+                "text": "self:InitViewSize()"
+              },
+              {
+                "line": 25,
+                "method": "InitUICtr",
+                "text": "self:InitUICtr()"
+              },
+              {
+                "line": 26,
+                "method": "InitEvt",
+                "text": "self:InitEvt()"
+              },
+              {
+                "line": 27,
+                "method": "SetPetData",
+                "text": "self:SetPetData(petData)"
+              },
+              {
+                "line": 28,
+                "method": "SetCurLeftTab",
+                "text": "self:SetCurLeftTab(1)"
+              },
+              {
+                "line": 29,
+                "method": "SetCurRightTab",
+                "text": "self:SetCurRightTab(1,true)"
+              },
+              {
+                "line": 35,
+                "method": "RefreshBag",
+                "text": "self:RefreshBag()"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/shenjiangEquipLayer.csb",
+            "line": 131,
+            "function": "PetEquipSubUI:InitViewSize"
+          },
+          "assignmentFunction": "PetEquipSubUI:InitUICtr",
+          "assignmentLine": 227,
+          "assignmentExpression": "attrPanel:getChildByName(\"Attr_Desc_1\")",
+          "cloneFunction": "PetEquipSubUI:ShowSuitInfo",
+          "cloneLine": 909,
+          "lifecycleOrdering": "external-method-after-constructor-return",
+          "assignmentCallRoute": [
+            {
+              "line": 25,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()",
+              "function": "PetEquipSubUI:Init"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "csbPath": "csd/shenjiangEquipLayer.csb",
+      "templatePath": "Layer/EquipUI/Bg/bg/Image_bg/Attribute_1",
+      "cloneRecordIds": [
+        "clone:0696"
+      ],
+      "sourceFiles": [
+        "client/ProjectX/src/View/Pet/PetEquipSubUI.lua"
+      ],
+      "supportsAddChild": false,
+      "parentIdentity": "",
+      "orderProofs": [
+        {
+          "owner": "PetEquipSubUI",
+          "constructor": {
+            "newFunction": "PetEquipSubUI:New",
+            "newLine": 13,
+            "initCallLine": 16,
+            "returnLine": 17,
+            "initFunction": "PetEquipSubUI:Init",
+            "initLine": 21,
+            "initCallSequence": [
+              {
+                "line": 22,
+                "method": "RegistMsgs",
+                "text": "self:RegistMsgs()"
+              },
+              {
+                "line": 23,
+                "method": "InitMemberVariable",
+                "text": "self:InitMemberVariable()"
+              },
+              {
+                "line": 24,
+                "method": "InitViewSize",
+                "text": "self:InitViewSize()"
+              },
+              {
+                "line": 25,
+                "method": "InitUICtr",
+                "text": "self:InitUICtr()"
+              },
+              {
+                "line": 26,
+                "method": "InitEvt",
+                "text": "self:InitEvt()"
+              },
+              {
+                "line": 27,
+                "method": "SetPetData",
+                "text": "self:SetPetData(petData)"
+              },
+              {
+                "line": 28,
+                "method": "SetCurLeftTab",
+                "text": "self:SetCurLeftTab(1)"
+              },
+              {
+                "line": 29,
+                "method": "SetCurRightTab",
+                "text": "self:SetCurRightTab(1,true)"
+              },
+              {
+                "line": 35,
+                "method": "RefreshBag",
+                "text": "self:RefreshBag()"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/shenjiangEquipLayer.csb",
+            "line": 131,
+            "function": "PetEquipSubUI:InitViewSize"
+          },
+          "assignmentFunction": "PetEquipSubUI:InitUICtr",
+          "assignmentLine": 225,
+          "assignmentExpression": "attrPanel:getChildByName(\"Attribute_1\")",
+          "cloneFunction": "PetEquipSubUI:ShowAttrInfo",
+          "cloneLine": 856,
+          "lifecycleOrdering": "external-method-after-constructor-return",
+          "assignmentCallRoute": [
+            {
+              "line": 25,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()",
+              "function": "PetEquipSubUI:Init"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "csbPath": "csd/shenjiangEquipLayer.csb",
+      "templatePath": "Layer/EquipUI/Bg/bg/Image_bg/Tips_1",
+      "cloneRecordIds": [
+        "clone:0695"
+      ],
+      "sourceFiles": [
+        "client/ProjectX/src/View/Pet/PetEquipSubUI.lua"
+      ],
+      "supportsAddChild": false,
+      "parentIdentity": "",
+      "orderProofs": [
+        {
+          "owner": "PetEquipSubUI",
+          "constructor": {
+            "newFunction": "PetEquipSubUI:New",
+            "newLine": 13,
+            "initCallLine": 16,
+            "returnLine": 17,
+            "initFunction": "PetEquipSubUI:Init",
+            "initLine": 21,
+            "initCallSequence": [
+              {
+                "line": 22,
+                "method": "RegistMsgs",
+                "text": "self:RegistMsgs()"
+              },
+              {
+                "line": 23,
+                "method": "InitMemberVariable",
+                "text": "self:InitMemberVariable()"
+              },
+              {
+                "line": 24,
+                "method": "InitViewSize",
+                "text": "self:InitViewSize()"
+              },
+              {
+                "line": 25,
+                "method": "InitUICtr",
+                "text": "self:InitUICtr()"
+              },
+              {
+                "line": 26,
+                "method": "InitEvt",
+                "text": "self:InitEvt()"
+              },
+              {
+                "line": 27,
+                "method": "SetPetData",
+                "text": "self:SetPetData(petData)"
+              },
+              {
+                "line": 28,
+                "method": "SetCurLeftTab",
+                "text": "self:SetCurLeftTab(1)"
+              },
+              {
+                "line": 29,
+                "method": "SetCurRightTab",
+                "text": "self:SetCurRightTab(1,true)"
+              },
+              {
+                "line": 35,
+                "method": "RefreshBag",
+                "text": "self:RefreshBag()"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/shenjiangEquipLayer.csb",
+            "line": 131,
+            "function": "PetEquipSubUI:InitViewSize"
+          },
+          "assignmentFunction": "PetEquipSubUI:InitUICtr",
+          "assignmentLine": 222,
+          "assignmentExpression": "attrPanel:getChildByName(\"Tips_1\")",
+          "cloneFunction": "PetEquipSubUI:ShowAttrInfo",
+          "cloneLine": 830,
+          "lifecycleOrdering": "external-method-after-constructor-return",
+          "assignmentCallRoute": [
+            {
+              "line": 25,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()",
+              "function": "PetEquipSubUI:Init"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "csbPath": "csd/shenjiangInfoLayer.csb",
+      "templatePath": "Layer/shenjiangInfoUI/Info/Item",
+      "cloneRecordIds": [
+        "clone:0707",
+        "clone:0708"
+      ],
+      "sourceFiles": [
+        "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+        "client/ProjectX/src/View/Pet/PetInfoSubUI.lua"
+      ],
+      "supportsAddChild": false,
+      "parentIdentity": "",
+      "orderProofs": [
+        {
+          "owner": "PetInfoSubUI",
+          "constructor": {
+            "newFunction": "PetInfoSubUI:New",
+            "newLine": 8,
+            "initCallLine": 11,
+            "returnLine": 12,
+            "initFunction": "PetInfoSubUI:Init",
+            "initLine": 16,
+            "initCallSequence": [
+              {
+                "line": 17,
+                "method": "RegistMsgs",
+                "text": "self:RegistMsgs()"
+              },
+              {
+                "line": 18,
+                "method": "InitMemberVariable",
+                "text": "self:InitMemberVariable(petData)"
+              },
+              {
+                "line": 19,
+                "method": "InitViewSize",
+                "text": "self:InitViewSize()"
+              },
+              {
+                "line": 20,
+                "method": "InitUICtr",
+                "text": "self:InitUICtr()"
+              },
+              {
+                "line": 21,
+                "method": "InitEvt",
+                "text": "self:InitEvt()"
+              },
+              {
+                "line": 25,
+                "method": "SetCurAttrTab",
+                "text": "self:SetCurAttrTab(1)"
+              },
+              {
+                "line": 26,
+                "method": "ShowPetInfo",
+                "text": "self:ShowPetInfo()"
+              },
+              {
+                "line": 28,
+                "method": "ShowUpLvMat",
+                "text": "self:ShowUpLvMat()"
+              },
+              {
+                "line": 30,
+                "method": "CheckTujianRedPoint",
+                "text": "self:CheckTujianRedPoint()"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/shenjiangInfoLayer.csb",
+            "line": 543,
+            "function": "PetInfoSubUI:InitViewSize"
+          },
+          "assignmentFunction": "PetInfoSubUI:InitUICtr",
+          "assignmentLine": 730,
+          "assignmentExpression": "infoPanel:getChildByName(\"Item\")",
+          "cloneFunction": "PetInfoSubUI:ShowSkills",
+          "cloneLine": 361,
+          "lifecycleOrdering": "external-method-after-constructor-return",
+          "assignmentCallRoute": [
+            {
+              "line": 20,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()",
+              "function": "PetInfoSubUI:Init"
+            }
+          ]
+        },
+        {
+          "owner": "PetInfoSubUI",
+          "constructor": {
+            "newFunction": "PetInfoSubUI:New",
+            "newLine": 8,
+            "initCallLine": 11,
+            "returnLine": 12,
+            "initFunction": "PetInfoSubUI:Init",
+            "initLine": 16,
+            "initCallSequence": [
+              {
+                "line": 17,
+                "method": "RegistMsgs",
+                "text": "self:RegistMsgs()"
+              },
+              {
+                "line": 18,
+                "method": "InitMemberVariable",
+                "text": "self:InitMemberVariable(petData)"
+              },
+              {
+                "line": 19,
+                "method": "InitViewSize",
+                "text": "self:InitViewSize()"
+              },
+              {
+                "line": 20,
+                "method": "InitUICtr",
+                "text": "self:InitUICtr()"
+              },
+              {
+                "line": 21,
+                "method": "InitEvt",
+                "text": "self:InitEvt()"
+              },
+              {
+                "line": 25,
+                "method": "SetCurAttrTab",
+                "text": "self:SetCurAttrTab(1)"
+              },
+              {
+                "line": 26,
+                "method": "ShowPetInfo",
+                "text": "self:ShowPetInfo()"
+              },
+              {
+                "line": 28,
+                "method": "ShowUpLvMat",
+                "text": "self:ShowUpLvMat()"
+              },
+              {
+                "line": 30,
+                "method": "CheckTujianRedPoint",
+                "text": "self:CheckTujianRedPoint()"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/shenjiangInfoLayer.csb",
+            "line": 543,
+            "function": "PetInfoSubUI:InitViewSize"
+          },
+          "assignmentFunction": "PetInfoSubUI:InitUICtr",
+          "assignmentLine": 730,
+          "assignmentExpression": "infoPanel:getChildByName(\"Item\")",
+          "cloneFunction": "PetInfoSubUI:ShowSkills",
+          "cloneLine": 374,
+          "lifecycleOrdering": "external-method-after-constructor-return",
+          "assignmentCallRoute": [
+            {
+              "line": 20,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()",
+              "function": "PetInfoSubUI:Init"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "csbPath": "csd/shenjiangInfoLayer.csb",
+      "templatePath": "Layer/shenjiangInfoUI/Info/jichu/Star",
+      "cloneRecordIds": [
+        "clone:0709"
+      ],
+      "sourceFiles": [
+        "client/ProjectX/src/View/Pet/PetInfoSubUI.lua"
+      ],
+      "supportsAddChild": false,
+      "parentIdentity": "",
+      "orderProofs": [
+        {
+          "owner": "PetInfoSubUI",
+          "constructor": {
+            "newFunction": "PetInfoSubUI:New",
+            "newLine": 8,
+            "initCallLine": 11,
+            "returnLine": 12,
+            "initFunction": "PetInfoSubUI:Init",
+            "initLine": 16,
+            "initCallSequence": [
+              {
+                "line": 17,
+                "method": "RegistMsgs",
+                "text": "self:RegistMsgs()"
+              },
+              {
+                "line": 18,
+                "method": "InitMemberVariable",
+                "text": "self:InitMemberVariable(petData)"
+              },
+              {
+                "line": 19,
+                "method": "InitViewSize",
+                "text": "self:InitViewSize()"
+              },
+              {
+                "line": 20,
+                "method": "InitUICtr",
+                "text": "self:InitUICtr()"
+              },
+              {
+                "line": 21,
+                "method": "InitEvt",
+                "text": "self:InitEvt()"
+              },
+              {
+                "line": 25,
+                "method": "SetCurAttrTab",
+                "text": "self:SetCurAttrTab(1)"
+              },
+              {
+                "line": 26,
+                "method": "ShowPetInfo",
+                "text": "self:ShowPetInfo()"
+              },
+              {
+                "line": 28,
+                "method": "ShowUpLvMat",
+                "text": "self:ShowUpLvMat()"
+              },
+              {
+                "line": 30,
+                "method": "CheckTujianRedPoint",
+                "text": "self:CheckTujianRedPoint()"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/shenjiangInfoLayer.csb",
+            "line": 543,
+            "function": "PetInfoSubUI:InitViewSize"
+          },
+          "assignmentFunction": "PetInfoSubUI:InitUICtr",
+          "assignmentLine": 709,
+          "assignmentExpression": "self.m_pBaseAttrPanel:getChildByName(\"Star\")",
+          "cloneFunction": "PetInfoSubUI:ShowAttrInfo",
+          "cloneLine": 393,
+          "lifecycleOrdering": "external-method-after-constructor-return",
+          "assignmentCallRoute": [
+            {
+              "line": 20,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()",
+              "function": "PetInfoSubUI:Init"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "csbPath": "csd/yingxiongListLayer.csb",
+      "templatePath": "Layer/shenjiangListUI/List/Item",
+      "cloneRecordIds": [
+        "clone:0498"
+      ],
+      "sourceFiles": [
+        "client/ProjectX/src/View/KaPaiPet/PetZhenRongUI.lua"
+      ],
+      "supportsAddChild": true,
+      "parentIdentity": "cc.TableViewCell",
+      "orderProofs": [
+        {
+          "owner": "PetZhengRongUI",
+          "constructor": {
+            "newFunction": "PetZhengRongUI:New",
+            "newLine": 5,
+            "initCallLine": 8,
+            "returnLine": 9,
+            "initFunction": "PetZhengRongUI:Init",
+            "initLine": 29,
+            "initCallSequence": [
+              {
+                "line": 36,
+                "method": "CreateUINode",
+                "text": "self:CreateUINode(\"csd/yingxiongListLayer.csb\")"
+              },
+              {
+                "line": 43,
+                "method": "onExit",
+                "text": "self:onExit()"
+              },
+              {
+                "line": 46,
+                "method": "RegistMsgs",
+                "text": "self:RegistMsgs()"
+              },
+              {
+                "line": 48,
+                "method": "InitData",
+                "text": "self:InitData()"
+              },
+              {
+                "line": 49,
+                "method": "InitControlUI",
+                "text": "self:InitControlUI()"
+              },
+              {
+                "line": 53,
+                "method": "SendMsg",
+                "text": "self:SendMsg(LGameMsg.m_initUIMsg)"
+              },
+              {
+                "line": 56,
+                "method": "SendMsg",
+                "text": "self:SendMsg(LGameMsg.m_baseMsgWithOne)"
+              },
+              {
+                "line": 59,
+                "method": "SendMsg",
+                "text": "self:SendMsg(LGameMsg.m_baseMsgWithOne)"
+              },
+              {
+                "line": 63,
+                "method": "showPetDetailInfo",
+                "text": "self:showPetDetailInfo(curPet)"
+              }
+            ]
+          },
+          "rootCreation": {
+            "csbPath": "csd/yingxiongListLayer.csb",
+            "line": 36,
+            "function": "PetZhengRongUI:Init"
+          },
+          "assignmentFunction": "PetZhengRongUI:InitUICtr",
+          "assignmentLine": 158,
+          "assignmentExpression": "panel:getChildByName(\"Item\")",
+          "cloneFunction": "PetZhengRongUI:PetCellAtIndex",
+          "cloneLine": 299,
+          "lifecycleOrdering": "external-method-after-constructor-return",
+          "assignmentCallRoute": [
+            {
+              "line": 49,
+              "method": "InitControlUI",
+              "text": "self:InitControlUI()",
+              "function": "PetZhengRongUI:Init"
+            },
+            {
+              "line": 140,
+              "method": "InitUICtr",
+              "text": "self:InitUICtr()",
+              "function": "PetZhengRongUI:InitControlUI"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

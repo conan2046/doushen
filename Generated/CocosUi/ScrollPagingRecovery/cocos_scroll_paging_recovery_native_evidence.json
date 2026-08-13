@@ -1,0 +1,1843 @@
+{
+  "generatedAtUtc": "2026-08-11T23:41:39.9393162Z",
+  "nativeRunId": "native_scroll_recovery_20260812",
+  "rootCause": "The previous request reconstructed nested CSB paths from sanitized prefab names and removed directory separators; CSLoader therefore received four non-existent paths and returned nil.",
+  "correctedCsbFiles": 4,
+  "nativeLoadSucceeded": 4,
+  "nativeLoadFailed": 0,
+  "recoveredNodes": 6,
+  "pathCorrections": [
+    {
+      "incorrectPath": "csd/Plist_kapaiguaiwuLayer.csb",
+      "correctedPath": "csd/Plist/kapaiguaiwuLayer.csb"
+    },
+    {
+      "incorrectPath": "csd/zhuangbeiyangcheng_yijianduihuan.csb",
+      "correctedPath": "csd/zhuangbeiyangcheng/yijianduihuan.csb"
+    },
+    {
+      "incorrectPath": "csd/zhuangbeiyangcheng_yijianshengxing.csb",
+      "correctedPath": "csd/zhuangbeiyangcheng/yijianshengxing.csb"
+    },
+    {
+      "incorrectPath": "csd/zhuangbeiyangcheng_zhuangbeiyangcheng.csb",
+      "correctedPath": "csd/zhuangbeiyangcheng/zhuangbeiyangcheng.csb"
+    }
+  ],
+  "entries": [
+    {
+      "source": "csd/Plist/kapaiguaiwuLayer.csb",
+      "sourceSha256": "A1EA7076747ED5E15A2705113743650C1F4B316683E578EFC0DBDE5BA7C4744A",
+      "prefabPath": "Assets/ProjectX/GeneratedPrefabs/CocosUi/csd_Plist_kapaiguaiwuLayer.prefab",
+      "nodePath": "Layer/ScrollView_4",
+      "className": "ccui.ScrollView",
+      "direction": 2,
+      "viewportWidth": 1334.0,
+      "viewportHeight": 750.0,
+      "innerWidth": 1334.0,
+      "innerHeight": 750.0,
+      "initialX": 0.0,
+      "initialY": 0.0,
+      "minX": 0.0,
+      "maxX": 0.0,
+      "minY": 0.0,
+      "maxY": 0.0,
+      "touchEnabled": true,
+      "bounceEnabled": false,
+      "inertiaEnabled": true,
+      "clippingEnabled": false,
+      "scrollBarEnabled": true,
+      "layoutType": 0,
+      "itemsMargin": 0.0,
+      "gravity": 0,
+      "itemCount": 0,
+      "currentPageIndex": -1,
+      "customScrollThreshold": 0.0,
+      "usingCustomScrollThreshold": false,
+      "nativeDumpPath": "unity_game/Generated/CocosUi/ScrollPagingRecovery/NativeRaw/native_scroll_recovery_20260812_csd_Plist_kapaiguaiwuLayer_csb.json",
+      "nativeDumpSha256": "CED9CD11418485537CA2039E43A00AFADB25A795F0EEE279290454CF1CBC3D64",
+      "csbLuaReferences": [],
+      "nodeLuaReferences": [
+        {
+          "file": "client/ProjectX/src/View/FuBenMap/FuBenDetailUI.lua",
+          "line": 277,
+          "text": "self._scrollView =  self.m_pUILayer:getChildByName(\"ScrollView_4\")"
+        }
+      ],
+      "completeLuaChainReferences": []
+    },
+    {
+      "source": "csd/zhuangbeiyangcheng/yijianduihuan.csb",
+      "sourceSha256": "638BFD69A67BA9741FD3A2A91587BCF88DF44F79BC3B1732DFFF1BA89B5BE663",
+      "prefabPath": "Assets/ProjectX/GeneratedPrefabs/CocosUi/csd_zhuangbeiyangcheng_yijianduihuan.prefab",
+      "nodePath": "Layer/Bg/ListView",
+      "className": "ccui.ListView",
+      "direction": 1,
+      "viewportWidth": 500.0,
+      "viewportHeight": 170.0,
+      "innerWidth": 500.0,
+      "innerHeight": 300.0,
+      "initialX": 0.0,
+      "initialY": -130.0,
+      "minX": 0.0,
+      "maxX": 0.0,
+      "minY": -130.0,
+      "maxY": 0.0,
+      "touchEnabled": true,
+      "bounceEnabled": false,
+      "inertiaEnabled": true,
+      "clippingEnabled": true,
+      "scrollBarEnabled": false,
+      "layoutType": 1,
+      "itemsMargin": 5.0,
+      "gravity": 0,
+      "itemCount": 0,
+      "currentPageIndex": -1,
+      "customScrollThreshold": 0.0,
+      "usingCustomScrollThreshold": false,
+      "nativeDumpPath": "unity_game/Generated/CocosUi/ScrollPagingRecovery/NativeRaw/native_scroll_recovery_20260812_csd_zhuangbeiyangcheng_yijianduihuan_csb.json",
+      "nativeDumpSha256": "F065A3D27AEBE398761288141187B2DCA58A5B824FC90956EB96562ED21E4C04",
+      "csbLuaReferences": [],
+      "nodeLuaReferences": [
+        {
+          "file": "client/ProjectX/src/View/MainUI.lua",
+          "line": 352,
+          "text": "self.m_pHeroTgtListView = self.m_pHeroTgtsPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/ActivityInfoUI.lua",
+          "line": 85,
+          "text": "self.m_enterButton = self.m_btnPanel:getChildByName(\"ListView\"):getChildByName(\"Btn_1\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/ActivityInfoUI.lua",
+          "line": 100,
+          "text": "self.m_descListView = descPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/ActivityInfoUI.lua",
+          "line": 101,
+          "text": "self.m_drawListView = infoPanel:getChildByName(\"Reward\"):getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/DailyBossUI.lua",
+          "line": 117,
+          "text": "self.m_bossListView = infoPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/DailyBossUI.lua",
+          "line": 258,
+          "text": "local awardList = boss:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/FishBasketDelegate.lua",
+          "line": 84,
+          "text": "self.m_pTablePanel = pRootUI:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+          "line": 95,
+          "text": "self.m_pTablePanel = pPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/KunlunShanUI.lua",
+          "line": 115,
+          "text": "self.m_rankList = self.m_rankBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/LeiTaiSaiUI.lua",
+          "line": 123,
+          "text": "self.m_pTablePanel = self.m_pMyRankPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/MiJingLayer.lua",
+          "line": 344,
+          "text": "local pListView = pBoss:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/MiJingUI.lua",
+          "line": 170,
+          "text": "local pRewardList = pItem:getChildByName(\"Reward\"):getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/RoomChangeUI.lua",
+          "line": 77,
+          "text": "self.m_roomList = self.m_panelUI:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/ShenshouUI.lua",
+          "line": 105,
+          "text": "self.m_pListView = self.m_listBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Artifact/ArtifactUI.lua",
+          "line": 217,
+          "text": "self.m_listView = attrPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiDetailPopup.lua",
+          "line": 125,
+          "text": "local pListView = pBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiDetailPopup.lua",
+          "line": 235,
+          "text": "local pListView = pReward:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Battle/BattleUI.lua",
+          "line": 149,
+          "text": "self._listView = Panel_Shortcut:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Battle/BattleUnitNode.lua",
+          "line": 909,
+          "text": "local listView = panel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Chat/ChatMiniShowLayer.lua",
+          "line": 113,
+          "text": "self.m_pChatListView = self.m_mainNode:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/HeChengPopup.lua",
+          "line": 174,
+          "text": "self.m_pBagItemListView=self.m_BackpackHaveBG:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/HeChengPopup.lua",
+          "line": 175,
+          "text": "self.m_NBItemListView=self.m_NeedBuyBG:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/ItemListUI.lua",
+          "line": 44,
+          "text": "local listView = listPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/MsgBoxUI.lua",
+          "line": 1108,
+          "text": "self.m_pItemListView = self.m_pItemBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/MsgBoxUI.lua",
+          "line": 1133,
+          "text": "self._lackItemList = self.m_pLackItemBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/DailySign/DailySignUI.lua",
+          "line": 127,
+          "text": "self.list_view = rp:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Instances/CopyRewardUI.lua",
+          "line": 58,
+          "text": "self.m_pTablePanel = pBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+          "line": 59,
+          "text": "self.m_pListView = panel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+          "line": 65,
+          "text": "self._awardListView = self._monopolyPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/KaPaiPet/PetBagPetSubUI.lua",
+          "line": 46,
+          "text": "self._ListView = yingxiongbeibaoUI:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+          "line": 166,
+          "text": "self.m_pTablePanel = pPreviewList:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Mail/MailUI.lua",
+          "line": 560,
+          "text": "self.rpanel.list_view = rp:getChildByName(\"MailScreem\"):getChildByName(\"BtnBg\"):getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Monopoly/MonopolyUI.lua",
+          "line": 314,
+          "text": "local listView = reward:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Mount/MountInfoUI.lua",
+          "line": 171,
+          "text": "self.m_TotalAtt=self.m_pMountAttrPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleArtifactUI.lua",
+          "line": 131,
+          "text": "self.m_listView = attrPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleMountUI.lua",
+          "line": 91,
+          "text": "self.m_TotalAtt=self.m_pMountAttrPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRolePetUI.lua",
+          "line": 561,
+          "text": "self.m_pSkillListView = infoPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleWingUI.lua",
+          "line": 81,
+          "text": "self.m_attrList = self.m_panel0:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+          "line": 224,
+          "text": "self.m_pAttrListView = attrPanel:getChildByName(\"ListView\") --属性ListView"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+          "line": 246,
+          "text": "self.m_pSuitListView = infoPanel:getChildByName(\"ListView\") --套装Icon ListView"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+          "line": 258,
+          "text": "self.m_pGridListView = gridPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetFormationSubUI.lua",
+          "line": 504,
+          "text": "self.m_pLayout = listPanel:getChildByName(\"ListView\")--阵型列表"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+          "line": 728,
+          "text": "self.m_pSkillListView = infoPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetSkillSubUI.lua",
+          "line": 351,
+          "text": "self.m_pBornSkAttrListView = xiaoguoPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetSkillSubUI.lua",
+          "line": 355,
+          "text": "self.m_pBookSkAttrListView = xiaoguoPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetSkillSubUI.lua",
+          "line": 815,
+          "text": "self.m_pListPanel = self.m_pBookSkLearnPanel:getChildByName(\"ListView\")--列表容器"
+        },
+        {
+          "file": "client/ProjectX/src/View/Role/RoleTitleUI.lua",
+          "line": 282,
+          "text": "self._powerDes = powerBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/DouShenUI.lua",
+          "line": 115,
+          "text": "self.m_pTargetRewardList = pTitleImage:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/DouShenUI.lua",
+          "line": 484,
+          "text": "local pListView = cell:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/ShenqiGiftUI.lua",
+          "line": 125,
+          "text": "self.m_pTargetList = chapterTarget:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+          "line": 115,
+          "text": "self.m_pTargetRewardList = pTitleImage:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+          "line": 481,
+          "text": "local pListView = cell:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Team/TeamApplyListUI.lua",
+          "line": 180,
+          "text": "self.m_pListView = panel:getChildByName(\"ListBg\"):getChildByName(\"ListView\")--"
+        },
+        {
+          "file": "client/ProjectX/src/View/Team/TeamFormationUI.lua",
+          "line": 443,
+          "text": "self.m_pPetListPanel = petPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Team/TeamFormationUI.lua",
+          "line": 450,
+          "text": "self.m_pLayout = listPanel:getChildByName(\"ListView\")--阵型列表"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/CultivateDuiHuanUI.lua",
+          "line": 46,
+          "text": "self.m_duihuanListView = bg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/EquipAutoStarUpUI.lua",
+          "line": 47,
+          "text": "self.m_allItemlistView = bg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/ultivateDuiHuanUI.lua",
+          "line": 46,
+          "text": "self.m_duihuanListView = bg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+          "line": 69,
+          "text": "self.m_pRDTablePanel = pRewardBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+          "line": 110,
+          "text": "self.m_pRechargeList = des:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/FindOfflineExp.lua",
+          "line": 55,
+          "text": "self._listView = panel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/FindOfflineExp.lua",
+          "line": 156,
+          "text": "cellChild:getChildByName(\"ListView\"):setSwallowTouches(false)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/FindOfflineExp.lua",
+          "line": 186,
+          "text": "local listView = cellChild:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/LevelGiftUI.lua",
+          "line": 69,
+          "text": "self.m_GiftTblBg = self.m_panelUI:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/LevelGiftUI.lua",
+          "line": 119,
+          "text": "local list = cell:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/LoginGiftUIPage.lua",
+          "line": 88,
+          "text": "self.m_pTablePanel = panel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/LoginGiftUIPage.lua",
+          "line": 116,
+          "text": "self.m_pRDTablePanel = pRewardBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/OnlineAwardUI.lua",
+          "line": 119,
+          "text": "self.main_list_view = rootnode:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/OnlineAwardUI.lua",
+          "line": 151,
+          "text": "award_item:getChildByName(\"ListView\"):pushBackCustomItem(awardui)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/WelfareUI.lua",
+          "line": 151,
+          "text": "self.lpanel.list_view = rp:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/DailyRechargeUI.lua",
+          "line": 72,
+          "text": "local listview = panel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/PetDiscountUI.lua",
+          "line": 98,
+          "text": "self.m_pListView = pInfo:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/SevenDaysCharge.lua",
+          "line": 84,
+          "text": "self._listView = into:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/SevenDaysCharge.lua",
+          "line": 88,
+          "text": "self._awardList = Bg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Wing/WingAttrUI.lua",
+          "line": 125,
+          "text": "self.m_attrList = self.m_panel0:getChildByName(\"ListView\")"
+        }
+      ],
+      "completeLuaChainReferences": []
+    },
+    {
+      "source": "csd/zhuangbeiyangcheng/yijianshengxing.csb",
+      "sourceSha256": "53F9F045020BA3188E672A1F888087070CE7FA221F8C2C690ACA73456A51852B",
+      "prefabPath": "Assets/ProjectX/GeneratedPrefabs/CocosUi/csd_zhuangbeiyangcheng_yijianshengxing.prefab",
+      "nodePath": "Layer/Bg/ListView",
+      "className": "ccui.ListView",
+      "direction": 1,
+      "viewportWidth": 664.0,
+      "viewportHeight": 195.0,
+      "innerWidth": 664.0,
+      "innerHeight": 300.0,
+      "initialX": 0.0,
+      "initialY": -105.0,
+      "minX": 0.0,
+      "maxX": 0.0,
+      "minY": -105.0,
+      "maxY": 0.0,
+      "touchEnabled": true,
+      "bounceEnabled": false,
+      "inertiaEnabled": true,
+      "clippingEnabled": true,
+      "scrollBarEnabled": false,
+      "layoutType": 1,
+      "itemsMargin": 10.0,
+      "gravity": 0,
+      "itemCount": 0,
+      "currentPageIndex": -1,
+      "customScrollThreshold": 0.0,
+      "usingCustomScrollThreshold": false,
+      "nativeDumpPath": "unity_game/Generated/CocosUi/ScrollPagingRecovery/NativeRaw/native_scroll_recovery_20260812_csd_zhuangbeiyangcheng_yijianshengxing_csb.json",
+      "nativeDumpSha256": "03399BC00DE5420D8EC00819C1FB0068D375C9DE454276BF0AC337F2372511A6",
+      "csbLuaReferences": [],
+      "nodeLuaReferences": [
+        {
+          "file": "client/ProjectX/src/View/MainUI.lua",
+          "line": 352,
+          "text": "self.m_pHeroTgtListView = self.m_pHeroTgtsPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/ActivityInfoUI.lua",
+          "line": 85,
+          "text": "self.m_enterButton = self.m_btnPanel:getChildByName(\"ListView\"):getChildByName(\"Btn_1\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/ActivityInfoUI.lua",
+          "line": 100,
+          "text": "self.m_descListView = descPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/ActivityInfoUI.lua",
+          "line": 101,
+          "text": "self.m_drawListView = infoPanel:getChildByName(\"Reward\"):getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/DailyBossUI.lua",
+          "line": 117,
+          "text": "self.m_bossListView = infoPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/DailyBossUI.lua",
+          "line": 258,
+          "text": "local awardList = boss:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/FishBasketDelegate.lua",
+          "line": 84,
+          "text": "self.m_pTablePanel = pRootUI:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+          "line": 95,
+          "text": "self.m_pTablePanel = pPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/KunlunShanUI.lua",
+          "line": 115,
+          "text": "self.m_rankList = self.m_rankBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/LeiTaiSaiUI.lua",
+          "line": 123,
+          "text": "self.m_pTablePanel = self.m_pMyRankPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/MiJingLayer.lua",
+          "line": 344,
+          "text": "local pListView = pBoss:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/MiJingUI.lua",
+          "line": 170,
+          "text": "local pRewardList = pItem:getChildByName(\"Reward\"):getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/RoomChangeUI.lua",
+          "line": 77,
+          "text": "self.m_roomList = self.m_panelUI:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/ShenshouUI.lua",
+          "line": 105,
+          "text": "self.m_pListView = self.m_listBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Artifact/ArtifactUI.lua",
+          "line": 217,
+          "text": "self.m_listView = attrPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiDetailPopup.lua",
+          "line": 125,
+          "text": "local pListView = pBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiDetailPopup.lua",
+          "line": 235,
+          "text": "local pListView = pReward:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Battle/BattleUI.lua",
+          "line": 149,
+          "text": "self._listView = Panel_Shortcut:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Battle/BattleUnitNode.lua",
+          "line": 909,
+          "text": "local listView = panel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Chat/ChatMiniShowLayer.lua",
+          "line": 113,
+          "text": "self.m_pChatListView = self.m_mainNode:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/HeChengPopup.lua",
+          "line": 174,
+          "text": "self.m_pBagItemListView=self.m_BackpackHaveBG:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/HeChengPopup.lua",
+          "line": 175,
+          "text": "self.m_NBItemListView=self.m_NeedBuyBG:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/ItemListUI.lua",
+          "line": 44,
+          "text": "local listView = listPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/MsgBoxUI.lua",
+          "line": 1108,
+          "text": "self.m_pItemListView = self.m_pItemBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/MsgBoxUI.lua",
+          "line": 1133,
+          "text": "self._lackItemList = self.m_pLackItemBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/DailySign/DailySignUI.lua",
+          "line": 127,
+          "text": "self.list_view = rp:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Instances/CopyRewardUI.lua",
+          "line": 58,
+          "text": "self.m_pTablePanel = pBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+          "line": 59,
+          "text": "self.m_pListView = panel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+          "line": 65,
+          "text": "self._awardListView = self._monopolyPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/KaPaiPet/PetBagPetSubUI.lua",
+          "line": 46,
+          "text": "self._ListView = yingxiongbeibaoUI:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+          "line": 166,
+          "text": "self.m_pTablePanel = pPreviewList:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Mail/MailUI.lua",
+          "line": 560,
+          "text": "self.rpanel.list_view = rp:getChildByName(\"MailScreem\"):getChildByName(\"BtnBg\"):getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Monopoly/MonopolyUI.lua",
+          "line": 314,
+          "text": "local listView = reward:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Mount/MountInfoUI.lua",
+          "line": 171,
+          "text": "self.m_TotalAtt=self.m_pMountAttrPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleArtifactUI.lua",
+          "line": 131,
+          "text": "self.m_listView = attrPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleMountUI.lua",
+          "line": 91,
+          "text": "self.m_TotalAtt=self.m_pMountAttrPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRolePetUI.lua",
+          "line": 561,
+          "text": "self.m_pSkillListView = infoPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleWingUI.lua",
+          "line": 81,
+          "text": "self.m_attrList = self.m_panel0:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+          "line": 224,
+          "text": "self.m_pAttrListView = attrPanel:getChildByName(\"ListView\") --属性ListView"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+          "line": 246,
+          "text": "self.m_pSuitListView = infoPanel:getChildByName(\"ListView\") --套装Icon ListView"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+          "line": 258,
+          "text": "self.m_pGridListView = gridPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetFormationSubUI.lua",
+          "line": 504,
+          "text": "self.m_pLayout = listPanel:getChildByName(\"ListView\")--阵型列表"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+          "line": 728,
+          "text": "self.m_pSkillListView = infoPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetSkillSubUI.lua",
+          "line": 351,
+          "text": "self.m_pBornSkAttrListView = xiaoguoPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetSkillSubUI.lua",
+          "line": 355,
+          "text": "self.m_pBookSkAttrListView = xiaoguoPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetSkillSubUI.lua",
+          "line": 815,
+          "text": "self.m_pListPanel = self.m_pBookSkLearnPanel:getChildByName(\"ListView\")--列表容器"
+        },
+        {
+          "file": "client/ProjectX/src/View/Role/RoleTitleUI.lua",
+          "line": 282,
+          "text": "self._powerDes = powerBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/DouShenUI.lua",
+          "line": 115,
+          "text": "self.m_pTargetRewardList = pTitleImage:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/DouShenUI.lua",
+          "line": 484,
+          "text": "local pListView = cell:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/ShenqiGiftUI.lua",
+          "line": 125,
+          "text": "self.m_pTargetList = chapterTarget:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+          "line": 115,
+          "text": "self.m_pTargetRewardList = pTitleImage:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+          "line": 481,
+          "text": "local pListView = cell:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Team/TeamApplyListUI.lua",
+          "line": 180,
+          "text": "self.m_pListView = panel:getChildByName(\"ListBg\"):getChildByName(\"ListView\")--"
+        },
+        {
+          "file": "client/ProjectX/src/View/Team/TeamFormationUI.lua",
+          "line": 443,
+          "text": "self.m_pPetListPanel = petPanel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Team/TeamFormationUI.lua",
+          "line": 450,
+          "text": "self.m_pLayout = listPanel:getChildByName(\"ListView\")--阵型列表"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/CultivateDuiHuanUI.lua",
+          "line": 46,
+          "text": "self.m_duihuanListView = bg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/EquipAutoStarUpUI.lua",
+          "line": 47,
+          "text": "self.m_allItemlistView = bg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/ultivateDuiHuanUI.lua",
+          "line": 46,
+          "text": "self.m_duihuanListView = bg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+          "line": 69,
+          "text": "self.m_pRDTablePanel = pRewardBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+          "line": 110,
+          "text": "self.m_pRechargeList = des:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/FindOfflineExp.lua",
+          "line": 55,
+          "text": "self._listView = panel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/FindOfflineExp.lua",
+          "line": 156,
+          "text": "cellChild:getChildByName(\"ListView\"):setSwallowTouches(false)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/FindOfflineExp.lua",
+          "line": 186,
+          "text": "local listView = cellChild:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/LevelGiftUI.lua",
+          "line": 69,
+          "text": "self.m_GiftTblBg = self.m_panelUI:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/LevelGiftUI.lua",
+          "line": 119,
+          "text": "local list = cell:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/LoginGiftUIPage.lua",
+          "line": 88,
+          "text": "self.m_pTablePanel = panel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/LoginGiftUIPage.lua",
+          "line": 116,
+          "text": "self.m_pRDTablePanel = pRewardBg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/OnlineAwardUI.lua",
+          "line": 119,
+          "text": "self.main_list_view = rootnode:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/OnlineAwardUI.lua",
+          "line": 151,
+          "text": "award_item:getChildByName(\"ListView\"):pushBackCustomItem(awardui)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/WelfareUI.lua",
+          "line": 151,
+          "text": "self.lpanel.list_view = rp:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/DailyRechargeUI.lua",
+          "line": 72,
+          "text": "local listview = panel:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/PetDiscountUI.lua",
+          "line": 98,
+          "text": "self.m_pListView = pInfo:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/SevenDaysCharge.lua",
+          "line": 84,
+          "text": "self._listView = into:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/SevenDaysCharge.lua",
+          "line": 88,
+          "text": "self._awardList = Bg:getChildByName(\"ListView\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Wing/WingAttrUI.lua",
+          "line": 125,
+          "text": "self.m_attrList = self.m_panel0:getChildByName(\"ListView\")"
+        }
+      ],
+      "completeLuaChainReferences": []
+    },
+    {
+      "source": "csd/zhuangbeiyangcheng/yijianshengxing.csb",
+      "sourceSha256": "53F9F045020BA3188E672A1F888087070CE7FA221F8C2C690ACA73456A51852B",
+      "prefabPath": "Assets/ProjectX/GeneratedPrefabs/CocosUi/csd_zhuangbeiyangcheng_yijianshengxing.prefab",
+      "nodePath": "Layer/Bg/Item",
+      "className": "ccui.ListView",
+      "direction": 2,
+      "viewportWidth": 640.0,
+      "viewportHeight": 90.0,
+      "innerWidth": 640.0,
+      "innerHeight": 300.0,
+      "initialX": 0.0,
+      "initialY": -210.0,
+      "minX": 0.0,
+      "maxX": 0.0,
+      "minY": -210.0,
+      "maxY": 0.0,
+      "touchEnabled": true,
+      "bounceEnabled": false,
+      "inertiaEnabled": true,
+      "clippingEnabled": true,
+      "scrollBarEnabled": false,
+      "layoutType": 2,
+      "itemsMargin": 20.0,
+      "gravity": 0,
+      "itemCount": 0,
+      "currentPageIndex": -1,
+      "customScrollThreshold": 0.0,
+      "usingCustomScrollThreshold": false,
+      "nativeDumpPath": "unity_game/Generated/CocosUi/ScrollPagingRecovery/NativeRaw/native_scroll_recovery_20260812_csd_zhuangbeiyangcheng_yijianshengxing_csb.json",
+      "nativeDumpSha256": "03399BC00DE5420D8EC00819C1FB0068D375C9DE454276BF0AC337F2372511A6",
+      "csbLuaReferences": [],
+      "nodeLuaReferences": [
+        {
+          "file": "client/ProjectX/src/View/MainUI.lua",
+          "line": 353,
+          "text": "self.m_pHeroTgtCell = self.m_pHeroTgtsPanel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/DailyBossUI.lua",
+          "line": 260,
+          "text": "local item = boss:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+          "line": 125,
+          "text": "self.m_pRewardModel = pRewardBg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/FishBasketDelegate.lua",
+          "line": 85,
+          "text": "self.m_pGridCell = pRootUI:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/KunlunShanUI.lua",
+          "line": 116,
+          "text": "self.m_rankCell = self.m_rankBg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/LeiTaiSaiUI.lua",
+          "line": 125,
+          "text": "self.m_pGridCell = self.m_pMyRankPanel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/MiJingLayer.lua",
+          "line": 345,
+          "text": "local pItemModel = pBoss:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/MiJingUI.lua",
+          "line": 55,
+          "text": "self.m_pItemModel = pPanel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/RoomChangeUI.lua",
+          "line": 78,
+          "text": "self.m_roomCell = self.m_panelUI:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Artifact/ArtifactUI.lua",
+          "line": 180,
+          "text": "self.m_pCell = panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiActList.lua",
+          "line": 106,
+          "text": "self.m_pGridCell = self.m_pTablePanel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiKeji.lua",
+          "line": 96,
+          "text": "self.m_pGridCell = listView:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Battle/BattleUI.lua",
+          "line": 151,
+          "text": "self._pCell = panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Chat/ChatMiniShowLayer.lua",
+          "line": 117,
+          "text": "self.m_pBaseChatCell = self.m_mainNode:getChildByName(\"Item\");"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/FanPaiRewardUI.lua",
+          "line": 178,
+          "text": "local item = sender:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/ItemListUI.lua",
+          "line": 45,
+          "text": "self.m_pCell = self.m_pUILayer:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/DailySign/DailySignUI.lua",
+          "line": 130,
+          "text": "self.item_template = rp:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Forge/QuenchUI.lua",
+          "line": 168,
+          "text": "self.m_cell = list:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Forge/StrengthenUI.lua",
+          "line": 165,
+          "text": "self.m_cell = list:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Forge/UpgradeUI.lua",
+          "line": 191,
+          "text": "self.m_cell = list:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Forge/XiLianUI.lua",
+          "line": 181,
+          "text": "self.m_cell = list:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Instances/CopyRewardUI.lua",
+          "line": 66,
+          "text": "self.m_pItemModel = pBg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Interact/NPCChatTaskUI.lua",
+          "line": 63,
+          "text": "self.m_pBtn =panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+          "line": 60,
+          "text": "self.m_pBaseBtn =panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+          "line": 66,
+          "text": "self._awardCell = self._monopolyPanel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/JingJie/jingjieUI.lua",
+          "line": 240,
+          "text": "self.m_pJingJieCell = self.m_Cell:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/JingJie/jingjieUI.lua",
+          "line": 442,
+          "text": "local item = cell:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/JingJie/jingjieUI.lua",
+          "line": 458,
+          "text": "local item = cell:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/JingJie/jingjieUI.lua",
+          "line": 477,
+          "text": "local Tips = cell:getChildByName(\"Item\"):getChildByName(\"Tips\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/JingJie/jingjieUI.lua",
+          "line": 486,
+          "text": "local text = cell:getChildByName(\"Item\"):getChildByName(\"Name\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/JingJie/jingjieUI.lua",
+          "line": 488,
+          "text": "local icon = cell:getChildByName(\"Item\"):getChildByName(\"IconBg\"):getChildByName(\"Icon\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/KaPaiPet/PetBreakUpSucUI.lua",
+          "line": 56,
+          "text": "self.itemIcon = tupo:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/KaPaiPet/PetKaipaiInfoSubUI.lua",
+          "line": 79,
+          "text": "local Item = skill:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/KaPaiPet/PetZhenRongUI.lua",
+          "line": 158,
+          "text": "self.m_pPetCell = panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/LuckyDraw/LDSingleRetUI.lua",
+          "line": 92,
+          "text": "local pDjNode = pPanel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Mount/MountInfoUI.lua",
+          "line": 154,
+          "text": "self.m_pBaseCell = panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleArtifactUI.lua",
+          "line": 99,
+          "text": "self.m_pCell = panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleMountUI.lua",
+          "line": 76,
+          "text": "self.m_pBaseCell = panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRolePetUI.lua",
+          "line": 563,
+          "text": "self.m_pSkillCell = infoPanel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRolePetUI.lua",
+          "line": 674,
+          "text": "self.m_pPetCell = bg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleWingUI.lua",
+          "line": 70,
+          "text": "self.m_pWingCell = self.m_wingUI:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/MonsterInfoUI.lua",
+          "line": 144,
+          "text": "local skillPanel = infoPanel:getChildByName(\"bg_Skill\"):getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetFormationSubUI.lua",
+          "line": 506,
+          "text": "self.m_pCell = listPanel:getChildByName(\"Item\")--阵型子元素"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+          "line": 730,
+          "text": "self.m_pSkillCell = infoPanel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetInfoUI.lua",
+          "line": 106,
+          "text": "local skillPanel = infoPanel:getChildByName(\"bg_Skill\"):getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetMainUI.lua",
+          "line": 258,
+          "text": "self.m_pPetCell = panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetSkillSubUI.lua",
+          "line": 361,
+          "text": "-- self.m_pLearnSkCell = self.m_pBookSkLearnPanel:getChildByName(\"Item\")--推荐技能按钮"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetSkillSubUI.lua",
+          "line": 813,
+          "text": "self.m_pLearnSkCell = self.m_pBookSkLearnPanel:getChildByName(\"Item\")--推荐技能按钮"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/DiscountBagUI.lua",
+          "line": 168,
+          "text": "local pItemModel = pPackage:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/DiscountShop.lua",
+          "line": 68,
+          "text": "self.m_pCell = panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/DiscountShop.lua",
+          "line": 348,
+          "text": "local faceGrid = cellChild:getChildByName(\"Item\"..i)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/DiscountShop.lua",
+          "line": 375,
+          "text": "local faceGrid = cellChild:getChildByName(\"Item\"..i)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/DiscountShop.lua",
+          "line": 413,
+          "text": "cellChild:getChildByName(\"Item\".. i):setVisible(false)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/DiscountShop.lua",
+          "line": 418,
+          "text": "local faceGrid = cellChild:getChildByName(\"Item\"..i)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/NewDiscountBagUI.lua",
+          "line": 194,
+          "text": "local pItemModel = pPackage:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/ShopPanel.lua",
+          "line": 230,
+          "text": "local pGridCell = shopPanel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/ShopTable.lua",
+          "line": 199,
+          "text": "local itemCell = cellChild:getChildByName(\"Item\"..i)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/ShopTable.lua",
+          "line": 220,
+          "text": "local itemCell = cellChild:getChildByName(\"Item\"..i)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/GiveGiftIUI.lua",
+          "line": 132,
+          "text": "self._rowCell = chatScreen:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/GiveGiftIUI.lua",
+          "line": 473,
+          "text": "local lastItem = cellChild:getChildByName(\"Item\"..i)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/GiveGiftIUI.lua",
+          "line": 504,
+          "text": "local giftGrid = cellChild:getChildByName(\"Item\"..i)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/GiveGiftIUI.lua",
+          "line": 518,
+          "text": "local giftGrid = cellChild:getChildByName(\"Item\"..i)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/GiveGiftIUI.lua",
+          "line": 537,
+          "text": "cellChild:getChildByName(\"Item\".. i):setVisible(false)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/GiveGiftIUI.lua",
+          "line": 544,
+          "text": "local frienCell = cellChild:getChildByName(\"Item\"..i)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/GiveGiftIUI.lua",
+          "line": 736,
+          "text": "local frienCell = cellChild:getChildByName(\"Item\"..idx)"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/ShenqiGiftUI.lua",
+          "line": 127,
+          "text": "self.m_pTargetCell = chapterTarget:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Team/TeamFormationUI.lua",
+          "line": 444,
+          "text": "self.m_pPetCell = petPanel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Team/TeamFormationUI.lua",
+          "line": 452,
+          "text": "self.m_pCell = listPanel:getChildByName(\"Item\")--阵型子元素"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/AutoJingLianUI.lua",
+          "line": 48,
+          "text": "self.m_equipItem = levelBg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/CultivateDuiHuanUI.lua",
+          "line": 49,
+          "text": "self.m_singleCell = bg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/CultivateJueXingUI.lua",
+          "line": 63,
+          "text": "self.m_costItem = costBg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/CultivateJueXingUI.lua",
+          "line": 66,
+          "text": "self.m_costItem = costBg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/EquipAutoStarUpUI.lua",
+          "line": 48,
+          "text": "self.m_itemCellListView = bg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/tmp/ultivateDuiHuanUI.lua",
+          "line": 49,
+          "text": "self.m_singleCell = bg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Tower/NewTowerUI.lua",
+          "line": 161,
+          "text": "self.m_pItemModel = pRewardBg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+          "line": 70,
+          "text": "self.m_pItemModel = pDes:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/FindOfflineExp.lua",
+          "line": 77,
+          "text": "self._itemCell = panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/LevelGiftUI.lua",
+          "line": 73,
+          "text": "self.m_pLevelCell = self.m_panelUI:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/LevelGiftUI.lua",
+          "line": 75,
+          "text": "self.m_pGiftBg = self.m_pLevelCell:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/LoginGiftUIPage.lua",
+          "line": 97,
+          "text": "self.m_pItemModel = panel:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/OnlineAwardUI.lua",
+          "line": 128,
+          "text": "self.award_btn = rootnode:getChildByName(\"Item\"):getChildByName(\"btn_Get\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/OnlineAwardUI.lua",
+          "line": 145,
+          "text": "local award_item = rootnode:getChildByName(\"Item\"):clone()"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/WelfareUI.lua",
+          "line": 153,
+          "text": "self.lpanel.lv_cell_template = rp:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/SevenDaysCharge.lua",
+          "line": 89,
+          "text": "self._awardCell = Bg:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/SevenDaysCharge.lua",
+          "line": 168,
+          "text": "local itemIcon = item:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Wing/WingAttrUI.lua",
+          "line": 116,
+          "text": "self.m_pWingCell = self.m_wingUI:getChildByName(\"Item\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WorldMap/CurMapSubUI.lua",
+          "line": 289,
+          "text": "self.m_pItemCell = self.m_pUILayer:getChildByName(\"Item\")"
+        }
+      ],
+      "completeLuaChainReferences": []
+    },
+    {
+      "source": "csd/zhuangbeiyangcheng/zhuangbeiyangcheng.csb",
+      "sourceSha256": "3408634E8448A75134D45CC130BF574287B08377B53E8882233B335C3AD10DD0",
+      "prefabPath": "Assets/ProjectX/GeneratedPrefabs/CocosUi/csd_zhuangbeiyangcheng_zhuangbeiyangcheng.prefab",
+      "nodePath": "Layer/zhuangbeiyangchengUI/Bg/zhuangbei/List",
+      "className": "ccui.ListView",
+      "direction": 2,
+      "viewportWidth": 373.0,
+      "viewportHeight": 90.0,
+      "innerWidth": 373.0,
+      "innerHeight": 300.0,
+      "initialX": 0.0,
+      "initialY": -210.0,
+      "minX": 0.0,
+      "maxX": 0.0,
+      "minY": -210.0,
+      "maxY": 0.0,
+      "touchEnabled": true,
+      "bounceEnabled": false,
+      "inertiaEnabled": true,
+      "clippingEnabled": true,
+      "scrollBarEnabled": false,
+      "layoutType": 2,
+      "itemsMargin": 5.0,
+      "gravity": 0,
+      "itemCount": 0,
+      "currentPageIndex": -1,
+      "customScrollThreshold": 0.0,
+      "usingCustomScrollThreshold": false,
+      "nativeDumpPath": "unity_game/Generated/CocosUi/ScrollPagingRecovery/NativeRaw/native_scroll_recovery_20260812_csd_zhuangbeiyangcheng_zhuangbeiyangcheng_csb.json",
+      "nativeDumpSha256": "9DC0F8557AFCEB8BE0D65CCFADDC9DC29D932E4F7630F761C231C4ADD4516687",
+      "csbLuaReferences": [],
+      "nodeLuaReferences": [
+        {
+          "file": "client/ProjectX/src/View/NoticeUI.lua",
+          "line": 82,
+          "text": "self.m_pTablePanel = pListBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/DailyBossUI.lua",
+          "line": 115,
+          "text": "local infoPanel = panel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/LiLianUI.lua",
+          "line": 131,
+          "text": "self.m_pCell = self.m_pInfoPageView:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+          "line": 108,
+          "text": "self.m_pList = descPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/ShenshouUI.lua",
+          "line": 54,
+          "text": "self.m_listBg = self.m_panelUI:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Activity/ShenshouUI.lua",
+          "line": 198,
+          "text": "local listBg = cell:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Arena/ArenaRankUI.lua",
+          "line": 76,
+          "text": "local list = rankPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Arena/ArenaUI.lua",
+          "line": 139,
+          "text": "self.m_recordListView = self.m_recordPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Arena/WarshipUI.lua",
+          "line": 95,
+          "text": "self.m_pRecordList = self.m_pRecordBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Artifact/ArtifactUI.lua",
+          "line": 179,
+          "text": "local leftView = panel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiActList.lua",
+          "line": 105,
+          "text": "self.m_pTablePanel = pBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiApplyPopup.lua",
+          "line": 98,
+          "text": "self.m_pTablePanel = pListBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiEventPopup.lua",
+          "line": 73,
+          "text": "self.m_pTablePanel = panel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+          "line": 399,
+          "text": "local pList = pDecBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiInviteList.lua",
+          "line": 74,
+          "text": "self.m_pTablePanel = pListBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiInvitePopup.lua",
+          "line": 168,
+          "text": "self.m_pTablePanel = pListBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiJuanXianUI.lua",
+          "line": 122,
+          "text": "self.m_pTablePanel = pListBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiKeji.lua",
+          "line": 95,
+          "text": "local listView = Bg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiListPage.lua",
+          "line": 104,
+          "text": "self.m_pTablePanel = theCharts:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiMemList.lua",
+          "line": 119,
+          "text": "self.m_pTablePanel = pBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiWarUI.lua",
+          "line": 99,
+          "text": "self.m_pTablePanel = guildListPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/BangPaiXiuLian.lua",
+          "line": 53,
+          "text": "local list = skillBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+          "line": 107,
+          "text": "local pList = pDecBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Chat/ChatEmotionLayer.lua",
+          "line": 45,
+          "text": "self.m_pTvPanel = panel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/BestStrongUI.lua",
+          "line": 34,
+          "text": "local pList = pBestrongBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/ItemInfoUI.lua",
+          "line": 90,
+          "text": "self.m_pFromList = self.m_pFromPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/MsgBoxUI.lua",
+          "line": 1095,
+          "text": "panel:getChildByName(\"List\"):setVisible(false)"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/MsgBoxUI.lua",
+          "line": 1122,
+          "text": "self.m_pDescList = panel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Common/PetEquipTipsUI.lua",
+          "line": 74,
+          "text": "self.m_pFromList = self.m_pFromPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/FirstAward/FailCopyDelegate.lua",
+          "line": 34,
+          "text": "local pList = pIconBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/FirstAward/FristAward.lua",
+          "line": 132,
+          "text": "self.itmelist = self.icon_panel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/FirstAward/NomalCopyDelegate.lua",
+          "line": 59,
+          "text": "local pList = pIconBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/FirstAward/NomalCopyDelegate.lua",
+          "line": 94,
+          "text": "local list = Iconbg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/FirstAward/TTTCopyDelegate.lua",
+          "line": 27,
+          "text": "local list = Iconbg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Forge/XiLianUI.lua",
+          "line": 224,
+          "text": "local beforeLayout = beforePanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Forge/XiLianUI.lua",
+          "line": 230,
+          "text": "local afterLayout = afterPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Instances/InstancesUI.lua",
+          "line": 152,
+          "text": "self.list = self.m_pInstancesBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Instances/PetInstancesUI.lua",
+          "line": 165,
+          "text": "self.list = self.m_pPetInstancesBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Instances/PetInstancesUI.lua",
+          "line": 166,
+          "text": "self.m_pLine = self.m_pPetInstancesBg:getChildByName(\"List\"):getChildByName(\"Line\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/JingJie/jingjieUI.lua",
+          "line": 248,
+          "text": "local JingJieView = self.m_JingJieUI:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/KaPaiPet/PetZhenRongUI.lua",
+          "line": 156,
+          "text": "local panel = self.m_pUILayer:getChildByName(\"shenjiangListUI\"):getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/LuckyDraw/LDPetRewardUI.lua",
+          "line": 55,
+          "text": "self.m_pPetList = pBg1:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/LuckyDraw/LDPetRewardUI.lua",
+          "line": 58,
+          "text": "self.m_pListModel = pBg2:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Mount/MountInfoUI.lua",
+          "line": 153,
+          "text": "self.m_pListView = panel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleArtifactUI.lua",
+          "line": 98,
+          "text": "local leftView = panel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleMountUI.lua",
+          "line": 75,
+          "text": "self.m_pListView = panel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRolePetUI.lua",
+          "line": 672,
+          "text": "local bg = self.m_pList:getChildByName(\"shenjiangListUI\"):getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/OtherRole/OtherRoleWingUI.lua",
+          "line": 69,
+          "text": "local wingView = self.m_wingUI:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetArchiveSubUI.lua",
+          "line": 102,
+          "text": "local boxPanel = panel:getChildByName(\"CheckList\"):getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetArchiveSubUI.lua",
+          "line": 265,
+          "text": "local listview = parent:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Pet/PetMainUI.lua",
+          "line": 256,
+          "text": "local panel = self.m_pUILayer:getChildByName(\"shenjiangListUI\"):getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Rank/MeiLiRankRecordDelegate.lua",
+          "line": 46,
+          "text": "self.m_pTablePanel = self.m_pUILayer:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Rank/RankContentDelegate.lua",
+          "line": 49,
+          "text": "self.m_pTablePanel = self.m_pUILayer:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Role/PetEquipResolveUI.lua",
+          "line": 295,
+          "text": "self.m_getListView = getPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Role/PetEquipResolveUI.lua",
+          "line": 308,
+          "text": "self.m_suitDropDList = self.m_pSuitBtn:getChildByName(\"List\")--下拉框列表"
+        },
+        {
+          "file": "client/ProjectX/src/View/Role/RoleResolve.lua",
+          "line": 276,
+          "text": "self.m_getListView = getPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/DiscountShop.lua",
+          "line": 96,
+          "text": "self.m_pTvPanel = mysticalShop:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/ShopPanel.lua",
+          "line": 233,
+          "text": "local pTablePanel = shopPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Shop/ShopPanel.lua",
+          "line": 241,
+          "text": "local pSMTablePanel = self.m_pMysteryPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/AddFriendLayer.lua",
+          "line": 125,
+          "text": "self.m_pAddfriendTV = listBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/AddFriendLayer.lua",
+          "line": 133,
+          "text": "self.m_pCell = self.m_pUILayer:getChildByName(\"IntoGuild\"):getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/GiftRecordUI.lua",
+          "line": 115,
+          "text": "self._GiveOtherList = self._GiveBg_1:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/GiftRecordUI.lua",
+          "line": 120,
+          "text": "self._GiveMeList = self._GiveBg_2:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Social/GiveGiftIUI.lua",
+          "line": 131,
+          "text": "self._list = chatScreen:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/DouShenUI.lua",
+          "line": 124,
+          "text": "self.m_pRightTablePanel = pTaskBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+          "line": 124,
+          "text": "self.m_pRightTablePanel = pTaskBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Team/TeamApplyListUI.lua",
+          "line": 181,
+          "text": "self.m_pCellPanel = panel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Team/TeamFormationUI.lua",
+          "line": 442,
+          "text": "local petPanel = panel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Team/TeamInviteUI.lua",
+          "line": 167,
+          "text": "self.m_pListPanel = panel:getChildByName(\"ListBg\"):getChildByName(\"List\")--"
+        },
+        {
+          "file": "client/ProjectX/src/View/Welfare/GainRewardUI.lua",
+          "line": 68,
+          "text": "self._awardList = self._IconBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+          "line": 75,
+          "text": "self.m_pTablePanel = pPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/ConsumptionGiftUI.lua",
+          "line": 86,
+          "text": "self.m_pTablePanel = pPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/NationalCollectWordUI.lua",
+          "line": 110,
+          "text": "self._selList = self._iconList:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/NationalCollectWordUI.lua",
+          "line": 112,
+          "text": "local list = self._rankingBg:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/NationalDayGiftUI.lua",
+          "line": 57,
+          "text": "self._tableview = charts:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/PetDiscountUI.lua",
+          "line": 99,
+          "text": "self.m_pListPanel = pInfo:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+          "line": 70,
+          "text": "self.m_pTablePanel = pPanel:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+          "line": 184,
+          "text": "local pList = pRecordSubBg1:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+          "line": 191,
+          "text": "local pList = pRecordSubBg2:getChildByName(\"List\")"
+        },
+        {
+          "file": "client/ProjectX/src/View/Wing/WingAttrUI.lua",
+          "line": 149,
+          "text": "local wingView = self.m_wingUI:getChildByName(\"List\")"
+        }
+      ],
+      "completeLuaChainReferences": []
+    },
+    {
+      "source": "csd/zhuangbeiyangcheng/zhuangbeiyangcheng.csb",
+      "sourceSha256": "3408634E8448A75134D45CC130BF574287B08377B53E8882233B335C3AD10DD0",
+      "prefabPath": "Assets/ProjectX/GeneratedPrefabs/CocosUi/csd_zhuangbeiyangcheng_zhuangbeiyangcheng.prefab",
+      "nodePath": "Layer/zhuangbeiyangchengUI/Bg/zhuangbei/juexing/List_juexing",
+      "className": "ccui.ListView",
+      "direction": 2,
+      "viewportWidth": 373.0,
+      "viewportHeight": 90.0,
+      "innerWidth": 373.0,
+      "innerHeight": 300.0,
+      "initialX": 0.0,
+      "initialY": -210.0,
+      "minX": 0.0,
+      "maxX": 0.0,
+      "minY": -210.0,
+      "maxY": 0.0,
+      "touchEnabled": true,
+      "bounceEnabled": false,
+      "inertiaEnabled": true,
+      "clippingEnabled": true,
+      "scrollBarEnabled": false,
+      "layoutType": 2,
+      "itemsMargin": 5.0,
+      "gravity": 0,
+      "itemCount": 0,
+      "currentPageIndex": -1,
+      "customScrollThreshold": 0.0,
+      "usingCustomScrollThreshold": false,
+      "nativeDumpPath": "unity_game/Generated/CocosUi/ScrollPagingRecovery/NativeRaw/native_scroll_recovery_20260812_csd_zhuangbeiyangcheng_zhuangbeiyangcheng_csb.json",
+      "nativeDumpSha256": "9DC0F8557AFCEB8BE0D65CCFADDC9DC29D932E4F7630F761C231C4ADD4516687",
+      "csbLuaReferences": [],
+      "nodeLuaReferences": [],
+      "completeLuaChainReferences": []
+    }
+  ],
+  "rawFiles": [
+    "unity_game/Generated/CocosUi/ScrollPagingRecovery/NativeRaw/native_scroll_recovery_20260812_summary.lua.txt",
+    "unity_game/Generated/CocosUi/ScrollPagingRecovery/NativeRaw/native_scroll_recovery_20260812_csd_Plist_kapaiguaiwuLayer_csb.json",
+    "unity_game/Generated/CocosUi/ScrollPagingRecovery/NativeRaw/native_scroll_recovery_20260812_csd_zhuangbeiyangcheng_yijianduihuan_csb.json",
+    "unity_game/Generated/CocosUi/ScrollPagingRecovery/NativeRaw/native_scroll_recovery_20260812_csd_zhuangbeiyangcheng_yijianshengxing_csb.json",
+    "unity_game/Generated/CocosUi/ScrollPagingRecovery/NativeRaw/native_scroll_recovery_20260812_csd_zhuangbeiyangcheng_zhuangbeiyangcheng_csb.json"
+  ],
+  "errors": [],
+  "warnings": []
+}

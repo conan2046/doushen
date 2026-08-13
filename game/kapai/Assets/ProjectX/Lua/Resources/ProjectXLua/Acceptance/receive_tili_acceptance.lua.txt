@@ -1,0 +1,46 @@
+local ReceiveTiliUI = require("View.WelfareActivity.ReceiveTiliUI")
+
+function RunReceiveTiliAcceptance(previewParent, testParent)
+    local preview = ReceiveTiliUI:New(previewParent)
+    assert(preview and preview.m_pUILayer, "preview view was not created")
+
+    local instance = ReceiveTiliUI:New(testParent)
+    local root = assert(instance.m_pUILayer, "test view was not created")
+    local child = assert(root:getChildByName("Image_4"), "Image_4 was not found")
+    local clone = assert(child:clone(), "Image_4 clone failed")
+    local added = root:addChild(clone)
+
+    local callbackCalls = 0
+    local firstBinding = clone:addClickEventListener(function(sender)
+        assert(sender == clone, "callback sender identity changed")
+        callbackCalls = callbackCalls + 1
+    end)
+    local duplicateBinding = clone:addClickEventListener(function()
+        callbackCalls = callbackCalls + 100
+    end)
+    local callbackInvoked = clone:invokeClick()
+
+    root:setVisible(false)
+    local hidden = not root:isVisible()
+    root:setVisible(true)
+    local shown = root:isVisible()
+
+    clone:destroy()
+    root:destroy()
+
+    return {
+        previewRoot = preview.m_pUILayer,
+        testRoot = root,
+        created = true,
+        nodeFound = child ~= nil,
+        hidden = hidden,
+        shown = shown,
+        cloneCreated = clone ~= nil,
+        addChildPassed = added,
+        firstBinding = firstBinding,
+        duplicateBindingRejected = not duplicateBinding,
+        callbackInvoked = callbackInvoked,
+        callbackCalls = callbackCalls,
+        destroyRequested = instance.m_pUILayer == nil,
+    }
+end

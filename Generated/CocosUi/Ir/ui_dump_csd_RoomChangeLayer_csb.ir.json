@@ -1,0 +1,2827 @@
+{
+  "source": "csd/RoomChangeLayer.csb",
+  "dumpFile": "ui_dump_csd_RoomChangeLayer_csb.json",
+  "rootSize": {
+    "w": 1334.0,
+    "h": 750.0
+  },
+  "nodeCount": 35,
+  "zeroSizeNodeCount": 1,
+  "classCounts": {
+    "cc.Node": 2,
+    "ccui.ImageView": 13,
+    "ccui.Text": 13,
+    "ccui.Button": 5,
+    "ccui.ListView": 1,
+    "ccui.Layout": 1
+  },
+  "root": {
+    "id": "Layer",
+    "name": "Layer",
+    "path": "Layer",
+    "className": "cc.Node",
+    "tag": 5988,
+    "localZOrder": 0,
+    "visible": true,
+    "depth": 0,
+    "sourceIndex": 0,
+    "cocos": {
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "size": {
+        "w": 1334.0,
+        "h": 750.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "rotation": 0.0,
+      "opacity": 255,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      }
+    },
+    "unityRect": {
+      "anchorMin": {
+        "x": 0,
+        "y": 0
+      },
+      "anchorMax": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchoredPosition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "sizeDelta": {
+        "x": 1334.0,
+        "y": 750.0
+      },
+      "localScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1
+      },
+      "localRotationEuler": {
+        "x": 0,
+        "y": 0,
+        "z": -0.0
+      }
+    },
+    "htmlRect": {
+      "left": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "width": 1334.0,
+      "height": 750.0,
+      "pivotX": 0.0,
+      "pivotY": 750.0
+    },
+    "text": "",
+    "color": "#78818f",
+    "children": [
+      {
+        "id": "Layer_Popup",
+        "name": "Popup",
+        "path": "Layer/Popup",
+        "className": "cc.Node",
+        "tag": 2446,
+        "localZOrder": 0,
+        "visible": true,
+        "depth": 1,
+        "sourceIndex": 0,
+        "cocos": {
+          "position": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "anchor": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "size": {
+            "w": 0.0,
+            "h": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "rotation": 0.0,
+          "opacity": 255,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          }
+        },
+        "unityRect": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "anchoredPosition": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "sizeDelta": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "localScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1
+          },
+          "localRotationEuler": {
+            "x": 0,
+            "y": 0,
+            "z": -0.0
+          }
+        },
+        "htmlRect": {
+          "left": 667.0,
+          "top": 375.0,
+          "bottom": 375.0,
+          "width": 0.0,
+          "height": 0.0,
+          "pivotX": 0.0,
+          "pivotY": 0.0
+        },
+        "text": "",
+        "color": "#78818f",
+        "children": [
+          {
+            "id": "Layer_Popup_bg",
+            "name": "bg",
+            "path": "Layer/Popup/bg",
+            "className": "ccui.ImageView",
+            "tag": 5990,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 0,
+            "cocos": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 820.0,
+                "h": 520.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "sizeDelta": {
+                "x": 820.0,
+                "y": 520.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -410.0,
+              "top": 490.0,
+              "bottom": -260.0,
+              "width": 820.0,
+              "height": 520.0,
+              "pivotX": 410.0,
+              "pivotY": 260.0
+            },
+            "text": "",
+            "color": "#4f8cff",
+            "children": [
+              {
+                "id": "Layer_Popup_bg_TitleImage",
+                "name": "TitleImage",
+                "path": "Layer/Popup/bg/TitleImage",
+                "className": "ccui.ImageView",
+                "tag": 5991,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 410.0,
+                    "y": 496.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 815.0,
+                    "h": 47.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 410.0,
+                    "y": 496.5
+                  },
+                  "sizeDelta": {
+                    "x": 815.0,
+                    "y": 47.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 2.5,
+                  "top": 0.0,
+                  "bottom": 473.0,
+                  "width": 815.0,
+                  "height": 47.0,
+                  "pivotX": 407.5,
+                  "pivotY": 23.5
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              },
+              {
+                "id": "Layer_Popup_bg_ImageRight",
+                "name": "ImageRight",
+                "path": "Layer/Popup/bg/ImageRight",
+                "className": "ccui.ImageView",
+                "tag": 5993,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 738.0,
+                    "y": 498.60000610352
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 160.0,
+                    "h": 46.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 738.0,
+                    "y": 498.60000610352
+                  },
+                  "sizeDelta": {
+                    "x": 160.0,
+                    "y": 46.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 658.0,
+                  "top": -1.600006103520002,
+                  "bottom": 475.60000610352,
+                  "width": 160.0,
+                  "height": 46.0,
+                  "pivotX": 80.0,
+                  "pivotY": 23.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              },
+              {
+                "id": "Layer_Popup_bg_ImageLeft",
+                "name": "ImageLeft",
+                "path": "Layer/Popup/bg/ImageLeft",
+                "className": "ccui.ImageView",
+                "tag": 5992,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 82.0,
+                    "y": 498.56350708008
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 160.0,
+                    "h": 46.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 82.0,
+                    "y": 498.56350708008
+                  },
+                  "sizeDelta": {
+                    "x": 160.0,
+                    "y": 46.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 2.0,
+                  "top": -1.5635070800800008,
+                  "bottom": 475.56350708008,
+                  "width": 160.0,
+                  "height": 46.0,
+                  "pivotX": 80.0,
+                  "pivotY": 23.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              },
+              {
+                "id": "Layer_Popup_bg_Title",
+                "name": "Title",
+                "path": "Layer/Popup/bg/Title",
+                "className": "ccui.Text",
+                "tag": 5994,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 3,
+                "cocos": {
+                  "position": {
+                    "x": 410.0,
+                    "y": 500.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 104.0,
+                    "h": 28.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 410.0,
+                    "y": 500.0
+                  },
+                  "sizeDelta": {
+                    "x": 104.0,
+                    "y": 28.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 358.0,
+                  "top": 6.0,
+                  "bottom": 486.0,
+                  "width": 104.0,
+                  "height": 28.0,
+                  "pivotX": 52.0,
+                  "pivotY": 14.0
+                },
+                "text": "切换房间",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_Popup_bg_Btn_close",
+                "name": "Btn_close",
+                "path": "Layer/Popup/bg/Btn_close",
+                "className": "ccui.Button",
+                "tag": 5995,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 4,
+                "cocos": {
+                  "position": {
+                    "x": 796.03002929688,
+                    "y": 498.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 40.0,
+                    "h": 40.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 796.03002929688,
+                    "y": 498.0
+                  },
+                  "sizeDelta": {
+                    "x": 40.0,
+                    "y": 40.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 776.03002929688,
+                  "top": 2.0,
+                  "bottom": 478.0,
+                  "width": 40.0,
+                  "height": 40.0,
+                  "pivotX": 20.0,
+                  "pivotY": 20.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Popup_bg_Btn_close_Image",
+                    "name": "Image",
+                    "path": "Layer/Popup/bg/Btn_close/Image",
+                    "className": "ccui.ImageView",
+                    "tag": 5996,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 20.547899246216,
+                        "y": 20.605100631714
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 60.0,
+                        "h": 60.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 20.547899246216,
+                        "y": 20.605100631714
+                      },
+                      "sizeDelta": {
+                        "x": 60.0,
+                        "y": 60.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": -9.452100753783998,
+                      "top": -10.605100631713995,
+                      "bottom": -9.394899368286001,
+                      "width": 60.0,
+                      "height": 60.0,
+                      "pivotX": 30.0,
+                      "pivotY": 30.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Layer_Popup_ListView",
+            "name": "ListView",
+            "path": "Layer/Popup/ListView",
+            "className": "ccui.ListView",
+            "tag": 5997,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 1,
+            "cocos": {
+              "position": {
+                "x": 0.0,
+                "y": -19.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 804.0,
+                "h": 460.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": -19.0
+              },
+              "sizeDelta": {
+                "x": 804.0,
+                "y": 460.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -402.0,
+              "top": 539.0,
+              "bottom": -249.0,
+              "width": 804.0,
+              "height": 460.0,
+              "pivotX": 402.0,
+              "pivotY": 230.0
+            },
+            "text": "",
+            "color": "#c455a0",
+            "children": []
+          },
+          {
+            "id": "Layer_Popup_Item",
+            "name": "Item",
+            "path": "Layer/Popup/Item",
+            "className": "ccui.Layout",
+            "tag": 6072,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 2,
+            "cocos": {
+              "position": {
+                "x": 13.799300193787,
+                "y": -1563.8688964844
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 804.0,
+                "h": 140.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 13.799300193787,
+                "y": -1563.8688964844
+              },
+              "sizeDelta": {
+                "x": 804.0,
+                "y": 140.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -388.200699806213,
+              "top": 2243.8688964844,
+              "bottom": -1633.8688964844,
+              "width": 804.0,
+              "height": 140.0,
+              "pivotX": 402.0,
+              "pivotY": 70.0
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_Popup_Item_Button_1",
+                "name": "Button_1",
+                "path": "Layer/Popup/Item/Button_1",
+                "className": "ccui.Button",
+                "tag": 5999,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 195.0,
+                    "h": 140.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 195.0,
+                    "y": 140.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 0.0,
+                  "bottom": 0.0,
+                  "width": 195.0,
+                  "height": 140.0,
+                  "pivotX": 0.0,
+                  "pivotY": 140.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Popup_Item_Button_1_bg",
+                    "name": "bg",
+                    "path": "Layer/Popup/Item/Button_1/bg",
+                    "className": "ccui.ImageView",
+                    "tag": 6069,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 97.5,
+                        "y": 37.618900299072
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 166.0,
+                        "h": 50.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 97.5,
+                        "y": 37.618900299072
+                      },
+                      "sizeDelta": {
+                        "x": 166.0,
+                        "y": 50.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 14.5,
+                      "top": 77.38109970092799,
+                      "bottom": 12.618900299072003,
+                      "width": 166.0,
+                      "height": 50.0,
+                      "pivotX": 83.0,
+                      "pivotY": 25.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_1_State",
+                    "name": "State",
+                    "path": "Layer/Popup/Item/Button_1/State",
+                    "className": "ccui.ImageView",
+                    "tag": 6000,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 30.0,
+                        "y": 113.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 24.0,
+                        "h": 24.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 30.0,
+                        "y": 113.0
+                      },
+                      "sizeDelta": {
+                        "x": 24.0,
+                        "y": 24.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 18.0,
+                      "top": 15.0,
+                      "bottom": 101.0,
+                      "width": 24.0,
+                      "height": 24.0,
+                      "pivotX": 12.0,
+                      "pivotY": 12.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_1_Name",
+                    "name": "Name",
+                    "path": "Layer/Popup/Item/Button_1/Name",
+                    "className": "ccui.Text",
+                    "tag": 6001,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 2,
+                    "cocos": {
+                      "position": {
+                        "x": 97.5,
+                        "y": 96.731903076172
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 115.0,
+                        "h": 53.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 97.5,
+                        "y": 96.731903076172
+                      },
+                      "sizeDelta": {
+                        "x": 115.0,
+                        "y": 53.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 40.0,
+                      "top": 16.768096923827997,
+                      "bottom": 70.231903076172,
+                      "width": 115.0,
+                      "height": 53.0,
+                      "pivotX": 57.5,
+                      "pivotY": 26.5
+                    },
+                    "text": "1号房",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_1_Text",
+                    "name": "Text",
+                    "path": "Layer/Popup/Item/Button_1/Text",
+                    "className": "ccui.Text",
+                    "tag": 6070,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 3,
+                    "cocos": {
+                      "position": {
+                        "x": 64.467002868652,
+                        "y": 38.374000549316
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 72.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 64.467002868652,
+                        "y": 38.374000549316
+                      },
+                      "sizeDelta": {
+                        "x": 72.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 28.467002868652003,
+                      "top": 88.62599945068399,
+                      "bottom": 25.374000549316,
+                      "width": 72.0,
+                      "height": 26.0,
+                      "pivotX": 36.0,
+                      "pivotY": 13.0
+                    },
+                    "text": "人数：",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_1_Num",
+                    "name": "Num",
+                    "path": "Layer/Popup/Item/Button_1/Num",
+                    "className": "ccui.Text",
+                    "tag": 6071,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 4,
+                    "cocos": {
+                      "position": {
+                        "x": 106.87950134277,
+                        "y": 38.374000549316
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 47.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 106.87950134277,
+                        "y": 38.374000549316
+                      },
+                      "sizeDelta": {
+                        "x": 47.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 106.87950134277,
+                      "top": 88.62599945068399,
+                      "bottom": 25.374000549316,
+                      "width": 47.0,
+                      "height": 26.0,
+                      "pivotX": 0.0,
+                      "pivotY": 13.0
+                    },
+                    "text": "1/25",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Popup_Item_Button_2",
+                "name": "Button_2",
+                "path": "Layer/Popup/Item/Button_2",
+                "className": "ccui.Button",
+                "tag": 6091,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 201.33329772949,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 195.0,
+                    "h": 140.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 201.33329772949,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 195.0,
+                    "y": 140.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 201.33329772949,
+                  "top": 0.0,
+                  "bottom": 0.0,
+                  "width": 195.0,
+                  "height": 140.0,
+                  "pivotX": 0.0,
+                  "pivotY": 140.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Popup_Item_Button_2_bg",
+                    "name": "bg",
+                    "path": "Layer/Popup/Item/Button_2/bg",
+                    "className": "ccui.ImageView",
+                    "tag": 6092,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 97.5,
+                        "y": 37.618900299072
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 180.0,
+                        "h": 50.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 97.5,
+                        "y": 37.618900299072
+                      },
+                      "sizeDelta": {
+                        "x": 180.0,
+                        "y": 50.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 7.5,
+                      "top": 77.38109970092799,
+                      "bottom": 12.618900299072003,
+                      "width": 180.0,
+                      "height": 50.0,
+                      "pivotX": 90.0,
+                      "pivotY": 25.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_2_State",
+                    "name": "State",
+                    "path": "Layer/Popup/Item/Button_2/State",
+                    "className": "ccui.ImageView",
+                    "tag": 6093,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 19.950700759888,
+                        "y": 123.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 24.0,
+                        "h": 24.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 19.950700759888,
+                        "y": 123.0
+                      },
+                      "sizeDelta": {
+                        "x": 24.0,
+                        "y": 24.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 7.950700759888001,
+                      "top": 5.0,
+                      "bottom": 111.0,
+                      "width": 24.0,
+                      "height": 24.0,
+                      "pivotX": 12.0,
+                      "pivotY": 12.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_2_Name",
+                    "name": "Name",
+                    "path": "Layer/Popup/Item/Button_2/Name",
+                    "className": "ccui.Text",
+                    "tag": 6094,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 2,
+                    "cocos": {
+                      "position": {
+                        "x": 97.5,
+                        "y": 96.731903076172
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 115.0,
+                        "h": 53.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 97.5,
+                        "y": 96.731903076172
+                      },
+                      "sizeDelta": {
+                        "x": 115.0,
+                        "y": 53.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 40.0,
+                      "top": 16.768096923827997,
+                      "bottom": 70.231903076172,
+                      "width": 115.0,
+                      "height": 53.0,
+                      "pivotX": 57.5,
+                      "pivotY": 26.5
+                    },
+                    "text": "1号房",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_2_Text",
+                    "name": "Text",
+                    "path": "Layer/Popup/Item/Button_2/Text",
+                    "className": "ccui.Text",
+                    "tag": 6095,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 3,
+                    "cocos": {
+                      "position": {
+                        "x": 64.467002868652,
+                        "y": 38.374000549316
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 72.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 64.467002868652,
+                        "y": 38.374000549316
+                      },
+                      "sizeDelta": {
+                        "x": 72.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 28.467002868652003,
+                      "top": 88.62599945068399,
+                      "bottom": 25.374000549316,
+                      "width": 72.0,
+                      "height": 26.0,
+                      "pivotX": 36.0,
+                      "pivotY": 13.0
+                    },
+                    "text": "人数：",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_2_Num",
+                    "name": "Num",
+                    "path": "Layer/Popup/Item/Button_2/Num",
+                    "className": "ccui.Text",
+                    "tag": 6096,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 4,
+                    "cocos": {
+                      "position": {
+                        "x": 106.87950134277,
+                        "y": 38.374000549316
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 47.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 106.87950134277,
+                        "y": 38.374000549316
+                      },
+                      "sizeDelta": {
+                        "x": 47.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 106.87950134277,
+                      "top": 88.62599945068399,
+                      "bottom": 25.374000549316,
+                      "width": 47.0,
+                      "height": 26.0,
+                      "pivotX": 0.0,
+                      "pivotY": 13.0
+                    },
+                    "text": "1/25",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Popup_Item_Button_3",
+                "name": "Button_3",
+                "path": "Layer/Popup/Item/Button_3",
+                "className": "ccui.Button",
+                "tag": 6097,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 402.66659545898,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 195.0,
+                    "h": 140.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 402.66659545898,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 195.0,
+                    "y": 140.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 402.66659545898,
+                  "top": 0.0,
+                  "bottom": 0.0,
+                  "width": 195.0,
+                  "height": 140.0,
+                  "pivotX": 0.0,
+                  "pivotY": 140.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Popup_Item_Button_3_bg",
+                    "name": "bg",
+                    "path": "Layer/Popup/Item/Button_3/bg",
+                    "className": "ccui.ImageView",
+                    "tag": 6098,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 97.5,
+                        "y": 37.618900299072
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 180.0,
+                        "h": 50.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 97.5,
+                        "y": 37.618900299072
+                      },
+                      "sizeDelta": {
+                        "x": 180.0,
+                        "y": 50.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 7.5,
+                      "top": 77.38109970092799,
+                      "bottom": 12.618900299072003,
+                      "width": 180.0,
+                      "height": 50.0,
+                      "pivotX": 90.0,
+                      "pivotY": 25.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_3_State",
+                    "name": "State",
+                    "path": "Layer/Popup/Item/Button_3/State",
+                    "className": "ccui.ImageView",
+                    "tag": 6099,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 19.950700759888,
+                        "y": 123.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 24.0,
+                        "h": 24.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 19.950700759888,
+                        "y": 123.0
+                      },
+                      "sizeDelta": {
+                        "x": 24.0,
+                        "y": 24.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 7.950700759888001,
+                      "top": 5.0,
+                      "bottom": 111.0,
+                      "width": 24.0,
+                      "height": 24.0,
+                      "pivotX": 12.0,
+                      "pivotY": 12.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_3_Name",
+                    "name": "Name",
+                    "path": "Layer/Popup/Item/Button_3/Name",
+                    "className": "ccui.Text",
+                    "tag": 6100,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 2,
+                    "cocos": {
+                      "position": {
+                        "x": 97.5,
+                        "y": 96.731903076172
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 115.0,
+                        "h": 53.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 97.5,
+                        "y": 96.731903076172
+                      },
+                      "sizeDelta": {
+                        "x": 115.0,
+                        "y": 53.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 40.0,
+                      "top": 16.768096923827997,
+                      "bottom": 70.231903076172,
+                      "width": 115.0,
+                      "height": 53.0,
+                      "pivotX": 57.5,
+                      "pivotY": 26.5
+                    },
+                    "text": "1号房",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_3_Text",
+                    "name": "Text",
+                    "path": "Layer/Popup/Item/Button_3/Text",
+                    "className": "ccui.Text",
+                    "tag": 6101,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 3,
+                    "cocos": {
+                      "position": {
+                        "x": 64.467002868652,
+                        "y": 38.374000549316
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 72.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 64.467002868652,
+                        "y": 38.374000549316
+                      },
+                      "sizeDelta": {
+                        "x": 72.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 28.467002868652003,
+                      "top": 88.62599945068399,
+                      "bottom": 25.374000549316,
+                      "width": 72.0,
+                      "height": 26.0,
+                      "pivotX": 36.0,
+                      "pivotY": 13.0
+                    },
+                    "text": "人数：",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_3_Num",
+                    "name": "Num",
+                    "path": "Layer/Popup/Item/Button_3/Num",
+                    "className": "ccui.Text",
+                    "tag": 6102,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 4,
+                    "cocos": {
+                      "position": {
+                        "x": 106.87950134277,
+                        "y": 38.374000549316
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 47.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 106.87950134277,
+                        "y": 38.374000549316
+                      },
+                      "sizeDelta": {
+                        "x": 47.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 106.87950134277,
+                      "top": 88.62599945068399,
+                      "bottom": 25.374000549316,
+                      "width": 47.0,
+                      "height": 26.0,
+                      "pivotX": 0.0,
+                      "pivotY": 13.0
+                    },
+                    "text": "1/25",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Popup_Item_Button_4",
+                "name": "Button_4",
+                "path": "Layer/Popup/Item/Button_4",
+                "className": "ccui.Button",
+                "tag": 6103,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 3,
+                "cocos": {
+                  "position": {
+                    "x": 603.99987792969,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 195.0,
+                    "h": 140.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 603.99987792969,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 195.0,
+                    "y": 140.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 603.99987792969,
+                  "top": 0.0,
+                  "bottom": 0.0,
+                  "width": 195.0,
+                  "height": 140.0,
+                  "pivotX": 0.0,
+                  "pivotY": 140.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Popup_Item_Button_4_bg",
+                    "name": "bg",
+                    "path": "Layer/Popup/Item/Button_4/bg",
+                    "className": "ccui.ImageView",
+                    "tag": 6104,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 97.5,
+                        "y": 37.618900299072
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 180.0,
+                        "h": 50.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 97.5,
+                        "y": 37.618900299072
+                      },
+                      "sizeDelta": {
+                        "x": 180.0,
+                        "y": 50.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 7.5,
+                      "top": 77.38109970092799,
+                      "bottom": 12.618900299072003,
+                      "width": 180.0,
+                      "height": 50.0,
+                      "pivotX": 90.0,
+                      "pivotY": 25.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_4_State",
+                    "name": "State",
+                    "path": "Layer/Popup/Item/Button_4/State",
+                    "className": "ccui.ImageView",
+                    "tag": 6105,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 19.950700759888,
+                        "y": 123.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 24.0,
+                        "h": 24.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 19.950700759888,
+                        "y": 123.0
+                      },
+                      "sizeDelta": {
+                        "x": 24.0,
+                        "y": 24.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 7.950700759888001,
+                      "top": 5.0,
+                      "bottom": 111.0,
+                      "width": 24.0,
+                      "height": 24.0,
+                      "pivotX": 12.0,
+                      "pivotY": 12.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_4_Name",
+                    "name": "Name",
+                    "path": "Layer/Popup/Item/Button_4/Name",
+                    "className": "ccui.Text",
+                    "tag": 6106,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 2,
+                    "cocos": {
+                      "position": {
+                        "x": 97.5,
+                        "y": 96.731903076172
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 115.0,
+                        "h": 53.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 97.5,
+                        "y": 96.731903076172
+                      },
+                      "sizeDelta": {
+                        "x": 115.0,
+                        "y": 53.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 40.0,
+                      "top": 16.768096923827997,
+                      "bottom": 70.231903076172,
+                      "width": 115.0,
+                      "height": 53.0,
+                      "pivotX": 57.5,
+                      "pivotY": 26.5
+                    },
+                    "text": "1号房",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_4_Text",
+                    "name": "Text",
+                    "path": "Layer/Popup/Item/Button_4/Text",
+                    "className": "ccui.Text",
+                    "tag": 6107,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 3,
+                    "cocos": {
+                      "position": {
+                        "x": 64.467002868652,
+                        "y": 38.374000549316
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 72.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 64.467002868652,
+                        "y": 38.374000549316
+                      },
+                      "sizeDelta": {
+                        "x": 72.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 28.467002868652003,
+                      "top": 88.62599945068399,
+                      "bottom": 25.374000549316,
+                      "width": 72.0,
+                      "height": 26.0,
+                      "pivotX": 36.0,
+                      "pivotY": 13.0
+                    },
+                    "text": "人数：",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Popup_Item_Button_4_Num",
+                    "name": "Num",
+                    "path": "Layer/Popup/Item/Button_4/Num",
+                    "className": "ccui.Text",
+                    "tag": 6108,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 4,
+                    "cocos": {
+                      "position": {
+                        "x": 106.87950134277,
+                        "y": 38.374000549316
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 47.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 106.87950134277,
+                        "y": 38.374000549316
+                      },
+                      "sizeDelta": {
+                        "x": 47.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 106.87950134277,
+                      "top": 88.62599945068399,
+                      "bottom": 25.374000549316,
+                      "width": 47.0,
+                      "height": 26.0,
+                      "pivotX": 0.0,
+                      "pivotY": 13.0
+                    },
+                    "text": "1/25",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

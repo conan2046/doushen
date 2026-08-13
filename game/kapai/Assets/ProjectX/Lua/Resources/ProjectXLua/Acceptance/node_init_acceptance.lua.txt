@@ -1,0 +1,60 @@
+local CultivateJiBanUI = require("View.tmp.CultivateJiBanUI")
+
+local function validateJiBan(instance)
+    assert(instance.m_Title, "JiBan Title missing")
+    assert(instance.m_Text, "JiBan Text missing")
+    assert(instance.m_btn, "JiBan close button missing")
+    for index = 1, 4 do
+        assert(instance.m_attrText[index], "JiBan dynamic attribute missing: " .. index)
+    end
+    return 7, 4
+end
+
+function RunNodeInitAcceptance(firstPreviewParent, testParent)
+    local cases = {
+        { type = CultivateJiBanUI, parent = firstPreviewParent, validate = validateJiBan },
+    }
+    local previewRoots = {}
+    local createdViews, attachedViews, emptyMessages = 0, 0, 0
+    local resolvedFields, resolvedDynamicNames = 0, 0
+    local hiddenViews, shownViews, exitCallbacks, destroyRequests = 0, 0, 0, 0
+
+    for index, case in ipairs(cases) do
+        local preview = case.type:New()
+        preview:RegistMsgs()
+        assert(preview.__registeredMessageCount == 0, "preview registered a message")
+        local fields, dynamic = case.validate(preview)
+        resolvedFields = resolvedFields + fields
+        resolvedDynamicNames = resolvedDynamicNames + dynamic
+        assert(case.parent:addChild(preview.m_pUILayer), "preview attach failed")
+        previewRoots[index] = preview.m_pUILayer
+        createdViews, attachedViews, emptyMessages = createdViews + 1, attachedViews + 1, emptyMessages + 1
+
+        local instance = case.type:New()
+        instance:RegistMsgs()
+        assert(instance.__registeredMessageCount == 0, "test registered a message")
+        fields, dynamic = case.validate(instance)
+        resolvedFields = resolvedFields + fields
+        resolvedDynamicNames = resolvedDynamicNames + dynamic
+        local root = instance.m_pUILayer
+        assert(testParent:addChild(root), "test attach failed")
+        createdViews, attachedViews, emptyMessages = createdViews + 1, attachedViews + 1, emptyMessages + 1
+        root:setVisible(false)
+        if not root:isVisible() then hiddenViews = hiddenViews + 1 end
+        root:setVisible(true)
+        if root:isVisible() then shownViews = shownViews + 1 end
+        root:destroy()
+        if instance.m_pUILayer == nil then
+            exitCallbacks = exitCallbacks + 1
+            destroyRequests = destroyRequests + 1
+        end
+    end
+
+    return {
+        previewRoot1 = previewRoots[1],
+        requiredModules = 1, createdViews = createdViews, attachedViews = attachedViews,
+        emptyMessageRegistrations = emptyMessages, resolvedFields = resolvedFields,
+        resolvedDynamicNames = resolvedDynamicNames, hiddenViews = hiddenViews, shownViews = shownViews,
+        exitCallbacks = exitCallbacks, destroyRequests = destroyRequests,
+    }
+end

@@ -1,0 +1,215 @@
+{
+  "batchName": "first_batch_main_ui_single_player",
+  "description": "First-pass UI migration whitelist for the single-player Steam version. Source CSB files come from steam_game/game/res.",
+  "sourceResRoot": "steam_game/game/res",
+  "modules": [
+    {
+      "name": "一级界面公共框架",
+      "entryLua": "View.Background.FirstClassBg",
+      "moduleId": null,
+      "entryButton": null,
+      "csb": ["csd/OneLevelLayer.csb"],
+      "notes": "Shared first-class background, title/back/tab controls, and the GoldCheck top currency bar."
+    },
+    {
+      "name": "主界面",
+      "entryLua": "View.MainUI",
+      "moduleId": null,
+      "entryButton": null,
+      "csb": ["csd/UImainLayer.csb"],
+      "notes": "Main HUD and embedded task/hang-up/social icon container."
+    },
+    {
+      "name": "任务追踪",
+      "entryLua": "View.Main.TaskTrackSubUI",
+      "moduleId": null,
+      "entryButton": "UImainLayer embedded",
+      "csb": [
+        "csd/UImainLayer.csb",
+        "csd/TaskAcceptLayer.csb",
+        "csd/TaskPopupLayer.csb",
+        "csd/QuestDialogLayer.csb"
+      ],
+      "notes": "Task tracking body is embedded in UImainLayer; popup/dialog CSBs are included for task flow."
+    },
+    {
+      "name": "排行榜",
+      "entryLua": "View.Rank.NewRankUI",
+      "moduleId": "EMID_PAIHANGBANG",
+      "entryButton": "btn_paihangbang",
+      "csb": ["csd/TheChartsLayer.csb"],
+      "notes": "Single-player build may replace online rank data with local records."
+    },
+    {
+      "name": "竞技",
+      "entryLua": "View.Arena.ArenaMainUI",
+      "moduleId": "EMID_JINGJI",
+      "entryButton": "btn_jingji",
+      "csb": ["csd/ArenaLayer.csb"],
+      "notes": "Arena and arena-rank tabs share ArenaLayer.csb."
+    },
+    {
+      "name": "挂机",
+      "entryLua": "View.MainUI",
+      "moduleId": "EMID_GUAJI",
+      "entryButton": "btn_Auto",
+      "csb": ["csd/UImainLayer.csb"],
+      "notes": "No standalone CSB; handled as a main HUD button/state."
+    },
+    {
+      "name": "境界",
+      "entryLua": "View.JingJie.jingjieMainUI",
+      "moduleId": "EMID_JINGJIE",
+      "entryButton": "btn_jingjie",
+      "csb": ["csd/JingjieLayer.csb"],
+      "notes": ""
+    },
+    {
+      "name": "斗神之路",
+      "entryLua": "View.StageGoal.DouShenUI",
+      "moduleId": "EMID_MUBIAO",
+      "entryButton": "btn_mubiao",
+      "csb": ["csd/TargetLayer.csb"],
+      "notes": "Code naming is goal/target; UI label is Dou Shen path."
+    },
+    {
+      "name": "福利",
+      "entryLua": "View.Welfare.WelfareUI",
+      "moduleId": "EMID_FULI",
+      "entryButton": "btn_fuli",
+      "csb": [
+        "csd/WelfareLayer.csb",
+        "csd/LoginCarnivalLayer.csb",
+        "csd/LevelGiftLayer.csb",
+        "csd/OnlineGiftLayer.csb",
+        "csd/OffLineLayer.csb",
+        "csd/PlatinumLayer.csb"
+      ],
+      "notes": "Keep UI for local rewards; payment/server-dependent tabs need logic replacement."
+    },
+    {
+      "name": "神器",
+      "entryLua": "View.Artifact.ArtifactMainUI",
+      "moduleId": "EMID_SHENQI",
+      "entryButton": "btn_shenqi",
+      "csb": ["csd/ShenqiLayer.csb", "csd/ShenqiDevelopLayer.csb"],
+      "notes": ""
+    },
+    {
+      "name": "坐骑",
+      "entryLua": "View.Mount.MountMainUI",
+      "moduleId": "EMID_ZUOJI",
+      "entryButton": "btn_zuoqi",
+      "csb": [
+        "csd/MountInfoLayer.csb",
+        "csd/MountjinjieLayer.csb",
+        "csd/MountUpgradeLayer.csb"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "称号",
+      "entryLua": "View.Role.RoleTitleUI",
+      "moduleId": "EMID_CHENHAO",
+      "entryButton": "btn_chenghao",
+      "csb": ["csd/TitleLayer.csb"],
+      "notes": ""
+    },
+    {
+      "name": "包裹",
+      "entryLua": "View.Role.RoleMainUI -> View.Role.RoleBagUI",
+      "moduleId": "EMID_BEIBAO",
+      "entryButton": "btn_Bag",
+      "csb": ["csd/BagLayer.csb"],
+      "notes": ""
+    },
+    {
+      "name": "设置",
+      "entryLua": "View.Setting.SettingMainUI",
+      "moduleId": "EMID_SHEZHI",
+      "entryButton": "btn_xitong",
+      "csb": ["csd/SystemLayer.csb"],
+      "notes": ""
+    },
+    {
+      "name": "锻造",
+      "entryLua": "View.Forge.ForgeMainUI",
+      "moduleId": "EMID_DUANZAO",
+      "entryButton": "btn_duanzao",
+      "csb": ["csd/ForgeLayer.csb", "csd/XilianLayer.csb"],
+      "notes": "Forge upgrade/strengthen/quench share ForgeLayer.csb; washing uses XilianLayer.csb."
+    },
+    {
+      "name": "招募",
+      "entryLua": "View.LuckyDraw.LuckyDrawUI",
+      "moduleId": "EMID_CHOUKA",
+      "entryButton": "btn_chouka",
+      "csb": [
+        "csd/DrawCardsLayer.csb",
+        "csd/danciLayer.csb",
+        "csd/shilianchouLayer.csb",
+        "csd/PetRewardLayer.csb"
+      ],
+      "notes": ""
+    },
+    {
+      "name": "神将",
+      "entryLua": "View.KaPaiPet.PetZhenRongUI",
+      "moduleId": "EMID_KAPAI_SHENJIANG",
+      "entryButton": "btn_shenjiang",
+      "csb": [
+        "csd/yingxiongListLayer.csb",
+        "csd/yingxiongInfoLayer.csb",
+        "csd/yingxiongxinxiLayer.csb",
+        "csd/yingxiongshuxingLayer.csb",
+        "csd/yingxiongshengxingLayer.csb",
+        "csd/yingxiongtupoLayer.csb",
+        "csd/yingxiongtianfuLayer.csb"
+      ],
+      "notes": "Card-hero formation and detail/develop pages."
+    },
+    {
+      "name": "技能",
+      "entryLua": "View.Skill.SkillUI",
+      "moduleId": "EMID_JINENG",
+      "entryButton": "btn_jineng",
+      "csb": ["csd/SkillLayer.csb"],
+      "notes": ""
+    }
+  ],
+  "excludedModules": [
+    {
+      "name": "队伍",
+      "reason": "Online/social dependency; excluded from single-player first pass.",
+      "csb": [
+        "csd/TeamSetupLayer.csb",
+        "csd/TeamQuickLayer.csb",
+        "csd/TeamMembersLayer.csb",
+        "csd/TeamInviteListLayer.csb",
+        "csd/TeamIntoListLayer.csb"
+      ]
+    },
+    {
+      "name": "聊天/社交/跨服",
+      "reason": "Online/social dependency; excluded from single-player first pass.",
+      "csb": [
+        "csd/ChatLayer.csb",
+        "csd/MainChatLayer.csb",
+        "csd/SocialLayer.csb",
+        "csd/SocialPopupLayer.csb",
+        "csd/kuafuliaotian.csb",
+        "csd/kuafulaba.csb"
+      ]
+    },
+    {
+      "name": "帮派",
+      "reason": "Guild system is online-dependent.",
+      "csb": ["csd/Guild*.csb"]
+    },
+    {
+      "name": "送礼",
+      "reason": "Social gifting is excluded.",
+      "csb": ["csd/GiveGiftsLayer.csb", "csd/GiftsListLayer.csb"]
+    }
+  ]
+}

@@ -1,0 +1,5188 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-13T10:50:39+08:00",
+  "tables": {
+    "location_counts": {
+      "authoring_excel": 176,
+      "server_xml": 76,
+      "client_dat": 89,
+      "client_json": 22,
+      "steam_snapshot_json": 36,
+      "steam_snapshot_dat": 3
+    },
+    "unique_table_key_count": 227,
+    "consumer_file_counts": {
+      "client_code_consumers": 23,
+      "steam_code_references": 13
+    },
+    "tables": [
+      {
+        "key": "activity",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "activityreward",
+        "display_names": [
+          "activityreward"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/activityreward.xlsx",
+              "size": 9390,
+              "sha256": "339C1B9D7AA485FC367AF9CD1DD17B540BC51F013D93F2F31FBD9F4C6BB44F38"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/activityreward.xml",
+              "size": 289,
+              "sha256": "0C1B9D2C2F9810B19AD4DD0A4749E13F841E7C06687AC10AF7A08E694B31727B"
+            }
+          ],
+          "server_consumers": [
+            "server/src/award_manager.cpp"
+          ]
+        }
+      },
+      {
+        "key": "activyreward",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "arrt_type",
+        "display_names": [
+          "arrt_type"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/arrt_type.xlsx",
+              "size": 10768,
+              "sha256": "FE9016211CC8C389656A28950FB07641D9678558A9F1A7876623B29A31B1DF0E"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/arrt_type.xml",
+              "size": 2092,
+              "sha256": "F61B37307121B72C7F0D7AA9B0671E00E95F5AADBCE71CA2BB3119541CE81848"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/arrt_type.dat",
+              "size": 637,
+              "sha256": "6C1043F5292C5E8778387E1D75AF6C027566E27D719E028E78B02A71BF294B76"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "asset_index",
+        "display_names": [],
+        "locations": {
+          "steam_code_references": [
+            "steam_game/tools/unity_migration/scan_cocos_ui_assets.py"
+          ]
+        }
+      },
+      {
+        "key": "bang_pai_huoyue",
+        "display_names": [
+          "bang_pai_huoyue"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/bang_pai_huoyue.xlsx",
+              "size": 12173,
+              "sha256": "D3A28128D7D8D1ED3273561E8749EAB96DF98BB2DBE2B61F528BA0BB413E740A"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/未制作/bang_pai_huoyue.xlsx",
+              "size": 12057,
+              "sha256": "E62C2F5230824080E57C5E97AB89F25BF9584207C509DAE365A3054F60146AFD"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/bang_pai_huoyue.xml",
+              "size": 985,
+              "sha256": "B18BBB3586E3F3C8F1DFCC3B6A28BDDB42C731C4EA6572ADE13D34E00262AFBE"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/bang_pai_huoyue.dat",
+              "size": 328,
+              "sha256": "9B0667F17C2370EB6634A595CF853B50E356008A262BBE7990CF003E91F9F4C0"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ]
+        }
+      },
+      {
+        "key": "bang_pai_keji",
+        "display_names": [
+          "bang_pai_keji"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/bang_pai_keji.xlsx",
+              "size": 11780,
+              "sha256": "474482412CF012E53C72957B8BB0F02D6B61312F94B21BAF20BF3278E1C6B772"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/未制作/bang_pai_keji.xlsx",
+              "size": 11714,
+              "sha256": "4301F228AE93FBA66764E6DA3F873CB88567592607B738C34A4E051664EFA0BA"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/bang_pai_keji.xml",
+              "size": 2934,
+              "sha256": "CEA568E396CB5E5AC022830325B24EDFC19816748F5F75FD90E126495E340F88"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/bang_pai_keji.dat",
+              "size": 2148,
+              "sha256": "F0F052B36B8E4F955314090D6DE65269A9E1CDEA33D28971AC0266888006E12A"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "bang_pai_mission",
+        "display_names": [
+          "bang_pai_mission"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/bang_pai_mission.xlsx",
+              "size": 12625,
+              "sha256": "7BA1FBA2B2EEEF2BD0EC34F4276F7E8C983AF4452888251F3AF39A16F7FDF5AC"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/bang_pai_mission.dat",
+              "size": 928,
+              "sha256": "FA9CB7DDE3E738CEC9FCCB630540F2B998C8FDD9CC751AC0227A6E3674A24BA1"
+            }
+          ]
+        }
+      },
+      {
+        "key": "bang_pai_reward",
+        "display_names": [
+          "bang_pai_reward"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/bang_pai_reward.xlsx",
+              "size": 10738,
+              "sha256": "9F649DCB4ACF53587BD588807B9809A717A5673B60B3F5DBB9D1115CF68F9F1C"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/未制作/bang_pai_reward.xlsx",
+              "size": 10690,
+              "sha256": "482A12440494FC75F87EE571E36D69DF156B32E6B5B59407AFB5F9909E8D01A8"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/bang_pai_reward.xml",
+              "size": 613,
+              "sha256": "4B98FF0DD0E735CED3262564D9C714BB215062300010BCDDE3D5C80F039B9D9A"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/bang_pai_reward.dat",
+              "size": 124,
+              "sha256": "896764A82E211658C0BFEE8E5A1485E312AB025C7022F9ECBED2E2D1E5807A76"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ]
+        }
+      },
+      {
+        "key": "bang_pai_seed_config",
+        "display_names": [
+          "bang_pai_seed_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/bang_pai_seed_config.xlsx",
+              "size": 12787,
+              "sha256": "B2C203FCF84A20228B2AB408A4E67B9319F44819C498EA975112CBE133EB8A7F"
+            }
+          ]
+        }
+      },
+      {
+        "key": "bang_pai_shangxian_mode",
+        "display_names": [
+          "bang_pai_shangxian_mode"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/bang_pai_shangxian_mode.xlsx",
+              "size": 11894,
+              "sha256": "A77110A3FD97F8027D6CFA23B3982AF80E560B05313E2C3F70FF60B8CA693E63"
+            }
+          ]
+        }
+      },
+      {
+        "key": "bang_pai_skill",
+        "display_names": [
+          "bang_pai_skill"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/bang_pai_skill.xlsx",
+              "size": 19702,
+              "sha256": "B01B64ADB79B2F476C40CA95F2AD748F98C74C8A43AA61A7530DA80FE5B7BFC3"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/未制作/bang_pai_skill.xlsx",
+              "size": 18781,
+              "sha256": "7014B539B936E65D527C5C79AB73DAE7FA59A8983317D4BC61D6FF03BEB6C740"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/bang_pai_skill.xml",
+              "size": 25504,
+              "sha256": "8C62A83670DE03ADDD350F9D3748924E68E6759CB65A9350A506330D22719B00"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/bang_pai_skill.dat",
+              "size": 13765,
+              "sha256": "839479A54CBAA1E02EB0C49FA57CFDD475284064CDCBADBB0E0E2DADE459E3CB"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "bangpaixiulian",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "bangzhan",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LBangPaiDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "battleskillxml",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp"
+          ]
+        }
+      },
+      {
+        "key": "bigmap",
+        "display_names": [
+          "bigmap"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/bigmap.xlsx",
+              "size": 50309,
+              "sha256": "E9A38F73F4E1EC7A407C859E27188406C3EC2766A23982A0D3395DE0DCD342DD"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/bigmap.xlsx",
+              "size": 45260,
+              "sha256": "04476A98FC7F203B7C1C19E5B4D3FB752282D76D0B7A0DFE002C72C86755C6ED"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/bigmap.json",
+              "size": 1887,
+              "sha256": "C7BEF1F6E968B35966905BF8239E1E492C1EE25DC6D20758C1610C3E48BB0875"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/bigmap.json",
+              "size": 28178,
+              "sha256": "62746BEEA94345D54302727A18A136D256D29C01F1539B9B83FF556E5385E8BD"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "break",
+        "display_names": [
+          "break"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/break.xlsx",
+              "size": 11519,
+              "sha256": "133F33A5B81641BCBA75BEAB23CCF6CBE238A0575F904D900A566D35F4B85314"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/break.xlsx",
+              "size": 11523,
+              "sha256": "F75EA930E41B02DDD742DBA407B510DD678E23A49729FF5C716ED3DD34957EAA"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/break.json",
+              "size": 981,
+              "sha256": "C385288008EDF354BC98DE522430D32B37A2802474418A4B043768B7384094F1"
+            }
+          ]
+        }
+      },
+      {
+        "key": "brother",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LPartnerManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "brother_exp",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LPartnerManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "brotherfriend",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LPartnerManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "brothervalue",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LPartnerManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "buff_client",
+        "display_names": [
+          "buff_client"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/技能表现配置/buff_client.xlsx",
+              "size": 16607,
+              "sha256": "54476848914A87D18ECB3D87015204ACEC8733A5FFDD3559B195417D70A400CE"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/battle/buff_client.dat",
+              "size": 5946,
+              "sha256": "D023DE1BEE12D6CD52F3997A018901F06BA90CAF9F21006CA885D1BCB63ED90D"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "buff_client_new",
+        "display_names": [
+          "buff_client_new"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/未制作/buff_client_new.xlsx",
+              "size": 13695,
+              "sha256": "779749B53C8B10D8A2D61863BCAA3B384E82EEA0615C8FAB2CB6A9A07135EF79"
+            }
+          ]
+        }
+      },
+      {
+        "key": "chuangguan",
+        "display_names": [
+          "chuangguan"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/chuangguan.xlsx",
+              "size": 11851,
+              "sha256": "C766D5172D3ECA96EF542C40A047809D0F88537868BE91B2C998FC70C5E97F37"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/chuangguan.xml",
+              "size": 1367,
+              "sha256": "2AFCB5538F592C34EE2B77CEFDE209C0991FCF9D40B75D88312E6065F2125EE8"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ]
+        }
+      },
+      {
+        "key": "chuangguan_battle",
+        "display_names": [
+          "chuangguan_battle"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/chuangguan_battle.xlsx",
+              "size": 10987,
+              "sha256": "8AB5D866279114502E931C5CB20E42D604AAA6163CD9E9AA64136656A776BFD4"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/chuangguan_battle.xml",
+              "size": 311,
+              "sha256": "A78D1D44E9BA58031B71AE7C26FD49F1116C49209939423FA65F6D069ED81D39"
+            }
+          ]
+        }
+      },
+      {
+        "key": "chuangguan_event",
+        "display_names": [
+          "chuangguan_event"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/chuangguan_event.xlsx",
+              "size": 12463,
+              "sha256": "7DD963A3AA60AB12331CA0706E238A475B3F5573BDBC059CE5E0155D336D5D70"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/chuangguan_event.xml",
+              "size": 842,
+              "sha256": "71C2AECF58162C127E5F4ED7867BE75944C6C8E146178B1E93062D2EB3E756ED"
+            }
+          ],
+          "server_consumers": [
+            "server/src/chuangguan_reward_manager.cpp"
+          ]
+        }
+      },
+      {
+        "key": "cocos.cocos2d",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/cocos/cocostudio/CocoStudio.lua"
+          ],
+          "steam_code_references": [
+            "steam_game/game/src/cocos/cocostudio/CocoStudio.lua"
+          ]
+        }
+      },
+      {
+        "key": "config",
+        "display_names": [
+          "config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/config.xlsx",
+              "size": 9392,
+              "sha256": "F2767DBBA8A26B06D3F554662D080E2A5760A47DD9DD1D791041D11924576322"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/config.xlsx",
+              "size": 9392,
+              "sha256": "F2767DBBA8A26B06D3F554662D080E2A5760A47DD9DD1D791041D11924576322"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/config.json",
+              "size": 75,
+              "sha256": "28C3F5212A49F86E59299058AEBD199A9C52A3E33DE2A22376B2B1FD9B409B28"
+            }
+          ]
+        }
+      },
+      {
+        "key": "configdata",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp"
+          ]
+        }
+      },
+      {
+        "key": "csb_scan",
+        "display_names": [],
+        "locations": {
+          "steam_code_references": [
+            "steam_game/tools/unity_migration/scan_cocos_ui_assets.py"
+          ]
+        }
+      },
+      {
+        "key": "dailysign",
+        "display_names": [
+          "dailysign"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/dailysign.xlsx",
+              "size": 13477,
+              "sha256": "1E628CD78E9CBB21FBC662BC694EEDCD428AF37A9BA8813EDA99FD7C19F7B494"
+            }
+          ]
+        }
+      },
+      {
+        "key": "dati",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "dengjilibao",
+        "display_names": [
+          "dengjilibao"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/dengjilibao.xlsx",
+              "size": 9794,
+              "sha256": "191C2F3466866E93E718AB005978DFA1CA6ED8AAF648765CD793FF73F4A984F6"
+            }
+          ]
+        }
+      },
+      {
+        "key": "die_warning",
+        "display_names": [
+          "die_warning"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/die_warning.xlsx",
+              "size": 9264,
+              "sha256": "862052E37D736B878D7533D0980E8FBF03F8961B4FF650D0887A77C097A6C06F"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/die_warning.dat",
+              "size": 68,
+              "sha256": "DB9E8D052E232F716B9195601023EE46D5C0D6DB57FEFC9AC0B321DD626CA2B5"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "doushen_config",
+        "display_names": [
+          "doushen_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/doushen_config.xlsx",
+              "size": 12027,
+              "sha256": "C770DE56336AC6B30C436BE96BDA807BB9961AC6B8C4F5EC1BE1F8FC72C051DD"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/doushen_config.xml",
+              "size": 1146,
+              "sha256": "0303FDC4616467ABD0F9517AAF428C30B52886972A18533E47ABD5BC5D33B39C"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/doushen_config.dat",
+              "size": 160,
+              "sha256": "00423C2AAF8CCE648B55A2A2988E12A94212F8A8F1DC27546D9D315A718AC349"
+            }
+          ],
+          "server_consumers": [
+            "server/src/mission_manager.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "drillcost",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LBangPaiDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "drop_matching",
+        "display_names": [
+          "drop_matching"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/drop_matching.xlsx",
+              "size": 15969,
+              "sha256": "73786F24F38E55F84C78C0FA3D0584EF2BB253587EA130E39E4A4D295F18C467"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/drop_matching.xml",
+              "size": 9055,
+              "sha256": "1E9AEAA3993F176AC1C590621D3493E3B268BB11E8D81EEAC6FDAA7D51F201A0"
+            }
+          ],
+          "server_consumers": [
+            "server/src/award_manager.cpp"
+          ]
+        }
+      },
+      {
+        "key": "effect_scene",
+        "display_names": [
+          "effect_scene"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/effect_scene.xlsx",
+              "size": 285730,
+              "sha256": "69FBB125E6D69EF7521B3112A642241D6CD38FD984403F47D850E2019235D19C"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/effect_scene.dat",
+              "size": 1042,
+              "sha256": "2BFC4E1ABEBF0285A2E4BE58220706EF47ED94082DE4314E20FDB8AA3386B00E"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp"
+          ]
+        }
+      },
+      {
+        "key": "equip",
+        "display_names": [
+          "equip"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/equip.xlsx",
+              "size": 16365,
+              "sha256": "9951E74742A747CDCB97D51D2A3A8A2266CEB7218564490D254B127D5C6C1233"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/equip.xlsx",
+              "size": 16365,
+              "sha256": "9951E74742A747CDCB97D51D2A3A8A2266CEB7218564490D254B127D5C6C1233"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/equip.json",
+              "size": 12846,
+              "sha256": "739234D8439F06B86585BF603B1246D96E8E4E8B23FAD99A8EA0B57FA37BC4E6"
+            }
+          ]
+        }
+      },
+      {
+        "key": "equip_cuilian_attr",
+        "display_names": [
+          "equip_cuilian_attr"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/equip_cuilian_attr.xlsx",
+              "size": 13340,
+              "sha256": "700D000DB01B4A1FEB2686E004A393848E6D6B564FF7074C9F0C7E22902C27B9"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/equip_cuilian_attr.xml",
+              "size": 12681,
+              "sha256": "7CE7B59FBEECDB34C5206DB1F6B5FA5152D6B75EE6E55BF640F7FD2C46DBD9B8"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/equip_cuilian_attr.dat",
+              "size": 2788,
+              "sha256": "63EEE64A98B1DC51F577EA27B4CA2F079B775453EFE2789EE874EED1D6156A40"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/equip_cuilian_attr.json",
+              "size": 14173,
+              "sha256": "D84648C0ECB5B3AD6764089656020C874815EFF865F2DD708A05B0B0E43C56F1"
+            }
+          ],
+          "server_consumers": [
+            "server/src/item.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "equip_jinglian",
+        "display_names": [
+          "equip_jinglian"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/equip_jinglian.xlsx",
+              "size": 11444,
+              "sha256": "60771AD46C5FA86C3B50F31D7E0B9B5F9F80406BCB4C35CC7F3606CA0DCB5504"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/equip_jinglian.xlsx",
+              "size": 11444,
+              "sha256": "60771AD46C5FA86C3B50F31D7E0B9B5F9F80406BCB4C35CC7F3606CA0DCB5504"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/equip_jinglian.json",
+              "size": 1153,
+              "sha256": "28DB5D6795BE193E373B273B08FD9F51AE00D3C7C16DD4ABCD44F81F3313E730"
+            }
+          ]
+        }
+      },
+      {
+        "key": "equip_juexing",
+        "display_names": [
+          "equip_juexing"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/equip_juexing.xlsx",
+              "size": 12380,
+              "sha256": "D81CA78E74723D778BBFB610A84751A01D166477C5E2B9DA49C57188CB45609F"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/equip_juexing.xlsx",
+              "size": 12694,
+              "sha256": "BC9E6767C336532CF702DBFF28A04836B7E135EAF299F50F866577821F45FD67"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/equip_juexing.json",
+              "size": 5910,
+              "sha256": "744332F261F63D5E4DC92988E83EF414A150C5F012006B688D006726A58679DF"
+            }
+          ]
+        }
+      },
+      {
+        "key": "equip_qianghua",
+        "display_names": [
+          "equip_qianghua"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/equip_qianghua.xlsx",
+              "size": 15958,
+              "sha256": "17EAB6C4F4CC9BCE6E020EC7DE96EB7D835525514B8F0DBA5CB009A4CC7C08F3"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/equip_qianghua.xlsx",
+              "size": 14878,
+              "sha256": "93407AF50858522A8197B065531790F713ECE49B1193EAD7D5A1CEA21E912C5D"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/equip_qianghua.xlsx",
+              "size": 15958,
+              "sha256": "17EAB6C4F4CC9BCE6E020EC7DE96EB7D835525514B8F0DBA5CB009A4CC7C08F3"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/equip_qianghua.xml",
+              "size": 24903,
+              "sha256": "ECDA58146FB4F85B0EB77E282BC87BF79AC175A5097141FEFB96DC36A45C1BA4"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/equip_qianghua.dat",
+              "size": 12484,
+              "sha256": "0E64B154E8BF40D3DF0E3416F3925C338B217084D1BAB543B6BC3D26F666CEE8"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/equip_qianghua.json",
+              "size": 15623,
+              "sha256": "99379A60A5AF9821148A379E1EE6DB3437DDE8D2C31CBE3083ED9E27B11FAC4C"
+            }
+          ],
+          "server_consumers": [
+            "server/src/item.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "equip_qianghua_attr",
+        "display_names": [
+          "equip_qianghua_attr"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/equip_qianghua_attr.xlsx",
+              "size": 32470,
+              "sha256": "3A7ABD31C547A0460F7C40EF432446B203A123156B93698934824D2C782F6528"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/equip_qianghua_attr.xml",
+              "size": 64536,
+              "sha256": "FB199090E015260B4501DBBB18F8882A4844928491BD89817C7A7F1F1E0749FA"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/equip_qianghua_attr.dat",
+              "size": 22747,
+              "sha256": "DC6A7FF7315380BCCAB251F9F9BB9F7786C132255567F1D1A4817E8129637DF3"
+            }
+          ],
+          "server_consumers": [
+            "server/src/item.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "equip_shengjie",
+        "display_names": [
+          "equip_shengjie"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/equip_shengjie.xlsx",
+              "size": 11178,
+              "sha256": "5501BFDBBC107880D35F93AC9C74D0FB31496E226F52F4FCBDE4F8499344F2B0"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/equip_shengjie.xml",
+              "size": 5191,
+              "sha256": "FB0869CC002D26B0CB3CEAB53F9A9E6AF1FF50A54866913053A7FB23B0B7A2B0"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/equip_shengjie.dat",
+              "size": 2260,
+              "sha256": "702912653B3F8F294812D3BF031EC9C172799E011F89C4CF5E157C24ACD05B38"
+            }
+          ],
+          "server_consumers": [
+            "server/src/item.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "equip_shenzhu",
+        "display_names": [
+          "equip_shenzhu"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/equip_shenzhu.xlsx",
+              "size": 12430,
+              "sha256": "EC8062A722D6B6146A6030B04A746150859BE4C9F28BBEA684073EC4FB78AB46"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/equip_shenzhu.xlsx",
+              "size": 12430,
+              "sha256": "EC8062A722D6B6146A6030B04A746150859BE4C9F28BBEA684073EC4FB78AB46"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/equip_shenzhu.json",
+              "size": 4812,
+              "sha256": "EA04677A26AB99AF599B62EBD8D9B119EE7065310D10988855DFD167AA5BCFA6"
+            }
+          ]
+        }
+      },
+      {
+        "key": "equip_star",
+        "display_names": [
+          "equip_star"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/equip_star.xlsx",
+              "size": 11955,
+              "sha256": "D27A44CB02CBA8B4CD5120C9ADED406A8257B2FB88D8DECC500779210F596EF7"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/equip_star.xml",
+              "size": 765,
+              "sha256": "D90DD47CAFCD92A7E699818B67223095B2C4F79A2399F6DF59292A5472E2D9D5"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/equip_star.dat",
+              "size": 298,
+              "sha256": "3368E0D3B864F3DE4B3DA9207603CC10F3B364861405BB66A9767CE0C9F4FDAE"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/equip_star.json",
+              "size": 937,
+              "sha256": "6EBC6582C95D4EF49D026F7A93B9E4C0373DCEBFBC2B14BAEF36947194258E26"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "equip_xilian",
+        "display_names": [
+          "equip_xilian"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/equip_xilian.xlsx",
+              "size": 11624,
+              "sha256": "8A8132B265AB4F7A407A5894034A49022C7F687CD646A58D2E0112BCC22D788A"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/equip_xilian.xml",
+              "size": 6103,
+              "sha256": "232F3C5C5F243A687D99EB59B2E73234EADBDF8D7B9C9F4E8785680C413DD0DD"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/equip_xilian.dat",
+              "size": 548,
+              "sha256": "7F7C51C52DB37BC17EADD893567A1C20935A39A445EEAB55FAA4A8B7DED5E04F"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/equip_xilian.json",
+              "size": 6683,
+              "sha256": "D69C8E3AA4E05847CC97D5AABF5D57FAF34F5C986F1288267E3FF6601EA0B10E"
+            }
+          ],
+          "server_consumers": [
+            "server/src/item.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "equip_xilian_attr",
+        "display_names": [
+          "equip_xilian_attr"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/equip_xilian_attr.xlsx",
+              "size": 10794,
+              "sha256": "93427A83FC1589A406C70958ABBDE8C754E2DF3B05D3AD911DD05EE8B79B702D"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/equip_xilian_attr.xml",
+              "size": 4521,
+              "sha256": "2BE0B61939A8702041A96AC4BDA95B09ED8757401E5055A459A930D665D22CBC"
+            }
+          ],
+          "server_consumers": [
+            "server/src/item.cpp"
+          ]
+        }
+      },
+      {
+        "key": "equipment",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LItemManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "exp",
+        "display_names": [
+          "exp"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/exp.xlsx",
+              "size": 11634,
+              "sha256": "CAC88C5F3D3258FE673B01E028D781D3B2AD080CFC441337C61E215712C191E1"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/exp.xlsx",
+              "size": 11634,
+              "sha256": "CAC88C5F3D3258FE673B01E028D781D3B2AD080CFC441337C61E215712C191E1"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/exp.json",
+              "size": 8607,
+              "sha256": "32F72A0F73A364DF7B74A5A2505E8C212CB7AAE775A28B3035B12A940703A142"
+            }
+          ]
+        }
+      },
+      {
+        "key": "fashion",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LFashionManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "fengshen_shilian",
+        "display_names": [
+          "fengshen_shilian"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/fengshen_shilian.xlsx",
+              "size": 10295,
+              "sha256": "A59E44CDC166B419F49074850C48FA5F5FF66CE00191ECC6DF87258D653EBC00"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/fengshen_shilian.xml",
+              "size": 1294,
+              "sha256": "26FEE73538555C1602F3E3A3C1236395A483F554A6BDEDDD36746EB701EE74B3"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ]
+        }
+      },
+      {
+        "key": "fight_config",
+        "display_names": [
+          "fight_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/fight_config.xlsx",
+              "size": 201627,
+              "sha256": "7474BACBF01B377BBE1B6C5803961741FC00E9BB76B56AA3C6640927F4ECBC23"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/fight_config.xml",
+              "size": 152438,
+              "sha256": "58BB17AD579AB4AC34970C54DB5FDCA513D8D76E1DEC0E4AEC2603F4790CF52C"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/fight_config.json",
+              "size": 218543,
+              "sha256": "BB445B26816A4F8E3907FC9DE9CF6E7B96C356224573E101C04C9C7BD7EC580F"
+            }
+          ],
+          "server_consumers": [
+            "server/src/fight.cpp"
+          ]
+        }
+      },
+      {
+        "key": "fight_dialog",
+        "display_names": [
+          "fight_dialog"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/fight_dialog.xlsx",
+              "size": 16706,
+              "sha256": "18A758AFCEB2897736AB8A462F2709AA4A93937654FB3B7E7853602973CFF4F3"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/fight_dialog.xml",
+              "size": 7145,
+              "sha256": "5D837CB7A24399A70EC1EB5DF0A99261D0FF489F0F7EF3D155222CCF70A061D9"
+            }
+          ],
+          "server_consumers": [
+            "server/src/fight.cpp"
+          ]
+        }
+      },
+      {
+        "key": "fight_special_config",
+        "display_names": [
+          "fight_special_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/fight_special_config.xlsx",
+              "size": 156788,
+              "sha256": "C3287EB986B76691F269A91BD3EC1951B45A5DC833BA33B7CF86B38D97CF7181"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/fight_special_config.xml",
+              "size": 2484,
+              "sha256": "60A190972D48A3BD91E37B62743A7440D1C31536F336D0E9FCCC5CFC2EE4A2BA"
+            }
+          ],
+          "server_consumers": [
+            "server/src/fight.cpp"
+          ]
+        }
+      },
+      {
+        "key": "fight_zhuzhan",
+        "display_names": [
+          "fight_zhuzhan"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/fight_zhuzhan.xlsx",
+              "size": 16136,
+              "sha256": "BF2F9F7DE0930E34A261530B0D05A88B3D8528D8AC65040E7EFE3260529623A2"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/fight_zhuzhan.xml",
+              "size": 1645,
+              "sha256": "05125EF53C44ABFB40C92199F1CFC977801ECD22942EA5AB53BE52ABFB474D9B"
+            }
+          ],
+          "server_consumers": [
+            "server/src/fight.cpp"
+          ]
+        }
+      },
+      {
+        "key": "find_resource",
+        "display_names": [
+          "find_resource"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/find_resource.xlsx",
+              "size": 10743,
+              "sha256": "4C905E09AD3FFF6D988CA29935334AED9D4D3BB8C427AE82637F0755B723E2B2"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/find_resource.xml",
+              "size": 1965,
+              "sha256": "AD23CB6C1427982DBF8E7CCA13BE2D655346130B417D71EBEBCB1CDAB6CB04A7"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/find_resource.dat",
+              "size": 516,
+              "sha256": "205E37A2230398C80D32F5BA59605F43049DD3F3772633A359F1FEEBBFC5C525"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ]
+        }
+      },
+      {
+        "key": "flower_config",
+        "display_names": [
+          "flower_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/flower_config.xlsx",
+              "size": 11040,
+              "sha256": "88068E45D1302C1A93DEA372D859E12739FA45977AE3839E2D983DA927244035"
+            }
+          ]
+        }
+      },
+      {
+        "key": "footprint_config",
+        "display_names": [
+          "footprint_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/footprint_config.xlsx",
+              "size": 11258,
+              "sha256": "A129FF518313E133829AE3CFCA0DEE4A843B2697A85FB47FAE082714C261FE16"
+            }
+          ]
+        }
+      },
+      {
+        "key": "fuben_richang",
+        "display_names": [
+          "fuben_richang"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/fuben_richang.xlsx",
+              "size": 14045,
+              "sha256": "B96EC79E21A897A672DA28062AA3703F20299EEBAA3F0D0552A9D6CDC4767C2B"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/fuben_richang.json",
+              "size": 1722,
+              "sha256": "DBD68A62576A8C3AA913115DD7195F59E436B4FBEB75D2B3C1673DE5F96A7247"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp"
+          ]
+        }
+      },
+      {
+        "key": "function_level",
+        "display_names": [
+          "Function_Level"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/Function_Level.xlsx",
+              "size": 29870,
+              "sha256": "22E7DF6B95E8F578D52760AEF24F4AD2D1BD25AF69A3A99DEBBE069BFC5953D7"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/Function_Level.xml",
+              "size": 23233,
+              "sha256": "1799C4FA2AA55260309806C7362BB1BBDA57C2C52746D017E2021354A8AA3F6D"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/Function_Level.dat",
+              "size": 5499,
+              "sha256": "528CD010476D15ACBEDF4AFCF0F46AD473894E6E5A77CE79AABB30409257C65E"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "function_open",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "game_scene",
+        "display_names": [
+          "game_scene"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/game_scene.xlsx",
+              "size": 21476,
+              "sha256": "75093AA2768FBDF0E57704A0E782FD99E083464CA27D82806D416DB868EBEA86"
+            }
+          ]
+        }
+      },
+      {
+        "key": "gangdonate",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LBangPaiDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "ganglevel",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LBangPaiDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "globalparameter",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LGlobalparameterManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "gm_data",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalGmData.h",
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp"
+          ],
+          "steam_code_references": [
+            "steam_game/gm/enrich_gm_data.py",
+            "steam_game/gm/gm_server.py"
+          ]
+        }
+      },
+      {
+        "key": "guide",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "guide_client",
+        "display_names": [
+          "guide_client"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/未制作/guide_client.xlsx",
+              "size": 28795,
+              "sha256": "5E5F91ADEEB61533A670328B3EF1DB81C3144CE76AB7797B23C716DEE7E74A6D"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/guide_client.dat",
+              "size": 4061,
+              "sha256": "C695CBDA2AA0D0A6C0F20A3EE9785055ED63EB2D62569DE86E521B79068D6E63"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "guild_based",
+        "display_names": [
+          "guild_based"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/guild_based.xlsx",
+              "size": 11268,
+              "sha256": "9FE3043DDA5368E69596F4D3E5DBBAA3F55406ED0CC6057DAB031532C218E8C3"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/guild_based.xml",
+              "size": 438,
+              "sha256": "0CFD171BBCBD86EFDD0EF6FE909C772E834C410B0A6F583228EDCE7EE4238B62"
+            }
+          ]
+        }
+      },
+      {
+        "key": "guild_based_client",
+        "display_names": [
+          "guild_based_client"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/guild_based_client.xlsx",
+              "size": 13270,
+              "sha256": "B55FE21448F7C1F5C8915AA0F042B59658377321889E6D7FA348ADC028755399"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/guild_based_client.dat",
+              "size": 1156,
+              "sha256": "421962BBEE22A3526C43F73CBF471F6DCE9DF3A17AF2E466335B0271F4A724B7"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp"
+          ]
+        }
+      },
+      {
+        "key": "guizu_config",
+        "display_names": [
+          "guizu_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/未制作/guizu_config.xlsx",
+              "size": 17743,
+              "sha256": "E352722D8E05820301EF7A9052FABB32E69DFE0AB24CBB2DA573BA7EB86EAAFA"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/guizu_config.dat",
+              "size": 6748,
+              "sha256": "C79F7F684A9EC6B2E57AFB9C5D69AF5CCABB6584FA9E0EC18EF3FA9A584A32A3"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "handbook",
+        "display_names": [
+          "handbook"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/handbook.xlsx",
+              "size": 11093,
+              "sha256": "05995D136E0ABF2E007A1AB620600D600A1E52C5CB074FBD2905F45DEADD1E1C"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/handbook.xlsx",
+              "size": 11093,
+              "sha256": "05995D136E0ABF2E007A1AB620600D600A1E52C5CB074FBD2905F45DEADD1E1C"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/handbook.json",
+              "size": 2040,
+              "sha256": "8375DE526963357C56D4AE92781B29A69CA4FA97F8860F14526306BA7DACD2AA"
+            }
+          ]
+        }
+      },
+      {
+        "key": "hecheng",
+        "display_names": [
+          "hecheng"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/hecheng.xlsx",
+              "size": 19250,
+              "sha256": "B2E7BCDA373310A6D10F42C8C56D7B4EE0D152C6689E3DFD208F7B8916634AEA"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/hecheng.xlsx",
+              "size": 17788,
+              "sha256": "4FD4FE3A48AF0098554CF22418F3B35DB45687659C2E728428751545C001CE91"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/hecheng.xlsx",
+              "size": 19209,
+              "sha256": "1105CA016C7718C2A8A6F290F46AA0E702A9E4B8F1351278CEDA4AD73F497B89"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/hecheng.xml",
+              "size": 13099,
+              "sha256": "84258D954A89CFCFE86F0818E922B7FCF77F067BD3BFF02475F079ADFEB9A7E9"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/hecheng.dat",
+              "size": 4854,
+              "sha256": "CB9DE5E6C037D101A206F95BC4F32FDCE207BC66737998CA302AA93AE1DFADFF"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/hecheng.json",
+              "size": 11977,
+              "sha256": "E75881F0482DF63F2454E7B40ADAA035DF366D82E686B3A889C533008AF8B5AC"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "hero",
+        "display_names": [
+          "hero"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/hero.xlsx",
+              "size": 37879,
+              "sha256": "86721C3FBE0D003AFD97028C1DDB289BF2204D06E60E663F15D577BB0C0F1061"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/hero.xlsx",
+              "size": 35828,
+              "sha256": "374051472AE684B8CE9CC91FC4A6E3FCF7E362850475E074E53DA94404833CC4"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/hero.json",
+              "size": 41319,
+              "sha256": "3244D8B41A29522E3B5632C5B0029D8552C98E2D67CA8A64DC91CC19D39A230D"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/hero.json",
+              "size": 51177,
+              "sha256": "049D9AF25295A50F58C657250E0A470B346B42D9FC9949299E18BF6E392B0936"
+            }
+          ]
+        }
+      },
+      {
+        "key": "hero_equip",
+        "display_names": [
+          "hero_equip"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/hero_equip.json",
+              "size": 16912,
+              "sha256": "B508A129A85CC265E6985286E0DA82FD644661857F3AC7B4D8E19AF4C637BD1B"
+            }
+          ]
+        }
+      },
+      {
+        "key": "hero_exp",
+        "display_names": [
+          "hero_exp"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/hero_exp.json",
+              "size": 8259,
+              "sha256": "5AB8D692C50370E900EAE3D076DF9D76DD8DD0CA0B0C30C01DBB3861DB4E0B0A"
+            }
+          ]
+        }
+      },
+      {
+        "key": "hero_star",
+        "display_names": [
+          "hero_star"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/hero_star.json",
+              "size": 2328,
+              "sha256": "A145748FD574CBBA6988CF261AAFB6E8152D6412B7E5999071D79083EBB840B5"
+            }
+          ]
+        }
+      },
+      {
+        "key": "hero_suit",
+        "display_names": [
+          "hero_suit"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/hero_suit.json",
+              "size": 715,
+              "sha256": "61C83373F8A3F5A08B9AB9EE87AE2FF2E44565A7EC44BA9BE9767C57FA416804"
+            }
+          ]
+        }
+      },
+      {
+        "key": "hit_f_c",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "hit_f_f",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "hit_f_z",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "hit_m_c",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "hit_m_f",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "hit_m_z",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "hit_monster",
+        "display_names": [
+          "hit_monster"
+        ],
+        "locations": {
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/hit_monster.dat",
+              "size": 5692,
+              "sha256": "79CE0EAF3B8EFEF4E8B2FA36421F34F7291672343FD91FB6A469309BEE71FECC"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "huobanyuanfen",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "item",
+        "display_names": [
+          "item"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/item.xlsx",
+              "size": 47475,
+              "sha256": "ED83613D6BDA452F357130D966DB46492FA19D665FC75620B8D3F4DE7093194D"
+            },
+            {
+              "path": "concept/data/excel/json转表/excel/sql配置表/item.xlsx",
+              "size": 45927,
+              "sha256": "F37E2D0A24C0935423E9303057A341BB73691991A3FDA56E4371B6D7073DD97B"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/item.xlsx",
+              "size": 46123,
+              "sha256": "0DB29C3372AC89AAFCE8097F09E2958892950612985DFB79B875569C15CE5151"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/item.json",
+              "size": 88933,
+              "sha256": "4595B307A7BBC80A8D42C25542F876A4F4FFD5A694FD73B1ABC265D01E425B82"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LItemManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "item_template",
+        "display_names": [
+          "item_template"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/item_template.xlsx",
+              "size": 230757,
+              "sha256": "CEE48592EBB49DD7CD588FC52DC2F1854AD5D883B4AC7E751221341B29733551"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/item_template.dat",
+              "size": 270445,
+              "sha256": "978F9FF8642F2131CB82302679CB4B565AE44A01EC89A410E35EB314868D3ED8"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ],
+          "steam_code_references": [
+            "steam_game/gm/enrich_gm_data.py",
+            "steam_game/gm/gm_server.py"
+          ]
+        }
+      },
+      {
+        "key": "jewel",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LItemManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "jingjie_config",
+        "display_names": [
+          "jingjie_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/jingjie_config.xlsx",
+              "size": 12453,
+              "sha256": "B838A12524A3DC29B4E2F87BE7359C54C9801E84B0BBB8D82034EE7A4F280C1F"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/jingjie_config.xml",
+              "size": 3545,
+              "sha256": "1C0B4E0B2F69634E08D71CD8A15ED2617F7C3567AB3383E3FEEA7C09DF0F73BB"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/jingjie_config.dat",
+              "size": 2115,
+              "sha256": "A6AF47ECFAAB445CF28E94FBCEA8012F067196FB75A4DD57EDFE71B4928A5DAE"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/jingjie_config.json",
+              "size": 4461,
+              "sha256": "149363FC0803B49B4B6428C83FBE654C2E935EB4BB972E294A1B59C761090274"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "jishi_firstpage",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LFairDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "jishi_goods",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LFairDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "jishi_secondpage",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LFairDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "jump_point",
+        "display_names": [
+          "jump_point"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/jump_point.xlsx",
+              "size": 17322,
+              "sha256": "F38C602563EAF77F1548F0EBDB2414E874E18E7F0A73436A133D3B1BD782C052"
+            }
+          ]
+        }
+      },
+      {
+        "key": "level_reward",
+        "display_names": [
+          "level_reward"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/level_reward.xlsx",
+              "size": 24487,
+              "sha256": "793273627D5D1D1A271CCE31C61C1ADC140ABBC8F686D15DD184A010CADF4C95"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/level_reward.xml",
+              "size": 16797,
+              "sha256": "DC4C63AC0FFE92DF5969E46110EEAEDC5F06F79CDBD5170352FD7D20DF8E7C71"
+            }
+          ],
+          "server_consumers": [
+            "server/src/award_manager.cpp"
+          ]
+        }
+      },
+      {
+        "key": "lingshou",
+        "display_names": [
+          "lingshou"
+        ],
+        "locations": {
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/lingshou.dat",
+              "size": 264,
+              "sha256": "EC28B802A334D97D2BBA2F19F5FABD6804C55DC69EC85923473933465B4243AB"
+            }
+          ]
+        }
+      },
+      {
+        "key": "lingshou_level_attr",
+        "display_names": [
+          "lingshou_level_attr"
+        ],
+        "locations": {
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/lingshou_level_attr.dat",
+              "size": 15746,
+              "sha256": "4DC2F2A4988DBBEAFB19923D1164497A173EAEC2A7478685960B15A9A89F5FF3"
+            }
+          ]
+        }
+      },
+      {
+        "key": "live_skill",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LSkillManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "loginbg",
+        "display_names": [
+          "LoginBg"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/LoginBg.xlsx",
+              "size": 14820,
+              "sha256": "CCE2943AB9E495D326FBD0AF8F213EC6FE2E240482DA851A79B9D99760A4CC34"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/LoginBg.dat",
+              "size": 194,
+              "sha256": "A9AD73E50050F7462FADEAB4BCCA25C987151503A69BB1AF95A113EAC543B11A"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "loginreward",
+        "display_names": [
+          "LoginReward"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/未制作/LoginReward.xlsx",
+              "size": 16188,
+              "sha256": "96B6A7B7AE738B68E410E5FB25557994DB207A20973B3D02C998AD8F4F166B9F"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/LoginReward.dat",
+              "size": 390,
+              "sha256": "9701F9D38CEA1853A4DC7F8FADACF7F6F877E0FDF919EC8E419A5547BC61AD11"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "lucky_daily",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp"
+          ]
+        }
+      },
+      {
+        "key": "makeitem",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LSkillManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "map_path",
+        "display_names": [
+          "map_path"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/map_path.xlsx",
+              "size": 14875,
+              "sha256": "C2DF6B83CECE24C718669AC35B8FC57A801DEA14A01119344DA38A2AFBAED3DE"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/map_path.dat",
+              "size": 1132,
+              "sha256": "7F9ABC85CECACABB0274E78263F0DCC47028F4286DCEEA66485C84E9F61971A6"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp"
+          ]
+        }
+      },
+      {
+        "key": "map_scene",
+        "display_names": [
+          "map_scene"
+        ],
+        "locations": {
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/map_scene.dat",
+              "size": 1213,
+              "sha256": "6B3606B00C02A8585E9B0D7EE076D49D1F633A96CAC560B373225A4E261C8658"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp",
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "map_size",
+        "display_names": [
+          "map_size"
+        ],
+        "locations": {
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/map_size.dat",
+              "size": 164,
+              "sha256": "4D1C4C7899E0F0D2829D0C5012AE5F02C0866D9ED0CE1538889221481F608347"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp"
+          ],
+          "steam_code_references": [
+            "steam_game/tools/patch_fuben_maps.py"
+          ]
+        }
+      },
+      {
+        "key": "maplist",
+        "display_names": [
+          "maplist"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/maplist.xlsx",
+              "size": 16950,
+              "sha256": "EACFE6B180E57CE96599330B2883FCA605162A9506711CA6B1B27610AB421C52"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/maplist.xlsx",
+              "size": 158359,
+              "sha256": "363BC31203CFBDB903CF7B224D7A18EC2F36EF6D1899D7225DE94FEA47FE27FA"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/maplist.json",
+              "size": 16181,
+              "sha256": "E5649A78CB613EDFE91F8A0473C5204EB4E006DEED2E99149C07FCA121AC0269"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/maplist.json",
+              "size": 600290,
+              "sha256": "6466E060A412990A91FC8AF9208C1193B22D98C2447AB0B9CCEE4AF6DFFD5FCF"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "master",
+        "display_names": [
+          "master"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/新表/master.xlsx",
+              "size": 14263,
+              "sha256": "09A05F88D0CB9A7C069D96EC947F292B7174CD1E78604B2699745519760FD4D1"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/master.json",
+              "size": 10251,
+              "sha256": "A623EAE693342B5592BAD440C41A4BBED2D7585144F018DCCFD74B64945C3DBC"
+            }
+          ]
+        }
+      },
+      {
+        "key": "medal",
+        "display_names": [
+          "medal"
+        ],
+        "locations": {
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/medal.dat",
+              "size": 4551,
+              "sha256": "5DDC11AF360F193BFEBD21A591416ADC480EB5718006B00A6C0AE92BDCD882E5"
+            }
+          ]
+        }
+      },
+      {
+        "key": "missing_images",
+        "display_names": [],
+        "locations": {
+          "steam_code_references": [
+            "steam_game/tools/unity_migration/scan_cocos_ui_assets.py"
+          ]
+        }
+      },
+      {
+        "key": "mission_config",
+        "display_names": [
+          "mission_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/mission_config.xlsx",
+              "size": 217386,
+              "sha256": "2EE5B98627E62AB964E26D1859570EFD7BCD6A1B01E4C10AEBC9588901C3E4B5"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/mission_config.xml",
+              "size": 179014,
+              "sha256": "7B700FE5517DDE2F1D1EF698DA65A4EDD1783806FDC99B070AB057D560218A7C"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/mission_config.dat",
+              "size": 38959,
+              "sha256": "2639E7381F061A5693FCB3E044969FCBFA6FCDF5D898FB1F37A405512EAB0F26"
+            }
+          ],
+          "server_consumers": [
+            "server/src/mission_manager.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "mission_dialog",
+        "display_names": [
+          "mission_dialog"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/mission_dialog.xlsx",
+              "size": 83827,
+              "sha256": "1A614999E7E974EBCF8D50456E6E11D2BB9139F5DC0AC42DE0683CDC1685EE6A"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/mission_dialog.xml",
+              "size": 160685,
+              "sha256": "3C42FE4B2ED097BCCD49D88A7B4E07A47A05B06B1BB957B410ACED1820906BB1"
+            }
+          ],
+          "server_consumers": [
+            "server/src/mission_manager.cpp"
+          ]
+        }
+      },
+      {
+        "key": "module_control",
+        "display_names": [
+          "module_control"
+        ],
+        "locations": {
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/module_control.dat",
+              "size": 445,
+              "sha256": "57D1D901F980B533EC3958191E6A952B2B61C434E65890967D9FF860E7D9B135"
+            }
+          ]
+        }
+      },
+      {
+        "key": "modules",
+        "display_names": [],
+        "locations": {
+          "steam_code_references": [
+            "steam_game/build_progress.py",
+            "steam_game/tools/patch_modules.py",
+            "steam_game/tools/update_modules_phase3.py",
+            "steam_game/tools/update_modules_phase4.py"
+          ]
+        }
+      },
+      {
+        "key": "monster",
+        "display_names": [
+          "monster"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/monster.xlsx",
+              "size": 23099,
+              "sha256": "F8ACD427A324062E8EA297623B09B5B5DDBD558EBA47AC4748BC2372D0DD49EE"
+            }
+          ]
+        }
+      },
+      {
+        "key": "monster_basic",
+        "display_names": [
+          "monster_basic"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/monster_basic.json",
+              "size": 2759784,
+              "sha256": "F71A8C482E3A17BE67541FF3CAC198B63333DA7FA9F64320CFC28023D1D4DC82"
+            }
+          ]
+        }
+      },
+      {
+        "key": "monster_boss_basic",
+        "display_names": [
+          "monster_boss_basic"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/monster_boss_basic.xlsx",
+              "size": 618438,
+              "sha256": "A08784C7D4BBCDF2D2ABA0A51B5334085EB004E82BBD4934294DA6F225B6CFB9"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/monster_boss_basic.xml",
+              "size": 2018979,
+              "sha256": "1A637D3620B02234F8B50EE7E28C2A387FABDC031002C67D1D6ABEE7CD0AA913"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/monster_boss_basic.dat",
+              "size": 321950,
+              "sha256": "5739A485D6A9FFBB5D73D420D23B4FA86CDBB607AC6E220F9C76C2E036F14EDB"
+            }
+          ],
+          "server_consumers": [
+            "server/src/monster.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "monster_boss_distribution",
+        "display_names": [
+          "monster_boss_distribution"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/monster_boss_distribution.xlsx",
+              "size": 11408,
+              "sha256": "7AFC1E1056D79A42CBC66C16AF0AB7619479ED4039B98DD8CC63A50D1CB4A50B"
+            }
+          ]
+        }
+      },
+      {
+        "key": "monster_boss_vary_attr",
+        "display_names": [
+          "monster_boss_vary_attr"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/monster_boss_vary_attr.xlsx",
+              "size": 133503,
+              "sha256": "F0EE36237A2AFDA05FBE22954957CCC5DF6D89F636CDEECC882356949A3A9C32"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/monster_boss_vary_attr.xml",
+              "size": 307995,
+              "sha256": "F26053A09ADCE2D7D1B5CBFCEA9F9A5413AC17C20C49BE0C9397994B193E9151"
+            }
+          ],
+          "server_consumers": [
+            "server/src/monster.cpp"
+          ]
+        }
+      },
+      {
+        "key": "monster_distribution",
+        "display_names": [
+          "monster_distribution"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/monster_distribution.xlsx",
+              "size": 17452,
+              "sha256": "9454266B0AA442252BB62F8D795DF2F3224473794AA8F27F659FED16D0B9E203"
+            }
+          ]
+        }
+      },
+      {
+        "key": "monster_vary",
+        "display_names": [
+          "monster_vary"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/monster_vary.json",
+              "size": 413551,
+              "sha256": "9ADBF05681DE905C3FD85A1A6E8C5C3EE73256A2FDC584AB07406DFCEF6A17B5"
+            }
+          ]
+        }
+      },
+      {
+        "key": "monster_wild",
+        "display_names": [
+          "monster_wild"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/monster_wild.json",
+              "size": 2315,
+              "sha256": "7379C04D11A66613F319840C8EF19E63855DBDF219294D81888A15126DE4D431"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp"
+          ]
+        }
+      },
+      {
+        "key": "mount_client",
+        "display_names": [
+          "mount_client"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/mount_client.xlsx",
+              "size": 12872,
+              "sha256": "D9294BF3CB7F7D287949388B2D5EFED4AEA1CD0C21F65B099B966A4E89D4F6E5"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/mount_client.dat",
+              "size": 770,
+              "sha256": "F00E92D3711F14E33AEE7350D6E0B377C426B1444521BA2B2ED18579A96C843E"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Data/GameDataMgr.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "mount_config",
+        "display_names": [
+          "mount_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/mount_config.xlsx",
+              "size": 12410,
+              "sha256": "EBE69EDC9B02C09A089A89E4A459D08673A0538D6710A72BE61F043A3F7F521D"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/mount_config.xml",
+              "size": 5006,
+              "sha256": "88F5DDF549C20827D36D6D75F7A79A9E7792574F5AA31A563D66C2801467CD3C"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/mount_config.dat",
+              "size": 2076,
+              "sha256": "14D74A755FDCDB78AC5DD956ACA0472CF3F540B1D631C47EC331353931681E36"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/mount_config.json",
+              "size": 6522,
+              "sha256": "E9A9CF4F83298815A2B685FF61F23B526041987ED9C8E6DD792AB75EA7594496"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "mount_qianghua",
+        "display_names": [
+          "mount_qianghua"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/mount_qianghua.xlsx",
+              "size": 13351,
+              "sha256": "4C0C2C671FA193EB59B98076DECFCE15BCB16D2227C2C70BC724FBC939434A33"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/mount_qianghua.xml",
+              "size": 7489,
+              "sha256": "B5A6B26D90CE5E1C48F6C1C1FC01B0252AB6BF489DE9CEE0A1207F2B639AFAB3"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/mount_qianghua.dat",
+              "size": 3548,
+              "sha256": "B37D36EC9F9B28739AC5D7D9D12E919CD655BD1B5DBF49D1C1EB12E9A2CA61BD"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/mount_qianghua.json",
+              "size": 9061,
+              "sha256": "AD4AA6CF557E51FAC336A4F298BF4F840BE862469F483756D356BBC6C3FCA6FD"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "myfile",
+        "display_names": [],
+        "locations": {
+          "server_consumers": [
+            "server/src/tinyxml/tinyxml.h"
+          ]
+        }
+      },
+      {
+        "key": "name",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LRoleNickManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "novicepreview",
+        "display_names": [
+          "NovicePreview"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/未制作/NovicePreview.xlsx",
+              "size": 20056,
+              "sha256": "5D8CD477B3271B890CCC1B62601BE4AF5BBC4193E6A61726BDA26EB75CFD72E9"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/NovicePreview.dat",
+              "size": 3245,
+              "sha256": "76FCCE4E0FA60A8BE2E993A6558A88ECB77D4C126B0B07F6BC62CFEEE2DA7595"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "npc",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LNpcDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "npc_instance",
+        "display_names": [
+          "npc_instance"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/npc_instance.xlsx",
+              "size": 17948,
+              "sha256": "C03638846C539502813071745CAA3B87317B96D110275137B3EAAA529EC96362"
+            },
+            {
+              "path": "concept/data/excel/转表工具/excel_dat/npc_instance.xlsx",
+              "size": 18563,
+              "sha256": "8645644BB1D8D425D01E50C4C0384B46193F3B987662FAF894038A26B06F1B5F"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/npc_instance.dat",
+              "size": 748,
+              "sha256": "F87AD5C9C8FD87EDF64816AC2CA757E917ED044196B4794EA5C81CDF417F98C8"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp"
+          ],
+          "steam_code_references": [
+            "steam_game/tools/patch_fuben_maps.py"
+          ]
+        }
+      },
+      {
+        "key": "npc_template",
+        "display_names": [
+          "npc_template"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/npc_template.xlsx",
+              "size": 16438,
+              "sha256": "7E46671321B933B0F4998B6AA2002521229474DCDE5E075EC1DB9B6EEC2EC348"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/npc_template.dat",
+              "size": 5901,
+              "sha256": "BF9CBCBA88FB70FAB8A9129510701E6438F079F90AC38B843872157EB90CF161"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp"
+          ]
+        }
+      },
+      {
+        "key": "path_config",
+        "display_names": [
+          "path_config"
+        ],
+        "locations": {
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/path_config.dat",
+              "size": 1132,
+              "sha256": "7F9ABC85CECACABB0274E78263F0DCC47028F4286DCEEA66485C84E9F61971A6"
+            }
+          ]
+        }
+      },
+      {
+        "key": "pet",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LPetDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_basic_config",
+        "display_names": [
+          "pet_basic_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_basic_config.xlsx",
+              "size": 61788,
+              "sha256": "1B62FC106F756A6617A6071703A7EED101F9AF06FAFF5FC7AE72524D2581F8B8"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_basic_config.xml",
+              "size": 51355,
+              "sha256": "F2FF5A9B4C49832284122A9D809AF3B02320AA7D5156E549342A7BF774248B79"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_basic_config.dat",
+              "size": 20740,
+              "sha256": "A8D6B07BC24DFC58DA6AA72AE9F986F8B2E1B12BA1AF5E823BD0F21292814E9C"
+            }
+          ],
+          "server_consumers": [
+            "server/src/pet.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_born_skill_lvup",
+        "display_names": [
+          "pet_born_skill_LvUp"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_born_skill_LvUp.xlsx",
+              "size": 11056,
+              "sha256": "73DA23DC5E407350EDC1D49EE4398FD32FB76A45E234B108F83B6F605DF5E50A"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_born_skill_LvUp.xml",
+              "size": 5699,
+              "sha256": "04403A9C3B71C81487C821EF7BFDA6B03F39A6D178D2D718F23D580B1F71B29A"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_born_skill_LvUp.dat",
+              "size": 1872,
+              "sha256": "532F83A02FCE465AC361FD89871842150CD46180E9BACE36E33976D8E6851A1B"
+            }
+          ],
+          "server_consumers": [
+            "server/src/pet.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_draw_basic",
+        "display_names": [
+          "pet_draw_basic"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_draw_basic.xlsx",
+              "size": 10701,
+              "sha256": "FC784E9F0B8FEA8D18B60FF1C2E6AC0FEFA53AE8DFC400822B22E5C150540A6D"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_draw_basic.xml",
+              "size": 1173,
+              "sha256": "B3520A3BF6B82A3A14CF8ECD5271883ABE6D332252BCCD753FF24CCBA3A0B640"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_draw_basic.dat",
+              "size": 304,
+              "sha256": "7AB775AB1E95506768E5190321C7429FBDA1E07EA0234BA08C15448237E045C8"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_draw_config",
+        "display_names": [
+          "pet_draw_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_draw_config.xlsx",
+              "size": 18105,
+              "sha256": "7D819180BF850297D5E554730723B8D74C7508A6DF78DF991FCF338FBA5F6AE9"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_draw_config.xml",
+              "size": 8796,
+              "sha256": "051D201F52C0059D9F148D9DDD13BB914E80C6694CE7E243820733AF5AEF0E25"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_draw_config.dat",
+              "size": 3124,
+              "sha256": "FF369EF19BEB1235A89DC6C31079503E02E346101736D4454B3CED51AC8AA6F5"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_equip",
+        "display_names": [
+          "pet_equip"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_equip.xlsx",
+              "size": 17996,
+              "sha256": "B6B33E95EE89DA3CEDE75ADBB584487B763CEC9D4DBE81DD42003936327890AF"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_equip.xml",
+              "size": 17689,
+              "sha256": "C4CD0C3735C2566317C7044D9D1597EED58713222A2C50853E7668EB8C82B195"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_equip.dat",
+              "size": 11344,
+              "sha256": "17D5B544BC57D8C8E2DC7D9B1146FB29E4820D503AAAF135C2299E177A20E7F1"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp",
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_equip_attr",
+        "display_names": [
+          "pet_equip_attr"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_equip_attr.xlsx",
+              "size": 10602,
+              "sha256": "E0D6CA5D78F39C247DA9ACA3CF28B8E140A99633540FFCA8D738E0A0C60CB481"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_equip_attr.xml",
+              "size": 3687,
+              "sha256": "F95A8631CB198D158630C7B58ADF0DFE12FC97EB96F4CECD9DE43ACDC086F43B"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_equip_attr.dat",
+              "size": 2413,
+              "sha256": "12C1265C1465D933BEC5A89FD75538DE7997D2B66E893E7DEE49783356547CB5"
+            }
+          ]
+        }
+      },
+      {
+        "key": "pet_equip_part",
+        "display_names": [
+          "pet_equip_part"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_equip_part.xlsx",
+              "size": 8761,
+              "sha256": "849EAAF6014010F6345E4D1708B0039A4FD84592FBDE09FA794574FD29554FCB"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_equip_part.xml",
+              "size": 285,
+              "sha256": "4FA4AF6F4967A47EB10B64DEF60D70FF966E0757E4A4D4328843D9DF6EE0FEC9"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_equip_part.dat",
+              "size": 52,
+              "sha256": "DB476B550F6A62BD1E8429A8537C4CD11546781AA6D7DFA46F2DFF65738E1E9F"
+            }
+          ]
+        }
+      },
+      {
+        "key": "pet_equip_qianghua",
+        "display_names": [
+          "pet_equip_qianghua"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_equip_qianghua.xlsx",
+              "size": 9290,
+              "sha256": "F79304DF091B21BACC398706BB5EFF7099CD20F5BE16BCA6DD41523396933EA1"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_equip_qianghua.xml",
+              "size": 1640,
+              "sha256": "870080412EF01E4F317E35EF63BADDF00D1F007BAD19A422F564EE00E90C8FC4"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_equip_qianghua.dat",
+              "size": 585,
+              "sha256": "DBA87E3E526DB5D90ED9D8F1982AE11DEC028DEC67D5D1E6962C0A840BF3FA45"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_exp",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LPetDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_level_up_exp",
+        "display_names": [
+          "pet_level_up_exp"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_level_up_exp.xlsx",
+              "size": 10875,
+              "sha256": "90622CDBE8FDC36175DDB063FC46347180C194AABCF98BA58961B147D6146050"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_level_up_exp.xml",
+              "size": 3711,
+              "sha256": "5D23FB0FE31FE76DC227D1A96B210A831A629F6E4A4895CE1CB48935B528F12E"
+            }
+          ]
+        }
+      },
+      {
+        "key": "pet_monsters",
+        "display_names": [
+          "pet_monsters"
+        ],
+        "locations": {
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_monsters.dat",
+              "size": 8232,
+              "sha256": "3E70F3F427D7D7C2BCAA96EB250C935402BB086EBB5DFCF807DB16730F794E24"
+            }
+          ]
+        }
+      },
+      {
+        "key": "pet_practice",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LPetDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_quality",
+        "display_names": [
+          "pet_quality"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_quality.xlsx",
+              "size": 9461,
+              "sha256": "7DC397149352D5C3718D14434A4A5D677B14A4A0944BF74C78330F98D0F56768"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_quality.xml",
+              "size": 470,
+              "sha256": "4963F6E2024CB795102F986CECF02135E8B7EC03CBD4229BB44EDA935DAB07FF"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_quality.dat",
+              "size": 68,
+              "sha256": "CFE738163178C9B0E45E663214896B55B718F3120D328A69B0214F65F02AF257"
+            }
+          ],
+          "server_consumers": [
+            "server/src/pet.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_recommend_config",
+        "display_names": [
+          "pet_recommend_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/pet_recommend_config.xlsx",
+              "size": 13395,
+              "sha256": "5CBA8BEFE9A8E4879C0CA6FB33292D57AC4B1C3455F7AFD686B930C00B82173D"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_recommend_config.dat",
+              "size": 3448,
+              "sha256": "6C2B9A7ECFD2B70BD3FC0E5477BD2D9D9161CA4D02D945BD830355BD2B312469"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_shengxing",
+        "display_names": [
+          "pet_shengxing"
+        ],
+        "locations": {
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_shengxing.dat",
+              "size": 24750,
+              "sha256": "7E9F1955136078A247B8FAE18BAE5F4CDBCEE47EE365670B762A8D6C7AA0C55F"
+            }
+          ]
+        }
+      },
+      {
+        "key": "pet_skill",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LSkillManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_skill_add",
+        "display_names": [
+          "pet_skill_add"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_skill_add.xlsx",
+              "size": 10653,
+              "sha256": "4798865E2C13AA6821827192371E4B6E1DE868AA5034BC3AA5D4944D177E36FF"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_skill_add.xml",
+              "size": 2943,
+              "sha256": "77CBC5EDFAF3A4DDD21A7A9C849E7907694A23FD6E26EF3D943632D53CCA10DB"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_skill_add.dat",
+              "size": 580,
+              "sha256": "729471F93F154D1E75205EEBF2B060C2FBEFD346E0FE444788DE07A9D5B556FF"
+            }
+          ],
+          "server_consumers": [
+            "server/src/pet.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_skill_lvup",
+        "display_names": [
+          "pet_skill_LvUp"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_skill_LvUp.xlsx",
+              "size": 13401,
+              "sha256": "1877936CE8B5B9FAC926496CAD198FC1A206376EB8AB43C60CBB6B7D6A6E80DF"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_skill_LvUp.xml",
+              "size": 4863,
+              "sha256": "6B453B596B49B72601CFFDCE3FC98576A646104370ABEF2A148E0760CB7ADBF3"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_skill_LvUp.dat",
+              "size": 1444,
+              "sha256": "53BFAF13EE33699786D162EC2FB7CC3B63C8DD5B3664DCFF72CF54E8B08C0328"
+            }
+          ],
+          "server_consumers": [
+            "server/src/pet.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_star",
+        "display_names": [
+          "pet_star"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_star.xlsx",
+              "size": 11361,
+              "sha256": "6770784F025225A125F1C4857D8D7D7733B90218E366B05E4D21235A50024C5E"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_star.xml",
+              "size": 819,
+              "sha256": "200511856AF84EFC349F71B8EAF8DF68332D39D76F3E265F0CC6D996874C8A4B"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_star.dat",
+              "size": 164,
+              "sha256": "4053DDC71BBA7EAF6F6AE4C0DFB9C8EC9E9D5585F0E14C3C9C7375F060454E3E"
+            }
+          ],
+          "server_consumers": [
+            "server/src/pet.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_star_step",
+        "display_names": [
+          "pet_star_step"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_star_step.xlsx",
+              "size": 11169,
+              "sha256": "FFD460ADB82FFFE110ACAA438442D845468DB1364373DB01723183A117E2AA48"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_star_step.xml",
+              "size": 865,
+              "sha256": "178C9EA1673A5187C7B3FB14F04459B58A56223BB8F4A24D9C854E31FD77D35A"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_star_step.dat",
+              "size": 196,
+              "sha256": "8ECB6CFA4890C1869B0DDED9F44DC1AC5B8BA5F85E5E6F77E2410A34930E60C8"
+            }
+          ],
+          "server_consumers": [
+            "server/src/pet.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_type_attr_ratio",
+        "display_names": [
+          "pet_type_attr_ratio"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_type_attr_ratio.xlsx",
+              "size": 9759,
+              "sha256": "857F17A2CE2D3601F2C656688B73A0DE6A0D80CDBCD4DC1FE0D8ACAE94936BAA"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_type_attr_ratio.xml",
+              "size": 1260,
+              "sha256": "AE5B3BA143FEEE666A19B2D7035611161866732FB0BCC6B86FB5C926C907F528"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_type_attr_ratio.dat",
+              "size": 244,
+              "sha256": "63A284BDD19F59AB4EA7033E698C27F89C6756C31AE2710AC5CDF8B470E7A34C"
+            }
+          ],
+          "server_consumers": [
+            "server/src/pet.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_type_ratio",
+        "display_names": [
+          "pet_type_ratio"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/pet_type_ratio.json",
+              "size": 1552,
+              "sha256": "9364AA1289CF41CE6D29C05D7E0FD7001620FBBD7A550B336D39A43093E6D192"
+            }
+          ]
+        }
+      },
+      {
+        "key": "pet_xiulian",
+        "display_names": [
+          "pet_xiulian"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_xiulian.xlsx",
+              "size": 25551,
+              "sha256": "896B6F0FD83812FE34551B3DFC6C5274EF587C17FA20BFC6793DEC8DC7A765B7"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_xiulian.xml",
+              "size": 48610,
+              "sha256": "88E9911E69B0ED743685A9A1EA801DD49D01C08DBF597D5025729173A00D2BE8"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/pet_xiulian.dat",
+              "size": 19271,
+              "sha256": "73EE7351C2032B797E9344FA55D7555673D9A24EF8F95B6C999E994AF22CCF9F"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/pet_xiulian.json",
+              "size": 62846,
+              "sha256": "5DC9E7E138FE3626EB2BEC8E80663ABBEFBD4F00B4295372E7BF5DD11E15D730"
+            }
+          ],
+          "server_consumers": [
+            "server/src/pet.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "pet_xuemai",
+        "display_names": [
+          "pet_xuemai"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/pet_xuemai.xlsx",
+              "size": 18964,
+              "sha256": "16DDD98B02B045CC300BB54238C0C4396C84311D396097EEEB8EDE549C4B1F16"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/pet_xuemai.xml",
+              "size": 32567,
+              "sha256": "D1143404161A55025FB43B13D56B938D17CE8BC21FDEB5B8908A8EF405331D28"
+            }
+          ],
+          "server_consumers": [
+            "server/src/pet.cpp"
+          ]
+        }
+      },
+      {
+        "key": "petskill",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LPetDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "player_data",
+        "display_names": [
+          "player_data"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/player_data.json",
+              "size": 4618,
+              "sha256": "C575FA76CAF009045FDA3824D4E00BC86A598C8DE7D27933E70CD3212CD6180F"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalPlayerData.h"
+          ],
+          "steam_code_references": [
+            "steam_game/gm/gm_server.py",
+            "steam_game/src/gen_player_data.cpp"
+          ]
+        }
+      },
+      {
+        "key": "player_pos",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/frameworks/runtime-src/Classes/Game/Local/LocalServer.cpp"
+          ]
+        }
+      },
+      {
+        "key": "practice_change",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LPetDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "quality",
+        "display_names": [
+          "quality"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/quality.xlsx",
+              "size": 9547,
+              "sha256": "6E669A03BB03352E12EE48BA7CBE57E5A90762313E5F160E49FDD6035B997E52"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/quality.xlsx",
+              "size": 9547,
+              "sha256": "6E669A03BB03352E12EE48BA7CBE57E5A90762313E5F160E49FDD6035B997E52"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/quality.json",
+              "size": 643,
+              "sha256": "50BE5164456391079538C26A48205BDE0B5583885BFCA064FDF42EBC0C42952E"
+            }
+          ]
+        }
+      },
+      {
+        "key": "random_map",
+        "display_names": [
+          "random_map"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/random_map.xlsx",
+              "size": 9303,
+              "sha256": "A815090ECA0B299146804F2A27DC6C5BCA92284073008C882EBA473C909CDB91"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/random_map.xml",
+              "size": 357,
+              "sha256": "65F1E862AFC60119E80998FF93C4A12A624E623D5CBA88C01436D29B80D06E67"
+            }
+          ]
+        }
+      },
+      {
+        "key": "rank_reward",
+        "display_names": [
+          "rank_reward"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/rank_reward.xlsx",
+              "size": 14050,
+              "sha256": "8D16CF65646CE3987ECDEB6A1AF2486F1285A1DB6DFC37E1F1A20090E1B9C8CE"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/rank_reward.xml",
+              "size": 8401,
+              "sha256": "A2A32B02C74750D07093B4D3F9288607F592D13B2DDD0B4057B404C6C49727FD"
+            }
+          ],
+          "server_consumers": [
+            "server/src/award_manager.cpp"
+          ]
+        }
+      },
+      {
+        "key": "resource",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LItemManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "reward",
+        "display_names": [
+          "reward"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/reward.xlsx",
+              "size": 89252,
+              "sha256": "6AF8C0D339086D91A190DD2B5A6CE0DB3840BE4A9A693633DE302BDF6CC31BA3"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/reward.xml",
+              "size": 131656,
+              "sha256": "DCF5FDB90E4DB511D5DF47ADE15B5A698187D4B28D26901B8C25AB6B43736058"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/reward.json",
+              "size": 240471,
+              "sha256": "6711213E6E1AC7F9FD28E600E31AF4F926D9342E5FB3DC6C2FCB72A5EEC55028"
+            }
+          ],
+          "server_consumers": [
+            "server/src/award_manager.cpp"
+          ]
+        }
+      },
+      {
+        "key": "reward_fixed",
+        "display_names": [
+          "reward_fixed"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/reward_fixed.xlsx",
+              "size": 19154,
+              "sha256": "0904650809285BD8AB66009ADDE6CC936AABFDC2CD8BAF86897A39038980D2EA"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/reward_fixed.xlsx",
+              "size": 19154,
+              "sha256": "0904650809285BD8AB66009ADDE6CC936AABFDC2CD8BAF86897A39038980D2EA"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/reward_fixed.json",
+              "size": 30604,
+              "sha256": "3E5A8082CAD37A0895957A16D8C48C8543AA74DF755BC9A9FC5E4B53ED66337B"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/reward_fixed.json",
+              "size": 42622,
+              "sha256": "0C9AE7D0775F145E106F65323CA10243F86FC96078508BDB46AB027D88071843"
+            }
+          ]
+        }
+      },
+      {
+        "key": "reward_notice",
+        "display_names": [
+          "reward_notice"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/reward_notice.xlsx",
+              "size": 15679,
+              "sha256": "A48FB1332844EEAA86D448B84F1B28403114338741A7E875F009997144C1BBCD"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/未制作/reward_notice.xlsx",
+              "size": 15679,
+              "sha256": "A48FB1332844EEAA86D448B84F1B28403114338741A7E875F009997144C1BBCD"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/reward_notice.xml",
+              "size": 154,
+              "sha256": "CCAEB1A29B8E36CFE37E51098C43F9938E8C123392910A07BE11C687340CA648"
+            }
+          ],
+          "server_consumers": [
+            "server/src/award_manager.cpp"
+          ]
+        }
+      },
+      {
+        "key": "role_basic_config",
+        "display_names": [
+          "role_basic_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/role_basic_config.xlsx",
+              "size": 11463,
+              "sha256": "C845C892C4F5B660EB2ECBD7A8AF808F0D0D102156C14BB7ADEFAC4B48C8FA54"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/role_basic_config.xml",
+              "size": 2623,
+              "sha256": "6F5E45E9E28D9F9EE48381951F9AC616D11DAE5986C37AC332C31B68F5D67913"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/role_basic_config.dat",
+              "size": 814,
+              "sha256": "A4AF7FC51AB37FA3C063BC5855E3CB654DAF0215B469391FDD611474C5DF248A"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "role_exp",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LRoleExpManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "role_level_attr",
+        "display_names": [
+          "role_level_attr"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/role_level_attr.xlsx",
+              "size": 44556,
+              "sha256": "0111209CA3E7ACE1E98FCA2814A75FC0D657B5F017B43831058630265CC09E34"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/role_level_attr.xml",
+              "size": 97759,
+              "sha256": "B27F9A050E275152792EE720BA3F94F9EF442509CF6C63C6B91040828F6458FF"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ]
+        }
+      },
+      {
+        "key": "role_skill_lvup",
+        "display_names": [
+          "role_skill_LvUp"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/role_skill_LvUp.xlsx",
+              "size": 12349,
+              "sha256": "3958CF793A4F00A5A5B5A4D94CEF04EEC13DEAD0F2D0717F32DC5C3F11EB221D"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/role_skill_LvUp.xml",
+              "size": 9926,
+              "sha256": "9AA9A7EF85E567F65B7FDD870D89C218F6C0B829CAEA55270DD71507A5936855"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/role_skill_LvUp.dat",
+              "size": 3273,
+              "sha256": "CC6AFA4578899F9804AEC02746DB5A56860A0160FEE55270FBBA3F142D59F4BB"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "sharedstrings",
+        "display_names": [],
+        "locations": {
+          "steam_code_references": [
+            "steam_game/tools/excel_to_json.py"
+          ]
+        }
+      },
+      {
+        "key": "shenjiang_zhekou",
+        "display_names": [
+          "shenjiang_zhekou"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/shenjiang_zhekou.xlsx",
+              "size": 9965,
+              "sha256": "C43377FA15D45F1068603740E62E7C2901D20011EBBD8BA9A985DE39F3FA8480"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/shenjiang_zhekou.xml",
+              "size": 379,
+              "sha256": "AEE2691992145167C470E7227C8C2616A88BCE4EA5806EEFB14B1E17E10256C2"
+            }
+          ]
+        }
+      },
+      {
+        "key": "shenqi_config",
+        "display_names": [
+          "shenqi_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/shenqi_config.xlsx",
+              "size": 10454,
+              "sha256": "99F928E3AA2ABE20ED38920F08E2D3CE68B74394ED27FA45BF44B6E820FD532A"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/shenqi_config.xml",
+              "size": 1105,
+              "sha256": "B5DC923BCD2BC3C3099F17BDA792840F47B4C9978185316C479696CC3B012E4B"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/shenqi_config.dat",
+              "size": 695,
+              "sha256": "E6508B53A8015C696E2AF0AEA162B432F66A51714FD7523DE18B22040D5CD0BE"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/shenqi_config.json",
+              "size": 1321,
+              "sha256": "C8C4A358B935EB2524C474AAD04966EA2C4046AF6C1E0DBD08EBDFA1F4D6AD67"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "shenqi_peiyang",
+        "display_names": [
+          "shenqi_peiyang"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/shenqi_peiyang.xlsx",
+              "size": 12908,
+              "sha256": "6F294F7E166BC0FB1F515C2C62B6E3C766E1910DC425855C657428734D16ABEB"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/shenqi_peiyang.xml",
+              "size": 7596,
+              "sha256": "189761FE47461F71BFF6851860E2C805A4C38B6000F05FCD10D9BCB2CDA04DEB"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/shenqi_peiyang.dat",
+              "size": 3032,
+              "sha256": "098D092FE7AEC05FBE6DB28F763E6E8D33438E957D56A087BAAD2644E32F9B80"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/shenqi_peiyang.json",
+              "size": 9952,
+              "sha256": "E38DDE4C361CD18D653550FBC611B6123558737EE7CD94B977E80B255C7CB6DA"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "shop",
+        "display_names": [
+          "shop"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/shop.xlsx",
+              "size": 11574,
+              "sha256": "6496B3F36633C55C36CD33285D2EF6E9C66CA27021126E04FED0F684B9275606"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/shop.xlsx",
+              "size": 11574,
+              "sha256": "6496B3F36633C55C36CD33285D2EF6E9C66CA27021126E04FED0F684B9275606"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/shop.json",
+              "size": 346,
+              "sha256": "B259CF44C6762191F449EC5C0ED751F5C1D7584BC309FD649B89176B07A8C5A4"
+            }
+          ]
+        }
+      },
+      {
+        "key": "shop_config",
+        "display_names": [
+          "shop_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/shop_config.xlsx",
+              "size": 11216,
+              "sha256": "7B2FB86A39745EA3A5F59E45DE828E57F16CB6BF7D437A3DA1CFE440D114E724"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/shop_config.xlsx",
+              "size": 11216,
+              "sha256": "7B2FB86A39745EA3A5F59E45DE828E57F16CB6BF7D437A3DA1CFE440D114E724"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/shop_config.json",
+              "size": 441,
+              "sha256": "F28565F59BB2B49002BB884B450B6D3AA988E25830BEDCF54C727A8AE004ACEE"
+            }
+          ]
+        }
+      },
+      {
+        "key": "shop_discount",
+        "display_names": [
+          "shop_discount"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/shop_discount.xlsx",
+              "size": 15133,
+              "sha256": "DE9801212A96BAF709252100D91ED917BB45E03F6BA842FF4133C8885EB55ACB"
+            }
+          ]
+        }
+      },
+      {
+        "key": "shop_mystery",
+        "display_names": [
+          "shop_mystery"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/shop_mystery.xlsx",
+              "size": 50651,
+              "sha256": "641AFB3E2AAF441A683124E7D845EC7D890EAA8CD45DB8DB24F36A97700E85A8"
+            }
+          ]
+        }
+      },
+      {
+        "key": "shop_shenjiang_mystery",
+        "display_names": [
+          "shop_shenjiang_mystery"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/shop_shenjiang_mystery.xlsx",
+              "size": 16590,
+              "sha256": "AFAADA420664FE7765A85752666F18D96F98EB746A6754C6687EBDA4D39A90DA"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/shop_shenjiang_mystery.xml",
+              "size": 19638,
+              "sha256": "5FF47C75A50378AD6C7602A9CB3654B92261B723806DF7718D9FE54683315779"
+            }
+          ],
+          "server_consumers": [
+            "server/src/huo_dong.cpp"
+          ]
+        }
+      },
+      {
+        "key": "shop_yaoshi",
+        "display_names": [
+          "shop_yaoshi"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/shop_yaoshi.xlsx",
+              "size": 11911,
+              "sha256": "3C23475C7E3212C8428507AA73BADA28E5E429FB82B6D3E984C55B28484EAFB5"
+            }
+          ]
+        }
+      },
+      {
+        "key": "shuxing",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LAttrDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "shuxingjiadian",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LShuxingjiadianManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "skill",
+        "display_names": [
+          "skill"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/skill.xlsx",
+              "size": 20146,
+              "sha256": "EAA62C0B1F283F9E5B0994D06CDD74CC13592E22856D7C7CB3EF465F0C740A0E"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LSkillManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "skill_active_effect",
+        "display_names": [
+          "skill_active_effect"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/skill_active_effect.xlsx",
+              "size": 24619,
+              "sha256": "D74E1643B31AA146AE678F28D125DAFD0CF5D78EECB8763F5720A99AF8AA64FE"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/skill_active_effect.xml",
+              "size": 40002,
+              "sha256": "10E864606FD7FAA42C4586A0B01953B1F4CEEE0142A031D525B1D7D065024CF8"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/skill_active_effect.dat",
+              "size": 12981,
+              "sha256": "35A1D3C522283C567426753C480A87E1C5EDB83EE16FB838D48036942282AE6C"
+            }
+          ],
+          "steam_snapshot_dat": [
+            {
+              "path": "steam_game/data/skill_active_effect.dat",
+              "size": 12981,
+              "sha256": "35A1D3C522283C567426753C480A87E1C5EDB83EE16FB838D48036942282AE6C"
+            }
+          ],
+          "server_consumers": [
+            "server/src/skill.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ],
+          "steam_code_references": [
+            "steam_game/src/skill_cfg.cpp"
+          ]
+        }
+      },
+      {
+        "key": "skill_additive_effect",
+        "display_names": [
+          "skill_additive_effect"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/skill_additive_effect.xlsx",
+              "size": 48975,
+              "sha256": "11D8C8D213515A8DC5E5389E5DFAD0B6EAF30B502EE6E97046ABD1A40676A2C4"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/skill_additive_effect.xml",
+              "size": 86348,
+              "sha256": "B4005452954025A613B9CCFC8560A3C77744EEFA70A5F6CC907ABF52C56B5B27"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/skill_additive_effect.dat",
+              "size": 25822,
+              "sha256": "EDED160050B5387707E8E16E6E0655923202F0DE0B44DA21F621E05A84ECC165"
+            }
+          ],
+          "steam_snapshot_dat": [
+            {
+              "path": "steam_game/data/skill_additive_effect.dat",
+              "size": 25822,
+              "sha256": "EDED160050B5387707E8E16E6E0655923202F0DE0B44DA21F621E05A84ECC165"
+            }
+          ],
+          "server_consumers": [
+            "server/src/skill.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ],
+          "steam_code_references": [
+            "steam_game/src/skill_cfg.cpp"
+          ]
+        }
+      },
+      {
+        "key": "skill_attack_client",
+        "display_names": [
+          "skill_attack_client"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/技能表现配置/skill_attack_client.xlsx",
+              "size": 10407,
+              "sha256": "9BDA1788781E1574055D02052B61D516928C553513F36D6C0C82B63F81FC5151"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/battle/skill_attack_client.dat",
+              "size": 533,
+              "sha256": "EC065FB2F070A57735B11FFF44A72B4CD2D6CC19FC4BA6F4CFB442EB0A6AC325"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "skill_basic",
+        "display_names": [
+          "skill_basic"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/skill_basic.xlsx",
+              "size": 43320,
+              "sha256": "EB0E5CCC583CC3D74F287A5D8FE264CDB565FBDD0AC20E1A83645B552353CEDD"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/skill_basic.xml",
+              "size": 75145,
+              "sha256": "84152173AE7EC2FE91EAD6EBBF956B61C38F1F4FAE99C429E8CB5664AE8B84B2"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/skill_basic.dat",
+              "size": 52345,
+              "sha256": "1388DA13669C00C44BEFE129BBACC95F9CD0B957FE6EEA8E34366F48060AFDDC"
+            }
+          ],
+          "steam_snapshot_dat": [
+            {
+              "path": "steam_game/data/skill_basic.dat",
+              "size": 52345,
+              "sha256": "1388DA13669C00C44BEFE129BBACC95F9CD0B957FE6EEA8E34366F48060AFDDC"
+            }
+          ],
+          "server_consumers": [
+            "server/src/skill.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ],
+          "steam_code_references": [
+            "steam_game/src/skill_cfg.cpp"
+          ]
+        }
+      },
+      {
+        "key": "skill_behit_client",
+        "display_names": [
+          "skill_behit_client"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/技能表现配置/skill_behit_client.xlsx",
+              "size": 9220,
+              "sha256": "EEDEC168833A0CB1B8EC3FACA4A5D141E09D56EE0BCB79FCBABF2924749017D7"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/battle/skill_behit_client.dat",
+              "size": 18,
+              "sha256": "ABEFD49B70812B95A1FE3304530B0472ED503DEF4FEEE2D09EB016A92D2A3583"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "skill_buff",
+        "display_names": [
+          "skill_buff"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/skill_buff.xlsx",
+              "size": 14700,
+              "sha256": "BF87162D0CEDE2C7E6A3D76CA4918298C608D3888A4C35522B0B6F04D133F392"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/skill_buff.xml",
+              "size": 4804,
+              "sha256": "2DB048832B24AD67713F6A080D8444BA0234136D75F9E771A8D0D7B053C710C9"
+            }
+          ],
+          "server_consumers": [
+            "server/src/skill.cpp"
+          ]
+        }
+      },
+      {
+        "key": "skill_camerashock",
+        "display_names": [
+          "skill_camerashock"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/技能表现配置/skill_camerashock.xlsx",
+              "size": 9279,
+              "sha256": "6342C670632329DAC5CE7D08979130065DE135B7938F26AD34A302C2FD15E15F"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/battle/skill_camerashock.dat",
+              "size": 164,
+              "sha256": "2B8808F1FDF748DE2EE1337D93A794DD13FB3753125874A7172874EFB0A1ABAD"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "skill_client",
+        "display_names": [
+          "skill_client"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/技能表现配置/skill_client.xlsx",
+              "size": 19391,
+              "sha256": "A8F65AC66E72073238FAB301E735251917E6A49E626C32DC3AC0DD55D70B98C6"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/battle/skill_client.dat",
+              "size": 8745,
+              "sha256": "5715CBE34ADB51E3852BAD1C6AE8D8C4AF226119A92B0A02001BB349E640DB37"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "skill_consume",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LSkillManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "skill_detail",
+        "display_names": [
+          "skill_detail"
+        ],
+        "locations": {
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/skill_detail.dat",
+              "size": 10072,
+              "sha256": "41AD584AF1BE54CEB8B1B80CF4BDDF0EF5C2A31003496556F831C3D926587AD0"
+            }
+          ]
+        }
+      },
+      {
+        "key": "skill_effect_client",
+        "display_names": [
+          "skill_effect_client"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/技能表现配置/skill_effect_client.xlsx",
+              "size": 22794,
+              "sha256": "75F68BEB9602C60161B342D32A7868C55BB9E47A4A1B59911AD54E189AE67E07"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/battle/skill_effect_client.dat",
+              "size": 11063,
+              "sha256": "AAB57C44CAFDAEF99A6EE10E8B64CCAB0B619A5276DE91B46989869E9EE9465A"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "skill_levelup",
+        "display_names": [
+          "skill_levelup"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/skill_levelup.xlsx",
+              "size": 30523,
+              "sha256": "BC70C0CFEBE3F32D7A5B057EA6266A5DB867ABFC5327922F04A74E094FBC64E9"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/skill_levelup.dat",
+              "size": 10397,
+              "sha256": "A805CC199D3F4FD4692288B4F94723533B3971102AD5B833C006A585608DF68E"
+            }
+          ]
+        }
+      },
+      {
+        "key": "skill_open",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LPetDataManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "stage_goal",
+        "display_names": [
+          "stage_goal"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/stage_goal.json",
+              "size": 548,
+              "sha256": "D4F84F610EE69EA7406E366A0C8C46110F476D31ED51FCC76C516F0CD26DD82E"
+            }
+          ]
+        }
+      },
+      {
+        "key": "star",
+        "display_names": [
+          "star"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/star.xlsx",
+              "size": 13389,
+              "sha256": "DEBC9BC1F57298B08F7F725E14ED7AF4BADEDC1F32FAB27C52B0C7F33DEC779A"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/star.xlsx",
+              "size": 13389,
+              "sha256": "DEBC9BC1F57298B08F7F725E14ED7AF4BADEDC1F32FAB27C52B0C7F33DEC779A"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/star.json",
+              "size": 1737,
+              "sha256": "B70E21EEF0DA528B0E4DD28B284DBDDF5951ED60ED2AD54C88A767321E474164"
+            }
+          ]
+        }
+      },
+      {
+        "key": "stunt",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LStuntManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "suit",
+        "display_names": [
+          "suit"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/suit.xlsx",
+              "size": 10873,
+              "sha256": "F65BC30DD7AF5DBFF828640BA83B2D252433EC796959398D499E5E8364EAD005"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/suit.xlsx",
+              "size": 9879,
+              "sha256": "3929C0903D4E745F97FA44411807C93E357FAAAE14042F73D53C4DC2A68A48FB"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/suit.xlsx",
+              "size": 10873,
+              "sha256": "F65BC30DD7AF5DBFF828640BA83B2D252433EC796959398D499E5E8364EAD005"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/suit.xml",
+              "size": 694,
+              "sha256": "A771F633A8284A4499A93FD84855E2E78F212D8F669D5E930BBA53E7C42185A1"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/suit.dat",
+              "size": 344,
+              "sha256": "42D9EFF5A29EA0E587A9B2EB845A5870E4B3CA7EF705C28D858D0BBA506DF9DF"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/suit.json",
+              "size": 537,
+              "sha256": "776FAC903340A9F032F4F8B755B1FD873ED8E8C7E4F96B640F015BB5AB9FD1BF"
+            }
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "team_fabu",
+        "display_names": [
+          "team_fabu"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/team_fabu.xlsx",
+              "size": 9900,
+              "sha256": "0B766DB9ED7BDA370C9594A4684DCF6FA86270FA073EC470BFDC65FDC642235D"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/team_fabu.xlsx",
+              "size": 9972,
+              "sha256": "1CBC009D4B378C471A3D79374B54FFD5A20AC956A01D955A332A5113B284FB73"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/team_fabu.xml",
+              "size": 440,
+              "sha256": "68FBBD063217DED61AB6BD3A8E3E155097B6AF5B5DBE3B5B05D72DDA433EBCEB"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/battle/team_fabu.dat",
+              "size": 86,
+              "sha256": "27C13D412D2D1D80389E28AF2757200691BA31DF35A59E60C9C8AF9B6FDED1DC"
+            },
+            {
+              "path": "client/ProjectX/res/ConfigData/team_fabu.dat",
+              "size": 152,
+              "sha256": "8FF0A0ED05B854C05CEE9CD2225610D92A8C17624241C3B42A3A8862B4314B4C"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "tips",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LTipsManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "title_config",
+        "display_names": [
+          "title_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/title_config.xlsx",
+              "size": 16263,
+              "sha256": "FBB0C695AF95021CBD59D76DBDDC910C6C3390960D3A28FC7BF470507F1BF588"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/title_config.xml",
+              "size": 12609,
+              "sha256": "213F1BA6C33612E297CB04D2547EC9B5F8E5AAD689AE80B03936335DF41F6C54"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/title_config.dat",
+              "size": 6051,
+              "sha256": "2F326A072463C1B0DABDBF844842E3186F6F6DEFF1E516D407B8528A1CC782C2"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/title_config.json",
+              "size": 18528,
+              "sha256": "AE5C23711D05D6C36F84120F70C67CFDD3CA76D47469560C75B40561543F37AE"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "title_config_client",
+        "display_names": [
+          "title_config_client"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/client专用/title_config_client.xlsx",
+              "size": 13932,
+              "sha256": "E6AF2341030ED84231B5FC2454BF625429A6E2DCDDAD095A3CACF890DC8A759D"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/battle/title_config_client.dat",
+              "size": 4551,
+              "sha256": "5DDC11AF360F193BFEBD21A591416ADC480EB5718006B00A6C0AE92BDCD882E5"
+            },
+            {
+              "path": "client/ProjectX/res/ConfigData/title_config_client.dat",
+              "size": 4551,
+              "sha256": "5DDC11AF360F193BFEBD21A591416ADC480EB5718006B00A6C0AE92BDCD882E5"
+            }
+          ]
+        }
+      },
+      {
+        "key": "tongtiantower",
+        "display_names": [
+          "tongtiantower"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/tongtiantower.xlsx",
+              "size": 17383,
+              "sha256": "A3AA30AB791FA45F70D278317944DBF15B8978B33D8D1467CE325D2D5F99DD7B"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/tongtiantower.xml",
+              "size": 21369,
+              "sha256": "0D6C4587737153B2C8BC6A0A2E2CDBD5B4CB24941A6C0CE5CE0FDAC527C71978"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/tongtiantower.dat",
+              "size": 6357,
+              "sha256": "2963E60F4D9B89D33F0647C964130506B36BBE5E1A5CAB20C5658D5BE8A2D76F"
+            }
+          ],
+          "server_consumers": [
+            "server/src/tower_reward_manager.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "transform",
+        "display_names": [
+          "transform"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/transform.xlsx",
+              "size": 15388,
+              "sha256": "148B90C11A13A3DC014FE5C5E2D88C676FA799FD46BCAC2D0967E1DE592F0EC5"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/transform.dat",
+              "size": 4012,
+              "sha256": "9F1CA3A76B00FD40309F3E16C1B34F4AF7147839B7ABCE7E23C14C70135AE15B"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/transform.json",
+              "size": 22340,
+              "sha256": "BC44BA29382CCDB54E667C390AA9B66709B06FB362993C2D236B70341468D121"
+            }
+          ]
+        }
+      },
+      {
+        "key": "use_item",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LItemManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "user_basic",
+        "display_names": [
+          "user_basic"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/user_basic.json",
+              "size": 938,
+              "sha256": "879452A69B2A6471919F227AF28E31F3DF4DCE1D017CEB69D40A992FB8A9D08B"
+            }
+          ],
+          "steam_code_references": [
+            "steam_game/src/config_loader.cpp"
+          ]
+        }
+      },
+      {
+        "key": "user_level",
+        "display_names": [
+          "user_level"
+        ],
+        "locations": {
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/user_level.json",
+              "size": 11541,
+              "sha256": "4E728FA4BE250DEB2DBAEB0C02E57D96F06D5A7125C6369DFF7C794AA0583833"
+            }
+          ],
+          "steam_code_references": [
+            "steam_game/src/config_loader.cpp"
+          ]
+        }
+      },
+      {
+        "key": "vip_def",
+        "display_names": [
+          "vip_def"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/vip_def.xlsx",
+              "size": 14206,
+              "sha256": "ECB9508D05A2910F4F69D90DF38AD59D0EA10D9A8411BFFA7ACFF21AE7499555"
+            }
+          ]
+        }
+      },
+      {
+        "key": "vocationgrowth",
+        "display_names": [],
+        "locations": {
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/XML/LVocationgrowthManager.lua",
+            "client/ProjectX/src/Data/XML/LXMLCenter.lua"
+          ]
+        }
+      },
+      {
+        "key": "wing_config",
+        "display_names": [
+          "wing_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/wing_config.xlsx",
+              "size": 13972,
+              "sha256": "BF2224C636AAFAFF08A0DF6FD263692C16818162E4955236769DBA17B97FE55E"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/wing_config.xml",
+              "size": 4556,
+              "sha256": "0A9FA361ACE4F00A4BFE5CAB3113AC50062E52CC0B97B1D5C2AA87A94C7C645C"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/wing_config.dat",
+              "size": 2678,
+              "sha256": "853C9BE23FD42E421B93F5BB8EE9017D2A74C89FEBBAB1D5F3AE84DEEE55A438"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/wing_config.json",
+              "size": 5552,
+              "sha256": "4F68D4DAD43974F8B0DE55601355FCFD66D1349746B530DA17502DA3E6235D2C"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "wing_qianghua",
+        "display_names": [
+          "wing_qianghua"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/wing_qianghua.xlsx",
+              "size": 13536,
+              "sha256": "154751EE6F6FA403AA6FF1632DA99D40BED8F7E4AA204872D64B471965EC4CBC"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/wing_qianghua.xml",
+              "size": 8040,
+              "sha256": "011AE06512A1C15830A5A40A9C8FAAB8C4A2DB13F18D2C739ABC97FD37EE96E1"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/wing_qianghua.dat",
+              "size": 3868,
+              "sha256": "BEEC394B45F9C16DA4156FC1BA19339184F4242F2D03A9EA5AC1B4D225B1568F"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/wing_qianghua.json",
+              "size": 10174,
+              "sha256": "019CE31EFF199D48C405BF489D226501EB3FE226DF2684286C2C844FE1B545E0"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "xianyuan_card",
+        "display_names": [
+          "xianyuan_card"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/xianyuan_card.xlsx",
+              "size": 14571,
+              "sha256": "41624B912DC04B78D5A04A3B92DFD3D36445854E3ED75DEC0449F0B938214C25"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/xianyuan_card.dat",
+              "size": 3690,
+              "sha256": "17FE8C37009F1C11B4CAFE736DC9953CF0C32365B140296F372FC529860AFF66"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/xianyuan_card.json",
+              "size": 10721,
+              "sha256": "DC92B0B42209851F8F2C0EA699D43EC31D90ADB8D82E1F0C95498A519BE5A5A2"
+            }
+          ]
+        }
+      },
+      {
+        "key": "xianyuan_chapter",
+        "display_names": [
+          "xianyuan_chapter"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/常规配置/xianyuan_chapter.xlsx",
+              "size": 15178,
+              "sha256": "CCE388B1AF46AB90B2E502E285FAD856D5A40A9BE99A5991DF0F4992521F61D7"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/xianyuan_chapter.dat",
+              "size": 3916,
+              "sha256": "591C15F27B7D76BB8825228EA517EB7F39CB0610668C50DBFACE5E3696CE6917"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/xianyuan_chapter.json",
+              "size": 19750,
+              "sha256": "E8178505277FF23705C68D0BE96013C4E1C31F308F786E3F19E37DF62DED1588"
+            }
+          ]
+        }
+      },
+      {
+        "key": "xiulian",
+        "display_names": [
+          "xiulian"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/json转表/excel/xiulian.xlsx",
+              "size": 10480,
+              "sha256": "EFD557E507679D0FCC4B20A1988041721A2ACD00600B3B8751536748B2508CEB"
+            },
+            {
+              "path": "concept/data/excel/xml配置表/新表/xiulian.xlsx",
+              "size": 10480,
+              "sha256": "EFD557E507679D0FCC4B20A1988041721A2ACD00600B3B8751536748B2508CEB"
+            }
+          ],
+          "client_json": [
+            {
+              "path": "client/ProjectX/res/JsonData/xiulian.json",
+              "size": 296,
+              "sha256": "57A53A91A3710F64CC7413249DC3AD5E00BF937DB24017002CBCCFD2B272C3F0"
+            }
+          ]
+        }
+      },
+      {
+        "key": "yaoqianshu",
+        "display_names": [
+          "yaoqianshu"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/yaoqianshu.xlsx",
+              "size": 11504,
+              "sha256": "BF3F61CFAB4F8A032397CC93A05A49E54D18E53DC8B2975414189C0E405F25F4"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/yaoqianshu.xml",
+              "size": 4103,
+              "sha256": "250099492AEE14DF5B24A42F90611D5F8A3082FA5F38B8904BEB1A1E4F17A877"
+            }
+          ],
+          "server_consumers": [
+            "server/src/huo_dong_mgr.cpp"
+          ]
+        }
+      },
+      {
+        "key": "zhenfa_config",
+        "display_names": [
+          "zhenfa_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/zhenfa_config.xlsx",
+              "size": 10007,
+              "sha256": "0E5F0B4A224647C223938D18325897B82FD60DF116D330AF1E039A4E4208E1BB"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/zhenfa_config.xml",
+              "size": 1355,
+              "sha256": "8035834322F85EEDAC14C0EF061CE6797D93FB020EE1F959045020152412087A"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/zhenfa_config.dat",
+              "size": 366,
+              "sha256": "25E6E390FDAF892D973F7A0C1AFA38E4BEACB5955308357485BEF2D46EC278D2"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/zhenfa_config.json",
+              "size": 1779,
+              "sha256": "7A25A65B569CB2AEAEF065C7E3BAB9845D4CDD4CBAC179B08245EECEAF4CE625"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "zhenfa_level",
+        "display_names": [
+          "zhenfa_level"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/zhenfa_level.xlsx",
+              "size": 13901,
+              "sha256": "5D618BE0C6467B19104FA6C27AA3D1AF5C3EC8472F88A1E7F47EECF26D6B9E3E"
+            }
+          ],
+          "server_xml": [
+            {
+              "path": "server/config/xml/zhenfa_level.xml",
+              "size": 13082,
+              "sha256": "B1F6880E63FA3E54670C86B2BB6BFB38EE3725277ECB705A434106BF423AF816"
+            }
+          ],
+          "client_dat": [
+            {
+              "path": "client/ProjectX/res/ConfigData/zhenfa_level.dat",
+              "size": 4713,
+              "sha256": "13F4956F0B0A868ECFBAA0BC652C2FE50D6B68059F0D5E0CE3D06D4502234C05"
+            }
+          ],
+          "steam_snapshot_json": [
+            {
+              "path": "steam_game/data/zhenfa_level.json",
+              "size": 17394,
+              "sha256": "37B8844930A0AF2E4812F02B17BE742B82076D15D43389BE807BEB9548F56FE6"
+            }
+          ],
+          "server_consumers": [
+            "server/src/init.cpp"
+          ],
+          "client_code_consumers": [
+            "client/ProjectX/src/Data/LDataConstMgr.lua"
+          ]
+        }
+      },
+      {
+        "key": "~$pet_basic_config",
+        "display_names": [
+          "~$pet_basic_config"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/~$pet_basic_config.xlsx",
+              "size": 165,
+              "sha256": "6BE8A3C89E83981E9167EA79750BFAF6FFDCFCC7161EBF4D839CAC40E5E99D9B"
+            }
+          ]
+        }
+      },
+      {
+        "key": "~$skill_active_effect",
+        "display_names": [
+          "~$skill_active_effect"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/~$skill_active_effect.xlsx",
+              "size": 165,
+              "sha256": "6BE8A3C89E83981E9167EA79750BFAF6FFDCFCC7161EBF4D839CAC40E5E99D9B"
+            }
+          ]
+        }
+      },
+      {
+        "key": "~$skill_additive_effect",
+        "display_names": [
+          "~$skill_additive_effect"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/~$skill_additive_effect.xlsx",
+              "size": 165,
+              "sha256": "6BE8A3C89E83981E9167EA79750BFAF6FFDCFCC7161EBF4D839CAC40E5E99D9B"
+            }
+          ]
+        }
+      },
+      {
+        "key": "~$skill_basic",
+        "display_names": [
+          "~$skill_basic"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/~$skill_basic.xlsx",
+              "size": 165,
+              "sha256": "6BE8A3C89E83981E9167EA79750BFAF6FFDCFCC7161EBF4D839CAC40E5E99D9B"
+            }
+          ]
+        }
+      },
+      {
+        "key": "~$skill_buff",
+        "display_names": [
+          "~$skill_buff"
+        ],
+        "locations": {
+          "authoring_excel": [
+            {
+              "path": "concept/data/excel/xml配置表/~$skill_buff.xlsx",
+              "size": 165,
+              "sha256": "6BE8A3C89E83981E9167EA79750BFAF6FFDCFCC7161EBF4D839CAC40E5E99D9B"
+            }
+          ]
+        }
+      }
+    ],
+    "tool_inventory": [
+      {
+        "path": "concept/data/excel/转表工具/xl2dat.exe",
+        "size": 6603761,
+        "sha256": "7387707150F8B91178D2C05B4AF8A919809FF7407AD0D34A0DEF698C40C54081"
+      },
+      {
+        "path": "concept/data/excel/转表工具/xl2json.exe",
+        "size": 6366189,
+        "sha256": "2025C0EBA42548B888819B34E78C4A2DA25FFD64820FD7251F0CE6F0EB4EAE15"
+      },
+      {
+        "path": "concept/data/excel/json转表/xl2json.exe",
+        "size": 6366189,
+        "sha256": "2025C0EBA42548B888819B34E78C4A2DA25FFD64820FD7251F0CE6F0EB4EAE15"
+      },
+      {
+        "path": "steam_game/tools/excel_to_json.py",
+        "size": 6954,
+        "sha256": "9824F96534D7D43CF4A87D0323C0936DD40B4E1BBF0AAD522A45E24365448ACD"
+      }
+    ],
+    "pipeline_evidence": {
+      "excel_layout_rules": "deploy/README.md",
+      "legacy_authoring_root": "concept/data/excel",
+      "legacy_server_runtime_root": "server/config/xml",
+      "legacy_client_runtime_roots": [
+        "client/ProjectX/res/ConfigData",
+        "client/ProjectX/res/JsonData"
+      ],
+      "steam_snapshot_root": "steam_game/data",
+      "statement": "Directory and static-consumer evidence only; legacy executables were inventoried but not executed."
+    }
+  },
+  "strict_failures": []
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "plist": "CopyRes/jinbi.plist",
+    "source": "src/View/Activity/MoneyTreeUI.lua",
+    "line": 178,
+    "kind": "LUA_LITERAL",
+    "chain": "MoneyTreeUI -> cc.ParticleSystemQuad:create(str)",
+    "behavior": "duration-overridden-3s; auto-remove"
+  },
+  {
+    "plist": "CopyRes/yuanbao.plist",
+    "source": "src/View/Activity/MoneyTreeUI.lua",
+    "line": 180,
+    "kind": "LUA_LITERAL",
+    "chain": "MoneyTreeUI -> type==2 -> cc.ParticleSystemQuad:create(str)",
+    "behavior": "duration-overridden-3s; auto-remove"
+  },
+  {
+    "plist": "effect/par2986.plist",
+    "source": "src/Data/LSocialData.lua",
+    "line": 615,
+    "kind": "LUA_DYNAMIC_FAMILY_RESOLVED",
+    "chain": "LCSocial:getSrcByID(2986) -> effect/par2986.plist -> cc.ParticleSystemQuad:create",
+    "behavior": "duration-overridden-8s; auto-remove; x=-frameWidth/4"
+  },
+  {
+    "plist": "effect/par2987.plist",
+    "source": "src/Data/LSocialData.lua",
+    "line": 615,
+    "kind": "LUA_DYNAMIC_FAMILY_RESOLVED",
+    "chain": "LCSocial:getSrcByID(2987) -> effect/par2987.plist -> cc.ParticleSystemQuad:create",
+    "behavior": "duration-overridden-8s; auto-remove"
+  },
+  {
+    "plist": "effect/par2988.plist",
+    "source": "src/Data/LSocialData.lua",
+    "line": 615,
+    "kind": "LUA_DYNAMIC_FAMILY_RESOLVED",
+    "chain": "LCSocial:getSrcByID(2988) -> effect/par2988.plist -> cc.ParticleSystemQuad:create",
+    "behavior": "duration-overridden-8s; auto-remove; rotation=90; y=+frameHeight/4"
+  },
+  {
+    "plist": "res/UI/ui_common/huo.plist",
+    "source": "csd/DrawCardsLayer.csb",
+    "line": null,
+    "kind": "CSB_STATIC",
+    "chain": "DrawCardsLayer/Position1/Particle_1 -> getResourceFile -> LuckyDrawUI duplicate",
+    "behavior": "CSB position and scale; looping plist"
+  },
+  {
+    "plist": "Default/defaultParticle.plist",
+    "source": "csd/fanpai.csb; csd/FenjieLayer.csb; csd/Fenjie2Layer.csb; csd/PlatinumLayer.csb",
+    "line": null,
+    "kind": "CSB_STATIC",
+    "chain": "CSB Particle nodes -> defaultParticle.plist",
+    "behavior": "CSB position and scale; looping plist"
+  }
+]

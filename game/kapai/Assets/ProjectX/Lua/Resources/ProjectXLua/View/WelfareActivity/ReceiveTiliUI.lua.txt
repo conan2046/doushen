@@ -1,0 +1,62 @@
+
+local ReceiveTiliUI = LUIBase:New()
+ReceiveTiliUI.__index = ReceiveTiliUI
+--local this = LTcpSocket
+function ReceiveTiliUI:New(parent)
+	local o = LUIBase:New()
+	setmetatable(o,ReceiveTiliUI)	
+    o:Init(parent)
+	return o
+end
+
+--注册事件
+-- -----------------------------------
+function ReceiveTiliUI:RegistMsgs()
+    self.msgIds = 
+    {
+    }
+    self:RegistSelf(self,self.msgIds)
+end
+
+-- -----------------------------------
+function ReceiveTiliUI:ProcessEvent(msg)
+
+end
+
+
+function ReceiveTiliUI:initData()
+    
+end
+
+function ReceiveTiliUI:Init(parent)
+
+    self.m_pUILayer = cc.CSLoader:createNode("csd/tililingquLayer.csb")
+    parent:addChild(self.m_pUILayer)
+    self.m_pUILayer:setContentSize(AppDef.frameSize)
+    ccui.Helper:doLayout(self.m_pUILayer)
+
+   local function onNodeEvent(event)        
+        if "exit" == event then
+            self:onExit()
+        end
+    end
+    self.m_pUILayer:registerScriptHandler(onNodeEvent)
+    self:RegistMsgs()
+    self:initControlUI()
+end
+
+function ReceiveTiliUI:initControlUI( ... )
+    -- body
+    
+end
+
+function ReceiveTiliUI:updateData( data )
+
+end
+
+function ReceiveTiliUI:onExit()
+    self.m_pUILayer = nil
+    self:Destory()
+end
+
+return ReceiveTiliUI

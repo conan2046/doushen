@@ -1,0 +1,1721 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 9
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 3
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 12
+  m_GIWorkflowMode: 1
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 0
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_FinalGather: 0
+    m_FinalGatherFiltering: 1
+    m_FinalGatherRayCount: 256
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 1
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 5
+    m_PVRFilteringGaussRadiusAO: 2
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &125466516
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 125466519}
+  - component: {fileID: 125466518}
+  - component: {fileID: 125466517}
+  m_Layer: 0
+  m_Name: EventSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &125466517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 125466516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f231c4fb786f3946a6b90b886c48677, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
+  m_HorizontalAxis: Horizontal
+  m_VerticalAxis: Vertical
+  m_SubmitButton: Submit
+  m_CancelButton: Cancel
+  m_InputActionsPerSecond: 10
+  m_RepeatDelay: 0.5
+  m_ForceModuleActive: 0
+--- !u!114 &125466518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 125466516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_FirstSelected: {fileID: 0}
+  m_sendNavigationEvents: 1
+  m_DragThreshold: 10
+--- !u!4 &125466519
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 125466516}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &168416641
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 168416644}
+  - component: {fileID: 168416643}
+  - component: {fileID: 168416642}
+  m_Layer: 0
+  m_Name: Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &168416642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168416641}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0.78, b: 0.25, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 922674c4cd96ffa4a9188dda5bc28d7a, type: 3}
+    m_FontSize: 32
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: READY
+--- !u!222 &168416643
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168416641}
+  m_CullTransparentMesh: 1
+--- !u!224 &168416644
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 168416641}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 196730361}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 145}
+  m_SizeDelta: {x: 1100, y: 60}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &195813224
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 195813225}
+  - component: {fileID: 195813227}
+  - component: {fileID: 195813226}
+  m_Layer: 0
+  m_Name: Panel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &195813225
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 195813224}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 196730361}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1190, y: 620}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &195813226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 195813224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.05, g: 0.08, b: 0.14, a: 0.98}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &195813227
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 195813224}
+  m_CullTransparentMesh: 1
+--- !u!1 &196730355
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 196730361}
+  - component: {fileID: 196730360}
+  - component: {fileID: 196730359}
+  - component: {fileID: 196730358}
+  - component: {fileID: 196730357}
+  - component: {fileID: 196730356}
+  m_Layer: 0
+  m_Name: CocosUiFiniteDynamicPathAcceptance
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &196730356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 196730355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a94c594b937ea9d4a8071f7f728d0abc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  compatibility: {fileID: 196730357}
+  captureCamera: {fileID: 1283652637}
+  status: {fileID: 168416642}
+  details: {fileID: 1892994105}
+  sourceManifestSha256: 722507AC0248E2A713BE75F3F5AEAB9C60340F8898090749E23CBF457E942B35
+  sourceProvenCalls: 30
+  finiteNames: 161
+  cases:
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg1
+    nodeName: Icon_Bg1
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg10
+    nodeName: Icon_Bg10
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg11
+    nodeName: Icon_Bg11
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg12
+    nodeName: Icon_Bg12
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg13
+    nodeName: Icon_Bg13
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg14
+    nodeName: Icon_Bg14
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg15
+    nodeName: Icon_Bg15
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg2
+    nodeName: Icon_Bg2
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg3
+    nodeName: Icon_Bg3
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg4
+    nodeName: Icon_Bg4
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg5
+    nodeName: Icon_Bg5
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg6
+    nodeName: Icon_Bg6
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg7
+    nodeName: Icon_Bg7
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg8
+    nodeName: Icon_Bg8
+    className: ccui.ImageView
+  - csbPath: csd/CangbaotuLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg9
+    nodeName: Icon_Bg9
+    className: ccui.ImageView
+  - csbPath: csd/fanpai.csb
+    parentPath: Layer/fanpaiUI
+    nodePath: Layer/fanpaiUI/Card_1
+    nodeName: Card_1
+    className: ccui.ImageView
+  - csbPath: csd/fanpai.csb
+    parentPath: Layer/fanpaiUI
+    nodePath: Layer/fanpaiUI/Card_2
+    nodeName: Card_2
+    className: ccui.ImageView
+  - csbPath: csd/fanpai.csb
+    parentPath: Layer/fanpaiUI
+    nodePath: Layer/fanpaiUI/Card_3
+    nodeName: Card_3
+    className: ccui.ImageView
+  - csbPath: csd/fanpai.csb
+    parentPath: Layer/fanpaiUI
+    nodePath: Layer/fanpaiUI/Card_4
+    nodeName: Card_4
+    className: ccui.ImageView
+  - csbPath: csd/fanpai.csb
+    parentPath: Layer/fanpaiUI
+    nodePath: Layer/fanpaiUI/Card_5
+    nodeName: Card_5
+    className: ccui.ImageView
+  - csbPath: csd/FirstRewardLayer.csb
+    parentPath: Layer/Reward/IconBg/List
+    nodePath: Layer/Reward/IconBg/List/IconBtn1
+    nodeName: IconBtn1
+    className: ccui.Button
+  - csbPath: csd/FirstRewardLayer.csb
+    parentPath: Layer/Reward/IconBg/List
+    nodePath: Layer/Reward/IconBg/List/IconBtn2
+    nodeName: IconBtn2
+    className: ccui.Button
+  - csbPath: csd/FirstRewardLayer.csb
+    parentPath: Layer/Reward/IconBg/List
+    nodePath: Layer/Reward/IconBg/List/IconBtn3
+    nodeName: IconBtn3
+    className: ccui.Button
+  - csbPath: csd/guaiwubaoxiangLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg1
+    nodeName: Icon_Bg1
+    className: ccui.ImageView
+  - csbPath: csd/guaiwubaoxiangLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg2
+    nodeName: Icon_Bg2
+    className: ccui.ImageView
+  - csbPath: csd/guaiwubaoxiangLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg3
+    nodeName: Icon_Bg3
+    className: ccui.ImageView
+  - csbPath: csd/guaiwubaoxiangLayer.csb
+    parentPath: Layer/Cangbaotu/bg/Image_bg/IconList
+    nodePath: Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg4
+    nodeName: Icon_Bg4
+    className: ccui.ImageView
+  - csbPath: csd/GuildSkillLayer.csb
+    parentPath: Layer/Panel/SkillBg/List
+    nodePath: Layer/Panel/SkillBg/List/SkillIconBg1
+    nodeName: SkillIconBg1
+    className: ccui.Layout
+  - csbPath: csd/GuildSkillLayer.csb
+    parentPath: Layer/Panel/SkillBg/List
+    nodePath: Layer/Panel/SkillBg/List/SkillIconBg2
+    nodeName: SkillIconBg2
+    className: ccui.Layout
+  - csbPath: csd/GuildSkillLayer.csb
+    parentPath: Layer/Panel/SkillBg/List
+    nodePath: Layer/Panel/SkillBg/List/SkillIconBg3
+    nodeName: SkillIconBg3
+    className: ccui.Layout
+  - csbPath: csd/GuildSkillLayer.csb
+    parentPath: Layer/Panel/SkillBg/List
+    nodePath: Layer/Panel/SkillBg/List/SkillIconBg4
+    nodeName: SkillIconBg4
+    className: ccui.Layout
+  - csbPath: csd/GuildSkillLayer.csb
+    parentPath: Layer/Panel/SkillBg/List
+    nodePath: Layer/Panel/SkillBg/List/SkillIconBg5
+    nodeName: SkillIconBg5
+    className: ccui.Layout
+  - csbPath: csd/GuildSkillLayer.csb
+    parentPath: Layer/Panel/SkillBg/List
+    nodePath: Layer/Panel/SkillBg/List/SkillIconBg6
+    nodeName: SkillIconBg6
+    className: ccui.Layout
+  - csbPath: csd/GuildSkillLayer.csb
+    parentPath: Layer/Panel/SkillBg/List
+    nodePath: Layer/Panel/SkillBg/List/SkillIconBg7
+    nodeName: SkillIconBg7
+    className: ccui.Layout
+  - csbPath: csd/GuildSkillLayer.csb
+    parentPath: Layer/Panel/SkillBg/List
+    nodePath: Layer/Panel/SkillBg/List/SkillIconBg8
+    nodeName: SkillIconBg8
+    className: ccui.Layout
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI/Profession
+    nodePath: Layer/RoleCreateUI/Profession/Text_1
+    nodeName: Text_1
+    className: ccui.ImageView
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI/Profession
+    nodePath: Layer/RoleCreateUI/Profession/Text_2
+    nodeName: Text_2
+    className: ccui.ImageView
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI/Profession
+    nodePath: Layer/RoleCreateUI/Profession/Text_3
+    nodeName: Text_3
+    className: ccui.ImageView
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI/Profession
+    nodePath: Layer/RoleCreateUI/Profession/Text_4
+    nodeName: Text_4
+    className: ccui.ImageView
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI/Profession
+    nodePath: Layer/RoleCreateUI/Profession/Text_5
+    nodeName: Text_5
+    className: ccui.ImageView
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI/Profession
+    nodePath: Layer/RoleCreateUI/Profession/Text_6
+    nodeName: Text_6
+    className: ccui.ImageView
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI
+    nodePath: Layer/RoleCreateUI/Profession_1
+    nodeName: Profession_1
+    className: ccui.CheckBox
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI
+    nodePath: Layer/RoleCreateUI/Profession_2
+    nodeName: Profession_2
+    className: ccui.CheckBox
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI
+    nodePath: Layer/RoleCreateUI/Profession_3
+    nodeName: Profession_3
+    className: ccui.CheckBox
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI
+    nodePath: Layer/RoleCreateUI/Profession_4
+    nodeName: Profession_4
+    className: ccui.CheckBox
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI
+    nodePath: Layer/RoleCreateUI/Profession_5
+    nodeName: Profession_5
+    className: ccui.CheckBox
+  - csbPath: csd/RoleCreateLayer.csb
+    parentPath: Layer/RoleCreateUI
+    nodePath: Layer/RoleCreateUI/Profession_6
+    nodeName: Profession_6
+    className: ccui.CheckBox
+  - csbPath: csd/SevenDaysLayer.csb
+    parentPath: Layer/SevenDays/Into/Loading
+    nodePath: Layer/SevenDays/Into/Loading/Image_1
+    nodeName: Image_1
+    className: ccui.ImageView
+  - csbPath: csd/SevenDaysLayer.csb
+    parentPath: Layer/SevenDays/Into/Loading
+    nodePath: Layer/SevenDays/Into/Loading/Image_2
+    nodeName: Image_2
+    className: ccui.ImageView
+  - csbPath: csd/SevenDaysLayer.csb
+    parentPath: Layer/SevenDays/Into/Loading
+    nodePath: Layer/SevenDays/Into/Loading/Image_3
+    nodeName: Image_3
+    className: ccui.ImageView
+  - csbPath: csd/SevenDaysLayer.csb
+    parentPath: Layer/SevenDays/Into/Loading
+    nodePath: Layer/SevenDays/Into/Loading/Image_4
+    nodeName: Image_4
+    className: ccui.ImageView
+  - csbPath: csd/SevenDaysLayer.csb
+    parentPath: Layer/SevenDays/Into/Loading
+    nodePath: Layer/SevenDays/Into/Loading/Image_5
+    nodeName: Image_5
+    className: ccui.ImageView
+  - csbPath: csd/SevenDaysLayer.csb
+    parentPath: Layer/SevenDays/Into/Loading
+    nodePath: Layer/SevenDays/Into/Loading/Image_6
+    nodeName: Image_6
+    className: ccui.ImageView
+  - csbPath: csd/SevenDaysLayer.csb
+    parentPath: Layer/SevenDays/Into/Loading
+    nodePath: Layer/SevenDays/Into/Loading/Image_7
+    nodeName: Image_7
+    className: ccui.ImageView
+  - csbPath: csd/UImainLayer.csb
+    parentPath: Layer/Main_UI/ButtonGroup7
+    nodePath: Layer/Main_UI/ButtonGroup7/btn_zhekou_1
+    nodeName: btn_zhekou_1
+    className: ccui.Button
+  - csbPath: csd/UImainLayer.csb
+    parentPath: Layer/Main_UI/ButtonGroup7
+    nodePath: Layer/Main_UI/ButtonGroup7/btn_zhekou_2
+    nodeName: btn_zhekou_2
+    className: ccui.Button
+  - csbPath: csd/UImainLayer.csb
+    parentPath: Layer/Main_UI/ButtonGroup7
+    nodePath: Layer/Main_UI/ButtonGroup7/btn_zhekou_3
+    nodeName: btn_zhekou_3
+    className: ccui.Button
+  - csbPath: csd/UImainLayer.csb
+    parentPath: Layer/Main_UI/ShortcutButtonGroup
+    nodePath: Layer/Main_UI/ShortcutButtonGroup/Chat
+    nodeName: Chat
+    className: ccui.Button
+  - csbPath: csd/UImainLayer.csb
+    parentPath: Layer/Main_UI/ShortcutButtonGroup
+    nodePath: Layer/Main_UI/ShortcutButtonGroup/Mail
+    nodeName: Mail
+    className: ccui.Button
+  - csbPath: csd/UImainLayer.csb
+    parentPath: Layer/Main_UI/ShortcutButtonGroup
+    nodePath: Layer/Main_UI/ShortcutButtonGroup/Team
+    nodeName: Team
+    className: ccui.Button
+  - csbPath: csd/UImainLayer.csb
+    parentPath: Layer/Main_UI/ShortcutButtonGroup
+    nodePath: Layer/Main_UI/ShortcutButtonGroup/tisheng
+    nodeName: tisheng
+    className: ccui.Button
+  - csbPath: csd/UImainLayer.csb
+    parentPath: Layer/Main_UI/ShortcutButtonGroup
+    nodePath: Layer/Main_UI/ShortcutButtonGroup/tishi
+    nodeName: tishi
+    className: ccui.Button
+  - csbPath: csd/yingxiongtupoLayer.csb
+    parentPath: Layer/shenjiangInfoUI/Info/jichu
+    nodePath: Layer/shenjiangInfoUI/Info/jichu/Attribute_1
+    nodeName: Attribute_1
+    className: ccui.Text
+  - csbPath: csd/yingxiongtupoLayer.csb
+    parentPath: Layer/shenjiangInfoUI/Info/jichu
+    nodePath: Layer/shenjiangInfoUI/Info/jichu/Attribute_2
+    nodeName: Attribute_2
+    className: ccui.Text
+  - csbPath: csd/yingxiongtupoLayer.csb
+    parentPath: Layer/shenjiangInfoUI/Info/jichu
+    nodePath: Layer/shenjiangInfoUI/Info/jichu/Attribute_3
+    nodeName: Attribute_3
+    className: ccui.Text
+  - csbPath: csd/yingxiongtupoLayer.csb
+    parentPath: Layer/shenjiangInfoUI/Info/jichu
+    nodePath: Layer/shenjiangInfoUI/Info/jichu/Attribute_4
+    nodeName: Attribute_4
+    className: ccui.Text
+  - csbPath: csd/ZengsongLayer.csb
+    parentPath: Layer/Zengsong/TheCharts/PersonalBg
+    nodePath: Layer/Zengsong/TheCharts/PersonalBg/Reward_1
+    nodeName: Reward_1
+    className: ccui.ImageView
+  - csbPath: csd/ZengsongLayer.csb
+    parentPath: Layer/Zengsong/TheCharts/PersonalBg
+    nodePath: Layer/Zengsong/TheCharts/PersonalBg/Reward_2
+    nodeName: Reward_2
+    className: ccui.ImageView
+  - csbPath: csd/ZengsongLayer.csb
+    parentPath: Layer/Zengsong/TheCharts/PersonalBg
+    nodePath: Layer/Zengsong/TheCharts/PersonalBg/Reward_3
+    nodeName: Reward_3
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Left
+    nodePath: Layer/Panel/RoleList/List_Left/CheckBox_1
+    nodeName: CheckBox_1
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Left
+    nodePath: Layer/Panel/RoleList/List_Left/CheckBox_2
+    nodeName: CheckBox_2
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Left
+    nodePath: Layer/Panel/RoleList/List_Left/CheckBox_3
+    nodeName: CheckBox_3
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Left
+    nodePath: Layer/Panel/RoleList/List_Left/CheckBox_4
+    nodeName: CheckBox_4
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Left
+    nodePath: Layer/Panel/RoleList/List_Left/CheckBox_5
+    nodeName: CheckBox_5
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Left
+    nodePath: Layer/Panel/RoleList/List_Left/CheckBox_6
+    nodeName: CheckBox_6
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Left
+    nodePath: Layer/Panel/RoleList/List_Left/CheckBox_7
+    nodeName: CheckBox_7
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Left
+    nodePath: Layer/Panel/RoleList/List_Left/CheckBox_8
+    nodeName: CheckBox_8
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Right
+    nodePath: Layer/Panel/RoleList/List_Right/CheckBox_1
+    nodeName: CheckBox_1
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Right
+    nodePath: Layer/Panel/RoleList/List_Right/CheckBox_2
+    nodeName: CheckBox_2
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Right
+    nodePath: Layer/Panel/RoleList/List_Right/CheckBox_3
+    nodeName: CheckBox_3
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Right
+    nodePath: Layer/Panel/RoleList/List_Right/CheckBox_4
+    nodeName: CheckBox_4
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Right
+    nodePath: Layer/Panel/RoleList/List_Right/CheckBox_5
+    nodeName: CheckBox_5
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Right
+    nodePath: Layer/Panel/RoleList/List_Right/CheckBox_6
+    nodeName: CheckBox_6
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Right
+    nodePath: Layer/Panel/RoleList/List_Right/CheckBox_7
+    nodeName: CheckBox_7
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/List_Right
+    nodePath: Layer/Panel/RoleList/List_Right/CheckBox_8
+    nodeName: CheckBox_8
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_1_1
+    nodeName: Button_1_1
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_1_2
+    nodeName: Button_1_2
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_1_3
+    nodeName: Button_1_3
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_1_4
+    nodeName: Button_1_4
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_1_5
+    nodeName: Button_1_5
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_1_6
+    nodeName: Button_1_6
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_1_7
+    nodeName: Button_1_7
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_1_8
+    nodeName: Button_1_8
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_2_1
+    nodeName: Button_2_1
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_2_2
+    nodeName: Button_2_2
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_2_3
+    nodeName: Button_2_3
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_2_4
+    nodeName: Button_2_4
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_3_1
+    nodeName: Button_3_1
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Button_3_2
+    nodeName: Button_3_2
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_1_1
+    nodeName: CheckBox_1_1
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_1_2
+    nodeName: CheckBox_1_2
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_1_3
+    nodeName: CheckBox_1_3
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_1_4
+    nodeName: CheckBox_1_4
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_1_5
+    nodeName: CheckBox_1_5
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_1_6
+    nodeName: CheckBox_1_6
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_1_7
+    nodeName: CheckBox_1_7
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_1_8
+    nodeName: CheckBox_1_8
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_2_1
+    nodeName: CheckBox_2_1
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_2_2
+    nodeName: CheckBox_2_2
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_2_3
+    nodeName: CheckBox_2_3
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_2_4
+    nodeName: CheckBox_2_4
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_3_1
+    nodeName: CheckBox_3_1
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/CheckBox_3_2
+    nodeName: CheckBox_3_2
+    className: ccui.Button
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_1
+    nodeName: Road_1_1
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_10
+    nodeName: Road_1_10
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_11
+    nodeName: Road_1_11
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_12
+    nodeName: Road_1_12
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_13
+    nodeName: Road_1_13
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_14
+    nodeName: Road_1_14
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_15
+    nodeName: Road_1_15
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_16
+    nodeName: Road_1_16
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_2
+    nodeName: Road_1_2
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_3
+    nodeName: Road_1_3
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_4
+    nodeName: Road_1_4
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_5
+    nodeName: Road_1_5
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_6
+    nodeName: Road_1_6
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_7
+    nodeName: Road_1_7
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_8
+    nodeName: Road_1_8
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_1_9
+    nodeName: Road_1_9
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_2_1
+    nodeName: Road_2_1
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_2_2
+    nodeName: Road_2_2
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_2_3
+    nodeName: Road_2_3
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_2_4
+    nodeName: Road_2_4
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_2_5
+    nodeName: Road_2_5
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_2_6
+    nodeName: Road_2_6
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_2_7
+    nodeName: Road_2_7
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_2_8
+    nodeName: Road_2_8
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_3_1
+    nodeName: Road_3_1
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_3_2
+    nodeName: Road_3_2
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_3_3
+    nodeName: Road_3_3
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_3_4
+    nodeName: Road_3_4
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_4_1
+    nodeName: Road_4_1
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/RoleList/Road
+    nodePath: Layer/Panel/RoleList/Road/Road_4_2
+    nodeName: Road_4_2
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/Round
+    nodePath: Layer/Panel/Round/Round_1
+    nodeName: Round_1
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/Round
+    nodePath: Layer/Panel/Round/Round_2
+    nodeName: Round_2
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/Round
+    nodePath: Layer/Panel/Round/Round_3
+    nodeName: Round_3
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/Round
+    nodePath: Layer/Panel/Round/Round_4
+    nodeName: Round_4
+    className: ccui.ImageView
+  - csbPath: csd/zhengba_2.csb
+    parentPath: Layer/Panel/Round
+    nodePath: Layer/Panel/Round/Round_5
+    nodeName: Round_5
+    className: ccui.ImageView
+  - csbPath: csd/ZhengbaLayer.csb
+    parentPath: Layer/Panel_0/RoleList
+    nodePath: Layer/Panel_0/RoleList/BaseImage_1
+    nodeName: BaseImage_1
+    className: ccui.ImageView
+  - csbPath: csd/ZhengbaLayer.csb
+    parentPath: Layer/Panel_0/RoleList
+    nodePath: Layer/Panel_0/RoleList/BaseImage_2
+    nodeName: BaseImage_2
+    className: ccui.ImageView
+  - csbPath: csd/ZhengbaLayer.csb
+    parentPath: Layer/Panel_0/RoleList
+    nodePath: Layer/Panel_0/RoleList/BaseImage_3
+    nodeName: BaseImage_3
+    className: ccui.ImageView
+  - csbPath: csd/ZhengbaLayer.csb
+    parentPath: Layer/Panel_0/RoleList
+    nodePath: Layer/Panel_0/RoleList/BaseImage_4
+    nodeName: BaseImage_4
+    className: ccui.ImageView
+  - csbPath: csd/ZhengbaLayer.csb
+    parentPath: Layer/Panel_0/RoleList
+    nodePath: Layer/Panel_0/RoleList/BaseImage_5
+    nodeName: BaseImage_5
+    className: ccui.ImageView
+--- !u!114 &196730357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 196730355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b76f0041a2219f14685122e093849d3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  registry: {fileID: 11400000, guid: ca3b4b2fc99be0242aa052eed593ab40, type: 2}
+  defaultHost: {fileID: 1555696878}
+--- !u!114 &196730358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 196730355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &196730359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 196730355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1334, y: 750}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0.5
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &196730360
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 196730355}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 1
+  m_Camera: {fileID: 1283652637}
+  m_PlaneDistance: 1
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!224 &196730361
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 196730355}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 195813225}
+  - {fileID: 1338683086}
+  - {fileID: 168416644}
+  - {fileID: 1892994107}
+  - {fileID: 430507213}
+  - {fileID: 1555696878}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!1 &430507212
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 430507213}
+  - component: {fileID: 430507215}
+  - component: {fileID: 430507214}
+  m_Layer: 0
+  m_Name: Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &430507213
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430507212}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 196730361}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -255}
+  m_SizeDelta: {x: 1140, y: 45}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &430507214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430507212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0.62, b: 0.35, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 922674c4cd96ffa4a9188dda5bc28d7a, type: 3}
+    m_FontSize: 18
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: LITERAL LOOPS / TABLES ONLY | BUSINESS COLLECTION LENGTHS AND CALLER PARAMETERS
+    FROZEN
+--- !u!222 &430507215
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 430507212}
+  m_CullTransparentMesh: 1
+--- !u!1 &1283652636
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1283652639}
+  - component: {fileID: 1283652637}
+  - component: {fileID: 1283652638}
+  m_Layer: 0
+  m_Name: Main Camera
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!20 &1283652637
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283652636}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.012, g: 0.024, b: 0.045, a: 1}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!81 &1283652638
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283652636}
+  m_Enabled: 1
+--- !u!4 &1283652639
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283652636}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1338683085
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1338683086}
+  - component: {fileID: 1338683088}
+  - component: {fileID: 1338683087}
+  m_Layer: 0
+  m_Name: Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1338683086
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338683085}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 196730361}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 245}
+  m_SizeDelta: {x: 1120, y: 70}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1338683087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338683085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 922674c4cd96ffa4a9188dda5bc28d7a, type: 3}
+    m_FontSize: 40
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: FINITE LUA CHILD-PATH CLOSURE
+--- !u!222 &1338683088
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1338683085}
+  m_CullTransparentMesh: 1
+--- !u!1 &1445235923
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1445235925}
+  - component: {fileID: 1445235924}
+  m_Layer: 0
+  m_Name: Directional Light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!108 &1445235924
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445235923}
+  m_Enabled: 1
+  serializedVersion: 10
+  m_Type: 1
+  m_Shape: 0
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 1
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+--- !u!4 &1445235925
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445235923}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1555696877
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1555696878}
+  m_Layer: 0
+  m_Name: RuntimeViewHost
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1555696878
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1555696877}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 196730361}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -1200}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1892994104
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1892994107}
+  - component: {fileID: 1892994106}
+  - component: {fileID: 1892994105}
+  m_Layer: 0
+  m_Name: Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1892994105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1892994104}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.55, g: 0.9, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 922674c4cd96ffa4a9188dda5bc28d7a, type: 3}
+    m_FontSize: 24
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: fresh Play Mode evidence pending
+--- !u!222 &1892994106
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1892994104}
+  m_CullTransparentMesh: 1
+--- !u!224 &1892994107
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1892994104}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 196730361}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -5}
+  m_SizeDelta: {x: 1100, y: 260}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 1283652639}
+  - {fileID: 1445235925}
+  - {fileID: 125466519}
+  - {fileID: 196730361}

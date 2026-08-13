@@ -1,0 +1,1143 @@
+{
+  "source": "csd/PlantListLayer.csb",
+  "dumpFile": "ui_dump_csd_PlantListLayer_csb.json",
+  "rootSize": {
+    "w": 1334.0,
+    "h": 750.0
+  },
+  "nodeCount": 14,
+  "zeroSizeNodeCount": 0,
+  "classCounts": {
+    "cc.Node": 1,
+    "ccui.Layout": 2,
+    "ccui.ListView": 1,
+    "ccui.ImageView": 4,
+    "ccui.Text": 5,
+    "ccui.ScrollView": 1
+  },
+  "root": {
+    "id": "Layer",
+    "name": "Layer",
+    "path": "Layer",
+    "className": "cc.Node",
+    "tag": -1,
+    "localZOrder": 0,
+    "visible": true,
+    "depth": 0,
+    "sourceIndex": 0,
+    "cocos": {
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "size": {
+        "w": 1334.0,
+        "h": 750.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "rotation": 0.0,
+      "opacity": 255,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      }
+    },
+    "unityRect": {
+      "anchorMin": {
+        "x": 0,
+        "y": 0
+      },
+      "anchorMax": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchoredPosition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "sizeDelta": {
+        "x": 1334.0,
+        "y": 750.0
+      },
+      "localScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1
+      },
+      "localRotationEuler": {
+        "x": 0,
+        "y": 0,
+        "z": -0.0
+      }
+    },
+    "htmlRect": {
+      "left": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "width": 1334.0,
+      "height": 750.0,
+      "pivotX": 0.0,
+      "pivotY": 750.0
+    },
+    "text": "",
+    "color": "#78818f",
+    "children": [
+      {
+        "id": "Layer_Panel",
+        "name": "Panel",
+        "path": "Layer/Panel",
+        "className": "ccui.Layout",
+        "tag": 327,
+        "localZOrder": 0,
+        "visible": true,
+        "depth": 1,
+        "sourceIndex": 0,
+        "cocos": {
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "anchor": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "size": {
+            "w": 1334.0,
+            "h": 750.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "rotation": 0.0,
+          "opacity": 255,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          }
+        },
+        "unityRect": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "anchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "sizeDelta": {
+            "x": 1334.0,
+            "y": 750.0
+          },
+          "localScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1
+          },
+          "localRotationEuler": {
+            "x": 0,
+            "y": 0,
+            "z": -0.0
+          }
+        },
+        "htmlRect": {
+          "left": 0.0,
+          "top": 0.0,
+          "bottom": 0.0,
+          "width": 1334.0,
+          "height": 750.0,
+          "pivotX": 0.0,
+          "pivotY": 750.0
+        },
+        "text": "",
+        "color": "#d6a23a",
+        "children": [
+          {
+            "id": "Layer_Panel_PlantListBg",
+            "name": "PlantListBg",
+            "path": "Layer/Panel/PlantListBg",
+            "className": "ccui.Layout",
+            "tag": 2,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 0,
+            "cocos": {
+              "position": {
+                "x": 893.78002929688,
+                "y": 164.19749450684
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 794.05487060547,
+                "h": 145.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 893.78002929688,
+                "y": 164.19749450684
+              },
+              "sizeDelta": {
+                "x": 794.05487060547,
+                "y": 145.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 496.752593994145,
+              "top": 513.30250549316,
+              "bottom": 91.69749450684,
+              "width": 794.05487060547,
+              "height": 145.0,
+              "pivotX": 397.027435302735,
+              "pivotY": 72.5
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": []
+          },
+          {
+            "id": "Layer_Panel_PlantList_1",
+            "name": "PlantList_1",
+            "path": "Layer/Panel/PlantList_1",
+            "className": "ccui.ListView",
+            "tag": 3,
+            "localZOrder": 0,
+            "visible": false,
+            "depth": 2,
+            "sourceIndex": 1,
+            "cocos": {
+              "position": {
+                "x": 667.0,
+                "y": 101.25
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 635.0,
+                "h": 94.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 667.0,
+                "y": 101.25
+              },
+              "sizeDelta": {
+                "x": 635.0,
+                "y": 94.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 349.5,
+              "top": 601.75,
+              "bottom": 54.25,
+              "width": 635.0,
+              "height": 94.0,
+              "pivotX": 317.5,
+              "pivotY": 47.0
+            },
+            "text": "",
+            "color": "#c455a0",
+            "children": [
+              {
+                "id": "Layer_Panel_PlantList_1_IconBg",
+                "name": "IconBg",
+                "path": "Layer/Panel/PlantList_1/IconBg",
+                "className": "ccui.ImageView",
+                "tag": 4,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 47.0,
+                    "y": 47.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 94.0,
+                    "h": 94.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 47.0,
+                    "y": 47.0
+                  },
+                  "sizeDelta": {
+                    "x": 94.0,
+                    "y": 94.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 0.0,
+                  "bottom": 0.0,
+                  "width": 94.0,
+                  "height": 94.0,
+                  "pivotX": 47.0,
+                  "pivotY": 47.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_PlantList_1_IconBg_Icon",
+                    "name": "Icon",
+                    "path": "Layer/Panel/PlantList_1/IconBg/Icon",
+                    "className": "ccui.ImageView",
+                    "tag": 1997,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 47.0,
+                        "y": 47.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 90.0,
+                        "h": 90.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 47.0,
+                        "y": 47.0
+                      },
+                      "sizeDelta": {
+                        "x": 90.0,
+                        "y": 90.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 2.0,
+                      "top": 2.0,
+                      "bottom": 2.0,
+                      "width": 90.0,
+                      "height": 90.0,
+                      "pivotX": 45.0,
+                      "pivotY": 45.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Panel_PlantList_1_IconBg_Num",
+                    "name": "Num",
+                    "path": "Layer/Panel/PlantList_1/IconBg/Num",
+                    "className": "ccui.Text",
+                    "tag": 1996,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 90.0,
+                        "y": 5.0
+                      },
+                      "anchor": {
+                        "x": 1.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 24.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 1.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 90.0,
+                        "y": 5.0
+                      },
+                      "sizeDelta": {
+                        "x": 24.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 66.0,
+                      "top": 63.0,
+                      "bottom": 5.0,
+                      "width": 24.0,
+                      "height": 26.0,
+                      "pivotX": 24.0,
+                      "pivotY": 26.0
+                    },
+                    "text": "10",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Panel_PlantList_1_IconBg_Name",
+                    "name": "Name",
+                    "path": "Layer/Panel/PlantList_1/IconBg/Name",
+                    "className": "ccui.Text",
+                    "tag": 6,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 2,
+                    "cocos": {
+                      "position": {
+                        "x": 46.014999389648,
+                        "y": -2.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 88.0,
+                        "h": 24.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 46.014999389648,
+                        "y": -2.0
+                      },
+                      "sizeDelta": {
+                        "x": 88.0,
+                        "y": 24.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 2.014999389647997,
+                      "top": 84.0,
+                      "bottom": -14.0,
+                      "width": 88.0,
+                      "height": 24.0,
+                      "pivotX": 44.0,
+                      "pivotY": 12.0
+                    },
+                    "text": "道具名称",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Layer_Panel_PlantList",
+            "name": "PlantList",
+            "path": "Layer/Panel/PlantList",
+            "className": "ccui.ScrollView",
+            "tag": 6562,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 2,
+            "cocos": {
+              "position": {
+                "x": 893.76287841797,
+                "y": 165.30000305176
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 633.0,
+                "h": 135.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 893.76287841797,
+                "y": 165.30000305176
+              },
+              "sizeDelta": {
+                "x": 633.0,
+                "y": 135.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 577.26287841797,
+              "top": 517.19999694824,
+              "bottom": 97.80000305176,
+              "width": 633.0,
+              "height": 135.0,
+              "pivotX": 316.5,
+              "pivotY": 67.5
+            },
+            "text": "",
+            "color": "#c455a0",
+            "children": []
+          },
+          {
+            "id": "Layer_Panel_IconBg",
+            "name": "IconBg",
+            "path": "Layer/Panel/IconBg",
+            "className": "ccui.ImageView",
+            "tag": 6563,
+            "localZOrder": 1,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 3,
+            "cocos": {
+              "position": {
+                "x": 559.99932861328,
+                "y": -838.69177246094
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "size": {
+                "w": 88.0,
+                "h": 88.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "anchoredPosition": {
+                "x": 559.99932861328,
+                "y": -838.69177246094
+              },
+              "sizeDelta": {
+                "x": 88.0,
+                "y": 88.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 515.99932861328,
+              "top": 1588.69177246094,
+              "bottom": -926.69177246094,
+              "width": 88.0,
+              "height": 88.0,
+              "pivotX": 44.0,
+              "pivotY": 0.0
+            },
+            "text": "",
+            "color": "#4f8cff",
+            "children": [
+              {
+                "id": "Layer_Panel_IconBg_Icon",
+                "name": "Icon",
+                "path": "Layer/Panel/IconBg/Icon",
+                "className": "ccui.ImageView",
+                "tag": 6564,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 44.0,
+                    "y": 44.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 77.0,
+                    "h": 77.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 44.0,
+                    "y": 44.0
+                  },
+                  "sizeDelta": {
+                    "x": 77.0,
+                    "y": 77.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 5.5,
+                  "top": 5.5,
+                  "bottom": 5.5,
+                  "width": 77.0,
+                  "height": 77.0,
+                  "pivotX": 38.5,
+                  "pivotY": 38.5
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              },
+              {
+                "id": "Layer_Panel_IconBg_Num",
+                "name": "Num",
+                "path": "Layer/Panel/IconBg/Num",
+                "className": "ccui.Text",
+                "tag": 6565,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 80.0,
+                    "y": 5.0
+                  },
+                  "anchor": {
+                    "x": 1.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 24.0,
+                    "h": 28.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 1.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 80.0,
+                    "y": 5.0
+                  },
+                  "sizeDelta": {
+                    "x": 24.0,
+                    "y": 28.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 56.0,
+                  "top": 55.0,
+                  "bottom": 5.0,
+                  "width": 24.0,
+                  "height": 28.0,
+                  "pivotX": 24.0,
+                  "pivotY": 28.0
+                },
+                "text": "10",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_Panel_IconBg_Name",
+                "name": "Name",
+                "path": "Layer/Panel/IconBg/Name",
+                "className": "ccui.Text",
+                "tag": 6566,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 44.0,
+                    "y": -10.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 88.0,
+                    "h": 24.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 44.0,
+                    "y": -10.0
+                  },
+                  "sizeDelta": {
+                    "x": 88.0,
+                    "y": 24.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 86.0,
+                  "bottom": -22.0,
+                  "width": 88.0,
+                  "height": 24.0,
+                  "pivotX": 44.0,
+                  "pivotY": 12.0
+                },
+                "text": "道具名称",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_Panel_IconBg_Count",
+                "name": "Count",
+                "path": "Layer/Panel/IconBg/Count",
+                "className": "ccui.Text",
+                "tag": 900,
+                "localZOrder": 0,
+                "visible": false,
+                "depth": 3,
+                "sourceIndex": 3,
+                "cocos": {
+                  "position": {
+                    "x": 44.0,
+                    "y": -35.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 41.0,
+                    "h": 20.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 44.0,
+                    "y": -35.0
+                  },
+                  "sizeDelta": {
+                    "x": 41.0,
+                    "y": 20.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 23.5,
+                  "top": 113.0,
+                  "bottom": -45.0,
+                  "width": 41.0,
+                  "height": 20.0,
+                  "pivotX": 20.5,
+                  "pivotY": 10.0
+                },
+                "text": "(0/0)",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3687 @@
+{
+  "schemaVersion": 1,
+  "summary": {
+    "generatedAtUtc": "2026-08-12T03:15:20.176095+00:00",
+    "success": true,
+    "scope": "Explicit caller arguments and literal Cocos node paths only; no Lua execution, business data, protocols, server, save, map switching, or steam_game access.",
+    "activeUnprovenCloneRecords": 77,
+    "activeUnprovenAddChildRecords": 447,
+    "sourceProvenCloneCalls": 21,
+    "sourceProvenTemplateVariants": 24,
+    "crossFileCallerBoundTemplates": 12,
+    "uniqueRuntimeCases": 11,
+    "cloneProofStatusCounts": {
+      "source-proven-caller-family": 3,
+      "source-proven-template": 18,
+      "unresolved-template": 56
+    },
+    "pairedAddChildStatusCounts": {
+      "source-proven-original-parent": 1,
+      "source-proven-runtime-container": 17,
+      "unresolved-parent": 3
+    },
+    "errors": [],
+    "limitations": [
+      "Only exact colon-call bindings, literal CSB roots, literal child names/tags and assignment aliases are followed.",
+      "Runtime collections, data-selected templates, imported constants, ambiguous paths and runtime graphics remain frozen."
+    ]
+  },
+  "cloneChains": [
+    {
+      "cloneRecordId": "clone:0001",
+      "sourceFile": "client/ProjectX/src/cocos/cocos2d/functions.lua",
+      "line": 157,
+      "function": {
+        "name": "clone",
+        "declarationLine": 157,
+        "parameters": "object"
+      },
+      "analysisFunction": "clone",
+      "receiverExpression": "",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0008",
+      "sourceFile": "client/ProjectX/src/Common/ObjectPool.lua",
+      "line": 37,
+      "function": {
+        "name": "ObjectPool:Create",
+        "declarationLine": 36,
+        "parameters": ""
+      },
+      "analysisFunction": "ObjectPool:Create",
+      "receiverExpression": "self.m_object",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0012",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1110,
+      "function": {
+        "name": "Utils:ShowPetOnItem",
+        "declarationLine": 1078,
+        "parameters": "id, item, noTouch,Petstar"
+      },
+      "analysisFunction": "Utils:ShowPetOnItem",
+      "receiverExpression": "star",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/yingxiongshengjiScene1.csb",
+          "nodePath": "Layer/IconColor/StarsList/Star",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetOneKeyLvUpUI.lua",
+              "expression": "CSLoader:createNode(\"csd/yingxiongshengjiScene1.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetOneKeyLvUpUI.lua",
+              "line": 30,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/yingxiongshengjiScene1.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetOneKeyLvUpUI.lua",
+              "expression": ":getChildByName(\"IconColor\")",
+              "name": "IconColor",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetOneKeyLvUpUI.lua",
+              "line": 125,
+              "target": "self._IconColor",
+              "expression": "self.m_pUILayer:getChildByName(\"IconColor\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetOneKeyLvUpUI.lua",
+              "line": 126,
+              "callee": "Utils:ShowPetOnItem",
+              "parameter": "item",
+              "argument": "self._IconColor"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+              "expression": ":getChildByName(\"StarsList\")",
+              "name": "StarsList",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+              "line": 1104,
+              "target": "list",
+              "expression": "item:getChildByName(\"StarsList\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+              "expression": ":getChildByName(\"Star\")",
+              "name": "Star",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+              "line": 1106,
+              "target": "star",
+              "expression": "list:getChildByName(\"Star\")"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0013",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1115,
+      "function": {
+        "name": "Utils:ShowPetOnItem",
+        "declarationLine": 1078,
+        "parameters": "id, item, noTouch,Petstar"
+      },
+      "analysisFunction": "Utils:ShowPetOnItem",
+      "receiverExpression": "star",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/yingxiongshengjiScene1.csb",
+          "nodePath": "Layer/IconColor/StarsList/Star",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetOneKeyLvUpUI.lua",
+              "expression": "CSLoader:createNode(\"csd/yingxiongshengjiScene1.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetOneKeyLvUpUI.lua",
+              "line": 30,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/yingxiongshengjiScene1.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetOneKeyLvUpUI.lua",
+              "expression": ":getChildByName(\"IconColor\")",
+              "name": "IconColor",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetOneKeyLvUpUI.lua",
+              "line": 125,
+              "target": "self._IconColor",
+              "expression": "self.m_pUILayer:getChildByName(\"IconColor\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetOneKeyLvUpUI.lua",
+              "line": 126,
+              "callee": "Utils:ShowPetOnItem",
+              "parameter": "item",
+              "argument": "self._IconColor"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+              "expression": ":getChildByName(\"StarsList\")",
+              "name": "StarsList",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+              "line": 1104,
+              "target": "list",
+              "expression": "item:getChildByName(\"StarsList\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+              "expression": ":getChildByName(\"Star\")",
+              "name": "Star",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+              "line": 1106,
+              "target": "star",
+              "expression": "list:getChildByName(\"Star\")"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0014",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1169,
+      "function": {
+        "name": "Utils:ShowPet",
+        "declarationLine": 1135,
+        "parameters": "id, parent, item, noTouch,Petstar"
+      },
+      "analysisFunction": "Utils:ShowPet",
+      "receiverExpression": "star",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0015",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1174,
+      "function": {
+        "name": "Utils:ShowPet",
+        "declarationLine": 1135,
+        "parameters": "id, parent, item, noTouch,Petstar"
+      },
+      "analysisFunction": "Utils:ShowPet",
+      "receiverExpression": "star",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0016",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1238,
+      "function": {
+        "name": "Utils:ShowPetByData",
+        "declarationLine": 1194,
+        "parameters": "itemInfo, parent, item, noTouch,Petstar"
+      },
+      "analysisFunction": "Utils:ShowPetByData",
+      "receiverExpression": "star",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0017",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1243,
+      "function": {
+        "name": "Utils:ShowPetByData",
+        "declarationLine": 1194,
+        "parameters": "itemInfo, parent, item, noTouch,Petstar"
+      },
+      "analysisFunction": "Utils:ShowPetByData",
+      "receiverExpression": "star",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0065",
+      "sourceFile": "client/ProjectX/src/NetWork/LuaNetRecvdMsg.lua",
+      "line": 9920,
+      "function": {
+        "name": "LuaNetRecvdMsg.ReadAwardInfo",
+        "declarationLine": 9902,
+        "parameters": "stream"
+      },
+      "analysisFunction": "LuaNetRecvdMsg:ReadAwardInfo",
+      "receiverExpression": "",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0066",
+      "sourceFile": "client/ProjectX/src/NetWork/LuaNetRecvdMsg.lua",
+      "line": 10187,
+      "function": {
+        "name": "LuaNetRecvdMsg.ReadAwardData",
+        "declarationLine": 10178,
+        "parameters": "stream, award"
+      },
+      "analysisFunction": "LuaNetRecvdMsg:ReadAwardData",
+      "receiverExpression": "",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0067",
+      "sourceFile": "client/ProjectX/src/NetWork/LuaNetRecvdMsg.lua",
+      "line": 10321,
+      "function": {
+        "name": "LuaNetRecvdMsg.DealRechargeGift",
+        "declarationLine": 10286,
+        "parameters": "stream, tag"
+      },
+      "analysisFunction": "LuaNetRecvdMsg:DealRechargeGift",
+      "receiverExpression": "",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0106",
+      "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+      "line": 163,
+      "function": {
+        "name": "DonateUI:PlayDonateAni",
+        "declarationLine": 161,
+        "parameters": ""
+      },
+      "analysisFunction": "DonateUI:PlayDonateAni",
+      "receiverExpression": "self.m_rotateIcon[self.m_pCurQuality]",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0108",
+          "line": 166,
+          "parentExpression": "imgBg",
+          "runtimeContainerType": "",
+          "parentPaths": [
+            {
+              "csbPath": "csd/DonateLayer.csb",
+              "nodePath": "Layer/Panel/Donate/LoadingBg",
+              "evidence": [
+                {
+                  "kind": "literal-csb-root",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "expression": "CSLoader:createNode(\"csd/DonateLayer.csb\")"
+                },
+                {
+                  "kind": "literal-assignment",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "line": 36,
+                  "target": "self.m_pUILayer",
+                  "expression": "cc.CSLoader:createNode(\"csd/DonateLayer.csb\")"
+                },
+                {
+                  "kind": "literal-child-name",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "expression": ":getChildByName(\"Panel\")",
+                  "name": "Panel",
+                  "tag": null
+                },
+                {
+                  "kind": "literal-child-name",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "expression": ":getChildByName(\"Donate\")",
+                  "name": "Donate",
+                  "tag": null
+                },
+                {
+                  "kind": "literal-assignment",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "line": 164,
+                  "target": "panel",
+                  "expression": "self.m_pUILayer:getChildByName(\"Panel\"):getChildByName(\"Donate\")"
+                },
+                {
+                  "kind": "literal-child-name",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "expression": ":getChildByName(\"LoadingBg\")",
+                  "name": "LoadingBg",
+                  "tag": null
+                },
+                {
+                  "kind": "literal-assignment",
+                  "sourceFile": "client/ProjectX/src/View/Activity/DonateUI.lua",
+                  "line": 165,
+                  "target": "imgBg",
+                  "expression": "panel:getChildByName(\"LoadingBg\")"
+                }
+              ]
+            }
+          ],
+          "proofStatus": "source-proven-original-parent"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0109",
+      "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+      "line": 303,
+      "function": {
+        "name": "FengShenUI:createModel",
+        "declarationLine": 302,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect"
+      },
+      "analysisFunction": "FengShenUI:createModel",
+      "receiverExpression": "pModel",
+      "proofStatus": "source-proven-caller-family",
+      "crossFileCallerBound": false,
+      "templatePaths": [
+        {
+          "csbPath": "csd/FengShenLayer.csb",
+          "nodePath": "Layer/Panel/Reward/RewardBg/IconColor",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "expression": "CSLoader:createNode(\"csd/FengShenLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 181,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/FengShenLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 81,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "expression": ":getChildByName(\"Reward\")",
+              "name": "Reward",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 122,
+              "target": "pReward",
+              "expression": "pPanel:getChildByName(\"Reward\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "expression": ":getChildByName(\"RewardBg\")",
+              "name": "RewardBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 123,
+              "target": "pRewardBg",
+              "expression": "pReward:getChildByName(\"RewardBg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "expression": ":getChildByName(\"IconColor\")",
+              "name": "IconColor",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 126,
+              "target": "self.m_pPetRewardModel",
+              "expression": "pRewardBg:getChildByName(\"IconColor\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 351,
+              "callee": "FengShenUI:createModel",
+              "parameter": "pModel",
+              "argument": "self.m_pPetRewardModel"
+            }
+          ]
+        },
+        {
+          "csbPath": "csd/FengShenLayer.csb",
+          "nodePath": "Layer/Panel/Reward/RewardBg/Item",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "expression": "CSLoader:createNode(\"csd/FengShenLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 181,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/FengShenLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 81,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "expression": ":getChildByName(\"Reward\")",
+              "name": "Reward",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 122,
+              "target": "pReward",
+              "expression": "pPanel:getChildByName(\"Reward\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "expression": ":getChildByName(\"RewardBg\")",
+              "name": "RewardBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 123,
+              "target": "pRewardBg",
+              "expression": "pReward:getChildByName(\"RewardBg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "expression": ":getChildByName(\"Item\")",
+              "name": "Item",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 125,
+              "target": "self.m_pRewardModel",
+              "expression": "pRewardBg:getChildByName(\"Item\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Activity/FengShenUI.lua",
+              "line": 345,
+              "callee": "FengShenUI:createModel",
+              "parameter": "pModel",
+              "argument": "self.m_pRewardModel"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0111",
+      "sourceFile": "client/ProjectX/src/View/Activity/FishBasketDelegate.lua",
+      "line": 215,
+      "function": {
+        "name": "FishBasketDelegate:TableCellAtIndex",
+        "declarationLine": 209,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "FishBasketDelegate:TableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/FishLayer.csb",
+          "nodePath": "Layer/FishUI/yulan/Item",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "expression": "CSLoader:createNode(\"csd/FishLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "line": 83,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/FishLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "expression": ":getChildByName(\"FishUI\")",
+              "name": "FishUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "line": 47,
+              "target": "pFishUI",
+              "expression": "self.m_pUILayer:getChildByName(\"FishUI\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "expression": ":getChildByName(\"yulan\")",
+              "name": "yulan",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "line": 55,
+              "target": "pyulan",
+              "expression": "pFishUI:getChildByName(\"yulan\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "line": 56,
+              "callee": "FishBasketDelegate:New",
+              "parameter": "uiRoot",
+              "argument": "pyulan"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishBasketDelegate.lua",
+              "line": 10,
+              "callee": "FishBasketDelegate:Init",
+              "parameter": "uiRoot",
+              "argument": "uiRoot"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishBasketDelegate.lua",
+              "line": 59,
+              "callee": "FishBasketDelegate:InitViewSize",
+              "parameter": "uiRoot",
+              "argument": "uiRoot"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishBasketDelegate.lua",
+              "line": 99,
+              "target": "self.m_pUILayer",
+              "expression": "uiRoot"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishBasketDelegate.lua",
+              "line": 75,
+              "target": "pRootUI",
+              "expression": "self.m_pUILayer"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishBasketDelegate.lua",
+              "expression": ":getChildByName(\"Item\")",
+              "name": "Item",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishBasketDelegate.lua",
+              "line": 85,
+              "target": "self.m_pGridCell",
+              "expression": "pRootUI:getChildByName(\"Item\")"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0112",
+          "line": 219,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0113",
+      "sourceFile": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+      "line": 173,
+      "function": {
+        "name": "FishUserListDelegate:TableCellAtIndex",
+        "declarationLine": 167,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "FishUserListDelegate:TableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/FishLayer.csb",
+          "nodePath": "Layer/FishUI/Panel/Item_Team",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "expression": "CSLoader:createNode(\"csd/FishLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "line": 83,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/FishLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "expression": ":getChildByName(\"FishUI\")",
+              "name": "FishUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "line": 47,
+              "target": "pFishUI",
+              "expression": "self.m_pUILayer:getChildByName(\"FishUI\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUI.lua",
+              "line": 58,
+              "callee": "FishUserListDelegate:New",
+              "parameter": "uiRoot",
+              "argument": "pFishUI"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+              "line": 9,
+              "callee": "FishUserListDelegate:Init",
+              "parameter": "uiRoot",
+              "argument": "uiRoot"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+              "line": 59,
+              "callee": "FishUserListDelegate:InitViewSize",
+              "parameter": "uiRoot",
+              "argument": "uiRoot"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+              "line": 104,
+              "target": "self.m_pUILayer",
+              "expression": "uiRoot"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+              "line": 77,
+              "target": "pRootUI",
+              "expression": "self.m_pUILayer"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+              "line": 91,
+              "target": "pPanel",
+              "expression": "pRootUI:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+              "expression": ":getChildByName(\"Item_Team\")",
+              "name": "Item_Team",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+              "line": 96,
+              "target": "self.m_pGridCell",
+              "expression": "pPanel:getChildByName(\"Item_Team\")"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0114",
+          "line": 178,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0124",
+      "sourceFile": "client/ProjectX/src/View/Activity/LiuJieUI.lua",
+      "line": 44,
+      "function": {
+        "name": "LiuJieUI:ShowListCell",
+        "declarationLine": 43,
+        "parameters": "userData,ind"
+      },
+      "analysisFunction": "LiuJieUI:ShowListCell",
+      "receiverExpression": "self.m_pCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0176",
+      "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+      "line": 419,
+      "function": {
+        "name": "BangPaiInfoUI:InitLogList",
+        "declarationLine": 416,
+        "parameters": ""
+      },
+      "analysisFunction": "BangPaiInfoUI:InitLogList",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [
+        {
+          "csbPath": "csd/GuildNewsLayer.csb",
+          "nodePath": "Layer/Panel/GuildNews/DetailedNews/DecBg/DecRow",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "expression": "CSLoader:createNode(\"csd/GuildNewsLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "line": 108,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/GuildNewsLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "line": 115,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "expression": ":getChildByName(\"GuildNews\")",
+              "name": "GuildNews",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "line": 117,
+              "target": "pGuildNews",
+              "expression": "panel:getChildByName(\"GuildNews\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "expression": ":getChildByName(\"DetailedNews\")",
+              "name": "DetailedNews",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "line": 169,
+              "target": "pDetailedNews",
+              "expression": "pGuildNews:getChildByName(\"DetailedNews\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "line": 170,
+              "target": "self.m_pDetailedNews",
+              "expression": "pDetailedNews"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "expression": ":getChildByName(\"DecBg\")",
+              "name": "DecBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "line": 392,
+              "target": "pDecBg",
+              "expression": "self.m_pDetailedNews:getChildByName(\"DecBg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "expression": ":getChildByName(\"DecRow\")",
+              "name": "DecRow",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "line": 402,
+              "target": "pDecRow",
+              "expression": "pDecBg:getChildByName(\"DecRow\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiInfoUI.lua",
+              "line": 405,
+              "target": "self.m_pGridCell",
+              "expression": "pDecRow"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0207",
+      "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+      "line": 143,
+      "function": {
+        "name": "GodTreeUI:TableCellAtIndex",
+        "declarationLine": 137,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "GodTreeUI:TableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [
+        {
+          "csbPath": "csd/GodTreeLayer.csb",
+          "nodePath": "Layer/Panel/TreeBg/DecBg/List/DecRow",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "expression": "CSLoader:createNode(\"csd/GodTreeLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "line": 208,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/GodTreeLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "line": 66,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "expression": ":getChildByName(\"TreeBg\")",
+              "name": "TreeBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "line": 104,
+              "target": "pTreeBg",
+              "expression": "pPanel:getChildByName(\"TreeBg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "expression": ":getChildByName(\"DecBg\")",
+              "name": "DecBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "line": 105,
+              "target": "pDecBg",
+              "expression": "pTreeBg:getChildByName(\"DecBg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "expression": ":getChildByName(\"List\")",
+              "name": "List",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "line": 107,
+              "target": "pList",
+              "expression": "pDecBg:getChildByName(\"List\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "expression": ":getChildByName(\"DecRow\")",
+              "name": "DecRow",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "line": 108,
+              "target": "pDecRow",
+              "expression": "pList:getChildByName(\"DecRow\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+              "line": 111,
+              "target": "self.m_pGridCell",
+              "expression": "pDecRow"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0208",
+          "line": 148,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0223",
+      "sourceFile": "client/ProjectX/src/View/Battle/BattleHpTextPool.lua",
+      "line": 90,
+      "function": {
+        "name": "BattleHpTextPool:GetGreenText",
+        "declarationLine": 88,
+        "parameters": ""
+      },
+      "analysisFunction": "BattleHpTextPool:GetGreenText",
+      "receiverExpression": "BattleHpTextPool._pGreenText",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0224",
+      "sourceFile": "client/ProjectX/src/View/Battle/BattleHpTextPool.lua",
+      "line": 104,
+      "function": {
+        "name": "BattleHpTextPool:GetRedText",
+        "declarationLine": 102,
+        "parameters": ""
+      },
+      "analysisFunction": "BattleHpTextPool:GetRedText",
+      "receiverExpression": "BattleHpTextPool._pRedText",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0232",
+      "sourceFile": "client/ProjectX/src/View/Battle/BattleUnitNode.lua",
+      "line": 917,
+      "function": {
+        "name": "BattleUnitNode:ShowBuffTips",
+        "declarationLine": 893,
+        "parameters": "tipLayer, buffCell, oldSize"
+      },
+      "analysisFunction": "BattleUnitNode:ShowBuffTips",
+      "receiverExpression": "buffCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0268",
+      "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+      "line": 1889,
+      "function": {
+        "name": "MainChatUI:addSysChat",
+        "declarationLine": 1861,
+        "parameters": "childCell, msgNode"
+      },
+      "analysisFunction": "MainChatUI:addSysChat",
+      "receiverExpression": "childCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0270",
+      "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+      "line": 1917,
+      "function": {
+        "name": "MainChatUI:addChatLine",
+        "declarationLine": 1910,
+        "parameters": "cellChild, msgNode"
+      },
+      "analysisFunction": "MainChatUI:addChatLine",
+      "receiverExpression": "self._SysItem",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [
+        {
+          "csbPath": "csd/MainChatLayer.csb",
+          "nodePath": "Layer/MainChatUI/Content/Panel/SystemItem",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": "CSLoader:createNode(\"csd/MainChatLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 158,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/MainChatLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByName(\"MainChatUI\")",
+              "name": "MainChatUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 230,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"MainChatUI\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByName(\"Content\")",
+              "name": "Content",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 235,
+              "target": "contentPanel",
+              "expression": "panel:getChildByName(\"Content\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 238,
+              "target": "self.m_pCell",
+              "expression": "contentPanel:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-tag",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByTag(476)",
+              "name": null,
+              "tag": 476
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 266,
+              "target": "self._SysItem",
+              "expression": "self.m_pCell:getChildByTag(476)"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0271",
+      "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+      "line": 1924,
+      "function": {
+        "name": "MainChatUI:addChatLine",
+        "declarationLine": 1910,
+        "parameters": "cellChild, msgNode"
+      },
+      "analysisFunction": "MainChatUI:addChatLine",
+      "receiverExpression": "self._pSelfItem",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [
+        {
+          "csbPath": "csd/MainChatLayer.csb",
+          "nodePath": "Layer/MainChatUI/Content/Panel/SelfItem",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": "CSLoader:createNode(\"csd/MainChatLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 158,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/MainChatLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByName(\"MainChatUI\")",
+              "name": "MainChatUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 230,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"MainChatUI\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByName(\"Content\")",
+              "name": "Content",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 235,
+              "target": "contentPanel",
+              "expression": "panel:getChildByName(\"Content\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 238,
+              "target": "self.m_pCell",
+              "expression": "contentPanel:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-tag",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByTag(1531)",
+              "name": null,
+              "tag": 1531
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 262,
+              "target": "self._pSelfItem",
+              "expression": "self.m_pCell:getChildByTag(1531)"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0272",
+      "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+      "line": 1927,
+      "function": {
+        "name": "MainChatUI:addChatLine",
+        "declarationLine": 1910,
+        "parameters": "cellChild, msgNode"
+      },
+      "analysisFunction": "MainChatUI:addChatLine",
+      "receiverExpression": "self._pOtherItem",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [
+        {
+          "csbPath": "csd/MainChatLayer.csb",
+          "nodePath": "Layer/MainChatUI/Content/Panel/OtherItem",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": "CSLoader:createNode(\"csd/MainChatLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 158,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/MainChatLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByName(\"MainChatUI\")",
+              "name": "MainChatUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 230,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"MainChatUI\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByName(\"Content\")",
+              "name": "Content",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 235,
+              "target": "contentPanel",
+              "expression": "panel:getChildByName(\"Content\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 238,
+              "target": "self.m_pCell",
+              "expression": "contentPanel:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-tag",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "expression": ":getChildByTag(1527)",
+              "name": null,
+              "tag": 1527
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Chat/MainChatUI.lua",
+              "line": 264,
+              "target": "self._pOtherItem",
+              "expression": "self.m_pCell:getChildByTag(1527)"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0417",
+      "sourceFile": "client/ProjectX/src/View/FuBenMap/FuBenDetailUI.lua",
+      "line": 525,
+      "function": {
+        "name": "FuBenDetailUI:refreshUI",
+        "declarationLine": 456,
+        "parameters": "..."
+      },
+      "analysisFunction": "FuBenDetailUI:refreshUI",
+      "receiverExpression": "self._boxCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [
+        {
+          "csbPath": "csd/kapaiguaiwuLayer.csb",
+          "nodePath": "Layer/Box",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/FuBenMap/FuBenDetailUI.lua",
+              "expression": "CSLoader:createNode(\"csd/kapaiguaiwuLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/FuBenMap/FuBenDetailUI.lua",
+              "line": 81,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/kapaiguaiwuLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/FuBenMap/FuBenDetailUI.lua",
+              "expression": ":getChildByName(\"Box\")",
+              "name": "Box",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/FuBenMap/FuBenDetailUI.lua",
+              "line": 280,
+              "target": "boxCell",
+              "expression": "self.m_pUILayer:getChildByName(\"Box\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/FuBenMap/FuBenDetailUI.lua",
+              "line": 281,
+              "target": "self._boxCell",
+              "expression": "boxCell"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0423",
+          "line": 526,
+          "parentExpression": "node1",
+          "runtimeContainerType": "",
+          "parentPaths": [],
+          "proofStatus": "unresolved-parent"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0465",
+      "sourceFile": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+      "line": 95,
+      "function": {
+        "name": "NPCChatUI:UpdateUserData",
+        "declarationLine": 72,
+        "parameters": "data"
+      },
+      "analysisFunction": "NPCChatUI:UpdateUserData",
+      "receiverExpression": "self._awardCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0466",
+      "sourceFile": "client/ProjectX/src/View/Interact/NPCChatUI.lua",
+      "line": 151,
+      "function": {
+        "name": "btnClicked",
+        "declarationLine": 145,
+        "parameters": "sender"
+      },
+      "analysisFunction": "NPCChatUI:ShowOptions",
+      "receiverExpression": "self.m_pBaseBtn",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0498",
+      "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetZhenRongUI.lua",
+      "line": 299,
+      "function": {
+        "name": "PetZhengRongUI:PetCellAtIndex",
+        "declarationLine": 294,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "PetZhengRongUI:PetCellAtIndex",
+      "receiverExpression": "self.m_pPetCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0504",
+          "line": 304,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0524",
+      "sourceFile": "client/ProjectX/src/View/LuckyDraw/LDClickAnimController.lua",
+      "line": 139,
+      "function": {
+        "name": "LDClickAnimController:setCenterIndex",
+        "declarationLine": 133,
+        "parameters": "index"
+      },
+      "analysisFunction": "LDClickAnimController:setCenterIndex",
+      "receiverExpression": "",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0531",
+      "sourceFile": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+      "line": 378,
+      "function": {
+        "name": "LuckyDrawUI:TableCellAtIndex",
+        "declarationLine": 372,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "LuckyDrawUI:TableCellAtIndex",
+      "receiverExpression": "self.m_pTableCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [
+        {
+          "csbPath": "csd/DrawCardsLayer.csb",
+          "nodePath": "Layer/Panel/PreviewList/IconBg",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+              "expression": "CSLoader:createNode(\"csd/DrawCardsLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+              "line": 242,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/DrawCardsLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+              "line": 139,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+              "expression": ":getChildByName(\"PreviewList\")",
+              "name": "PreviewList",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+              "line": 145,
+              "target": "pPreviewList",
+              "expression": "pPanel:getChildByName(\"PreviewList\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+              "expression": ":getChildByName(\"IconBg\")",
+              "name": "IconBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+              "line": 169,
+              "target": "pItem",
+              "expression": "pPreviewList:getChildByName(\"IconBg\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+              "line": 172,
+              "target": "self.m_pTableCell",
+              "expression": "pItem"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0534",
+          "line": 384,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0538",
+      "sourceFile": "client/ProjectX/src/View/Mail/MailUI.lua",
+      "line": 352,
+      "function": {
+        "name": "MailUI:LeftTableViewAddCell",
+        "declarationLine": 345,
+        "parameters": "sender , index"
+      },
+      "analysisFunction": "MailUI:LeftTableViewAddCell",
+      "receiverExpression": "cell_template",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0548",
+          "line": 357,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0550",
+      "sourceFile": "client/ProjectX/src/View/Main/TaskTrackSubUI.lua",
+      "line": 227,
+      "function": {
+        "name": "TeamMemberClicked",
+        "declarationLine": 209,
+        "parameters": "sender"
+      },
+      "analysisFunction": "TaskTrackSubUI:TeamMemberChanged",
+      "receiverExpression": "self.m_pBaseTeamCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0551",
+      "sourceFile": "client/ProjectX/src/View/Main/TaskTrackSubUI.lua",
+      "line": 427,
+      "function": {
+        "name": "TaskTrackSubUI:InstertTaskCell",
+        "declarationLine": 414,
+        "parameters": "taskId"
+      },
+      "analysisFunction": "TaskTrackSubUI:InstertTaskCell",
+      "receiverExpression": "self.m_pBaseTaskCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0552",
+      "sourceFile": "client/ProjectX/src/View/Main/TaskTrackSubUI.lua",
+      "line": 647,
+      "function": {
+        "name": "TaskTrackSubUI:CheckTaskUpdate",
+        "declarationLine": 633,
+        "parameters": "taskId"
+      },
+      "analysisFunction": "TaskTrackSubUI:CheckTaskUpdate",
+      "receiverExpression": "self.m_pBaseTaskCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0694",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+      "line": 531,
+      "function": {
+        "name": "PetEquipSubUI:TableCellAtIndex",
+        "declarationLine": 524,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "PetEquipSubUI:TableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0700",
+          "line": 537,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0695",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+      "line": 830,
+      "function": {
+        "name": "PetEquipSubUI:ShowAttrInfo",
+        "declarationLine": 823,
+        "parameters": ""
+      },
+      "analysisFunction": "PetEquipSubUI:ShowAttrInfo",
+      "receiverExpression": "self.m_pTps1",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0696",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+      "line": 856,
+      "function": {
+        "name": "PetEquipSubUI:ShowAttrInfo",
+        "declarationLine": 823,
+        "parameters": ""
+      },
+      "analysisFunction": "PetEquipSubUI:ShowAttrInfo",
+      "receiverExpression": "self.m_pAttrCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0697",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+      "line": 909,
+      "function": {
+        "name": "PetEquipSubUI:ShowSuitInfo",
+        "declarationLine": 892,
+        "parameters": ""
+      },
+      "analysisFunction": "PetEquipSubUI:ShowSuitInfo",
+      "receiverExpression": "self.m_pDescCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0707",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+      "line": 361,
+      "function": {
+        "name": "PetInfoSubUI:ShowSkills",
+        "declarationLine": 358,
+        "parameters": ""
+      },
+      "analysisFunction": "PetInfoSubUI:ShowSkills",
+      "receiverExpression": "self.m_pSkillCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0708",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+      "line": 374,
+      "function": {
+        "name": "PetInfoSubUI:ShowSkills",
+        "declarationLine": 358,
+        "parameters": ""
+      },
+      "analysisFunction": "PetInfoSubUI:ShowSkills",
+      "receiverExpression": "self.m_pSkillCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0709",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetInfoSubUI.lua",
+      "line": 393,
+      "function": {
+        "name": "PetInfoSubUI:ShowAttrInfo",
+        "declarationLine": 389,
+        "parameters": ""
+      },
+      "analysisFunction": "PetInfoSubUI:ShowAttrInfo",
+      "receiverExpression": "self.m_pStarCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0739",
+      "sourceFile": "client/ProjectX/src/View/Pet/PetUpgradeSubUI.lua",
+      "line": 53,
+      "function": {
+        "name": "PetUpgradeSubUI:tempPetAttr",
+        "declarationLine": 51,
+        "parameters": ""
+      },
+      "analysisFunction": "PetUpgradeSubUI:tempPetAttr",
+      "receiverExpression": "",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0761",
+      "sourceFile": "client/ProjectX/src/View/Rank/MeiLiRankRecordDelegate.lua",
+      "line": 91,
+      "function": {
+        "name": "MeiLiRankRecordDelegate:TableCellAtIndex",
+        "declarationLine": 85,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "MeiLiRankRecordDelegate:TableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/TheChartsLayer.csb",
+          "nodePath": "Layer/Panel_21/TextPanel",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "expression": "CSLoader:createNode(\"csd/TheChartsLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 124,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/TheChartsLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "expression": ":getChildByName(\"Panel_21\")",
+              "name": "Panel_21",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 387,
+              "target": "pMeiLiPanel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel_21\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 388,
+              "callee": "MeiLiRankRecordDelegate:New",
+              "parameter": "uiLayer",
+              "argument": "pMeiLiPanel"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Rank/MeiLiRankRecordDelegate.lua",
+              "line": 12,
+              "callee": "MeiLiRankRecordDelegate:Init",
+              "parameter": "uiLayer",
+              "argument": "uiLayer"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/MeiLiRankRecordDelegate.lua",
+              "line": 17,
+              "target": "self.m_pUILayer",
+              "expression": "uiLayer"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Rank/MeiLiRankRecordDelegate.lua",
+              "expression": ":getChildByName(\"TextPanel\")",
+              "name": "TextPanel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/MeiLiRankRecordDelegate.lua",
+              "line": 50,
+              "target": "self.m_pGridCell",
+              "expression": "self.m_pUILayer:getChildByName(\"TextPanel\")"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0762",
+          "line": 96,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0763",
+      "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+      "line": 203,
+      "function": {
+        "name": "NewRankUI:createOneLeftItem",
+        "declarationLine": 199,
+        "parameters": "info, pModel"
+      },
+      "analysisFunction": "NewRankUI:createOneLeftItem",
+      "receiverExpression": "pModel",
+      "proofStatus": "source-proven-caller-family",
+      "crossFileCallerBound": false,
+      "templatePaths": [
+        {
+          "csbPath": "csd/TheChartsLayer.csb",
+          "nodePath": "Layer/Panel/Button2",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "expression": "CSLoader:createNode(\"csd/TheChartsLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 124,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/TheChartsLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 169,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "expression": ":getChildByName(\"Button2\")",
+              "name": "Button2",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 173,
+              "target": "self.m_pLeftFolderCell",
+              "expression": "panel:getChildByName(\"Button2\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 188,
+              "callee": "NewRankUI:createOneLeftItem",
+              "parameter": "pModel",
+              "argument": "self.m_pLeftFolderCell"
+            }
+          ]
+        },
+        {
+          "csbPath": "csd/TheChartsLayer.csb",
+          "nodePath": "Layer/Panel/SubcontrolBtn",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "expression": "CSLoader:createNode(\"csd/TheChartsLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 124,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/TheChartsLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 169,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "expression": ":getChildByName(\"SubcontrolBtn\")",
+              "name": "SubcontrolBtn",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 174,
+              "target": "self.m_pLeftSubCell",
+              "expression": "panel:getChildByName(\"SubcontrolBtn\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 488,
+              "callee": "NewRankUI:createOneLeftItem",
+              "parameter": "pModel",
+              "argument": "self.m_pLeftSubCell"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0766",
+      "sourceFile": "client/ProjectX/src/View/Rank/RankContentDelegate.lua",
+      "line": 128,
+      "function": {
+        "name": "RankContentDelegate:TableCellAtIndex",
+        "declarationLine": 122,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "RankContentDelegate:TableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/TheChartsLayer.csb",
+          "nodePath": "Layer/Panel/TheCharts/Name",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "expression": "CSLoader:createNode(\"csd/TheChartsLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 124,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/TheChartsLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 367,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "expression": ":getChildByName(\"TheCharts\")",
+              "name": "TheCharts",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 368,
+              "target": "pTheCharts",
+              "expression": "panel:getChildByName(\"TheCharts\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Rank/NewRankUI.lua",
+              "line": 375,
+              "callee": "RankContentDelegate:New",
+              "parameter": "uiLayer",
+              "argument": "pTheCharts"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Rank/RankContentDelegate.lua",
+              "line": 16,
+              "callee": "RankContentDelegate:Init",
+              "parameter": "uiLayer",
+              "argument": "uiLayer"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/RankContentDelegate.lua",
+              "line": 21,
+              "target": "self.m_pUILayer",
+              "expression": "uiLayer"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Rank/RankContentDelegate.lua",
+              "expression": ":getChildByName(\"Name\")",
+              "name": "Name",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Rank/RankContentDelegate.lua",
+              "line": 51,
+              "target": "self.m_pGridCell",
+              "expression": "self.m_pUILayer:getChildByName(\"Name\")"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0767",
+          "line": 133,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0813",
+      "sourceFile": "client/ProjectX/src/View/Shop/DiscountBagUI.lua",
+      "line": 213,
+      "function": {
+        "name": "DiscountBagUI:createModel",
+        "declarationLine": 211,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect, pid, pstar"
+      },
+      "analysisFunction": "DiscountBagUI:createModel",
+      "receiverExpression": "pModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0819",
+      "sourceFile": "client/ProjectX/src/View/Shop/NewDiscountBagUI.lua",
+      "line": 238,
+      "function": {
+        "name": "NewDiscountBagUI:createModel",
+        "declarationLine": 236,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect, pid, pstar"
+      },
+      "analysisFunction": "NewDiscountBagUI:createModel",
+      "receiverExpression": "pModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0821",
+      "sourceFile": "client/ProjectX/src/View/Shop/ShopTable.lua",
+      "line": 189,
+      "function": {
+        "name": "CellTouched",
+        "declarationLine": 171,
+        "parameters": "sender"
+      },
+      "analysisFunction": "ShopTable:TableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/ShopLayer.csb",
+          "nodePath": "Layer/ShopUI/Item",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/Shop/ShopPanel.lua",
+              "expression": "CSLoader:createNode(\"csd/ShopLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Shop/ShopPanel.lua",
+              "line": 219,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/ShopLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Shop/ShopPanel.lua",
+              "expression": ":getChildByName(\"ShopUI\")",
+              "name": "ShopUI",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Shop/ShopPanel.lua",
+              "line": 227,
+              "target": "shopPanel",
+              "expression": "self.m_pUILayer:getChildByName(\"ShopUI\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/Shop/ShopPanel.lua",
+              "expression": ":getChildByName(\"Item\")",
+              "name": "Item",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Shop/ShopPanel.lua",
+              "line": 230,
+              "target": "pGridCell",
+              "expression": "shopPanel:getChildByName(\"Item\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Shop/ShopPanel.lua",
+              "line": 246,
+              "callee": "ShopTable:New",
+              "parameter": "gridCell",
+              "argument": "pGridCell"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Shop/ShopPanel.lua",
+              "line": 247,
+              "callee": "ShopTable:New",
+              "parameter": "gridCell",
+              "argument": "pGridCell"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/Shop/ShopTable.lua",
+              "line": 12,
+              "callee": "ShopTable:Init",
+              "parameter": "gridCell",
+              "argument": "gridCell"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/Shop/ShopTable.lua",
+              "line": 18,
+              "target": "self.m_pGridCell",
+              "expression": "gridCell"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0822",
+          "line": 216,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0873",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/DouShenUI.lua",
+      "line": 384,
+      "function": {
+        "name": "DouShenUI:RightTableCellAtIndex",
+        "declarationLine": 378,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "DouShenUI:RightTableCellAtIndex",
+      "receiverExpression": "self.m_pRightGridCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0877",
+          "line": 390,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0874",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/DouShenUI.lua",
+      "line": 411,
+      "function": {
+        "name": "DouShenUI:createModel",
+        "declarationLine": 410,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect"
+      },
+      "analysisFunction": "DouShenUI:createModel",
+      "receiverExpression": "pModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0875",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/DouShenUI.lua",
+      "line": 631,
+      "function": {
+        "name": "DouShenUI:UpdateTopReward",
+        "declarationLine": 618,
+        "parameters": ""
+      },
+      "analysisFunction": "DouShenUI:UpdateTopReward",
+      "receiverExpression": "self.m_pItemModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0880",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+      "line": 230,
+      "function": {
+        "name": "TaskGiftUI:LeftTableCellAtIndex",
+        "declarationLine": 224,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "TaskGiftUI:LeftTableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0884",
+          "line": 236,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0881",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+      "line": 359,
+      "function": {
+        "name": "TaskGiftUI:RightTableCellAtIndex",
+        "declarationLine": 353,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "TaskGiftUI:RightTableCellAtIndex",
+      "receiverExpression": "self.m_pRightGridCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0885",
+          "line": 365,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0882",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+      "line": 386,
+      "function": {
+        "name": "TaskGiftUI:createModel",
+        "declarationLine": 385,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect"
+      },
+      "analysisFunction": "TaskGiftUI:createModel",
+      "receiverExpression": "pModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0883",
+      "sourceFile": "client/ProjectX/src/View/StageGoal/TaskGiftUI.lua",
+      "line": 639,
+      "function": {
+        "name": "TaskGiftUI:UpdateTopReward",
+        "declarationLine": 623,
+        "parameters": ""
+      },
+      "analysisFunction": "TaskGiftUI:UpdateTopReward",
+      "receiverExpression": "self.m_pItemModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0906",
+      "sourceFile": "client/ProjectX/src/View/Team/TeamMemberUI.lua",
+      "line": 381,
+      "function": {
+        "name": "TeamMemberUI:ShowPetStars",
+        "declarationLine": 348,
+        "parameters": "panel, starNum"
+      },
+      "analysisFunction": "TeamMemberUI:ShowPetStars",
+      "receiverExpression": "children[1]",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0909",
+          "line": 382,
+          "parentExpression": "panel",
+          "runtimeContainerType": "",
+          "parentPaths": [],
+          "proofStatus": "unresolved-parent"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0919",
+      "sourceFile": "client/ProjectX/src/View/Tower/NewTowerDelegate.lua",
+      "line": 193,
+      "function": {
+        "name": "NewTowerDelegate:createModel",
+        "declarationLine": 192,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect"
+      },
+      "analysisFunction": "NewTowerDelegate:createModel",
+      "receiverExpression": "pModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0923",
+      "sourceFile": "client/ProjectX/src/View/Tower/NewTowerUI.lua",
+      "line": 217,
+      "function": {
+        "name": "NewTowerUI:createModel",
+        "declarationLine": 216,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect"
+      },
+      "analysisFunction": "NewTowerUI:createModel",
+      "receiverExpression": "pModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0930",
+      "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+      "line": 218,
+      "function": {
+        "name": "NewVipUI:InitVipList",
+        "declarationLine": 202,
+        "parameters": "pListView, pItemModel"
+      },
+      "analysisFunction": "NewVipUI:InitVipList",
+      "receiverExpression": "pItemModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0931",
+      "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+      "line": 291,
+      "function": {
+        "name": "NewVipUI:createModel",
+        "declarationLine": 289,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect,pid,pstar"
+      },
+      "analysisFunction": "NewVipUI:createModel",
+      "receiverExpression": "pModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0932",
+      "sourceFile": "client/ProjectX/src/View/Vip/NewVipUI.lua",
+      "line": 490,
+      "function": {
+        "name": "NewVipUI:UpdateTeQuan",
+        "declarationLine": 458,
+        "parameters": ""
+      },
+      "analysisFunction": "NewVipUI:UpdateTeQuan",
+      "receiverExpression": "self.m_pTQItemModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0936",
+      "sourceFile": "client/ProjectX/src/View/Vip/RechargeUI.lua",
+      "line": 190,
+      "function": {
+        "name": "RechargeUI:InitRechargeBtns",
+        "declarationLine": 175,
+        "parameters": ""
+      },
+      "analysisFunction": "RechargeUI:InitRechargeBtns",
+      "receiverExpression": "self.m_pCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0952",
+      "sourceFile": "client/ProjectX/src/View/Welfare/LoginGiftUIPage.lua",
+      "line": 126,
+      "function": {
+        "name": "LoginGiftUIPage:createModel",
+        "declarationLine": 125,
+        "parameters": "pModel, parent, pData, isPet, num, item, noTouch, noEffect,value"
+      },
+      "analysisFunction": "LoginGiftUIPage:createModel",
+      "receiverExpression": "pModel",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0953",
+      "sourceFile": "client/ProjectX/src/View/Welfare/LoginGiftUIPage.lua",
+      "line": 168,
+      "function": {
+        "name": "LoginGiftUIPage:initData",
+        "declarationLine": 158,
+        "parameters": ""
+      },
+      "analysisFunction": "LoginGiftUIPage:initData",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0960",
+      "sourceFile": "client/ProjectX/src/View/Welfare/OnlineAwardUI.lua",
+      "line": 145,
+      "function": {
+        "name": "OnlineAwardUI:NewDrawAward",
+        "declarationLine": 137,
+        "parameters": ""
+      },
+      "analysisFunction": "OnlineAwardUI:NewDrawAward",
+      "receiverExpression": "",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0966",
+      "sourceFile": "client/ProjectX/src/View/Welfare/WelfareUI.lua",
+      "line": 167,
+      "function": {
+        "name": "WelfareUI:InitLeftPanel",
+        "declarationLine": 148,
+        "parameters": ""
+      },
+      "analysisFunction": "WelfareUI:InitLeftPanel",
+      "receiverExpression": "t",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0968",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+      "line": 136,
+      "function": {
+        "name": "ActivityRankUI:TableCellAtIndex",
+        "declarationLine": 126,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "ActivityRankUI:TableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/ActivityRankingLayer.csb",
+          "nodePath": "Layer/Panel/RankingBg/Ranking",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": "CSLoader:createNode(\"csd/ActivityRankingLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 154,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/ActivityRankingLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 70,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": ":getChildByName(\"RankingBg\")",
+              "name": "RankingBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 84,
+              "target": "pRankingBg",
+              "expression": "pPanel:getChildByName(\"RankingBg\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 86,
+              "target": "self.m_pRankingBg",
+              "expression": "pRankingBg"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 174,
+              "callee": "ActivityRankUI:New",
+              "parameter": "uiLayer",
+              "argument": "self.m_pRankingBg"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "line": 21,
+              "callee": "ActivityRankUI:Init",
+              "parameter": "uiLayer",
+              "argument": "uiLayer"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "line": 29,
+              "target": "self.m_pUILayer",
+              "expression": "uiLayer"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "line": 62,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "expression": ":getChildByName(\"Ranking\")",
+              "name": "Ranking",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "line": 79,
+              "target": "self.m_pGridCell",
+              "expression": "pPanel:getChildByName(\"Ranking\")"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0970",
+          "line": 141,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0969",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+      "line": 334,
+      "function": {
+        "name": "ActivityRankUI:updateRankButton",
+        "declarationLine": 305,
+        "parameters": "pNode, info, rank, cellTag"
+      },
+      "analysisFunction": "ActivityRankUI:updateRankButton",
+      "receiverExpression": "self._petCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/ActivityRankingLayer.csb",
+          "nodePath": "Layer/Panel/RankingBg/Recharge/IconColor",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": "CSLoader:createNode(\"csd/ActivityRankingLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 154,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/ActivityRankingLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 70,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": ":getChildByName(\"RankingBg\")",
+              "name": "RankingBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 84,
+              "target": "pRankingBg",
+              "expression": "pPanel:getChildByName(\"RankingBg\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 86,
+              "target": "self.m_pRankingBg",
+              "expression": "pRankingBg"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 174,
+              "callee": "ActivityRankUI:New",
+              "parameter": "uiLayer",
+              "argument": "self.m_pRankingBg"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "line": 21,
+              "callee": "ActivityRankUI:Init",
+              "parameter": "uiLayer",
+              "argument": "uiLayer"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "line": 29,
+              "target": "self.m_pUILayer",
+              "expression": "uiLayer"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "line": 62,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "expression": ":getChildByName(\"Recharge\")",
+              "name": "Recharge",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "line": 90,
+              "target": "Recharge",
+              "expression": "pPanel:getChildByName(\"Recharge\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "expression": ":getChildByName(\"IconColor\")",
+              "name": "IconColor",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+              "line": 91,
+              "target": "self._petCell",
+              "expression": "Recharge:getChildByName(\"IconColor\")"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0971",
+          "line": 335,
+          "parentExpression": "pIconBg",
+          "runtimeContainerType": "",
+          "parentPaths": [],
+          "proofStatus": "unresolved-parent"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0972",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/ConsumptionGiftUI.lua",
+      "line": 173,
+      "function": {
+        "name": "ConsumptionGiftUI:TableCellAtIndex",
+        "declarationLine": 165,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "ConsumptionGiftUI:TableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/ActivityRankingLayer.csb",
+          "nodePath": "Layer/Panel/RankingBg/Recharge",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": "CSLoader:createNode(\"csd/ActivityRankingLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 154,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/ActivityRankingLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 70,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": ":getChildByName(\"RankingBg\")",
+              "name": "RankingBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 84,
+              "target": "pRankingBg",
+              "expression": "pPanel:getChildByName(\"RankingBg\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 86,
+              "target": "self.m_pRankingBg",
+              "expression": "pRankingBg"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 193,
+              "callee": "ConsumptionGiftUI:New",
+              "parameter": "uiLayer",
+              "argument": "self.m_pRankingBg"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ConsumptionGiftUI.lua",
+              "line": 11,
+              "callee": "ConsumptionGiftUI:Init",
+              "parameter": "uiLayer",
+              "argument": "uiLayer"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ConsumptionGiftUI.lua",
+              "line": 17,
+              "target": "self.m_pUILayer",
+              "expression": "uiLayer"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ConsumptionGiftUI.lua",
+              "line": 63,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ConsumptionGiftUI.lua",
+              "expression": ":getChildByName(\"Recharge\")",
+              "name": "Recharge",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ConsumptionGiftUI.lua",
+              "line": 90,
+              "target": "self.m_pGridCell",
+              "expression": "pPanel:getChildByName(\"Recharge\")"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:0977",
+          "line": 178,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:0973",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/ConsumptionGiftUI.lua",
+      "line": 239,
+      "function": {
+        "name": "giftButtonTouch",
+        "declarationLine": 200,
+        "parameters": "sender"
+      },
+      "analysisFunction": "giftButtonTouch",
+      "receiverExpression": "self.m_pPetCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0974",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/ConsumptionGiftUI.lua",
+      "line": 248,
+      "function": {
+        "name": "giftButtonTouch",
+        "declarationLine": 200,
+        "parameters": "sender"
+      },
+      "analysisFunction": "giftButtonTouch",
+      "receiverExpression": "self.m_pItemCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:0995",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/PetDiscountUI.lua",
+      "line": 247,
+      "function": {
+        "name": "PetDiscountUI:updateItem",
+        "declarationLine": 217,
+        "parameters": "pItem, pData, ind"
+      },
+      "analysisFunction": "PetDiscountUI:updateItem",
+      "receiverExpression": "items[1]",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:1000",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+      "line": 142,
+      "function": {
+        "name": "RechargeGiftUI:TableCellAtIndex",
+        "declarationLine": 132,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "RechargeGiftUI:TableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "source-proven-template",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/ActivityRankingLayer.csb",
+          "nodePath": "Layer/Panel/RankingBg/Recharge",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": "CSLoader:createNode(\"csd/ActivityRankingLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 154,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/ActivityRankingLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 70,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "expression": ":getChildByName(\"RankingBg\")",
+              "name": "RankingBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 84,
+              "target": "pRankingBg",
+              "expression": "pPanel:getChildByName(\"RankingBg\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 86,
+              "target": "self.m_pRankingBg",
+              "expression": "pRankingBg"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/WelfareActivityUI.lua",
+              "line": 190,
+              "callee": "RechargeGiftUI:New",
+              "parameter": "uiLayer",
+              "argument": "self.m_pRankingBg"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+              "line": 15,
+              "callee": "RechargeGiftUI:Init",
+              "parameter": "uiLayer",
+              "argument": "uiLayer"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+              "line": 23,
+              "target": "self.m_pUILayer",
+              "expression": "uiLayer"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+              "line": 47,
+              "target": "pPanel",
+              "expression": "self.m_pUILayer"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+              "expression": ":getChildByName(\"Recharge\")",
+              "name": "Recharge",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+              "line": 74,
+              "target": "self.m_pGridCell",
+              "expression": "pPanel:getChildByName(\"Recharge\")"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:1004",
+          "line": 147,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    },
+    {
+      "cloneRecordId": "clone:1001",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+      "line": 223,
+      "function": {
+        "name": "giftButtonTouch",
+        "declarationLine": 187,
+        "parameters": "sender"
+      },
+      "analysisFunction": "giftButtonTouch",
+      "receiverExpression": "self.m_pPetCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:1002",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+      "line": 233,
+      "function": {
+        "name": "giftButtonTouch",
+        "declarationLine": 187,
+        "parameters": "sender"
+      },
+      "analysisFunction": "giftButtonTouch",
+      "receiverExpression": "self.m_pItemCell",
+      "proofStatus": "unresolved-template",
+      "crossFileCallerBound": false,
+      "templatePaths": [],
+      "pairedAddChild": []
+    },
+    {
+      "cloneRecordId": "clone:1017",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanRecordDelegate.lua",
+      "line": 70,
+      "function": {
+        "name": "ZaDanRecordDelegate:TableCellAtIndex",
+        "declarationLine": 64,
+        "parameters": "sender, idx"
+      },
+      "analysisFunction": "ZaDanRecordDelegate:TableCellAtIndex",
+      "receiverExpression": "self.m_pGridCell",
+      "proofStatus": "source-proven-caller-family",
+      "crossFileCallerBound": true,
+      "templatePaths": [
+        {
+          "csbPath": "csd/ZhuanpanLayer.csb",
+          "nodePath": "Layer/Panel/Bg/RecordBg/TitleBg1/bg/Text",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": "CSLoader:createNode(\"csd/ZhuanpanLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 108,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/ZhuanpanLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 114,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"Bg\")",
+              "name": "Bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 115,
+              "target": "pBg",
+              "expression": "panel:getChildByName(\"Bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"RecordBg\")",
+              "name": "RecordBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 181,
+              "target": "pRecordBg",
+              "expression": "pBg:getChildByName(\"RecordBg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"TitleBg1\")",
+              "name": "TitleBg1",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 182,
+              "target": "pTitleBg1",
+              "expression": "pRecordBg:getChildByName(\"TitleBg1\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"bg\")",
+              "name": "bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 183,
+              "target": "pRecordSubBg1",
+              "expression": "pTitleBg1:getChildByName(\"bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"Text\")",
+              "name": "Text",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 185,
+              "target": "pText",
+              "expression": "pRecordSubBg1:getChildByName(\"Text\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 187,
+              "callee": "ZaDanRecordDelegate:New",
+              "parameter": "pCell",
+              "argument": "pText"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 194,
+              "callee": "ZaDanRecordDelegate:New",
+              "parameter": "pCell",
+              "argument": "pText"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanRecordDelegate.lua",
+              "line": 7,
+              "callee": "ZaDanRecordDelegate:Init",
+              "parameter": "pCell",
+              "argument": "pCell"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanRecordDelegate.lua",
+              "line": 16,
+              "target": "self.m_pGridCell",
+              "expression": "pCell"
+            }
+          ]
+        },
+        {
+          "csbPath": "csd/ZhuanpanLayer.csb",
+          "nodePath": "Layer/Panel/Bg/RecordBg/TitleBg2/bg/Text",
+          "evidence": [
+            {
+              "kind": "literal-csb-root",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": "CSLoader:createNode(\"csd/ZhuanpanLayer.csb\")"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 108,
+              "target": "self.m_pUILayer",
+              "expression": "cc.CSLoader:createNode(\"csd/ZhuanpanLayer.csb\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"Panel\")",
+              "name": "Panel",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 114,
+              "target": "panel",
+              "expression": "self.m_pUILayer:getChildByName(\"Panel\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"Bg\")",
+              "name": "Bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 115,
+              "target": "pBg",
+              "expression": "panel:getChildByName(\"Bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"RecordBg\")",
+              "name": "RecordBg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 181,
+              "target": "pRecordBg",
+              "expression": "pBg:getChildByName(\"RecordBg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"TitleBg2\")",
+              "name": "TitleBg2",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 189,
+              "target": "pTitleBg2",
+              "expression": "pRecordBg:getChildByName(\"TitleBg2\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"bg\")",
+              "name": "bg",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 190,
+              "target": "pRecordSubBg2",
+              "expression": "pTitleBg2:getChildByName(\"bg\")"
+            },
+            {
+              "kind": "literal-child-name",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "expression": ":getChildByName(\"Text\")",
+              "name": "Text",
+              "tag": null
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 192,
+              "target": "pText",
+              "expression": "pRecordSubBg2:getChildByName(\"Text\")"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 187,
+              "callee": "ZaDanRecordDelegate:New",
+              "parameter": "pCell",
+              "argument": "pText"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanUI.lua",
+              "line": 194,
+              "callee": "ZaDanRecordDelegate:New",
+              "parameter": "pCell",
+              "argument": "pText"
+            },
+            {
+              "kind": "explicit-caller-argument",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanRecordDelegate.lua",
+              "line": 7,
+              "callee": "ZaDanRecordDelegate:Init",
+              "parameter": "pCell",
+              "argument": "pCell"
+            },
+            {
+              "kind": "literal-assignment",
+              "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanRecordDelegate.lua",
+              "line": 16,
+              "target": "self.m_pGridCell",
+              "expression": "pCell"
+            }
+          ]
+        }
+      ],
+      "pairedAddChild": [
+        {
+          "addChildRecordId": "addChild:1018",
+          "line": 75,
+          "parentExpression": "cell",
+          "runtimeContainerType": "cc.TableViewCell",
+          "parentPaths": [],
+          "proofStatus": "source-proven-runtime-container"
+        }
+      ]
+    }
+  ],
+  "runtimeCases": [
+    {
+      "csbPath": "csd/ActivityRankingLayer.csb",
+      "templatePath": "Layer/Panel/RankingBg/Ranking",
+      "attachmentKind": "runtime-container",
+      "parentIdentity": "cc.TableViewCell",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/ActivityRankUI.lua",
+      "cloneLine": 136,
+      "addChildLine": 141,
+      "cloneRecordId": "clone:0968",
+      "addChildRecordId": "addChild:0970",
+      "crossFileCallerBound": true
+    },
+    {
+      "csbPath": "csd/ActivityRankingLayer.csb",
+      "templatePath": "Layer/Panel/RankingBg/Recharge",
+      "attachmentKind": "runtime-container",
+      "parentIdentity": "cc.TableViewCell",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/RechargeGiftUI.lua",
+      "cloneLine": 142,
+      "addChildLine": 147,
+      "cloneRecordId": "clone:1000",
+      "addChildRecordId": "addChild:1004",
+      "crossFileCallerBound": true
+    },
+    {
+      "csbPath": "csd/DrawCardsLayer.csb",
+      "templatePath": "Layer/Panel/PreviewList/IconBg",
+      "attachmentKind": "runtime-container",
+      "parentIdentity": "cc.TableViewCell",
+      "sourceFile": "client/ProjectX/src/View/LuckyDraw/LuckyDrawUI.lua",
+      "cloneLine": 378,
+      "addChildLine": 384,
+      "cloneRecordId": "clone:0531",
+      "addChildRecordId": "addChild:0534",
+      "crossFileCallerBound": false
+    },
+    {
+      "csbPath": "csd/FishLayer.csb",
+      "templatePath": "Layer/FishUI/Panel/Item_Team",
+      "attachmentKind": "runtime-container",
+      "parentIdentity": "cc.TableViewCell",
+      "sourceFile": "client/ProjectX/src/View/Activity/FishUserListDelegate.lua",
+      "cloneLine": 173,
+      "addChildLine": 178,
+      "cloneRecordId": "clone:0113",
+      "addChildRecordId": "addChild:0114",
+      "crossFileCallerBound": true
+    },
+    {
+      "csbPath": "csd/FishLayer.csb",
+      "templatePath": "Layer/FishUI/yulan/Item",
+      "attachmentKind": "runtime-container",
+      "parentIdentity": "cc.TableViewCell",
+      "sourceFile": "client/ProjectX/src/View/Activity/FishBasketDelegate.lua",
+      "cloneLine": 215,
+      "addChildLine": 219,
+      "cloneRecordId": "clone:0111",
+      "addChildRecordId": "addChild:0112",
+      "crossFileCallerBound": true
+    },
+    {
+      "csbPath": "csd/GodTreeLayer.csb",
+      "templatePath": "Layer/Panel/TreeBg/DecBg/List/DecRow",
+      "attachmentKind": "runtime-container",
+      "parentIdentity": "cc.TableViewCell",
+      "sourceFile": "client/ProjectX/src/View/BangPai/GodTreeUI.lua",
+      "cloneLine": 143,
+      "addChildLine": 148,
+      "cloneRecordId": "clone:0207",
+      "addChildRecordId": "addChild:0208",
+      "crossFileCallerBound": false
+    },
+    {
+      "csbPath": "csd/ShopLayer.csb",
+      "templatePath": "Layer/ShopUI/Item",
+      "attachmentKind": "runtime-container",
+      "parentIdentity": "cc.TableViewCell",
+      "sourceFile": "client/ProjectX/src/View/Shop/ShopTable.lua",
+      "cloneLine": 189,
+      "addChildLine": 216,
+      "cloneRecordId": "clone:0821",
+      "addChildRecordId": "addChild:0822",
+      "crossFileCallerBound": true
+    },
+    {
+      "csbPath": "csd/TheChartsLayer.csb",
+      "templatePath": "Layer/Panel/TheCharts/Name",
+      "attachmentKind": "runtime-container",
+      "parentIdentity": "cc.TableViewCell",
+      "sourceFile": "client/ProjectX/src/View/Rank/RankContentDelegate.lua",
+      "cloneLine": 128,
+      "addChildLine": 133,
+      "cloneRecordId": "clone:0766",
+      "addChildRecordId": "addChild:0767",
+      "crossFileCallerBound": true
+    },
+    {
+      "csbPath": "csd/TheChartsLayer.csb",
+      "templatePath": "Layer/Panel_21/TextPanel",
+      "attachmentKind": "runtime-container",
+      "parentIdentity": "cc.TableViewCell",
+      "sourceFile": "client/ProjectX/src/View/Rank/MeiLiRankRecordDelegate.lua",
+      "cloneLine": 91,
+      "addChildLine": 96,
+      "cloneRecordId": "clone:0761",
+      "addChildRecordId": "addChild:0762",
+      "crossFileCallerBound": true
+    },
+    {
+      "csbPath": "csd/ZhuanpanLayer.csb",
+      "templatePath": "Layer/Panel/Bg/RecordBg/TitleBg1/bg/Text",
+      "attachmentKind": "runtime-container",
+      "parentIdentity": "cc.TableViewCell",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanRecordDelegate.lua",
+      "cloneLine": 70,
+      "addChildLine": 75,
+      "cloneRecordId": "clone:1017",
+      "addChildRecordId": "addChild:1018",
+      "crossFileCallerBound": true
+    },
+    {
+      "csbPath": "csd/ZhuanpanLayer.csb",
+      "templatePath": "Layer/Panel/Bg/RecordBg/TitleBg2/bg/Text",
+      "attachmentKind": "runtime-container",
+      "parentIdentity": "cc.TableViewCell",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/ZaDanRecordDelegate.lua",
+      "cloneLine": 70,
+      "addChildLine": 75,
+      "cloneRecordId": "clone:1017",
+      "addChildRecordId": "addChild:1018",
+      "crossFileCallerBound": true
+    }
+  ]
+}

@@ -1,0 +1,4122 @@
+{
+  "source": "csd/GuildDonateLayer.csb",
+  "dumpFile": "ui_dump_csd_GuildDonateLayer_csb.json",
+  "rootSize": {
+    "w": 1334.0,
+    "h": 750.0
+  },
+  "nodeCount": 51,
+  "zeroSizeNodeCount": 1,
+  "classCounts": {
+    "cc.Node": 2,
+    "ccui.Layout": 6,
+    "ccui.ImageView": 25,
+    "ccui.Text": 14,
+    "ccui.Button": 4
+  },
+  "root": {
+    "id": "Layer",
+    "name": "Layer",
+    "path": "Layer",
+    "className": "cc.Node",
+    "tag": 1360,
+    "localZOrder": 0,
+    "visible": true,
+    "depth": 0,
+    "sourceIndex": 0,
+    "cocos": {
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "size": {
+        "w": 1334.0,
+        "h": 750.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "rotation": 0.0,
+      "opacity": 255,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      }
+    },
+    "unityRect": {
+      "anchorMin": {
+        "x": 0,
+        "y": 0
+      },
+      "anchorMax": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchoredPosition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "sizeDelta": {
+        "x": 1334.0,
+        "y": 750.0
+      },
+      "localScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1
+      },
+      "localRotationEuler": {
+        "x": 0,
+        "y": 0,
+        "z": -0.0
+      }
+    },
+    "htmlRect": {
+      "left": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "width": 1334.0,
+      "height": 750.0,
+      "pivotX": 0.0,
+      "pivotY": 750.0
+    },
+    "text": "",
+    "color": "#78818f",
+    "children": [
+      {
+        "id": "Layer_Panel",
+        "name": "Panel",
+        "path": "Layer/Panel",
+        "className": "cc.Node",
+        "tag": 1495,
+        "localZOrder": 0,
+        "visible": true,
+        "depth": 1,
+        "sourceIndex": 0,
+        "cocos": {
+          "position": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "anchor": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "size": {
+            "w": 0.0,
+            "h": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "rotation": 0.0,
+          "opacity": 255,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          }
+        },
+        "unityRect": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "anchoredPosition": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "sizeDelta": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "localScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1
+          },
+          "localRotationEuler": {
+            "x": 0,
+            "y": 0,
+            "z": -0.0
+          }
+        },
+        "htmlRect": {
+          "left": 667.0,
+          "top": 375.0,
+          "bottom": 375.0,
+          "width": 0.0,
+          "height": 0.0,
+          "pivotX": 0.0,
+          "pivotY": 0.0
+        },
+        "text": "",
+        "color": "#78818f",
+        "children": [
+          {
+            "id": "Layer_Panel_Bg",
+            "name": "Bg",
+            "path": "Layer/Panel/Bg",
+            "className": "ccui.Layout",
+            "tag": 1524,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 0,
+            "cocos": {
+              "position": {
+                "x": -500.0,
+                "y": -285.0
+              },
+              "anchor": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "size": {
+                "w": 1000.0,
+                "h": 550.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": -500.0,
+                "y": -285.0
+              },
+              "sizeDelta": {
+                "x": 1000.0,
+                "y": 550.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -500.0,
+              "top": 485.0,
+              "bottom": -285.0,
+              "width": 1000.0,
+              "height": 550.0,
+              "pivotX": 0.0,
+              "pivotY": 550.0
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_Panel_Bg_Donate",
+                "name": "Donate",
+                "path": "Layer/Panel/Bg/Donate",
+                "className": "ccui.Layout",
+                "tag": 1690,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 1000.0,
+                    "h": 550.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 1000.0,
+                    "y": 550.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 0.0,
+                  "bottom": 0.0,
+                  "width": 1000.0,
+                  "height": 550.0,
+                  "pivotX": 0.0,
+                  "pivotY": 550.0
+                },
+                "text": "",
+                "color": "#d6a23a",
+                "children": [
+                  {
+                    "id": "Layer_Panel_Bg_Donate_Image_1",
+                    "name": "Image_1",
+                    "path": "Layer/Panel/Bg/Donate/Image_1",
+                    "className": "ccui.ImageView",
+                    "tag": 1997,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 10.0,
+                        "y": 25.0
+                      },
+                      "anchor": {
+                        "x": 1.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 294.0,
+                        "h": 126.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 1.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 10.0,
+                        "y": 25.0
+                      },
+                      "sizeDelta": {
+                        "x": 294.0,
+                        "y": 126.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": -284.0,
+                      "top": 399.0,
+                      "bottom": 25.0,
+                      "width": 294.0,
+                      "height": 126.0,
+                      "pivotX": 294.0,
+                      "pivotY": 126.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Panel_Bg_Donate_Image_2",
+                    "name": "Image_2",
+                    "path": "Layer/Panel/Bg/Donate/Image_2",
+                    "className": "ccui.ImageView",
+                    "tag": 1998,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 990.0,
+                        "y": 25.0
+                      },
+                      "anchor": {
+                        "x": 1.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 294.0,
+                        "h": 126.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 1.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 990.0,
+                        "y": 25.0
+                      },
+                      "sizeDelta": {
+                        "x": 294.0,
+                        "y": 126.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 696.0,
+                      "top": 399.0,
+                      "bottom": 25.0,
+                      "width": 294.0,
+                      "height": 126.0,
+                      "pivotX": 294.0,
+                      "pivotY": 126.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Panel_Bg_Donate_Bg1",
+                    "name": "Bg1",
+                    "path": "Layer/Panel/Bg/Donate/Bg1",
+                    "className": "ccui.ImageView",
+                    "tag": 74,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 2,
+                    "cocos": {
+                      "position": {
+                        "x": 200.0,
+                        "y": 275.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 250.0,
+                        "h": 370.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 200.0,
+                        "y": 275.0
+                      },
+                      "sizeDelta": {
+                        "x": 250.0,
+                        "y": 370.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 75.0,
+                      "top": 90.0,
+                      "bottom": 90.0,
+                      "width": 250.0,
+                      "height": 370.0,
+                      "pivotX": 125.0,
+                      "pivotY": 185.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": [
+                      {
+                        "id": "Layer_Panel_Bg_Donate_Bg1_Image",
+                        "name": "Image",
+                        "path": "Layer/Panel/Bg/Donate/Bg1/Image",
+                        "className": "ccui.ImageView",
+                        "tag": 75,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 125.0,
+                            "y": 247.89999389648
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 220.0,
+                            "h": 220.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 125.0,
+                            "y": 247.89999389648
+                          },
+                          "sizeDelta": {
+                            "x": 220.0,
+                            "y": 220.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 15.0,
+                          "top": 12.100006103520002,
+                          "bottom": 137.89999389648,
+                          "width": 220.0,
+                          "height": 220.0,
+                          "pivotX": 110.0,
+                          "pivotY": 110.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": [
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg1_Image_IconImage",
+                            "name": "IconImage",
+                            "path": "Layer/Panel/Bg/Donate/Bg1/Image/IconImage",
+                            "className": "ccui.ImageView",
+                            "tag": 160,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 110.0,
+                                "y": 132.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 126.0,
+                                "h": 88.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 110.0,
+                                "y": 132.0
+                              },
+                              "sizeDelta": {
+                                "x": 126.0,
+                                "y": 88.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 47.0,
+                              "top": 44.0,
+                              "bottom": 88.0,
+                              "width": 126.0,
+                              "height": 88.0,
+                              "pivotX": 63.0,
+                              "pivotY": 44.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": []
+                          },
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg1_Image_Icon_1",
+                            "name": "Icon_1",
+                            "path": "Layer/Panel/Bg/Donate/Bg1/Image/Icon_1",
+                            "className": "ccui.ImageView",
+                            "tag": 161,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 1,
+                            "cocos": {
+                              "position": {
+                                "x": 26.39999961853,
+                                "y": 22.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 50.0,
+                                "h": 50.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 26.39999961853,
+                                "y": 22.0
+                              },
+                              "sizeDelta": {
+                                "x": 50.0,
+                                "y": 50.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 1.3999996185299999,
+                              "top": 173.0,
+                              "bottom": -3.0,
+                              "width": 50.0,
+                              "height": 50.0,
+                              "pivotX": 25.0,
+                              "pivotY": 25.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": [
+                              {
+                                "id": "Layer_Panel_Bg_Donate_Bg1_Image_Icon_1_Value",
+                                "name": "Value",
+                                "path": "Layer/Panel/Bg/Donate/Bg1/Image/Icon_1/Value",
+                                "className": "ccui.Text",
+                                "tag": 162,
+                                "localZOrder": 0,
+                                "visible": true,
+                                "depth": 7,
+                                "sourceIndex": 0,
+                                "cocos": {
+                                  "position": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "anchor": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "size": {
+                                    "w": 44.0,
+                                    "h": 21.0
+                                  },
+                                  "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0
+                                  },
+                                  "rotation": 0.0,
+                                  "opacity": 255,
+                                  "color": {
+                                    "b": 255,
+                                    "g": 255,
+                                    "r": 255
+                                  }
+                                },
+                                "unityRect": {
+                                  "anchorMin": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "anchorMax": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "pivot": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "anchoredPosition": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "sizeDelta": {
+                                    "x": 44.0,
+                                    "y": 21.0
+                                  },
+                                  "localScale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1
+                                  },
+                                  "localRotationEuler": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": -0.0
+                                  }
+                                },
+                                "htmlRect": {
+                                  "left": 45.0,
+                                  "top": 14.5,
+                                  "bottom": 14.5,
+                                  "width": 44.0,
+                                  "height": 21.0,
+                                  "pivotX": 0.0,
+                                  "pivotY": 10.5
+                                },
+                                "text": "9999",
+                                "color": "#28a36a",
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg1_Image_Icon_2",
+                            "name": "Icon_2",
+                            "path": "Layer/Panel/Bg/Donate/Bg1/Image/Icon_2",
+                            "className": "ccui.ImageView",
+                            "tag": 163,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 2,
+                            "cocos": {
+                              "position": {
+                                "x": 132.0,
+                                "y": 22.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 50.0,
+                                "h": 50.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 132.0,
+                                "y": 22.0
+                              },
+                              "sizeDelta": {
+                                "x": 50.0,
+                                "y": 50.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 107.0,
+                              "top": 173.0,
+                              "bottom": -3.0,
+                              "width": 50.0,
+                              "height": 50.0,
+                              "pivotX": 25.0,
+                              "pivotY": 25.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": [
+                              {
+                                "id": "Layer_Panel_Bg_Donate_Bg1_Image_Icon_2_Value",
+                                "name": "Value",
+                                "path": "Layer/Panel/Bg/Donate/Bg1/Image/Icon_2/Value",
+                                "className": "ccui.Text",
+                                "tag": 164,
+                                "localZOrder": 0,
+                                "visible": true,
+                                "depth": 7,
+                                "sourceIndex": 0,
+                                "cocos": {
+                                  "position": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "anchor": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "size": {
+                                    "w": 44.0,
+                                    "h": 21.0
+                                  },
+                                  "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0
+                                  },
+                                  "rotation": 0.0,
+                                  "opacity": 255,
+                                  "color": {
+                                    "b": 255,
+                                    "g": 255,
+                                    "r": 255
+                                  }
+                                },
+                                "unityRect": {
+                                  "anchorMin": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "anchorMax": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "pivot": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "anchoredPosition": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "sizeDelta": {
+                                    "x": 44.0,
+                                    "y": 21.0
+                                  },
+                                  "localScale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1
+                                  },
+                                  "localRotationEuler": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": -0.0
+                                  }
+                                },
+                                "htmlRect": {
+                                  "left": 45.0,
+                                  "top": 14.5,
+                                  "bottom": 14.5,
+                                  "width": 44.0,
+                                  "height": 21.0,
+                                  "pivotX": 0.0,
+                                  "pivotY": 10.5
+                                },
+                                "text": "9999",
+                                "color": "#28a36a",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "Layer_Panel_Bg_Donate_Bg1_IconBg",
+                        "name": "IconBg",
+                        "path": "Layer/Panel/Bg/Donate/Bg1/IconBg",
+                        "className": "ccui.ImageView",
+                        "tag": 167,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 1,
+                        "cocos": {
+                          "position": {
+                            "x": 125.0,
+                            "y": 111.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 100.0,
+                            "h": 30.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 125.0,
+                            "y": 111.0
+                          },
+                          "sizeDelta": {
+                            "x": 100.0,
+                            "y": 30.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 75.0,
+                          "top": 244.0,
+                          "bottom": 96.0,
+                          "width": 100.0,
+                          "height": 30.0,
+                          "pivotX": 50.0,
+                          "pivotY": 15.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": [
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg1_IconBg_Icon",
+                            "name": "Icon",
+                            "path": "Layer/Panel/Bg/Donate/Bg1/IconBg/Icon",
+                            "className": "ccui.ImageView",
+                            "tag": 169,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 0.0,
+                                "y": 15.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 50.0,
+                                "h": 50.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 0.0,
+                                "y": 15.0
+                              },
+                              "sizeDelta": {
+                                "x": 50.0,
+                                "y": 50.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": -25.0,
+                              "top": -10.0,
+                              "bottom": -10.0,
+                              "width": 50.0,
+                              "height": 50.0,
+                              "pivotX": 25.0,
+                              "pivotY": 25.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": []
+                          },
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg1_IconBg_Value",
+                            "name": "Value",
+                            "path": "Layer/Panel/Bg/Donate/Bg1/IconBg/Value",
+                            "className": "ccui.Text",
+                            "tag": 168,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 1,
+                            "cocos": {
+                              "position": {
+                                "x": 30.0,
+                                "y": 15.0
+                              },
+                              "anchor": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 40.0,
+                                "h": 21.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 30.0,
+                                "y": 15.0
+                              },
+                              "sizeDelta": {
+                                "x": 40.0,
+                                "y": 21.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 30.0,
+                              "top": 4.5,
+                              "bottom": 4.5,
+                              "width": 40.0,
+                              "height": 21.0,
+                              "pivotX": 0.0,
+                              "pivotY": 10.5
+                            },
+                            "text": "10万",
+                            "color": "#28a36a",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "Layer_Panel_Bg_Donate_Bg1_Button",
+                        "name": "Button",
+                        "path": "Layer/Panel/Bg/Donate/Bg1/Button",
+                        "className": "ccui.Button",
+                        "tag": 165,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 2,
+                        "cocos": {
+                          "position": {
+                            "x": 125.0,
+                            "y": 44.400001525879
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 150.0,
+                            "h": 60.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 125.0,
+                            "y": 44.400001525879
+                          },
+                          "sizeDelta": {
+                            "x": 150.0,
+                            "y": 60.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 50.0,
+                          "top": 295.599998474121,
+                          "bottom": 14.400001525878999,
+                          "width": 150.0,
+                          "height": 60.0,
+                          "pivotX": 75.0,
+                          "pivotY": 30.0
+                        },
+                        "text": "",
+                        "color": "#e8684a",
+                        "children": [
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg1_Button_Text",
+                            "name": "Text",
+                            "path": "Layer/Panel/Bg/Donate/Bg1/Button/Text",
+                            "className": "ccui.Text",
+                            "tag": 166,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 75.0,
+                                "y": 30.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 60.0,
+                                "h": 34.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 75.0,
+                                "y": 30.0
+                              },
+                              "sizeDelta": {
+                                "x": 60.0,
+                                "y": 34.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 45.0,
+                              "top": 13.0,
+                              "bottom": 13.0,
+                              "width": 60.0,
+                              "height": 34.0,
+                              "pivotX": 30.0,
+                              "pivotY": 17.0
+                            },
+                            "text": "捐献",
+                            "color": "#28a36a",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "Layer_Panel_Bg_Donate_Bg2",
+                    "name": "Bg2",
+                    "path": "Layer/Panel/Bg/Donate/Bg2",
+                    "className": "ccui.ImageView",
+                    "tag": 170,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 3,
+                    "cocos": {
+                      "position": {
+                        "x": 500.0,
+                        "y": 275.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 250.0,
+                        "h": 370.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 500.0,
+                        "y": 275.0
+                      },
+                      "sizeDelta": {
+                        "x": 250.0,
+                        "y": 370.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 375.0,
+                      "top": 90.0,
+                      "bottom": 90.0,
+                      "width": 250.0,
+                      "height": 370.0,
+                      "pivotX": 125.0,
+                      "pivotY": 185.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": [
+                      {
+                        "id": "Layer_Panel_Bg_Donate_Bg2_Image",
+                        "name": "Image",
+                        "path": "Layer/Panel/Bg/Donate/Bg2/Image",
+                        "className": "ccui.ImageView",
+                        "tag": 171,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 125.0,
+                            "y": 247.89999389648
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 220.0,
+                            "h": 220.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 125.0,
+                            "y": 247.89999389648
+                          },
+                          "sizeDelta": {
+                            "x": 220.0,
+                            "y": 220.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 15.0,
+                          "top": 12.100006103520002,
+                          "bottom": 137.89999389648,
+                          "width": 220.0,
+                          "height": 220.0,
+                          "pivotX": 110.0,
+                          "pivotY": 110.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": [
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg2_Image_IconImage",
+                            "name": "IconImage",
+                            "path": "Layer/Panel/Bg/Donate/Bg2/Image/IconImage",
+                            "className": "ccui.ImageView",
+                            "tag": 172,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 110.0,
+                                "y": 121.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 142.0,
+                                "h": 120.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 110.0,
+                                "y": 121.0
+                              },
+                              "sizeDelta": {
+                                "x": 142.0,
+                                "y": 120.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 39.0,
+                              "top": 39.0,
+                              "bottom": 61.0,
+                              "width": 142.0,
+                              "height": 120.0,
+                              "pivotX": 71.0,
+                              "pivotY": 60.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": []
+                          },
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg2_Image_Icon_1",
+                            "name": "Icon_1",
+                            "path": "Layer/Panel/Bg/Donate/Bg2/Image/Icon_1",
+                            "className": "ccui.ImageView",
+                            "tag": 173,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 1,
+                            "cocos": {
+                              "position": {
+                                "x": 26.39999961853,
+                                "y": 22.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 50.0,
+                                "h": 50.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 26.39999961853,
+                                "y": 22.0
+                              },
+                              "sizeDelta": {
+                                "x": 50.0,
+                                "y": 50.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 1.3999996185299999,
+                              "top": 173.0,
+                              "bottom": -3.0,
+                              "width": 50.0,
+                              "height": 50.0,
+                              "pivotX": 25.0,
+                              "pivotY": 25.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": [
+                              {
+                                "id": "Layer_Panel_Bg_Donate_Bg2_Image_Icon_1_Value",
+                                "name": "Value",
+                                "path": "Layer/Panel/Bg/Donate/Bg2/Image/Icon_1/Value",
+                                "className": "ccui.Text",
+                                "tag": 174,
+                                "localZOrder": 0,
+                                "visible": true,
+                                "depth": 7,
+                                "sourceIndex": 0,
+                                "cocos": {
+                                  "position": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "anchor": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "size": {
+                                    "w": 44.0,
+                                    "h": 21.0
+                                  },
+                                  "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0
+                                  },
+                                  "rotation": 0.0,
+                                  "opacity": 255,
+                                  "color": {
+                                    "b": 255,
+                                    "g": 255,
+                                    "r": 255
+                                  }
+                                },
+                                "unityRect": {
+                                  "anchorMin": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "anchorMax": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "pivot": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "anchoredPosition": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "sizeDelta": {
+                                    "x": 44.0,
+                                    "y": 21.0
+                                  },
+                                  "localScale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1
+                                  },
+                                  "localRotationEuler": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": -0.0
+                                  }
+                                },
+                                "htmlRect": {
+                                  "left": 45.0,
+                                  "top": 14.5,
+                                  "bottom": 14.5,
+                                  "width": 44.0,
+                                  "height": 21.0,
+                                  "pivotX": 0.0,
+                                  "pivotY": 10.5
+                                },
+                                "text": "9999",
+                                "color": "#28a36a",
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg2_Image_Icon_2",
+                            "name": "Icon_2",
+                            "path": "Layer/Panel/Bg/Donate/Bg2/Image/Icon_2",
+                            "className": "ccui.ImageView",
+                            "tag": 175,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 2,
+                            "cocos": {
+                              "position": {
+                                "x": 132.0,
+                                "y": 22.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 50.0,
+                                "h": 50.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 132.0,
+                                "y": 22.0
+                              },
+                              "sizeDelta": {
+                                "x": 50.0,
+                                "y": 50.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 107.0,
+                              "top": 173.0,
+                              "bottom": -3.0,
+                              "width": 50.0,
+                              "height": 50.0,
+                              "pivotX": 25.0,
+                              "pivotY": 25.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": [
+                              {
+                                "id": "Layer_Panel_Bg_Donate_Bg2_Image_Icon_2_Value",
+                                "name": "Value",
+                                "path": "Layer/Panel/Bg/Donate/Bg2/Image/Icon_2/Value",
+                                "className": "ccui.Text",
+                                "tag": 176,
+                                "localZOrder": 0,
+                                "visible": true,
+                                "depth": 7,
+                                "sourceIndex": 0,
+                                "cocos": {
+                                  "position": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "anchor": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "size": {
+                                    "w": 44.0,
+                                    "h": 21.0
+                                  },
+                                  "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0
+                                  },
+                                  "rotation": 0.0,
+                                  "opacity": 255,
+                                  "color": {
+                                    "b": 255,
+                                    "g": 255,
+                                    "r": 255
+                                  }
+                                },
+                                "unityRect": {
+                                  "anchorMin": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "anchorMax": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "pivot": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "anchoredPosition": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "sizeDelta": {
+                                    "x": 44.0,
+                                    "y": 21.0
+                                  },
+                                  "localScale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1
+                                  },
+                                  "localRotationEuler": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": -0.0
+                                  }
+                                },
+                                "htmlRect": {
+                                  "left": 45.0,
+                                  "top": 14.5,
+                                  "bottom": 14.5,
+                                  "width": 44.0,
+                                  "height": 21.0,
+                                  "pivotX": 0.0,
+                                  "pivotY": 10.5
+                                },
+                                "text": "9999",
+                                "color": "#28a36a",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "Layer_Panel_Bg_Donate_Bg2_IconBg",
+                        "name": "IconBg",
+                        "path": "Layer/Panel/Bg/Donate/Bg2/IconBg",
+                        "className": "ccui.ImageView",
+                        "tag": 177,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 1,
+                        "cocos": {
+                          "position": {
+                            "x": 125.0,
+                            "y": 111.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 100.0,
+                            "h": 30.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 125.0,
+                            "y": 111.0
+                          },
+                          "sizeDelta": {
+                            "x": 100.0,
+                            "y": 30.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 75.0,
+                          "top": 244.0,
+                          "bottom": 96.0,
+                          "width": 100.0,
+                          "height": 30.0,
+                          "pivotX": 50.0,
+                          "pivotY": 15.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": [
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg2_IconBg_Icon",
+                            "name": "Icon",
+                            "path": "Layer/Panel/Bg/Donate/Bg2/IconBg/Icon",
+                            "className": "ccui.ImageView",
+                            "tag": 178,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 0.0,
+                                "y": 15.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 50.0,
+                                "h": 50.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 0.0,
+                                "y": 15.0
+                              },
+                              "sizeDelta": {
+                                "x": 50.0,
+                                "y": 50.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": -25.0,
+                              "top": -10.0,
+                              "bottom": -10.0,
+                              "width": 50.0,
+                              "height": 50.0,
+                              "pivotX": 25.0,
+                              "pivotY": 25.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": []
+                          },
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg2_IconBg_Value",
+                            "name": "Value",
+                            "path": "Layer/Panel/Bg/Donate/Bg2/IconBg/Value",
+                            "className": "ccui.Text",
+                            "tag": 179,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 1,
+                            "cocos": {
+                              "position": {
+                                "x": 30.0,
+                                "y": 15.0
+                              },
+                              "anchor": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 52.0,
+                                "h": 21.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 30.0,
+                                "y": 15.0
+                              },
+                              "sizeDelta": {
+                                "x": 52.0,
+                                "y": 21.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 30.0,
+                              "top": 4.5,
+                              "bottom": 4.5,
+                              "width": 52.0,
+                              "height": 21.0,
+                              "pivotX": 0.0,
+                              "pivotY": 10.5
+                            },
+                            "text": "100万",
+                            "color": "#28a36a",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "Layer_Panel_Bg_Donate_Bg2_Button",
+                        "name": "Button",
+                        "path": "Layer/Panel/Bg/Donate/Bg2/Button",
+                        "className": "ccui.Button",
+                        "tag": 180,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 2,
+                        "cocos": {
+                          "position": {
+                            "x": 125.0,
+                            "y": 44.400001525879
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 150.0,
+                            "h": 60.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 125.0,
+                            "y": 44.400001525879
+                          },
+                          "sizeDelta": {
+                            "x": 150.0,
+                            "y": 60.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 50.0,
+                          "top": 295.599998474121,
+                          "bottom": 14.400001525878999,
+                          "width": 150.0,
+                          "height": 60.0,
+                          "pivotX": 75.0,
+                          "pivotY": 30.0
+                        },
+                        "text": "",
+                        "color": "#e8684a",
+                        "children": [
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg2_Button_Text",
+                            "name": "Text",
+                            "path": "Layer/Panel/Bg/Donate/Bg2/Button/Text",
+                            "className": "ccui.Text",
+                            "tag": 181,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 75.0,
+                                "y": 30.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 60.0,
+                                "h": 34.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 75.0,
+                                "y": 30.0
+                              },
+                              "sizeDelta": {
+                                "x": 60.0,
+                                "y": 34.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 45.0,
+                              "top": 13.0,
+                              "bottom": 13.0,
+                              "width": 60.0,
+                              "height": 34.0,
+                              "pivotX": 30.0,
+                              "pivotY": 17.0
+                            },
+                            "text": "捐献",
+                            "color": "#28a36a",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "Layer_Panel_Bg_Donate_Bg3",
+                    "name": "Bg3",
+                    "path": "Layer/Panel/Bg/Donate/Bg3",
+                    "className": "ccui.ImageView",
+                    "tag": 182,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 4,
+                    "cocos": {
+                      "position": {
+                        "x": 800.0,
+                        "y": 275.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 250.0,
+                        "h": 370.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 800.0,
+                        "y": 275.0
+                      },
+                      "sizeDelta": {
+                        "x": 250.0,
+                        "y": 370.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 675.0,
+                      "top": 90.0,
+                      "bottom": 90.0,
+                      "width": 250.0,
+                      "height": 370.0,
+                      "pivotX": 125.0,
+                      "pivotY": 185.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": [
+                      {
+                        "id": "Layer_Panel_Bg_Donate_Bg3_Image",
+                        "name": "Image",
+                        "path": "Layer/Panel/Bg/Donate/Bg3/Image",
+                        "className": "ccui.ImageView",
+                        "tag": 183,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 125.0,
+                            "y": 247.89999389648
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 220.0,
+                            "h": 220.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 125.0,
+                            "y": 247.89999389648
+                          },
+                          "sizeDelta": {
+                            "x": 220.0,
+                            "y": 220.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 15.0,
+                          "top": 12.100006103520002,
+                          "bottom": 137.89999389648,
+                          "width": 220.0,
+                          "height": 220.0,
+                          "pivotX": 110.0,
+                          "pivotY": 110.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": [
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg3_Image_IconImage",
+                            "name": "IconImage",
+                            "path": "Layer/Panel/Bg/Donate/Bg3/Image/IconImage",
+                            "className": "ccui.ImageView",
+                            "tag": 184,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 110.0,
+                                "y": 121.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 174.0,
+                                "h": 166.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 110.0,
+                                "y": 121.0
+                              },
+                              "sizeDelta": {
+                                "x": 174.0,
+                                "y": 166.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 23.0,
+                              "top": 16.0,
+                              "bottom": 38.0,
+                              "width": 174.0,
+                              "height": 166.0,
+                              "pivotX": 87.0,
+                              "pivotY": 83.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": []
+                          },
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg3_Image_Icon_1",
+                            "name": "Icon_1",
+                            "path": "Layer/Panel/Bg/Donate/Bg3/Image/Icon_1",
+                            "className": "ccui.ImageView",
+                            "tag": 185,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 1,
+                            "cocos": {
+                              "position": {
+                                "x": 26.39999961853,
+                                "y": 22.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 50.0,
+                                "h": 50.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 26.39999961853,
+                                "y": 22.0
+                              },
+                              "sizeDelta": {
+                                "x": 50.0,
+                                "y": 50.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 1.3999996185299999,
+                              "top": 173.0,
+                              "bottom": -3.0,
+                              "width": 50.0,
+                              "height": 50.0,
+                              "pivotX": 25.0,
+                              "pivotY": 25.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": [
+                              {
+                                "id": "Layer_Panel_Bg_Donate_Bg3_Image_Icon_1_Value",
+                                "name": "Value",
+                                "path": "Layer/Panel/Bg/Donate/Bg3/Image/Icon_1/Value",
+                                "className": "ccui.Text",
+                                "tag": 186,
+                                "localZOrder": 0,
+                                "visible": true,
+                                "depth": 7,
+                                "sourceIndex": 0,
+                                "cocos": {
+                                  "position": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "anchor": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "size": {
+                                    "w": 44.0,
+                                    "h": 21.0
+                                  },
+                                  "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0
+                                  },
+                                  "rotation": 0.0,
+                                  "opacity": 255,
+                                  "color": {
+                                    "b": 255,
+                                    "g": 255,
+                                    "r": 255
+                                  }
+                                },
+                                "unityRect": {
+                                  "anchorMin": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "anchorMax": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "pivot": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "anchoredPosition": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "sizeDelta": {
+                                    "x": 44.0,
+                                    "y": 21.0
+                                  },
+                                  "localScale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1
+                                  },
+                                  "localRotationEuler": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": -0.0
+                                  }
+                                },
+                                "htmlRect": {
+                                  "left": 45.0,
+                                  "top": 14.5,
+                                  "bottom": 14.5,
+                                  "width": 44.0,
+                                  "height": 21.0,
+                                  "pivotX": 0.0,
+                                  "pivotY": 10.5
+                                },
+                                "text": "9999",
+                                "color": "#28a36a",
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg3_Image_Icon_2",
+                            "name": "Icon_2",
+                            "path": "Layer/Panel/Bg/Donate/Bg3/Image/Icon_2",
+                            "className": "ccui.ImageView",
+                            "tag": 187,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 2,
+                            "cocos": {
+                              "position": {
+                                "x": 132.0,
+                                "y": 22.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 50.0,
+                                "h": 50.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 132.0,
+                                "y": 22.0
+                              },
+                              "sizeDelta": {
+                                "x": 50.0,
+                                "y": 50.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 107.0,
+                              "top": 173.0,
+                              "bottom": -3.0,
+                              "width": 50.0,
+                              "height": 50.0,
+                              "pivotX": 25.0,
+                              "pivotY": 25.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": [
+                              {
+                                "id": "Layer_Panel_Bg_Donate_Bg3_Image_Icon_2_Value",
+                                "name": "Value",
+                                "path": "Layer/Panel/Bg/Donate/Bg3/Image/Icon_2/Value",
+                                "className": "ccui.Text",
+                                "tag": 188,
+                                "localZOrder": 0,
+                                "visible": true,
+                                "depth": 7,
+                                "sourceIndex": 0,
+                                "cocos": {
+                                  "position": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "anchor": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "size": {
+                                    "w": 44.0,
+                                    "h": 21.0
+                                  },
+                                  "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0
+                                  },
+                                  "rotation": 0.0,
+                                  "opacity": 255,
+                                  "color": {
+                                    "b": 255,
+                                    "g": 255,
+                                    "r": 255
+                                  }
+                                },
+                                "unityRect": {
+                                  "anchorMin": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "anchorMax": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "pivot": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "anchoredPosition": {
+                                    "x": 45.0,
+                                    "y": 25.0
+                                  },
+                                  "sizeDelta": {
+                                    "x": 44.0,
+                                    "y": 21.0
+                                  },
+                                  "localScale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1
+                                  },
+                                  "localRotationEuler": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": -0.0
+                                  }
+                                },
+                                "htmlRect": {
+                                  "left": 45.0,
+                                  "top": 14.5,
+                                  "bottom": 14.5,
+                                  "width": 44.0,
+                                  "height": 21.0,
+                                  "pivotX": 0.0,
+                                  "pivotY": 10.5
+                                },
+                                "text": "9999",
+                                "color": "#28a36a",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "id": "Layer_Panel_Bg_Donate_Bg3_IconBg",
+                        "name": "IconBg",
+                        "path": "Layer/Panel/Bg/Donate/Bg3/IconBg",
+                        "className": "ccui.ImageView",
+                        "tag": 189,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 1,
+                        "cocos": {
+                          "position": {
+                            "x": 125.0,
+                            "y": 111.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 100.0,
+                            "h": 30.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 125.0,
+                            "y": 111.0
+                          },
+                          "sizeDelta": {
+                            "x": 100.0,
+                            "y": 30.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 75.0,
+                          "top": 244.0,
+                          "bottom": 96.0,
+                          "width": 100.0,
+                          "height": 30.0,
+                          "pivotX": 50.0,
+                          "pivotY": 15.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": [
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg3_IconBg_Icon",
+                            "name": "Icon",
+                            "path": "Layer/Panel/Bg/Donate/Bg3/IconBg/Icon",
+                            "className": "ccui.ImageView",
+                            "tag": 190,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 0.0,
+                                "y": 15.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 50.0,
+                                "h": 50.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 0.0,
+                                "y": 15.0
+                              },
+                              "sizeDelta": {
+                                "x": 50.0,
+                                "y": 50.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": -25.0,
+                              "top": -10.0,
+                              "bottom": -10.0,
+                              "width": 50.0,
+                              "height": 50.0,
+                              "pivotX": 25.0,
+                              "pivotY": 25.0
+                            },
+                            "text": "",
+                            "color": "#4f8cff",
+                            "children": []
+                          },
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg3_IconBg_Value",
+                            "name": "Value",
+                            "path": "Layer/Panel/Bg/Donate/Bg3/IconBg/Value",
+                            "className": "ccui.Text",
+                            "tag": 191,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 1,
+                            "cocos": {
+                              "position": {
+                                "x": 30.0,
+                                "y": 15.0
+                              },
+                              "anchor": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 55.0,
+                                "h": 21.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 30.0,
+                                "y": 15.0
+                              },
+                              "sizeDelta": {
+                                "x": 55.0,
+                                "y": 21.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 30.0,
+                              "top": 4.5,
+                              "bottom": 4.5,
+                              "width": 55.0,
+                              "height": 21.0,
+                              "pivotX": 0.0,
+                              "pivotY": 10.5
+                            },
+                            "text": "500万",
+                            "color": "#28a36a",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "Layer_Panel_Bg_Donate_Bg3_Button",
+                        "name": "Button",
+                        "path": "Layer/Panel/Bg/Donate/Bg3/Button",
+                        "className": "ccui.Button",
+                        "tag": 192,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 2,
+                        "cocos": {
+                          "position": {
+                            "x": 125.0,
+                            "y": 44.400001525879
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 150.0,
+                            "h": 60.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 125.0,
+                            "y": 44.400001525879
+                          },
+                          "sizeDelta": {
+                            "x": 150.0,
+                            "y": 60.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 50.0,
+                          "top": 295.599998474121,
+                          "bottom": 14.400001525878999,
+                          "width": 150.0,
+                          "height": 60.0,
+                          "pivotX": 75.0,
+                          "pivotY": 30.0
+                        },
+                        "text": "",
+                        "color": "#e8684a",
+                        "children": [
+                          {
+                            "id": "Layer_Panel_Bg_Donate_Bg3_Button_Text",
+                            "name": "Text",
+                            "path": "Layer/Panel/Bg/Donate/Bg3/Button/Text",
+                            "className": "ccui.Text",
+                            "tag": 193,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 75.0,
+                                "y": 30.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 60.0,
+                                "h": 34.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 75.0,
+                                "y": 30.0
+                              },
+                              "sizeDelta": {
+                                "x": 60.0,
+                                "y": 34.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 45.0,
+                              "top": 13.0,
+                              "bottom": 13.0,
+                              "width": 60.0,
+                              "height": 34.0,
+                              "pivotX": 30.0,
+                              "pivotY": 17.0
+                            },
+                            "text": "捐献",
+                            "color": "#28a36a",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "id": "Layer_Panel_Bg_Donate_Tips",
+                    "name": "Tips",
+                    "path": "Layer/Panel/Bg/Donate/Tips",
+                    "className": "ccui.ImageView",
+                    "tag": 2044,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 5,
+                    "cocos": {
+                      "position": {
+                        "x": 60.0,
+                        "y": 510.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 38.0,
+                        "h": 38.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 60.0,
+                        "y": 510.0
+                      },
+                      "sizeDelta": {
+                        "x": 38.0,
+                        "y": 38.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 41.0,
+                      "top": 21.0,
+                      "bottom": 491.0,
+                      "width": 38.0,
+                      "height": 38.0,
+                      "pivotX": 19.0,
+                      "pivotY": 19.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": [
+                      {
+                        "id": "Layer_Panel_Bg_Donate_Tips_Text",
+                        "name": "Text",
+                        "path": "Layer/Panel/Bg/Donate/Tips/Text",
+                        "className": "ccui.Text",
+                        "tag": 2045,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 50.0,
+                            "y": 18.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 700.0,
+                            "h": 21.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 50.0,
+                            "y": 18.0
+                          },
+                          "sizeDelta": {
+                            "x": 700.0,
+                            "y": 21.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 50.0,
+                          "top": 9.5,
+                          "bottom": 7.5,
+                          "width": 700.0,
+                          "height": 21.0,
+                          "pivotX": 0.0,
+                          "pivotY": 10.5
+                        },
+                        "text": "捐献金币可提升帮派资金，并获得个人帮贡，感谢众仙友帮派强大付出的努力！",
+                        "color": "#28a36a",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "Layer_Panel_Bg_Donate_Button",
+                    "name": "Button",
+                    "path": "Layer/Panel/Bg/Donate/Button",
+                    "className": "ccui.Button",
+                    "tag": 2047,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 6,
+                    "cocos": {
+                      "position": {
+                        "x": 920.0,
+                        "y": 505.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 100.0,
+                        "h": 50.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 920.0,
+                        "y": 505.0
+                      },
+                      "sizeDelta": {
+                        "x": 100.0,
+                        "y": 50.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 870.0,
+                      "top": 20.0,
+                      "bottom": 480.0,
+                      "width": 100.0,
+                      "height": 50.0,
+                      "pivotX": 50.0,
+                      "pivotY": 25.0
+                    },
+                    "text": "捐献记录",
+                    "color": "#e8684a",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Layer_Panel_ListBg",
+            "name": "ListBg",
+            "path": "Layer/Panel/ListBg",
+            "className": "ccui.Layout",
+            "tag": 2160,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 1,
+            "cocos": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 1015.0,
+                "h": 400.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "sizeDelta": {
+                "x": 1015.0,
+                "y": 400.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -507.5,
+              "top": 550.0,
+              "bottom": -200.0,
+              "width": 1015.0,
+              "height": 400.0,
+              "pivotX": 507.5,
+              "pivotY": 200.0
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_Panel_ListBg_Panel_1",
+                "name": "Panel_1",
+                "path": "Layer/Panel/ListBg/Panel_1",
+                "className": "ccui.Layout",
+                "tag": 2161,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": -152.76860046387,
+                    "y": -163.66610717773
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 1334.0,
+                    "h": 750.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": -152.76860046387,
+                    "y": -163.66610717773
+                  },
+                  "sizeDelta": {
+                    "x": 1334.0,
+                    "y": 750.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": -152.76860046387,
+                  "top": -186.33389282226995,
+                  "bottom": -163.66610717773,
+                  "width": 1334.0,
+                  "height": 750.0,
+                  "pivotX": 0.0,
+                  "pivotY": 750.0
+                },
+                "text": "",
+                "color": "#d6a23a",
+                "children": []
+              },
+              {
+                "id": "Layer_Panel_ListBg_List",
+                "name": "List",
+                "path": "Layer/Panel/ListBg/List",
+                "className": "ccui.Layout",
+                "tag": 2162,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 507.5,
+                    "y": 200.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 940.0,
+                    "h": 380.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 507.5,
+                    "y": 200.0
+                  },
+                  "sizeDelta": {
+                    "x": 940.0,
+                    "y": 380.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 37.5,
+                  "top": 10.0,
+                  "bottom": 10.0,
+                  "width": 940.0,
+                  "height": 380.0,
+                  "pivotX": 470.0,
+                  "pivotY": 190.0
+                },
+                "text": "",
+                "color": "#d6a23a",
+                "children": []
+              },
+              {
+                "id": "Layer_Panel_ListBg_Panel_7",
+                "name": "Panel_7",
+                "path": "Layer/Panel/ListBg/Panel_7",
+                "className": "ccui.Layout",
+                "tag": 2398,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 507.5,
+                    "y": 208.77000427246
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 940.0,
+                    "h": 61.568801879883
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 507.5,
+                    "y": 208.77000427246
+                  },
+                  "sizeDelta": {
+                    "x": 940.0,
+                    "y": 61.568801879883
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 37.5,
+                  "top": 160.4455947875985,
+                  "bottom": 177.9856033325185,
+                  "width": 940.0,
+                  "height": 61.568801879883,
+                  "pivotX": 470.0,
+                  "pivotY": 30.7844009399415
+                },
+                "text": "",
+                "color": "#d6a23a",
+                "children": [
+                  {
+                    "id": "Layer_Panel_ListBg_Panel_7_Text1",
+                    "name": "Text1",
+                    "path": "Layer/Panel/ListBg/Panel_7/Text1",
+                    "className": "ccui.Text",
+                    "tag": 2163,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 141.0,
+                        "y": 30.070199966431
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 508.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 141.0,
+                        "y": 30.070199966431
+                      },
+                      "sizeDelta": {
+                        "x": 508.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 141.0,
+                      "top": 5.498601913451996,
+                      "bottom": 30.070199966431,
+                      "width": 508.0,
+                      "height": 26.0,
+                      "pivotX": 0.0,
+                      "pivotY": 26.0
+                    },
+                    "text": "某某捐献了10万金币，获得帮贡50，帮贡资金10",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Panel_ListBg_Panel_7_LineImage",
+                    "name": "LineImage",
+                    "path": "Layer/Panel/ListBg/Panel_7/LineImage",
+                    "className": "ccui.ImageView",
+                    "tag": 2164,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 470.0,
+                        "y": 12.313799858093
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 936.05139160156,
+                        "h": 2.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 470.0,
+                        "y": 12.313799858093
+                      },
+                      "sizeDelta": {
+                        "x": 936.05139160156,
+                        "y": 2.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 1.9743041992200006,
+                      "top": 48.25500202179,
+                      "bottom": 11.313799858093,
+                      "width": 936.05139160156,
+                      "height": 2.0,
+                      "pivotX": 468.02569580078,
+                      "pivotY": 1.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

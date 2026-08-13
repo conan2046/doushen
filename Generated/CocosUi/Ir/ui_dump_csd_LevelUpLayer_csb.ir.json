@@ -1,0 +1,2915 @@
+{
+  "source": "csd/LevelUpLayer.csb",
+  "dumpFile": "ui_dump_csd_LevelUpLayer_csb.json",
+  "rootSize": {
+    "w": 1334.0,
+    "h": 750.0
+  },
+  "nodeCount": 36,
+  "zeroSizeNodeCount": 2,
+  "classCounts": {
+    "cc.Node": 3,
+    "ccui.ImageView": 11,
+    "ccui.Layout": 3,
+    "ccui.Text": 9,
+    "ccui.Button": 10
+  },
+  "root": {
+    "id": "Layer",
+    "name": "Layer",
+    "path": "Layer",
+    "className": "cc.Node",
+    "tag": 7248,
+    "localZOrder": 0,
+    "visible": true,
+    "depth": 0,
+    "sourceIndex": 0,
+    "cocos": {
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "size": {
+        "w": 1334.0,
+        "h": 750.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "rotation": 0.0,
+      "opacity": 255,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      }
+    },
+    "unityRect": {
+      "anchorMin": {
+        "x": 0,
+        "y": 0
+      },
+      "anchorMax": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchoredPosition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "sizeDelta": {
+        "x": 1334.0,
+        "y": 750.0
+      },
+      "localScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1
+      },
+      "localRotationEuler": {
+        "x": 0,
+        "y": 0,
+        "z": -0.0
+      }
+    },
+    "htmlRect": {
+      "left": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "width": 1334.0,
+      "height": 750.0,
+      "pivotX": 0.0,
+      "pivotY": 750.0
+    },
+    "text": "",
+    "color": "#78818f",
+    "children": [
+      {
+        "id": "Layer_Reward",
+        "name": "Reward",
+        "path": "Layer/Reward",
+        "className": "cc.Node",
+        "tag": 7310,
+        "localZOrder": 0,
+        "visible": true,
+        "depth": 1,
+        "sourceIndex": 0,
+        "cocos": {
+          "position": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "anchor": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "size": {
+            "w": 0.0,
+            "h": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "rotation": 0.0,
+          "opacity": 255,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          }
+        },
+        "unityRect": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "anchoredPosition": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "sizeDelta": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "localScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1
+          },
+          "localRotationEuler": {
+            "x": 0,
+            "y": 0,
+            "z": -0.0
+          }
+        },
+        "htmlRect": {
+          "left": 667.0,
+          "top": 375.0,
+          "bottom": 375.0,
+          "width": 0.0,
+          "height": 0.0,
+          "pivotX": 0.0,
+          "pivotY": 0.0
+        },
+        "text": "",
+        "color": "#78818f",
+        "children": [
+          {
+            "id": "Layer_Reward_bg",
+            "name": "bg",
+            "path": "Layer/Reward/bg",
+            "className": "ccui.ImageView",
+            "tag": 7311,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 0,
+            "cocos": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 650.0,
+                "h": 450.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "sizeDelta": {
+                "x": 650.0,
+                "y": 450.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -325.0,
+              "top": 525.0,
+              "bottom": -225.0,
+              "width": 650.0,
+              "height": 450.0,
+              "pivotX": 325.0,
+              "pivotY": 225.0
+            },
+            "text": "",
+            "color": "#4f8cff",
+            "children": [
+              {
+                "id": "Layer_Reward_bg_Title",
+                "name": "Title",
+                "path": "Layer/Reward/bg/Title",
+                "className": "ccui.Layout",
+                "tag": 7312,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 325.0,
+                    "y": 450.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 1.0
+                  },
+                  "size": {
+                    "w": 650.0,
+                    "h": 50.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 1.0
+                  },
+                  "anchoredPosition": {
+                    "x": 325.0,
+                    "y": 450.0
+                  },
+                  "sizeDelta": {
+                    "x": 650.0,
+                    "y": 50.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 0.0,
+                  "bottom": 400.0,
+                  "width": 650.0,
+                  "height": 50.0,
+                  "pivotX": 325.0,
+                  "pivotY": 0.0
+                },
+                "text": "",
+                "color": "#d6a23a",
+                "children": [
+                  {
+                    "id": "Layer_Reward_bg_Title_Node",
+                    "name": "Node",
+                    "path": "Layer/Reward/bg/Title/Node",
+                    "className": "cc.Node",
+                    "tag": 7313,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 262.70928955078,
+                        "y": 22.426399230957
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 0.0,
+                        "h": 0.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 262.70928955078,
+                        "y": 22.426399230957
+                      },
+                      "sizeDelta": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 262.70928955078,
+                      "top": 27.573600769043,
+                      "bottom": 22.426399230957,
+                      "width": 0.0,
+                      "height": 0.0,
+                      "pivotX": 0.0,
+                      "pivotY": 0.0
+                    },
+                    "text": "",
+                    "color": "#78818f",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Reward_bg_Title_TitleBg",
+                    "name": "TitleBg",
+                    "path": "Layer/Reward/bg/Title/TitleBg",
+                    "className": "ccui.ImageView",
+                    "tag": 7314,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 324.88250732422,
+                        "y": 60.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 1.0
+                      },
+                      "size": {
+                        "w": 648.76501464844,
+                        "h": 52.189998626709
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                      },
+                      "anchoredPosition": {
+                        "x": 324.88250732422,
+                        "y": 60.0
+                      },
+                      "sizeDelta": {
+                        "x": 648.76501464844,
+                        "y": 52.189998626709
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 0.5,
+                      "top": -10.0,
+                      "bottom": 7.810001373291001,
+                      "width": 648.76501464844,
+                      "height": 52.189998626709,
+                      "pivotX": 324.38250732422,
+                      "pivotY": 0.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": [
+                      {
+                        "id": "Layer_Reward_bg_Title_TitleBg_Image_L",
+                        "name": "Image_L",
+                        "path": "Layer/Reward/bg/Title/TitleBg/Image_L",
+                        "className": "ccui.ImageView",
+                        "tag": 7315,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 0.0,
+                            "y": 5.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "size": {
+                            "w": 160.0,
+                            "h": 46.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "anchoredPosition": {
+                            "x": 0.0,
+                            "y": 5.0
+                          },
+                          "sizeDelta": {
+                            "x": 160.0,
+                            "y": 46.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 0.0,
+                          "top": 1.1899986267089986,
+                          "bottom": 5.0,
+                          "width": 160.0,
+                          "height": 46.0,
+                          "pivotX": 0.0,
+                          "pivotY": 46.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Reward_bg_Title_TitleBg_Image_R",
+                        "name": "Image_R",
+                        "path": "Layer/Reward/bg/Title/TitleBg/Image_R",
+                        "className": "ccui.ImageView",
+                        "tag": 7316,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 1,
+                        "cocos": {
+                          "position": {
+                            "x": 648.76501464844,
+                            "y": 5.0
+                          },
+                          "anchor": {
+                            "x": 1.0,
+                            "y": 0.0
+                          },
+                          "size": {
+                            "w": 160.0,
+                            "h": 46.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 1.0,
+                            "y": 0.0
+                          },
+                          "anchoredPosition": {
+                            "x": 648.76501464844,
+                            "y": 5.0
+                          },
+                          "sizeDelta": {
+                            "x": 160.0,
+                            "y": 46.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 488.76501464844,
+                          "top": 1.1899986267089986,
+                          "bottom": 5.0,
+                          "width": 160.0,
+                          "height": 46.0,
+                          "pivotX": 160.0,
+                          "pivotY": 46.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Reward_bg_Title_TitleBg_Image",
+                        "name": "Image",
+                        "path": "Layer/Reward/bg/Title/TitleBg/Image",
+                        "className": "ccui.ImageView",
+                        "tag": 7317,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 2,
+                        "cocos": {
+                          "position": {
+                            "x": 324.38250732422,
+                            "y": 52.189998626709
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 456.0,
+                            "h": 224.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 324.38250732422,
+                            "y": 52.189998626709
+                          },
+                          "sizeDelta": {
+                            "x": 456.0,
+                            "y": 224.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 96.38250732422,
+                          "top": -112.0,
+                          "bottom": -59.810001373291,
+                          "width": 456.0,
+                          "height": 224.0,
+                          "pivotX": 228.0,
+                          "pivotY": 112.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Reward_bg_Title_TitleBg_Text",
+                        "name": "Text",
+                        "path": "Layer/Reward/bg/Title/TitleBg/Text",
+                        "className": "ccui.Text",
+                        "tag": 7318,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 3,
+                        "cocos": {
+                          "position": {
+                            "x": 324.38250732422,
+                            "y": 60.018501281738
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 192.0,
+                            "h": 53.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 324.38250732422,
+                            "y": 60.018501281738
+                          },
+                          "sizeDelta": {
+                            "x": 192.0,
+                            "y": 53.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 228.38250732422,
+                          "top": -34.328502655029,
+                          "bottom": 33.518501281738,
+                          "width": 192.0,
+                          "height": 53.0,
+                          "pivotX": 96.0,
+                          "pivotY": 26.5
+                        },
+                        "text": "恭喜升级",
+                        "color": "#28a36a",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Layer_Reward_TipsText",
+            "name": "TipsText",
+            "path": "Layer/Reward/TipsText",
+            "className": "ccui.Text",
+            "tag": 7319,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 1,
+            "cocos": {
+              "position": {
+                "x": -250.0,
+                "y": 145.0
+              },
+              "anchor": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "size": {
+                "w": 120.0,
+                "h": 26.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": -250.0,
+                "y": 145.0
+              },
+              "sizeDelta": {
+                "x": 120.0,
+                "y": 26.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -250.0,
+              "top": 579.0,
+              "bottom": 145.0,
+              "width": 120.0,
+              "height": 26.0,
+              "pivotX": 0.0,
+              "pivotY": 26.0
+            },
+            "text": "当前等级：",
+            "color": "#28a36a",
+            "children": [
+              {
+                "id": "Layer_Reward_TipsText_Text",
+                "name": "Text",
+                "path": "Layer/Reward/TipsText/Text",
+                "className": "ccui.Text",
+                "tag": 8118,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 120.0,
+                    "y": 12.5
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 28.0,
+                    "h": 26.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 120.0,
+                    "y": 12.5
+                  },
+                  "sizeDelta": {
+                    "x": 28.0,
+                    "y": 26.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 120.0,
+                  "top": 0.5,
+                  "bottom": -0.5,
+                  "width": 28.0,
+                  "height": 26.0,
+                  "pivotX": 0.0,
+                  "pivotY": 13.0
+                },
+                "text": "20",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Reward_PowerText",
+            "name": "PowerText",
+            "path": "Layer/Reward/PowerText",
+            "className": "ccui.Text",
+            "tag": 7321,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 2,
+            "cocos": {
+              "position": {
+                "x": 50.0,
+                "y": 145.0
+              },
+              "anchor": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "size": {
+                "w": 120.0,
+                "h": 26.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": 50.0,
+                "y": 145.0
+              },
+              "sizeDelta": {
+                "x": 120.0,
+                "y": 26.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 50.0,
+              "top": 579.0,
+              "bottom": 145.0,
+              "width": 120.0,
+              "height": 26.0,
+              "pivotX": 0.0,
+              "pivotY": 26.0
+            },
+            "text": "总战斗力：",
+            "color": "#28a36a",
+            "children": [
+              {
+                "id": "Layer_Reward_PowerText_Text_1",
+                "name": "Text_1",
+                "path": "Layer/Reward/PowerText/Text_1",
+                "className": "ccui.Text",
+                "tag": 8119,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 120.0,
+                    "y": 12.5
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 28.0,
+                    "h": 28.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 120.0,
+                    "y": 12.5
+                  },
+                  "sizeDelta": {
+                    "x": 28.0,
+                    "y": 28.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 120.0,
+                  "top": -0.5,
+                  "bottom": -1.5,
+                  "width": 28.0,
+                  "height": 28.0,
+                  "pivotX": 0.0,
+                  "pivotY": 14.0
+                },
+                "text": "20",
+                "color": "#28a36a",
+                "children": [
+                  {
+                    "id": "Layer_Reward_PowerText_Text_1_Text_2",
+                    "name": "Text_2",
+                    "path": "Layer/Reward/PowerText/Text_1/Text_2",
+                    "className": "ccui.Text",
+                    "tag": 8120,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 38.0,
+                        "y": 12.5
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 44.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 38.0,
+                        "y": 12.5
+                      },
+                      "sizeDelta": {
+                        "x": 44.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 38.0,
+                      "top": 2.5,
+                      "bottom": -0.5,
+                      "width": 44.0,
+                      "height": 26.0,
+                      "pivotX": 0.0,
+                      "pivotY": 13.0
+                    },
+                    "text": "+20",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Layer_Reward_IconBg",
+            "name": "IconBg",
+            "path": "Layer/Reward/IconBg",
+            "className": "ccui.ImageView",
+            "tag": 7322,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 3,
+            "cocos": {
+              "position": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 550.0,
+                "h": 274.71920776367
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "sizeDelta": {
+                "x": 550.0,
+                "y": 274.71920776367
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -275.0,
+              "top": 612.640396118165,
+              "bottom": -137.359603881835,
+              "width": 550.0,
+              "height": 274.71920776367,
+              "pivotX": 275.0,
+              "pivotY": 137.359603881835
+            },
+            "text": "",
+            "color": "#4f8cff",
+            "children": [
+              {
+                "id": "Layer_Reward_IconBg_IconList",
+                "name": "IconList",
+                "path": "Layer/Reward/IconBg/IconList",
+                "className": "ccui.Layout",
+                "tag": 7323,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 275.0,
+                    "y": 219.77540588379
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 485.0,
+                    "h": 88.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 275.0,
+                    "y": 219.77540588379
+                  },
+                  "sizeDelta": {
+                    "x": 485.0,
+                    "y": 88.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 32.5,
+                  "top": 10.943801879879999,
+                  "bottom": 175.77540588379,
+                  "width": 485.0,
+                  "height": 88.0,
+                  "pivotX": 242.5,
+                  "pivotY": 44.0
+                },
+                "text": "",
+                "color": "#d6a23a",
+                "children": [
+                  {
+                    "id": "Layer_Reward_IconBg_IconList_IconBtn1",
+                    "name": "IconBtn1",
+                    "path": "Layer/Reward/IconBg/IconList/IconBtn1",
+                    "className": "ccui.Button",
+                    "tag": 7324,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 88.0,
+                        "h": 88.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "sizeDelta": {
+                        "x": 88.0,
+                        "y": 88.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 0.0,
+                      "top": 0.0,
+                      "bottom": 0.0,
+                      "width": 88.0,
+                      "height": 88.0,
+                      "pivotX": 0.0,
+                      "pivotY": 88.0
+                    },
+                    "text": "",
+                    "color": "#e8684a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Reward_IconBg_IconList_IconBtn2",
+                    "name": "IconBtn2",
+                    "path": "Layer/Reward/IconBg/IconList/IconBtn2",
+                    "className": "ccui.Button",
+                    "tag": 7325,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 100.0,
+                        "y": 0.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 88.0,
+                        "h": 88.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 100.0,
+                        "y": 0.0
+                      },
+                      "sizeDelta": {
+                        "x": 88.0,
+                        "y": 88.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 100.0,
+                      "top": 0.0,
+                      "bottom": 0.0,
+                      "width": 88.0,
+                      "height": 88.0,
+                      "pivotX": 0.0,
+                      "pivotY": 88.0
+                    },
+                    "text": "",
+                    "color": "#e8684a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Reward_IconBg_IconList_IconBtn3",
+                    "name": "IconBtn3",
+                    "path": "Layer/Reward/IconBg/IconList/IconBtn3",
+                    "className": "ccui.Button",
+                    "tag": 7326,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 2,
+                    "cocos": {
+                      "position": {
+                        "x": 200.0,
+                        "y": 0.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 88.0,
+                        "h": 88.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 200.0,
+                        "y": 0.0
+                      },
+                      "sizeDelta": {
+                        "x": 88.0,
+                        "y": 88.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 200.0,
+                      "top": 0.0,
+                      "bottom": 0.0,
+                      "width": 88.0,
+                      "height": 88.0,
+                      "pivotX": 0.0,
+                      "pivotY": 88.0
+                    },
+                    "text": "",
+                    "color": "#e8684a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Reward_IconBg_IconList_IconBtn4",
+                    "name": "IconBtn4",
+                    "path": "Layer/Reward/IconBg/IconList/IconBtn4",
+                    "className": "ccui.Button",
+                    "tag": 7338,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 3,
+                    "cocos": {
+                      "position": {
+                        "x": 300.0,
+                        "y": 0.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 88.0,
+                        "h": 88.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 300.0,
+                        "y": 0.0
+                      },
+                      "sizeDelta": {
+                        "x": 88.0,
+                        "y": 88.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 300.0,
+                      "top": 0.0,
+                      "bottom": 0.0,
+                      "width": 88.0,
+                      "height": 88.0,
+                      "pivotX": 0.0,
+                      "pivotY": 88.0
+                    },
+                    "text": "",
+                    "color": "#e8684a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Reward_IconBg_IconList_IconBtn5",
+                    "name": "IconBtn5",
+                    "path": "Layer/Reward/IconBg/IconList/IconBtn5",
+                    "className": "ccui.Button",
+                    "tag": 7339,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 4,
+                    "cocos": {
+                      "position": {
+                        "x": 400.0,
+                        "y": 0.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 88.0,
+                        "h": 88.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 400.0,
+                        "y": 0.0
+                      },
+                      "sizeDelta": {
+                        "x": 88.0,
+                        "y": 88.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 400.0,
+                      "top": 0.0,
+                      "bottom": 0.0,
+                      "width": 88.0,
+                      "height": 88.0,
+                      "pivotX": 0.0,
+                      "pivotY": 88.0
+                    },
+                    "text": "",
+                    "color": "#e8684a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Reward_IconBg_TipsBg",
+                "name": "TipsBg",
+                "path": "Layer/Reward/IconBg/TipsBg",
+                "className": "ccui.ImageView",
+                "tag": 7340,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 275.0,
+                    "y": 155.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 485.0,
+                    "h": 35.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 275.0,
+                    "y": 155.0
+                  },
+                  "sizeDelta": {
+                    "x": 485.0,
+                    "y": 35.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 32.5,
+                  "top": 102.21920776367,
+                  "bottom": 137.5,
+                  "width": 485.0,
+                  "height": 35.0,
+                  "pivotX": 242.5,
+                  "pivotY": 17.5
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Reward_IconBg_TipsBg_Text_1",
+                    "name": "Text_1",
+                    "path": "Layer/Reward/IconBg/TipsBg/Text_1",
+                    "className": "ccui.Text",
+                    "tag": 7341,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 180.0,
+                        "y": 17.5
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 160.0,
+                        "h": 21.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 180.0,
+                        "y": 17.5
+                      },
+                      "sizeDelta": {
+                        "x": 160.0,
+                        "y": 21.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 180.0,
+                      "top": 7.0,
+                      "bottom": 7.0,
+                      "width": 160.0,
+                      "height": 21.0,
+                      "pivotX": 0.0,
+                      "pivotY": 10.5
+                    },
+                    "text": "级将开放以下功能",
+                    "color": "#28a36a",
+                    "children": [
+                      {
+                        "id": "Layer_Reward_IconBg_TipsBg_Text_1_Text_2",
+                        "name": "Text_2",
+                        "path": "Layer/Reward/IconBg/TipsBg/Text_1/Text_2",
+                        "className": "ccui.Text",
+                        "tag": 7342,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 0.0,
+                            "y": 10.5
+                          },
+                          "anchor": {
+                            "x": 1.0,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 26.0,
+                            "h": 24.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 1.0,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 0.0,
+                            "y": 10.5
+                          },
+                          "sizeDelta": {
+                            "x": 26.0,
+                            "y": 24.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": -26.0,
+                          "top": -1.5,
+                          "bottom": -1.5,
+                          "width": 26.0,
+                          "height": 24.0,
+                          "pivotX": 26.0,
+                          "pivotY": 12.0
+                        },
+                        "text": "20",
+                        "color": "#28a36a",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Reward_IconBg_FunctionList",
+                "name": "FunctionList",
+                "path": "Layer/Reward/IconBg/FunctionList",
+                "className": "ccui.Layout",
+                "tag": 7344,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 275.0,
+                    "y": 68.679801940918
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 495.0,
+                    "h": 120.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 275.0,
+                    "y": 68.679801940918
+                  },
+                  "sizeDelta": {
+                    "x": 495.0,
+                    "y": 120.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 27.5,
+                  "top": 146.03940582275197,
+                  "bottom": 8.679801940917997,
+                  "width": 495.0,
+                  "height": 120.0,
+                  "pivotX": 247.5,
+                  "pivotY": 60.0
+                },
+                "text": "",
+                "color": "#d6a23a",
+                "children": [
+                  {
+                    "id": "Layer_Reward_IconBg_FunctionList_IconBtn1",
+                    "name": "IconBtn1",
+                    "path": "Layer/Reward/IconBg/FunctionList/IconBtn1",
+                    "className": "ccui.Button",
+                    "tag": 7345,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 0.0,
+                        "y": 3.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 116.0,
+                        "h": 116.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 0.0,
+                        "y": 3.0
+                      },
+                      "sizeDelta": {
+                        "x": 116.0,
+                        "y": 116.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 0.0,
+                      "top": 1.0,
+                      "bottom": 3.0,
+                      "width": 116.0,
+                      "height": 116.0,
+                      "pivotX": 0.0,
+                      "pivotY": 116.0
+                    },
+                    "text": "",
+                    "color": "#e8684a",
+                    "children": [
+                      {
+                        "id": "Layer_Reward_IconBg_FunctionList_IconBtn1_Icon",
+                        "name": "Icon",
+                        "path": "Layer/Reward/IconBg/FunctionList/IconBtn1/Icon",
+                        "className": "ccui.ImageView",
+                        "tag": 7350,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 58.0,
+                            "y": 58.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 106.0,
+                            "h": 106.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 58.0,
+                            "y": 58.0
+                          },
+                          "sizeDelta": {
+                            "x": 106.0,
+                            "y": 106.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 5.0,
+                          "top": 5.0,
+                          "bottom": 5.0,
+                          "width": 106.0,
+                          "height": 106.0,
+                          "pivotX": 53.0,
+                          "pivotY": 53.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "Layer_Reward_IconBg_FunctionList_IconBtn2",
+                    "name": "IconBtn2",
+                    "path": "Layer/Reward/IconBg/FunctionList/IconBtn2",
+                    "className": "ccui.Button",
+                    "tag": 8112,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 125.0,
+                        "y": 3.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 116.0,
+                        "h": 116.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 125.0,
+                        "y": 3.0
+                      },
+                      "sizeDelta": {
+                        "x": 116.0,
+                        "y": 116.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 125.0,
+                      "top": 1.0,
+                      "bottom": 3.0,
+                      "width": 116.0,
+                      "height": 116.0,
+                      "pivotX": 0.0,
+                      "pivotY": 116.0
+                    },
+                    "text": "",
+                    "color": "#e8684a",
+                    "children": [
+                      {
+                        "id": "Layer_Reward_IconBg_FunctionList_IconBtn2_Icon",
+                        "name": "Icon",
+                        "path": "Layer/Reward/IconBg/FunctionList/IconBtn2/Icon",
+                        "className": "ccui.ImageView",
+                        "tag": 8113,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 58.0,
+                            "y": 58.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 106.0,
+                            "h": 106.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 58.0,
+                            "y": 58.0
+                          },
+                          "sizeDelta": {
+                            "x": 106.0,
+                            "y": 106.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 5.0,
+                          "top": 5.0,
+                          "bottom": 5.0,
+                          "width": 106.0,
+                          "height": 106.0,
+                          "pivotX": 53.0,
+                          "pivotY": 53.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "Layer_Reward_IconBg_FunctionList_IconBtn3",
+                    "name": "IconBtn3",
+                    "path": "Layer/Reward/IconBg/FunctionList/IconBtn3",
+                    "className": "ccui.Button",
+                    "tag": 8114,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 2,
+                    "cocos": {
+                      "position": {
+                        "x": 250.0,
+                        "y": 3.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 116.0,
+                        "h": 116.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 250.0,
+                        "y": 3.0
+                      },
+                      "sizeDelta": {
+                        "x": 116.0,
+                        "y": 116.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 250.0,
+                      "top": 1.0,
+                      "bottom": 3.0,
+                      "width": 116.0,
+                      "height": 116.0,
+                      "pivotX": 0.0,
+                      "pivotY": 116.0
+                    },
+                    "text": "",
+                    "color": "#e8684a",
+                    "children": [
+                      {
+                        "id": "Layer_Reward_IconBg_FunctionList_IconBtn3_Icon",
+                        "name": "Icon",
+                        "path": "Layer/Reward/IconBg/FunctionList/IconBtn3/Icon",
+                        "className": "ccui.ImageView",
+                        "tag": 8115,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 58.0,
+                            "y": 58.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 106.0,
+                            "h": 106.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 58.0,
+                            "y": 58.0
+                          },
+                          "sizeDelta": {
+                            "x": 106.0,
+                            "y": 106.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 5.0,
+                          "top": 5.0,
+                          "bottom": 5.0,
+                          "width": 106.0,
+                          "height": 106.0,
+                          "pivotX": 53.0,
+                          "pivotY": 53.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "Layer_Reward_IconBg_FunctionList_IconBtn4",
+                    "name": "IconBtn4",
+                    "path": "Layer/Reward/IconBg/FunctionList/IconBtn4",
+                    "className": "ccui.Button",
+                    "tag": 8116,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 3,
+                    "cocos": {
+                      "position": {
+                        "x": 375.0,
+                        "y": 3.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 116.0,
+                        "h": 116.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 375.0,
+                        "y": 3.0
+                      },
+                      "sizeDelta": {
+                        "x": 116.0,
+                        "y": 116.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 375.0,
+                      "top": 1.0,
+                      "bottom": 3.0,
+                      "width": 116.0,
+                      "height": 116.0,
+                      "pivotX": 0.0,
+                      "pivotY": 116.0
+                    },
+                    "text": "",
+                    "color": "#e8684a",
+                    "children": [
+                      {
+                        "id": "Layer_Reward_IconBg_FunctionList_IconBtn4_Icon",
+                        "name": "Icon",
+                        "path": "Layer/Reward/IconBg/FunctionList/IconBtn4/Icon",
+                        "className": "ccui.ImageView",
+                        "tag": 8117,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 58.0,
+                            "y": 58.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 106.0,
+                            "h": 106.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 58.0,
+                            "y": 58.0
+                          },
+                          "sizeDelta": {
+                            "x": 106.0,
+                            "y": 106.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 5.0,
+                          "top": 5.0,
+                          "bottom": 5.0,
+                          "width": 106.0,
+                          "height": 106.0,
+                          "pivotX": 53.0,
+                          "pivotY": 53.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Layer_Reward_Btn_Confirm",
+            "name": "Btn_Confirm",
+            "path": "Layer/Reward/Btn_Confirm",
+            "className": "ccui.Button",
+            "tag": 7327,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 4,
+            "cocos": {
+              "position": {
+                "x": 0.0,
+                "y": -175.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 164.0,
+                "h": 57.0
+              },
+              "scale": {
+                "x": 0.89999997615814,
+                "y": 0.89999997615814
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 0.0,
+                "y": -175.0
+              },
+              "sizeDelta": {
+                "x": 164.0,
+                "y": 57.0
+              },
+              "localScale": {
+                "x": 0.89999997615814,
+                "y": 0.89999997615814,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -82.0,
+              "top": 896.5,
+              "bottom": -203.5,
+              "width": 164.0,
+              "height": 57.0,
+              "pivotX": 82.0,
+              "pivotY": 28.5
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_Reward_Btn_Confirm_Text",
+                "name": "Text",
+                "path": "Layer/Reward/Btn_Confirm/Text",
+                "className": "ccui.Text",
+                "tag": 7328,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 60.0,
+                    "h": 36.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "sizeDelta": {
+                    "x": 60.0,
+                    "y": 36.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 52.0,
+                  "top": 10.5,
+                  "bottom": 10.5,
+                  "width": 60.0,
+                  "height": 36.0,
+                  "pivotX": 30.0,
+                  "pivotY": 18.0
+                },
+                "text": "领取",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

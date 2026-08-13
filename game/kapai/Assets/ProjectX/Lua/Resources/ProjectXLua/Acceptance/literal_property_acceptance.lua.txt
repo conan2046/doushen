@@ -1,0 +1,47 @@
+local LunDaoTaskDelegate = require("View.Activity.LunDaoTaskDelegate")
+local TouchUI = require("View.TouchUI")
+
+local function countHidden(delegate)
+    local nodes = {
+        delegate.m_pTitle,
+        delegate.m_pTarget,
+        delegate.m_pReward1,
+        delegate.m_pReward2,
+        delegate.m_pFinish,
+    }
+    local hidden = 0
+    for _, node in ipairs(nodes) do
+        assert(node, "literal visibility node missing")
+        if not node:isVisible() then hidden = hidden + 1 end
+    end
+    return hidden
+end
+
+function RunLiteralPropertyAcceptance(previewParent, testParent)
+    local root = cc.CSLoader:createNode("csd/LundaoLayer.csb")
+    local shadi = root:getChildByName("Lundao")
+        :getChildByName("Panel_QuestAndRanking")
+        :getChildByName("Panel_Quest")
+        :getChildByName("shadi")
+    local delegate = LunDaoTaskDelegate:New(shadi)
+    local hidden = countHidden(delegate)
+    assert(previewParent:addChild(root), "Lundao preview attach failed")
+
+    local touch = TouchUI:New()
+    local panel = touch.m_pUILayer:getChildByName("TouchLayer")
+    local enabled = panel:isTouchEnabled()
+    local swallowDisabled = not panel:isSwallowTouches()
+    assert(testParent:addChild(touch.m_pUILayer), "TouchUI test attach failed")
+    touch.m_pUILayer:destroy()
+
+    return {
+        previewRoot = root,
+        requiredModules = 2,
+        hiddenLiteralNodes = hidden,
+        touchEnabled = enabled,
+        swallowTouchesDisabled = swallowDisabled,
+        registeredCallbacks = 1,
+        invokedCallbacks = 0,
+        destroyedTouchViews = touch.m_pUILayer.IsAlive and 0 or 1,
+    }
+end

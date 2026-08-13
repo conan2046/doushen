@@ -1,0 +1,1869 @@
+{
+  "source": "csd/GuildApplyListLayer.csb",
+  "dumpFile": "ui_dump_csd_GuildApplyListLayer_csb.json",
+  "rootSize": {
+    "w": 1334.0,
+    "h": 750.0
+  },
+  "nodeCount": 23,
+  "zeroSizeNodeCount": 0,
+  "classCounts": {
+    "cc.Node": 1,
+    "ccui.Layout": 2,
+    "ccui.ImageView": 4,
+    "ccui.ListView": 1,
+    "ccui.Text": 10,
+    "ccui.TextAtlas": 1,
+    "ccui.Button": 4
+  },
+  "root": {
+    "id": "Layer",
+    "name": "Layer",
+    "path": "Layer",
+    "className": "cc.Node",
+    "tag": 803,
+    "localZOrder": 0,
+    "visible": true,
+    "depth": 0,
+    "sourceIndex": 0,
+    "cocos": {
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "size": {
+        "w": 1334.0,
+        "h": 750.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "rotation": 0.0,
+      "opacity": 255,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      }
+    },
+    "unityRect": {
+      "anchorMin": {
+        "x": 0,
+        "y": 0
+      },
+      "anchorMax": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchoredPosition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "sizeDelta": {
+        "x": 1334.0,
+        "y": 750.0
+      },
+      "localScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1
+      },
+      "localRotationEuler": {
+        "x": 0,
+        "y": 0,
+        "z": -0.0
+      }
+    },
+    "htmlRect": {
+      "left": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "width": 1334.0,
+      "height": 750.0,
+      "pivotX": 0.0,
+      "pivotY": 750.0
+    },
+    "text": "",
+    "color": "#78818f",
+    "children": [
+      {
+        "id": "Layer_InviteGuild",
+        "name": "InviteGuild",
+        "path": "Layer/InviteGuild",
+        "className": "ccui.Layout",
+        "tag": 1847,
+        "localZOrder": 0,
+        "visible": true,
+        "depth": 1,
+        "sourceIndex": 0,
+        "cocos": {
+          "position": {
+            "x": 667.26678466797,
+            "y": 352.57501220703
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "size": {
+            "w": 820.0,
+            "h": 483.40771484375
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "rotation": 0.0,
+          "opacity": 255,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          }
+        },
+        "unityRect": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "anchoredPosition": {
+            "x": 667.26678466797,
+            "y": 352.57501220703
+          },
+          "sizeDelta": {
+            "x": 820.0,
+            "y": 483.40771484375
+          },
+          "localScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1
+          },
+          "localRotationEuler": {
+            "x": 0,
+            "y": 0,
+            "z": -0.0
+          }
+        },
+        "htmlRect": {
+          "left": 257.26678466797,
+          "top": 155.721130371095,
+          "bottom": 110.871154785155,
+          "width": 820.0,
+          "height": 483.40771484375,
+          "pivotX": 410.0,
+          "pivotY": 241.703857421875
+        },
+        "text": "",
+        "color": "#d6a23a",
+        "children": [
+          {
+            "id": "Layer_InviteGuild_ListBg",
+            "name": "ListBg",
+            "path": "Layer/InviteGuild/ListBg",
+            "className": "ccui.ImageView",
+            "tag": 2976,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 0,
+            "cocos": {
+              "position": {
+                "x": 35.0,
+                "y": 100.0
+              },
+              "anchor": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "size": {
+                "w": 750.0,
+                "h": 370.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": 35.0,
+                "y": 100.0
+              },
+              "sizeDelta": {
+                "x": 750.0,
+                "y": 370.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 35.0,
+              "top": 13.40771484375,
+              "bottom": 100.0,
+              "width": 750.0,
+              "height": 370.0,
+              "pivotX": 0.0,
+              "pivotY": 370.0
+            },
+            "text": "",
+            "color": "#4f8cff",
+            "children": [
+              {
+                "id": "Layer_InviteGuild_ListBg_List",
+                "name": "List",
+                "path": "Layer/InviteGuild/ListBg/List",
+                "className": "ccui.ListView",
+                "tag": 2977,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 5.0,
+                    "y": 5.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 740.0,
+                    "h": 360.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 5.0,
+                    "y": 5.0
+                  },
+                  "sizeDelta": {
+                    "x": 740.0,
+                    "y": 360.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 5.0,
+                  "top": 5.0,
+                  "bottom": 5.0,
+                  "width": 740.0,
+                  "height": 360.0,
+                  "pivotX": 0.0,
+                  "pivotY": 360.0
+                },
+                "text": "",
+                "color": "#c455a0",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_InviteGuild_Name",
+            "name": "Name",
+            "path": "Layer/InviteGuild/Name",
+            "className": "ccui.Layout",
+            "tag": 1855,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 1,
+            "cocos": {
+              "position": {
+                "x": 37.055400848389,
+                "y": -1136.2678222656
+              },
+              "anchor": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "size": {
+                "w": 740.0,
+                "h": 100.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": 37.055400848389,
+                "y": -1136.2678222656
+              },
+              "sizeDelta": {
+                "x": 740.0,
+                "y": 100.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 37.055400848389,
+              "top": 1519.67553710935,
+              "bottom": -1136.2678222656,
+              "width": 740.0,
+              "height": 100.0,
+              "pivotX": 0.0,
+              "pivotY": 100.0
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_InviteGuild_Name_Icon",
+                "name": "Icon",
+                "path": "Layer/InviteGuild/Name/Icon",
+                "className": "ccui.ImageView",
+                "tag": 1856,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 55.979301452637,
+                    "y": 50.382598876953
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 88.0,
+                    "h": 88.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 55.979301452637,
+                    "y": 50.382598876953
+                  },
+                  "sizeDelta": {
+                    "x": 88.0,
+                    "y": 88.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 11.979301452637003,
+                  "top": 5.617401123047003,
+                  "bottom": 6.382598876952997,
+                  "width": 88.0,
+                  "height": 88.0,
+                  "pivotX": 44.0,
+                  "pivotY": 44.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              },
+              {
+                "id": "Layer_InviteGuild_Name_RoleName",
+                "name": "RoleName",
+                "path": "Layer/InviteGuild/Name/RoleName",
+                "className": "ccui.Text",
+                "tag": 1857,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 120.0,
+                    "y": 65.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 120.0,
+                    "h": 21.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 120.0,
+                    "y": 65.0
+                  },
+                  "sizeDelta": {
+                    "x": 120.0,
+                    "y": 21.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 120.0,
+                  "top": 14.0,
+                  "bottom": 65.0,
+                  "width": 120.0,
+                  "height": 21.0,
+                  "pivotX": 0.0,
+                  "pivotY": 21.0
+                },
+                "text": "角色名称六字",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_InviteGuild_Name_CareerName",
+                "name": "CareerName",
+                "path": "Layer/InviteGuild/Name/CareerName",
+                "className": "ccui.Text",
+                "tag": 1858,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 260.0,
+                    "y": 65.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 80.0,
+                    "h": 21.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 260.0,
+                    "y": 65.0
+                  },
+                  "sizeDelta": {
+                    "x": 80.0,
+                    "y": 21.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 260.0,
+                  "top": 14.0,
+                  "bottom": 65.0,
+                  "width": 80.0,
+                  "height": 21.0,
+                  "pivotX": 0.0,
+                  "pivotY": 21.0
+                },
+                "text": "职业名称",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_InviteGuild_Name_LevelNum",
+                "name": "LevelNum",
+                "path": "Layer/InviteGuild/Name/LevelNum",
+                "className": "ccui.Text",
+                "tag": 1859,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 3,
+                "cocos": {
+                  "position": {
+                    "x": 120.0,
+                    "y": 15.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 63.0,
+                    "h": 21.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 120.0,
+                    "y": 15.0
+                  },
+                  "sizeDelta": {
+                    "x": 63.0,
+                    "y": 21.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 120.0,
+                  "top": 64.0,
+                  "bottom": 15.0,
+                  "width": 63.0,
+                  "height": 21.0,
+                  "pivotX": 0.0,
+                  "pivotY": 21.0
+                },
+                "text": "等级30",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_InviteGuild_Name_bg_CombatEffetiveness",
+                "name": "bg_CombatEffetiveness",
+                "path": "Layer/InviteGuild/Name/bg_CombatEffetiveness",
+                "className": "ccui.ImageView",
+                "tag": 1860,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 4,
+                "cocos": {
+                  "position": {
+                    "x": 370.0,
+                    "y": 25.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 154.0,
+                    "h": 37.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 189,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 370.0,
+                    "y": 25.0
+                  },
+                  "sizeDelta": {
+                    "x": 154.0,
+                    "y": 37.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 370.0,
+                  "top": 38.0,
+                  "bottom": 25.0,
+                  "width": 154.0,
+                  "height": 37.0,
+                  "pivotX": 0.0,
+                  "pivotY": 37.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_InviteGuild_Name_bg_CombatEffetiveness_zhanli",
+                    "name": "zhanli",
+                    "path": "Layer/InviteGuild/Name/bg_CombatEffetiveness/zhanli",
+                    "className": "ccui.Text",
+                    "tag": 1861,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 44.583000183105,
+                        "y": 19.206699371338
+                      },
+                      "anchor": {
+                        "x": 1.0,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 32.0,
+                        "h": 38.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 1.0,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 44.583000183105,
+                        "y": 19.206699371338
+                      },
+                      "sizeDelta": {
+                        "x": 32.0,
+                        "y": 38.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 12.583000183105,
+                      "top": -1.2066993713380043,
+                      "bottom": 0.20669937133800076,
+                      "width": 32.0,
+                      "height": 38.0,
+                      "pivotX": 32.0,
+                      "pivotY": 19.0
+                    },
+                    "text": "战",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_InviteGuild_Name_bg_CombatEffetiveness_Value",
+                    "name": "Value",
+                    "path": "Layer/InviteGuild/Name/bg_CombatEffetiveness/Value",
+                    "className": "ccui.TextAtlas",
+                    "tag": 1862,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 45.0,
+                        "y": 20.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 140.0,
+                        "h": 28.0
+                      },
+                      "scale": {
+                        "x": 0.74629998207092,
+                        "y": 0.74629998207092
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 45.0,
+                        "y": 20.0
+                      },
+                      "sizeDelta": {
+                        "x": 140.0,
+                        "y": 28.0
+                      },
+                      "localScale": {
+                        "x": 0.74629998207092,
+                        "y": 0.74629998207092,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 45.0,
+                      "top": 3.0,
+                      "bottom": 6.0,
+                      "width": 140.0,
+                      "height": 28.0,
+                      "pivotX": 0.0,
+                      "pivotY": 14.0
+                    },
+                    "text": "1234567",
+                    "color": "#8e69d8",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_InviteGuild_Name_GuildBg",
+                "name": "GuildBg",
+                "path": "Layer/InviteGuild/Name/GuildBg",
+                "className": "ccui.ImageView",
+                "tag": 1452,
+                "localZOrder": 0,
+                "visible": false,
+                "depth": 3,
+                "sourceIndex": 5,
+                "cocos": {
+                  "position": {
+                    "x": 222.0,
+                    "y": 40.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 194.0,
+                    "h": 50.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 222.0,
+                    "y": 40.0
+                  },
+                  "sizeDelta": {
+                    "x": 194.0,
+                    "y": 50.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 222.0,
+                  "top": 10.0,
+                  "bottom": 40.0,
+                  "width": 194.0,
+                  "height": 50.0,
+                  "pivotX": 0.0,
+                  "pivotY": 50.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_InviteGuild_Name_GuildBg_zhanli",
+                    "name": "zhanli",
+                    "path": "Layer/InviteGuild/Name/GuildBg/zhanli",
+                    "className": "ccui.Text",
+                    "tag": 1453,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 97.0,
+                        "y": 25.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 128.0,
+                        "h": 38.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 97.0,
+                        "y": 25.0
+                      },
+                      "sizeDelta": {
+                        "x": 128.0,
+                        "y": 38.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 33.0,
+                      "top": 6.0,
+                      "bottom": 6.0,
+                      "width": 128.0,
+                      "height": 38.0,
+                      "pivotX": 64.0,
+                      "pivotY": 19.0
+                    },
+                    "text": "天下第一",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_InviteGuild_Name_GuildBg_GuildName",
+                    "name": "GuildName",
+                    "path": "Layer/InviteGuild/Name/GuildBg/GuildName",
+                    "className": "ccui.Text",
+                    "tag": 1451,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 97.0,
+                        "y": 0.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 1.0
+                      },
+                      "size": {
+                        "w": 80.0,
+                        "h": 21.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 1.0
+                      },
+                      "anchoredPosition": {
+                        "x": 97.0,
+                        "y": 0.0
+                      },
+                      "sizeDelta": {
+                        "x": 80.0,
+                        "y": 21.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 57.0,
+                      "top": 50.0,
+                      "bottom": -21.0,
+                      "width": 80.0,
+                      "height": 21.0,
+                      "pivotX": 40.0,
+                      "pivotY": 0.0
+                    },
+                    "text": "邀您入帮",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_InviteGuild_Name_Button",
+                "name": "Button",
+                "path": "Layer/InviteGuild/Name/Button",
+                "className": "ccui.Button",
+                "tag": 1863,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 6,
+                "cocos": {
+                  "position": {
+                    "x": 595.67730712891,
+                    "y": 20.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 130.0,
+                    "h": 60.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 595.67730712891,
+                    "y": 20.0
+                  },
+                  "sizeDelta": {
+                    "x": 130.0,
+                    "y": 60.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 595.67730712891,
+                  "top": 20.0,
+                  "bottom": 20.0,
+                  "width": 130.0,
+                  "height": 60.0,
+                  "pivotX": 0.0,
+                  "pivotY": 60.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_InviteGuild_Name_Button_Text",
+                    "name": "Text",
+                    "path": "Layer/InviteGuild/Name/Button/Text",
+                    "className": "ccui.Text",
+                    "tag": 1864,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 63.513698577881,
+                        "y": 30.921199798584
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 60.0,
+                        "h": 34.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 63.513698577881,
+                        "y": 30.921199798584
+                      },
+                      "sizeDelta": {
+                        "x": 60.0,
+                        "y": 34.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 33.513698577881,
+                      "top": 12.078800201416001,
+                      "bottom": 13.921199798583999,
+                      "width": 60.0,
+                      "height": 34.0,
+                      "pivotX": 30.0,
+                      "pivotY": 17.0
+                    },
+                    "text": "同意",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_InviteGuild_Name_Button_2",
+                "name": "Button_2",
+                "path": "Layer/InviteGuild/Name/Button_2",
+                "className": "ccui.Button",
+                "tag": 1455,
+                "localZOrder": 0,
+                "visible": false,
+                "depth": 3,
+                "sourceIndex": 7,
+                "cocos": {
+                  "position": {
+                    "x": 445.0,
+                    "y": 20.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 130.0,
+                    "h": 60.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 445.0,
+                    "y": 20.0
+                  },
+                  "sizeDelta": {
+                    "x": 130.0,
+                    "y": 60.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 445.0,
+                  "top": 20.0,
+                  "bottom": 20.0,
+                  "width": 130.0,
+                  "height": 60.0,
+                  "pivotX": 0.0,
+                  "pivotY": 60.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_InviteGuild_Name_Button_2_Text",
+                    "name": "Text",
+                    "path": "Layer/InviteGuild/Name/Button_2/Text",
+                    "className": "ccui.Text",
+                    "tag": 1456,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 63.513698577881,
+                        "y": 30.921199798584
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 60.0,
+                        "h": 34.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 63.513698577881,
+                        "y": 30.921199798584
+                      },
+                      "sizeDelta": {
+                        "x": 60.0,
+                        "y": 34.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 33.513698577881,
+                      "top": 12.078800201416001,
+                      "bottom": 13.921199798583999,
+                      "width": 60.0,
+                      "height": 34.0,
+                      "pivotX": 30.0,
+                      "pivotY": 17.0
+                    },
+                    "text": "拒绝",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Layer_InviteGuild_Btn1",
+            "name": "Btn1",
+            "path": "Layer/InviteGuild/Btn1",
+            "className": "ccui.Button",
+            "tag": 1865,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 2,
+            "cocos": {
+              "position": {
+                "x": 670.0,
+                "y": 49.999900817871
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 204.0,
+                "h": 68.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 670.0,
+                "y": 49.999900817871
+              },
+              "sizeDelta": {
+                "x": 204.0,
+                "y": 68.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 568.0,
+              "top": 399.407814025879,
+              "bottom": 15.999900817871001,
+              "width": 204.0,
+              "height": 68.0,
+              "pivotX": 102.0,
+              "pivotY": 34.0
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_InviteGuild_Btn1_Text",
+                "name": "Text",
+                "path": "Layer/InviteGuild/Btn1/Text",
+                "className": "ccui.Text",
+                "tag": 1866,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 102.99980163574,
+                    "y": 35.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 120.0,
+                    "h": 34.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 102.99980163574,
+                    "y": 35.0
+                  },
+                  "sizeDelta": {
+                    "x": 120.0,
+                    "y": 34.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 42.99980163574,
+                  "top": 16.0,
+                  "bottom": 18.0,
+                  "width": 120.0,
+                  "height": 34.0,
+                  "pivotX": 60.0,
+                  "pivotY": 17.0
+                },
+                "text": "全部同意",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_InviteGuild_Btn2",
+            "name": "Btn2",
+            "path": "Layer/InviteGuild/Btn2",
+            "className": "ccui.Button",
+            "tag": 1872,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 3,
+            "cocos": {
+              "position": {
+                "x": 160.0,
+                "y": 50.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 204.0,
+                "h": 68.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 160.0,
+                "y": 50.0
+              },
+              "sizeDelta": {
+                "x": 204.0,
+                "y": 68.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 58.0,
+              "top": 399.40771484375,
+              "bottom": 16.0,
+              "width": 204.0,
+              "height": 68.0,
+              "pivotX": 102.0,
+              "pivotY": 34.0
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_InviteGuild_Btn2_Text",
+                "name": "Text",
+                "path": "Layer/InviteGuild/Btn2/Text",
+                "className": "ccui.Text",
+                "tag": 1873,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 102.99980163574,
+                    "y": 35.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 120.0,
+                    "h": 34.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 102.99980163574,
+                    "y": 35.0
+                  },
+                  "sizeDelta": {
+                    "x": 120.0,
+                    "y": 34.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 42.99980163574,
+                  "top": 16.0,
+                  "bottom": 18.0,
+                  "width": 120.0,
+                  "height": 34.0,
+                  "pivotX": 60.0,
+                  "pivotY": 17.0
+                },
+                "text": "全部拒绝",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

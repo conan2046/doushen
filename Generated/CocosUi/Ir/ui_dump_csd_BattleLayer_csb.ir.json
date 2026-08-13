@@ -1,0 +1,3075 @@
+{
+  "source": "csd/BattleLayer.csb",
+  "dumpFile": "ui_dump_csd_BattleLayer_csb.json",
+  "rootSize": {
+    "w": 1334.0,
+    "h": 750.0
+  },
+  "nodeCount": 38,
+  "zeroSizeNodeCount": 0,
+  "classCounts": {
+    "cc.Node": 1,
+    "ccui.Layout": 5,
+    "ccui.Button": 4,
+    "ccui.ImageView": 9,
+    "ccui.Text": 18,
+    "ccui.LoadingBar": 1
+  },
+  "root": {
+    "id": "Layer",
+    "name": "Layer",
+    "path": "Layer",
+    "className": "cc.Node",
+    "tag": 1795,
+    "localZOrder": 0,
+    "visible": true,
+    "depth": 0,
+    "sourceIndex": 0,
+    "cocos": {
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "size": {
+        "w": 1334.0,
+        "h": 750.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "rotation": 0.0,
+      "opacity": 255,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      }
+    },
+    "unityRect": {
+      "anchorMin": {
+        "x": 0,
+        "y": 0
+      },
+      "anchorMax": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchoredPosition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "sizeDelta": {
+        "x": 1334.0,
+        "y": 750.0
+      },
+      "localScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1
+      },
+      "localRotationEuler": {
+        "x": 0,
+        "y": 0,
+        "z": -0.0
+      }
+    },
+    "htmlRect": {
+      "left": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "width": 1334.0,
+      "height": 750.0,
+      "pivotX": 0.0,
+      "pivotY": 750.0
+    },
+    "text": "",
+    "color": "#78818f",
+    "children": [
+      {
+        "id": "Layer_Battle",
+        "name": "Battle",
+        "path": "Layer/Battle",
+        "className": "ccui.Layout",
+        "tag": 1842,
+        "localZOrder": 0,
+        "visible": true,
+        "depth": 1,
+        "sourceIndex": 0,
+        "cocos": {
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "anchor": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "size": {
+            "w": 1334.0,
+            "h": 750.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "rotation": 0.0,
+          "opacity": 255,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          }
+        },
+        "unityRect": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "anchoredPosition": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "sizeDelta": {
+            "x": 1334.0,
+            "y": 750.0
+          },
+          "localScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1
+          },
+          "localRotationEuler": {
+            "x": 0,
+            "y": 0,
+            "z": -0.0
+          }
+        },
+        "htmlRect": {
+          "left": 0.0,
+          "top": 0.0,
+          "bottom": 0.0,
+          "width": 1334.0,
+          "height": 750.0,
+          "pivotX": 0.0,
+          "pivotY": 750.0
+        },
+        "text": "",
+        "color": "#d6a23a",
+        "children": [
+          {
+            "id": "Layer_Battle_btn_Locker",
+            "name": "btn_Locker",
+            "path": "Layer/Battle/btn_Locker",
+            "className": "ccui.Button",
+            "tag": 1851,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 0,
+            "cocos": {
+              "position": {
+                "x": 1309.9997558594,
+                "y": 581.80999755859
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 48.659999847412,
+                "h": 50.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 1309.9997558594,
+                "y": 581.80999755859
+              },
+              "sizeDelta": {
+                "x": 48.659999847412,
+                "y": 50.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 1285.669755935694,
+              "top": 143.19000244141,
+              "bottom": 556.80999755859,
+              "width": 48.659999847412,
+              "height": 50.0,
+              "pivotX": 24.329999923706,
+              "pivotY": 25.0
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_Battle_btn_Locker_Arrows",
+                "name": "Arrows",
+                "path": "Layer/Battle/btn_Locker/Arrows",
+                "className": "ccui.ImageView",
+                "tag": 1852,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 24.329999923706,
+                    "y": 25.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 26.0,
+                    "h": 16.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 90.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 24.329999923706,
+                    "y": 25.0
+                  },
+                  "sizeDelta": {
+                    "x": 26.0,
+                    "y": 16.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -90.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 11.329999923706001,
+                  "top": 17.0,
+                  "bottom": 17.0,
+                  "width": 26.0,
+                  "height": 16.0,
+                  "pivotX": 13.0,
+                  "pivotY": 8.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Battle_Panel_QuestAndRanking",
+            "name": "Panel_QuestAndRanking",
+            "path": "Layer/Battle/Panel_QuestAndRanking",
+            "className": "ccui.Layout",
+            "tag": 1853,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 1,
+            "cocos": {
+              "position": {
+                "x": 1334.0014648438,
+                "y": 607.01000976563
+              },
+              "anchor": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "size": {
+                "w": 264.0,
+                "h": 290.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "anchoredPosition": {
+                "x": 1334.0014648438,
+                "y": 607.01000976563
+              },
+              "sizeDelta": {
+                "x": 264.0,
+                "y": 290.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 1070.0014648438,
+              "top": 142.98999023437,
+              "bottom": 317.01000976563,
+              "width": 264.0,
+              "height": 290.0,
+              "pivotX": 264.0,
+              "pivotY": 0.0
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_Battle_Panel_QuestAndRanking_btn_Help",
+                "name": "btn_Help",
+                "path": "Layer/Battle/Panel_QuestAndRanking/btn_Help",
+                "className": "ccui.Button",
+                "tag": 1854,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 25.0,
+                    "y": 263.66000366211
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 48.659999847412,
+                    "h": 50.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 25.0,
+                    "y": 263.66000366211
+                  },
+                  "sizeDelta": {
+                    "x": 48.659999847412,
+                    "y": 50.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.6700000762939986,
+                  "top": 1.3399963378899997,
+                  "bottom": 238.66000366211,
+                  "width": 48.659999847412,
+                  "height": 50.0,
+                  "pivotX": 24.329999923706,
+                  "pivotY": 25.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_btn_Help_Help",
+                    "name": "Help",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/btn_Help/Help",
+                    "className": "ccui.ImageView",
+                    "tag": 1855,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 24.329999923706,
+                        "y": 25.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 30.0,
+                        "h": 30.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 24.329999923706,
+                        "y": 25.0
+                      },
+                      "sizeDelta": {
+                        "x": 30.0,
+                        "y": 30.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 9.329999923706001,
+                      "top": 10.0,
+                      "bottom": 10.0,
+                      "width": 30.0,
+                      "height": 30.0,
+                      "pivotX": 15.0,
+                      "pivotY": 15.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Battle_Panel_QuestAndRanking_CheckBox_Quest",
+                "name": "CheckBox_Quest",
+                "path": "Layer/Battle/Panel_QuestAndRanking/CheckBox_Quest",
+                "className": "ccui.Button",
+                "tag": 3455,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 133.0,
+                    "y": 265.0
+                  },
+                  "anchor": {
+                    "x": 1.0,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 82.0,
+                    "h": 50.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 1.0,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 133.0,
+                    "y": 265.0
+                  },
+                  "sizeDelta": {
+                    "x": 82.0,
+                    "y": 50.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 51.0,
+                  "top": 0.0,
+                  "bottom": 240.0,
+                  "width": 82.0,
+                  "height": 50.0,
+                  "pivotX": 82.0,
+                  "pivotY": 25.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_CheckBox_Quest_Choose",
+                    "name": "Choose",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/CheckBox_Quest/Choose",
+                    "className": "ccui.ImageView",
+                    "tag": 3456,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 41.0,
+                        "y": 25.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 82.0,
+                        "h": 50.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 41.0,
+                        "y": 25.0
+                      },
+                      "sizeDelta": {
+                        "x": 82.0,
+                        "y": 50.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 0.0,
+                      "top": 0.0,
+                      "bottom": 0.0,
+                      "width": 82.0,
+                      "height": 50.0,
+                      "pivotX": 41.0,
+                      "pivotY": 25.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_CheckBox_Quest_Text",
+                    "name": "Text",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/CheckBox_Quest/Text",
+                    "className": "ccui.Text",
+                    "tag": 1857,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 41.0,
+                        "y": 25.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 48.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 41.0,
+                        "y": 25.0
+                      },
+                      "sizeDelta": {
+                        "x": 48.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 17.0,
+                      "top": 12.0,
+                      "bottom": 12.0,
+                      "width": 48.0,
+                      "height": 26.0,
+                      "pivotX": 24.0,
+                      "pivotY": 13.0
+                    },
+                    "text": "擂台",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Battle_Panel_QuestAndRanking_CheckBox_Ranking",
+                "name": "CheckBox_Ranking",
+                "path": "Layer/Battle/Panel_QuestAndRanking/CheckBox_Ranking",
+                "className": "ccui.Button",
+                "tag": 3457,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 216.19999694824,
+                    "y": 265.0
+                  },
+                  "anchor": {
+                    "x": 1.0,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 82.0,
+                    "h": 50.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 1.0,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 216.19999694824,
+                    "y": 265.0
+                  },
+                  "sizeDelta": {
+                    "x": 82.0,
+                    "y": 50.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 134.19999694824,
+                  "top": 0.0,
+                  "bottom": 240.0,
+                  "width": 82.0,
+                  "height": 50.0,
+                  "pivotX": 82.0,
+                  "pivotY": 25.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_CheckBox_Ranking_Choose",
+                    "name": "Choose",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/CheckBox_Ranking/Choose",
+                    "className": "ccui.ImageView",
+                    "tag": 3458,
+                    "localZOrder": 0,
+                    "visible": false,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 41.0,
+                        "y": 25.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 82.0,
+                        "h": 50.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 41.0,
+                        "y": 25.0
+                      },
+                      "sizeDelta": {
+                        "x": 82.0,
+                        "y": 50.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 0.0,
+                      "top": 0.0,
+                      "bottom": 0.0,
+                      "width": 82.0,
+                      "height": 50.0,
+                      "pivotX": 41.0,
+                      "pivotY": 25.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_CheckBox_Ranking_Text",
+                    "name": "Text",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/CheckBox_Ranking/Text",
+                    "className": "ccui.Text",
+                    "tag": 3459,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 41.0,
+                        "y": 25.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 48.0,
+                        "h": 26.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 41.0,
+                        "y": 25.0
+                      },
+                      "sizeDelta": {
+                        "x": 48.0,
+                        "y": 26.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 17.0,
+                      "top": 12.0,
+                      "bottom": 12.0,
+                      "width": 48.0,
+                      "height": 26.0,
+                      "pivotX": 24.0,
+                      "pivotY": 13.0
+                    },
+                    "text": "排名",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle",
+                "name": "Panel_Battle",
+                "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle",
+                "className": "ccui.Layout",
+                "tag": 1860,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 3,
+                "cocos": {
+                  "position": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 263.0,
+                    "h": 239.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 263.0,
+                    "y": 239.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 51.0,
+                  "bottom": 0.0,
+                  "width": 263.0,
+                  "height": 239.0,
+                  "pivotX": 0.0,
+                  "pivotY": 239.0
+                },
+                "text": "",
+                "color": "#d6a23a",
+                "children": [
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle",
+                    "name": "Battle",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle",
+                    "className": "ccui.ImageView",
+                    "tag": 1861,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 0.5,
+                        "y": 239.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 1.0
+                      },
+                      "size": {
+                        "w": 262.0,
+                        "h": 240.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 1.0
+                      },
+                      "anchoredPosition": {
+                        "x": 0.5,
+                        "y": 239.0
+                      },
+                      "sizeDelta": {
+                        "x": 262.0,
+                        "y": 240.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 0.5,
+                      "top": 0.0,
+                      "bottom": -1.0,
+                      "width": 262.0,
+                      "height": 240.0,
+                      "pivotX": 0.0,
+                      "pivotY": 0.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": [
+                      {
+                        "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_Title",
+                        "name": "Title",
+                        "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/Title",
+                        "className": "ccui.Text",
+                        "tag": 1862,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 0.0,
+                            "y": 235.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "size": {
+                            "w": 140.0,
+                            "h": 21.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "anchoredPosition": {
+                            "x": 0.0,
+                            "y": 235.0
+                          },
+                          "sizeDelta": {
+                            "x": 140.0,
+                            "y": 21.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 0.0,
+                          "top": 5.0,
+                          "bottom": 214.0,
+                          "width": 140.0,
+                          "height": 21.0,
+                          "pivotX": 0.0,
+                          "pivotY": 0.0
+                        },
+                        "text": "【活动倒计时】",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_TimeBg",
+                        "name": "TimeBg",
+                        "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/TimeBg",
+                        "className": "ccui.ImageView",
+                        "tag": 1889,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 1,
+                        "cocos": {
+                          "position": {
+                            "x": 131.0,
+                            "y": 190.08619689941
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 200.0,
+                            "h": 18.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 131.0,
+                            "y": 190.08619689941
+                          },
+                          "sizeDelta": {
+                            "x": 200.0,
+                            "y": 18.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 31.0,
+                          "top": 40.91380310059,
+                          "bottom": 181.08619689941,
+                          "width": 200.0,
+                          "height": 18.0,
+                          "pivotX": 100.0,
+                          "pivotY": 9.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": [
+                          {
+                            "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_TimeBg_LoadingBar",
+                            "name": "LoadingBar",
+                            "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/TimeBg/LoadingBar",
+                            "className": "ccui.LoadingBar",
+                            "tag": 1890,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 100.0,
+                                "y": 9.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 200.0,
+                                "h": 18.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 100.0,
+                                "y": 9.0
+                              },
+                              "sizeDelta": {
+                                "x": 200.0,
+                                "y": 18.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 0.0,
+                              "top": 0.0,
+                              "bottom": 0.0,
+                              "width": 200.0,
+                              "height": 18.0,
+                              "pivotX": 100.0,
+                              "pivotY": 9.0
+                            },
+                            "text": "",
+                            "color": "#78818f",
+                            "children": []
+                          },
+                          {
+                            "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_TimeBg_Time",
+                            "name": "Time",
+                            "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/TimeBg/Time",
+                            "className": "ccui.Text",
+                            "tag": 1891,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 1,
+                            "cocos": {
+                              "position": {
+                                "x": 100.0,
+                                "y": 9.0
+                              },
+                              "anchor": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 84.0,
+                                "h": 21.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.5,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 100.0,
+                                "y": 9.0
+                              },
+                              "sizeDelta": {
+                                "x": 84.0,
+                                "y": 21.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 58.0,
+                              "top": -1.5,
+                              "bottom": -1.5,
+                              "width": 84.0,
+                              "height": 21.0,
+                              "pivotX": 42.0,
+                              "pivotY": 10.5
+                            },
+                            "text": "00:00:00",
+                            "color": "#28a36a",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_Result",
+                        "name": "Result",
+                        "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/Result",
+                        "className": "ccui.Text",
+                        "tag": 1863,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 2,
+                        "cocos": {
+                          "position": {
+                            "x": 19.870000839233,
+                            "y": 160.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "size": {
+                            "w": 100.0,
+                            "h": 21.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "anchoredPosition": {
+                            "x": 19.870000839233,
+                            "y": 160.0
+                          },
+                          "sizeDelta": {
+                            "x": 100.0,
+                            "y": 21.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 19.870000839233,
+                          "top": 80.0,
+                          "bottom": 139.0,
+                          "width": 100.0,
+                          "height": 21.0,
+                          "pivotX": 0.0,
+                          "pivotY": 0.0
+                        },
+                        "text": "个人战绩：",
+                        "color": "#28a36a",
+                        "children": [
+                          {
+                            "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_Result_Text",
+                            "name": "Text",
+                            "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/Result/Text",
+                            "className": "ccui.Text",
+                            "tag": 1864,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 95.0,
+                                "y": 10.5
+                              },
+                              "anchor": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 62.0,
+                                "h": 21.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 95.0,
+                                "y": 10.5
+                              },
+                              "sizeDelta": {
+                                "x": 62.0,
+                                "y": 21.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 95.0,
+                              "top": 0.0,
+                              "bottom": 0.0,
+                              "width": 62.0,
+                              "height": 21.0,
+                              "pivotX": 0.0,
+                              "pivotY": 10.5
+                            },
+                            "text": "2胜2负",
+                            "color": "#28a36a",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_Jifen",
+                        "name": "Jifen",
+                        "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/Jifen",
+                        "className": "ccui.Text",
+                        "tag": 1865,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 3,
+                        "cocos": {
+                          "position": {
+                            "x": 19.870000839233,
+                            "y": 130.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "size": {
+                            "w": 100.0,
+                            "h": 21.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "anchoredPosition": {
+                            "x": 19.870000839233,
+                            "y": 130.0
+                          },
+                          "sizeDelta": {
+                            "x": 100.0,
+                            "y": 21.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 19.870000839233,
+                          "top": 110.0,
+                          "bottom": 109.0,
+                          "width": 100.0,
+                          "height": 21.0,
+                          "pivotX": 0.0,
+                          "pivotY": 0.0
+                        },
+                        "text": "个人积分：",
+                        "color": "#28a36a",
+                        "children": [
+                          {
+                            "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_Jifen_Text",
+                            "name": "Text",
+                            "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/Jifen/Text",
+                            "className": "ccui.Text",
+                            "tag": 1866,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 95.0,
+                                "y": 10.5
+                              },
+                              "anchor": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 23.0,
+                                "h": 21.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 95.0,
+                                "y": 10.5
+                              },
+                              "sizeDelta": {
+                                "x": 23.0,
+                                "y": 21.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 95.0,
+                              "top": 0.0,
+                              "bottom": 0.0,
+                              "width": 23.0,
+                              "height": 21.0,
+                              "pivotX": 0.0,
+                              "pivotY": 10.5
+                            },
+                            "text": "50",
+                            "color": "#28a36a",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_Times",
+                        "name": "Times",
+                        "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/Times",
+                        "className": "ccui.Text",
+                        "tag": 1887,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 4,
+                        "cocos": {
+                          "position": {
+                            "x": 19.870000839233,
+                            "y": 100.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "size": {
+                            "w": 140.0,
+                            "h": 21.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "anchoredPosition": {
+                            "x": 19.870000839233,
+                            "y": 100.0
+                          },
+                          "sizeDelta": {
+                            "x": 140.0,
+                            "y": 21.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 19.870000839233,
+                          "top": 140.0,
+                          "bottom": 79.0,
+                          "width": 140.0,
+                          "height": 21.0,
+                          "pivotX": 0.0,
+                          "pivotY": 0.0
+                        },
+                        "text": "剩余战败次数：",
+                        "color": "#28a36a",
+                        "children": [
+                          {
+                            "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_Times_Text",
+                            "name": "Text",
+                            "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/Times/Text",
+                            "className": "ccui.Text",
+                            "tag": 1888,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 135.0,
+                                "y": 10.5
+                              },
+                              "anchor": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 23.0,
+                                "h": 21.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 135.0,
+                                "y": 10.5
+                              },
+                              "sizeDelta": {
+                                "x": 23.0,
+                                "y": 21.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 135.0,
+                              "top": 0.0,
+                              "bottom": 0.0,
+                              "width": 23.0,
+                              "height": 21.0,
+                              "pivotX": 0.0,
+                              "pivotY": 10.5
+                            },
+                            "text": "50",
+                            "color": "#28a36a",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_Matching",
+                        "name": "Matching",
+                        "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/Matching",
+                        "className": "ccui.ImageView",
+                        "tag": 1892,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 5,
+                        "cocos": {
+                          "position": {
+                            "x": 131.0,
+                            "y": 10.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.0
+                          },
+                          "size": {
+                            "w": 200.0,
+                            "h": 46.523700714111
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.0
+                          },
+                          "anchoredPosition": {
+                            "x": 131.0,
+                            "y": 10.0
+                          },
+                          "sizeDelta": {
+                            "x": 200.0,
+                            "y": 46.523700714111
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 31.0,
+                          "top": 183.476299285889,
+                          "bottom": 10.0,
+                          "width": 200.0,
+                          "height": 46.523700714111,
+                          "pivotX": 100.0,
+                          "pivotY": 46.523700714111
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": [
+                          {
+                            "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_Matching_Time",
+                            "name": "Time",
+                            "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/Matching/Time",
+                            "className": "ccui.Text",
+                            "tag": 1893,
+                            "localZOrder": 0,
+                            "visible": true,
+                            "depth": 6,
+                            "sourceIndex": 0,
+                            "cocos": {
+                              "position": {
+                                "x": 15.0,
+                                "y": 23.26189994812
+                              },
+                              "anchor": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "size": {
+                                "w": 120.0,
+                                "h": 21.0
+                              },
+                              "scale": {
+                                "x": 1.0,
+                                "y": 1.0
+                              },
+                              "rotation": 0.0,
+                              "opacity": 255,
+                              "color": {
+                                "b": 255,
+                                "g": 255,
+                                "r": 255
+                              }
+                            },
+                            "unityRect": {
+                              "anchorMin": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "anchorMax": {
+                                "x": 0,
+                                "y": 0
+                              },
+                              "pivot": {
+                                "x": 0.0,
+                                "y": 0.5
+                              },
+                              "anchoredPosition": {
+                                "x": 15.0,
+                                "y": 23.26189994812
+                              },
+                              "sizeDelta": {
+                                "x": 120.0,
+                                "y": 21.0
+                              },
+                              "localScale": {
+                                "x": 1.0,
+                                "y": 1.0,
+                                "z": 1
+                              },
+                              "localRotationEuler": {
+                                "x": 0,
+                                "y": 0,
+                                "z": -0.0
+                              }
+                            },
+                            "htmlRect": {
+                              "left": 15.0,
+                              "top": 12.761800765990998,
+                              "bottom": 12.76189994812,
+                              "width": 120.0,
+                              "height": 21.0,
+                              "pivotX": 0.0,
+                              "pivotY": 10.5
+                            },
+                            "text": "匹配冷却中：",
+                            "color": "#28a36a",
+                            "children": [
+                              {
+                                "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Battle_Battle_Matching_Time_Text",
+                                "name": "Text",
+                                "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Battle/Battle/Matching/Time/Text",
+                                "className": "ccui.Text",
+                                "tag": 1894,
+                                "localZOrder": 0,
+                                "visible": true,
+                                "depth": 7,
+                                "sourceIndex": 0,
+                                "cocos": {
+                                  "position": {
+                                    "x": 115.0,
+                                    "y": 10.5
+                                  },
+                                  "anchor": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "size": {
+                                    "w": 54.0,
+                                    "h": 21.0
+                                  },
+                                  "scale": {
+                                    "x": 1.0,
+                                    "y": 1.0
+                                  },
+                                  "rotation": 0.0,
+                                  "opacity": 255,
+                                  "color": {
+                                    "b": 255,
+                                    "g": 255,
+                                    "r": 255
+                                  }
+                                },
+                                "unityRect": {
+                                  "anchorMin": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "anchorMax": {
+                                    "x": 0,
+                                    "y": 0
+                                  },
+                                  "pivot": {
+                                    "x": 0.0,
+                                    "y": 0.5
+                                  },
+                                  "anchoredPosition": {
+                                    "x": 115.0,
+                                    "y": 10.5
+                                  },
+                                  "sizeDelta": {
+                                    "x": 54.0,
+                                    "y": 21.0
+                                  },
+                                  "localScale": {
+                                    "x": 1.0,
+                                    "y": 1.0,
+                                    "z": 1
+                                  },
+                                  "localRotationEuler": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "z": -0.0
+                                  }
+                                },
+                                "htmlRect": {
+                                  "left": 115.0,
+                                  "top": 0.0,
+                                  "bottom": 0.0,
+                                  "width": 54.0,
+                                  "height": 21.0,
+                                  "pivotX": 0.0,
+                                  "pivotY": 10.5
+                                },
+                                "text": "00:00",
+                                "color": "#28a36a",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Ranking",
+                "name": "Panel_Ranking",
+                "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Ranking",
+                "className": "ccui.Layout",
+                "tag": 1877,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 4,
+                "cocos": {
+                  "position": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 263.0,
+                    "h": 239.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 263.0,
+                    "y": 239.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 51.0,
+                  "bottom": 0.0,
+                  "width": 263.0,
+                  "height": 239.0,
+                  "pivotX": 0.0,
+                  "pivotY": 239.0
+                },
+                "text": "",
+                "color": "#d6a23a",
+                "children": [
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Ranking_bg",
+                    "name": "bg",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Ranking/bg",
+                    "className": "ccui.ImageView",
+                    "tag": 1878,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 0.5,
+                        "y": 0.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 262.0,
+                        "h": 238.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 0.5,
+                        "y": 0.0
+                      },
+                      "sizeDelta": {
+                        "x": 262.0,
+                        "y": 238.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 0.5,
+                      "top": 1.0,
+                      "bottom": 0.0,
+                      "width": 262.0,
+                      "height": 238.0,
+                      "pivotX": 0.0,
+                      "pivotY": 238.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Ranking_Ranking",
+                    "name": "Ranking",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Ranking/Ranking",
+                    "className": "ccui.Text",
+                    "tag": 1879,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 28.0,
+                        "y": 222.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 40.0,
+                        "h": 21.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 28.0,
+                        "y": 222.0
+                      },
+                      "sizeDelta": {
+                        "x": 40.0,
+                        "y": 21.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 8.0,
+                      "top": 6.5,
+                      "bottom": 211.5,
+                      "width": 40.0,
+                      "height": 21.0,
+                      "pivotX": 20.0,
+                      "pivotY": 10.5
+                    },
+                    "text": "名次",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Ranking_Name",
+                    "name": "Name",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Ranking/Name",
+                    "className": "ccui.Text",
+                    "tag": 1880,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 2,
+                    "cocos": {
+                      "position": {
+                        "x": 123.61000061035,
+                        "y": 222.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 40.0,
+                        "h": 21.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 123.61000061035,
+                        "y": 222.0
+                      },
+                      "sizeDelta": {
+                        "x": 40.0,
+                        "y": 21.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 103.61000061035,
+                      "top": 6.5,
+                      "bottom": 211.5,
+                      "width": 40.0,
+                      "height": 21.0,
+                      "pivotX": 20.0,
+                      "pivotY": 10.5
+                    },
+                    "text": "名称",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Ranking_Point",
+                    "name": "Point",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Ranking/Point",
+                    "className": "ccui.Text",
+                    "tag": 1881,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 3,
+                    "cocos": {
+                      "position": {
+                        "x": 208.5,
+                        "y": 222.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 40.0,
+                        "h": 21.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 208.5,
+                        "y": 222.0
+                      },
+                      "sizeDelta": {
+                        "x": 40.0,
+                        "y": 21.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 188.5,
+                      "top": 6.5,
+                      "bottom": 211.5,
+                      "width": 40.0,
+                      "height": 21.0,
+                      "pivotX": 20.0,
+                      "pivotY": 10.5
+                    },
+                    "text": "积分",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Ranking_ListView",
+                    "name": "ListView",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Ranking/ListView",
+                    "className": "ccui.Layout",
+                    "tag": 1794,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 4,
+                    "cocos": {
+                      "position": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 263.0,
+                        "h": 201.53999328613
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "sizeDelta": {
+                        "x": 263.0,
+                        "y": 201.53999328613
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 0.0,
+                      "top": 37.46000671387,
+                      "bottom": 0.0,
+                      "width": 263.0,
+                      "height": 201.53999328613,
+                      "pivotX": 0.0,
+                      "pivotY": 201.53999328613
+                    },
+                    "text": "",
+                    "color": "#d6a23a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Ranking_Item",
+                    "name": "Item",
+                    "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Ranking/Item",
+                    "className": "ccui.ImageView",
+                    "tag": 1883,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 5,
+                    "cocos": {
+                      "position": {
+                        "x": 1767.0600585938,
+                        "y": -965.35906982422
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 261.0,
+                        "h": 25.999900817871
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 1767.0600585938,
+                        "y": -965.35906982422
+                      },
+                      "sizeDelta": {
+                        "x": 261.0,
+                        "y": 25.999900817871
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 1767.0600585938,
+                      "top": 1178.359169006349,
+                      "bottom": -965.35906982422,
+                      "width": 261.0,
+                      "height": 25.999900817871,
+                      "pivotX": 0.0,
+                      "pivotY": 25.999900817871
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": [
+                      {
+                        "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Ranking_Item_Ranking",
+                        "name": "Ranking",
+                        "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Ranking/Item/Ranking",
+                        "className": "ccui.Text",
+                        "tag": 1884,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 28.0,
+                            "y": 13.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 7.0,
+                            "h": 20.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 28.0,
+                            "y": 13.0
+                          },
+                          "sizeDelta": {
+                            "x": 7.0,
+                            "y": 20.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 24.5,
+                          "top": 2.9999008178710014,
+                          "bottom": 3.0,
+                          "width": 7.0,
+                          "height": 20.0,
+                          "pivotX": 3.5,
+                          "pivotY": 10.0
+                        },
+                        "text": "1",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Ranking_Item_Name",
+                        "name": "Name",
+                        "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Ranking/Item/Name",
+                        "className": "ccui.Text",
+                        "tag": 1885,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 1,
+                        "cocos": {
+                          "position": {
+                            "x": 121.8411026001,
+                            "y": 13.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 108.0,
+                            "h": 20.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 121.8411026001,
+                            "y": 13.0
+                          },
+                          "sizeDelta": {
+                            "x": 108.0,
+                            "y": 20.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 67.8411026001,
+                          "top": 2.9999008178710014,
+                          "bottom": 3.0,
+                          "width": 108.0,
+                          "height": 20.0,
+                          "pivotX": 54.0,
+                          "pivotY": 10.0
+                        },
+                        "text": "名最多六个字",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Battle_Panel_QuestAndRanking_Panel_Ranking_Item_Point",
+                        "name": "Point",
+                        "path": "Layer/Battle/Panel_QuestAndRanking/Panel_Ranking/Item/Point",
+                        "className": "ccui.Text",
+                        "tag": 1886,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 2,
+                        "cocos": {
+                          "position": {
+                            "x": 216.83999633789,
+                            "y": 13.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 21.0,
+                            "h": 20.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 216.83999633789,
+                            "y": 13.0
+                          },
+                          "sizeDelta": {
+                            "x": 21.0,
+                            "y": 20.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 206.33999633789,
+                          "top": 2.9999008178710014,
+                          "bottom": 3.0,
+                          "width": 21.0,
+                          "height": 20.0,
+                          "pivotX": 10.5,
+                          "pivotY": 10.0
+                        },
+                        "text": "90",
+                        "color": "#28a36a",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

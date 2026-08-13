@@ -1,0 +1,2832 @@
+{
+  "source": "csd/loginLayer.csb",
+  "dumpFile": "ui_dump_csd_loginLayer_csb.json",
+  "rootSize": {
+    "w": 1334.0,
+    "h": 750.0
+  },
+  "nodeCount": 35,
+  "zeroSizeNodeCount": 0,
+  "classCounts": {
+    "cc.Node": 1,
+    "ccui.Layout": 4,
+    "ccui.ImageView": 7,
+    "ccui.Text": 13,
+    "ccui.TextField": 2,
+    "ccui.Button": 8
+  },
+  "root": {
+    "id": "Layer",
+    "name": "Layer",
+    "path": "Layer",
+    "className": "cc.Node",
+    "tag": 3,
+    "localZOrder": 0,
+    "visible": true,
+    "depth": 0,
+    "sourceIndex": 0,
+    "cocos": {
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "size": {
+        "w": 1334.0,
+        "h": 750.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "rotation": 0.0,
+      "opacity": 255,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      }
+    },
+    "unityRect": {
+      "anchorMin": {
+        "x": 0,
+        "y": 0
+      },
+      "anchorMax": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchoredPosition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "sizeDelta": {
+        "x": 1334.0,
+        "y": 750.0
+      },
+      "localScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1
+      },
+      "localRotationEuler": {
+        "x": 0,
+        "y": 0,
+        "z": -0.0
+      }
+    },
+    "htmlRect": {
+      "left": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "width": 1334.0,
+      "height": 750.0,
+      "pivotX": 0.0,
+      "pivotY": 750.0
+    },
+    "text": "",
+    "color": "#78818f",
+    "children": [
+      {
+        "id": "Layer_Login",
+        "name": "Login",
+        "path": "Layer/Login",
+        "className": "ccui.Layout",
+        "tag": 10,
+        "localZOrder": 0,
+        "visible": true,
+        "depth": 1,
+        "sourceIndex": 0,
+        "cocos": {
+          "position": {
+            "x": 667.0,
+            "y": 300.0
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "size": {
+            "w": 600.0,
+            "h": 300.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "rotation": 0.0,
+          "opacity": 255,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          }
+        },
+        "unityRect": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "anchoredPosition": {
+            "x": 667.0,
+            "y": 300.0
+          },
+          "sizeDelta": {
+            "x": 600.0,
+            "y": 300.0
+          },
+          "localScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1
+          },
+          "localRotationEuler": {
+            "x": 0,
+            "y": 0,
+            "z": -0.0
+          }
+        },
+        "htmlRect": {
+          "left": 367.0,
+          "top": 300.0,
+          "bottom": 150.0,
+          "width": 600.0,
+          "height": 300.0,
+          "pivotX": 300.0,
+          "pivotY": 150.0
+        },
+        "text": "",
+        "color": "#d6a23a",
+        "children": [
+          {
+            "id": "Layer_Login_bg",
+            "name": "bg",
+            "path": "Layer/Login/bg",
+            "className": "ccui.ImageView",
+            "tag": 27,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 0,
+            "cocos": {
+              "position": {
+                "x": 300.0,
+                "y": 176.00999450684
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 600.0,
+                "h": 280.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 300.0,
+                "y": 176.00999450684
+              },
+              "sizeDelta": {
+                "x": 600.0,
+                "y": 280.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 0.0,
+              "top": -16.00999450684003,
+              "bottom": 36.00999450684,
+              "width": 600.0,
+              "height": 280.0,
+              "pivotX": 300.0,
+              "pivotY": 140.0
+            },
+            "text": "",
+            "color": "#4f8cff",
+            "children": [
+              {
+                "id": "Layer_Login_bg_Image",
+                "name": "Image",
+                "path": "Layer/Login/bg/Image",
+                "className": "ccui.ImageView",
+                "tag": 29,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 300.0,
+                    "y": 140.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 510.0,
+                    "h": 264.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 300.0,
+                    "y": 140.0
+                  },
+                  "sizeDelta": {
+                    "x": 510.0,
+                    "y": 264.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 45.0,
+                  "top": 8.0,
+                  "bottom": 8.0,
+                  "width": 510.0,
+                  "height": 264.0,
+                  "pivotX": 255.0,
+                  "pivotY": 132.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Login_InputField_user",
+            "name": "InputField_user",
+            "path": "Layer/Login/InputField_user",
+            "className": "ccui.Layout",
+            "tag": 11,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 1,
+            "cocos": {
+              "position": {
+                "x": 296.45999145508,
+                "y": 256.85998535156
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 456.0,
+                "h": 55.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 296.45999145508,
+                "y": 256.85998535156
+              },
+              "sizeDelta": {
+                "x": 456.0,
+                "y": 55.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 68.45999145508,
+              "top": 15.640014648440001,
+              "bottom": 229.35998535156,
+              "width": 456.0,
+              "height": 55.0,
+              "pivotX": 228.0,
+              "pivotY": 27.5
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_Login_InputField_user_bg",
+                "name": "bg",
+                "path": "Layer/Login/InputField_user/bg",
+                "className": "ccui.ImageView",
+                "tag": 30,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 240.4488067627,
+                    "y": 27.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 280.0,
+                    "h": 54.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 240.4488067627,
+                    "y": 27.5
+                  },
+                  "sizeDelta": {
+                    "x": 280.0,
+                    "y": 54.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 100.4488067627,
+                  "top": 0.5,
+                  "bottom": 0.5,
+                  "width": 280.0,
+                  "height": 54.0,
+                  "pivotX": 140.0,
+                  "pivotY": 27.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              },
+              {
+                "id": "Layer_Login_InputField_user_Text",
+                "name": "Text",
+                "path": "Layer/Login/InputField_user/Text",
+                "className": "ccui.Text",
+                "tag": 15,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 51.801601409912,
+                    "y": 27.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 60.0,
+                    "h": 36.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 51.801601409912,
+                    "y": 27.5
+                  },
+                  "sizeDelta": {
+                    "x": 60.0,
+                    "y": 36.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 21.801601409912003,
+                  "top": 9.5,
+                  "bottom": 9.5,
+                  "width": 60.0,
+                  "height": 36.0,
+                  "pivotX": 30.0,
+                  "pivotY": 18.0
+                },
+                "text": "账号",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_Login_InputField_user_TextField",
+                "name": "TextField",
+                "path": "Layer/Login/InputField_user/TextField",
+                "className": "ccui.TextField",
+                "tag": 16,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 107.98079681396,
+                    "y": 27.5
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 300.0,
+                    "h": 35.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 250,
+                    "g": 230,
+                    "r": 230
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 107.98079681396,
+                    "y": 27.5
+                  },
+                  "sizeDelta": {
+                    "x": 300.0,
+                    "y": 35.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 107.98079681396,
+                  "top": 10.0,
+                  "bottom": 10.0,
+                  "width": 300.0,
+                  "height": 35.0,
+                  "pivotX": 0.0,
+                  "pivotY": 17.5
+                },
+                "text": "",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Login_InputField_ps",
+            "name": "InputField_ps",
+            "path": "Layer/Login/InputField_ps",
+            "className": "ccui.Layout",
+            "tag": 17,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 2,
+            "cocos": {
+              "position": {
+                "x": 296.16000366211,
+                "y": 180.89999389648
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 456.0,
+                "h": 55.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 296.16000366211,
+                "y": 180.89999389648
+              },
+              "sizeDelta": {
+                "x": 456.0,
+                "y": 55.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 68.16000366211,
+              "top": 91.60000610352,
+              "bottom": 153.39999389648,
+              "width": 456.0,
+              "height": 55.0,
+              "pivotX": 228.0,
+              "pivotY": 27.5
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_Login_InputField_ps_bg",
+                "name": "bg",
+                "path": "Layer/Login/InputField_ps/bg",
+                "className": "ccui.ImageView",
+                "tag": 31,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 240.4488067627,
+                    "y": 27.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 280.0,
+                    "h": 54.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 240.4488067627,
+                    "y": 27.5
+                  },
+                  "sizeDelta": {
+                    "x": 280.0,
+                    "y": 54.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 100.4488067627,
+                  "top": 0.5,
+                  "bottom": 0.5,
+                  "width": 280.0,
+                  "height": 54.0,
+                  "pivotX": 140.0,
+                  "pivotY": 27.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              },
+              {
+                "id": "Layer_Login_InputField_ps_Text",
+                "name": "Text",
+                "path": "Layer/Login/InputField_ps/Text",
+                "className": "ccui.Text",
+                "tag": 19,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 51.801601409912,
+                    "y": 27.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 60.0,
+                    "h": 36.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 51.801601409912,
+                    "y": 27.5
+                  },
+                  "sizeDelta": {
+                    "x": 60.0,
+                    "y": 36.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 21.801601409912003,
+                  "top": 9.5,
+                  "bottom": 9.5,
+                  "width": 60.0,
+                  "height": 36.0,
+                  "pivotX": 30.0,
+                  "pivotY": 18.0
+                },
+                "text": "密码",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_Login_InputField_ps_TextField_Copy",
+                "name": "TextField_Copy",
+                "path": "Layer/Login/InputField_ps/TextField_Copy",
+                "className": "ccui.TextField",
+                "tag": 20,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 107.98079681396,
+                    "y": 27.5
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 300.0,
+                    "h": 35.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 250,
+                    "g": 230,
+                    "r": 230
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 107.98079681396,
+                    "y": 27.5
+                  },
+                  "sizeDelta": {
+                    "x": 300.0,
+                    "y": 35.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 107.98079681396,
+                  "top": 10.0,
+                  "bottom": 10.0,
+                  "width": 300.0,
+                  "height": 35.0,
+                  "pivotX": 0.0,
+                  "pivotY": 17.5
+                },
+                "text": "",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Login_Btn_Sever",
+            "name": "Btn_Sever",
+            "path": "Layer/Login/Btn_Sever",
+            "className": "ccui.Button",
+            "tag": 23,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 3,
+            "cocos": {
+              "position": {
+                "x": 303.23999023438,
+                "y": 222.96000671387
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 452.0,
+                "h": 60.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 303.23999023438,
+                "y": 222.96000671387
+              },
+              "sizeDelta": {
+                "x": 452.0,
+                "y": 60.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 77.23999023438,
+              "top": 47.03999328613,
+              "bottom": 192.96000671387,
+              "width": 452.0,
+              "height": 60.0,
+              "pivotX": 226.0,
+              "pivotY": 30.0
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_Login_Btn_Sever_SeverName",
+                "name": "SeverName",
+                "path": "Layer/Login/Btn_Sever/SeverName",
+                "className": "ccui.Text",
+                "tag": 24,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 197.9308013916,
+                    "y": 30.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 139.0,
+                    "h": 26.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 197.9308013916,
+                    "y": 30.0
+                  },
+                  "sizeDelta": {
+                    "x": 139.0,
+                    "y": 26.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 128.4308013916,
+                  "top": 17.0,
+                  "bottom": 17.0,
+                  "width": 139.0,
+                  "height": 26.0,
+                  "pivotX": 69.5,
+                  "pivotY": 13.0
+                },
+                "text": "s99-服务器名",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_Login_Btn_Sever_type",
+                "name": "type",
+                "path": "Layer/Login/Btn_Sever/type",
+                "className": "ccui.ImageView",
+                "tag": 33,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 104.80940246582,
+                    "y": 30.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 26.0,
+                    "h": 26.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 104.80940246582,
+                    "y": 30.0
+                  },
+                  "sizeDelta": {
+                    "x": 26.0,
+                    "y": 26.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 91.80940246582,
+                  "top": 17.0,
+                  "bottom": 17.0,
+                  "width": 26.0,
+                  "height": 26.0,
+                  "pivotX": 13.0,
+                  "pivotY": 13.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              },
+              {
+                "id": "Layer_Login_Btn_Sever_Text",
+                "name": "Text",
+                "path": "Layer/Login/Btn_Sever/Text",
+                "className": "ccui.Text",
+                "tag": 32,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 330.11441040039,
+                    "y": 30.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 104.0,
+                    "h": 24.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 330.11441040039,
+                    "y": 30.0
+                  },
+                  "sizeDelta": {
+                    "x": 104.0,
+                    "y": 24.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 278.11441040039,
+                  "top": 18.0,
+                  "bottom": 18.0,
+                  "width": 104.0,
+                  "height": 24.0,
+                  "pivotX": 52.0,
+                  "pivotY": 12.0
+                },
+                "text": "(点击换区)",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Login_Btn_Play",
+            "name": "Btn_Play",
+            "path": "Layer/Login/Btn_Play",
+            "className": "ccui.Button",
+            "tag": 22,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 4,
+            "cocos": {
+              "position": {
+                "x": 419.45999145508,
+                "y": 123.98999786377
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 164.0,
+                "h": 57.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 419.45999145508,
+                "y": 123.98999786377
+              },
+              "sizeDelta": {
+                "x": 164.0,
+                "y": 57.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 337.45999145508,
+              "top": 147.51000213623,
+              "bottom": 95.48999786377,
+              "width": 164.0,
+              "height": 57.0,
+              "pivotX": 82.0,
+              "pivotY": 28.5
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_Login_Btn_Play_Text",
+                "name": "Text",
+                "path": "Layer/Login/Btn_Play/Text",
+                "className": "ccui.Text",
+                "tag": 96,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 136.0,
+                    "h": 41.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "sizeDelta": {
+                    "x": 136.0,
+                    "y": 41.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 14.0,
+                  "top": 8.0,
+                  "bottom": 8.0,
+                  "width": 136.0,
+                  "height": 41.0,
+                  "pivotX": 68.0,
+                  "pivotY": 20.5
+                },
+                "text": "进入游戏",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Login_Btn_handover",
+            "name": "Btn_handover",
+            "path": "Layer/Login/Btn_handover",
+            "className": "ccui.Button",
+            "tag": 346,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 5,
+            "cocos": {
+              "position": {
+                "x": 188.2200012207,
+                "y": 123.98999786377
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 164.0,
+                "h": 57.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 188.2200012207,
+                "y": 123.98999786377
+              },
+              "sizeDelta": {
+                "x": 164.0,
+                "y": 57.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 106.2200012207,
+              "top": 147.51000213623,
+              "bottom": 95.48999786377,
+              "width": 164.0,
+              "height": 57.0,
+              "pivotX": 82.0,
+              "pivotY": 28.5
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_Login_Btn_handover_Text",
+                "name": "Text",
+                "path": "Layer/Login/Btn_handover/Text",
+                "className": "ccui.Text",
+                "tag": 347,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 136.0,
+                    "h": 41.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "sizeDelta": {
+                    "x": 136.0,
+                    "y": 41.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 14.0,
+                  "top": 8.0,
+                  "bottom": 8.0,
+                  "width": 136.0,
+                  "height": 41.0,
+                  "pivotX": 68.0,
+                  "pivotY": 20.5
+                },
+                "text": "切换账号",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Login_Btn_Register",
+            "name": "Btn_Register",
+            "path": "Layer/Login/Btn_Register",
+            "className": "ccui.Button",
+            "tag": 23,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 6,
+            "cocos": {
+              "position": {
+                "x": 162.0,
+                "y": 90.300003051758
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 164.0,
+                "h": 57.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 162.0,
+                "y": 90.300003051758
+              },
+              "sizeDelta": {
+                "x": 164.0,
+                "y": 57.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 80.0,
+              "top": 181.19999694824202,
+              "bottom": 61.800003051758,
+              "width": 164.0,
+              "height": 57.0,
+              "pivotX": 82.0,
+              "pivotY": 28.5
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_Login_Btn_Register_Text",
+                "name": "Text",
+                "path": "Layer/Login/Btn_Register/Text",
+                "className": "ccui.Text",
+                "tag": 94,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 68.0,
+                    "h": 41.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "sizeDelta": {
+                    "x": 68.0,
+                    "y": 41.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 48.0,
+                  "top": 8.0,
+                  "bottom": 8.0,
+                  "width": 68.0,
+                  "height": 41.0,
+                  "pivotX": 34.0,
+                  "pivotY": 20.5
+                },
+                "text": "注册",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Login_Btn_Login",
+            "name": "Btn_Login",
+            "path": "Layer/Login/Btn_Login",
+            "className": "ccui.Button",
+            "tag": 24,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 7,
+            "cocos": {
+              "position": {
+                "x": 438.0,
+                "y": 91.050003051758
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 164.0,
+                "h": 57.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 438.0,
+                "y": 91.050003051758
+              },
+              "sizeDelta": {
+                "x": 164.0,
+                "y": 57.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 356.0,
+              "top": 180.44999694824202,
+              "bottom": 62.550003051758,
+              "width": 164.0,
+              "height": 57.0,
+              "pivotX": 82.0,
+              "pivotY": 28.5
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_Login_Btn_Login_Text",
+                "name": "Text",
+                "path": "Layer/Login/Btn_Login/Text",
+                "className": "ccui.Text",
+                "tag": 95,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 68.0,
+                    "h": 41.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "sizeDelta": {
+                    "x": 68.0,
+                    "y": 41.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 48.0,
+                  "top": 8.0,
+                  "bottom": 8.0,
+                  "width": 68.0,
+                  "height": 41.0,
+                  "pivotX": 34.0,
+                  "pivotY": 20.5
+                },
+                "text": "登录",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Login_Panel_1",
+            "name": "Panel_1",
+            "path": "Layer/Login/Panel_1",
+            "className": "ccui.Layout",
+            "tag": 2011,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 8,
+            "cocos": {
+              "position": {
+                "x": 300.00241088867,
+                "y": -150.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "size": {
+                "w": 1334.0,
+                "h": 120.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": 300.00241088867,
+                "y": -150.0
+              },
+              "sizeDelta": {
+                "x": 1334.0,
+                "y": 120.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -366.99758911133,
+              "top": 330.0,
+              "bottom": -150.0,
+              "width": 1334.0,
+              "height": 120.0,
+              "pivotX": 667.0,
+              "pivotY": 120.0
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_Login_Panel_1_Info",
+                "name": "Info",
+                "path": "Layer/Login/Panel_1/Info",
+                "className": "ccui.Text",
+                "tag": 25,
+                "localZOrder": 0,
+                "visible": false,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 667.0,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 1334.0,
+                    "h": 80.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 667.0,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 1334.0,
+                    "y": 80.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 40.0,
+                  "bottom": 0.0,
+                  "width": 1334.0,
+                  "height": 80.0,
+                  "pivotX": 667.0,
+                  "pivotY": 80.0
+                },
+                "text": "\n抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_Login_Panel_1_Text_1",
+                "name": "Text_1",
+                "path": "Layer/Login/Panel_1/Text_1",
+                "className": "ccui.Text",
+                "tag": 2012,
+                "localZOrder": 0,
+                "visible": false,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 667.0,
+                    "y": 50.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 758.0,
+                    "h": 84.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 667.0,
+                    "y": 50.0
+                  },
+                  "sizeDelta": {
+                    "x": 758.0,
+                    "y": 84.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 288.0,
+                  "top": -14.0,
+                  "bottom": 50.0,
+                  "width": 758.0,
+                  "height": 84.0,
+                  "pivotX": 379.0,
+                  "pivotY": 84.0
+                },
+                "text": "著作权人：炫彩互动网络科技有限公司\n出版单位：江苏凤凰电子音像出版社有限公司\n运营单位：炫彩互动网络科技有限公司                  批准文号：新广出审〔2016〕4800号\n出版物号：ISBN 978-7-7979-3341-4                    文网文号：苏网文[2019]1428-047号",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Login_Btn_Login_sdk",
+            "name": "Btn_Login_sdk",
+            "path": "Layer/Login/Btn_Login_sdk",
+            "className": "ccui.Button",
+            "tag": 1018,
+            "localZOrder": 0,
+            "visible": false,
+            "depth": 2,
+            "sourceIndex": 9,
+            "cocos": {
+              "position": {
+                "x": 300.0,
+                "y": 120.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 164.0,
+                "h": 57.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 300.0,
+                "y": 120.0
+              },
+              "sizeDelta": {
+                "x": 164.0,
+                "y": 57.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 218.0,
+              "top": 151.5,
+              "bottom": 91.5,
+              "width": 164.0,
+              "height": 57.0,
+              "pivotX": 82.0,
+              "pivotY": 28.5
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_Login_Btn_Login_sdk_Text",
+                "name": "Text",
+                "path": "Layer/Login/Btn_Login_sdk/Text",
+                "className": "ccui.Text",
+                "tag": 1019,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 68.0,
+                    "h": 41.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 82.0,
+                    "y": 28.5
+                  },
+                  "sizeDelta": {
+                    "x": 68.0,
+                    "y": 41.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 48.0,
+                  "top": 8.0,
+                  "bottom": 8.0,
+                  "width": 68.0,
+                  "height": 41.0,
+                  "pivotX": 34.0,
+                  "pivotY": 20.5
+                },
+                "text": "登录",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Login_Btn_Login_qq",
+            "name": "Btn_Login_qq",
+            "path": "Layer/Login/Btn_Login_qq",
+            "className": "ccui.Button",
+            "tag": 5734,
+            "localZOrder": 0,
+            "visible": false,
+            "depth": 2,
+            "sourceIndex": 10,
+            "cocos": {
+              "position": {
+                "x": 115.0,
+                "y": 46.889999389648
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 310.0,
+                "h": 82.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 115.0,
+                "y": 46.889999389648
+              },
+              "sizeDelta": {
+                "x": 310.0,
+                "y": 82.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -40.0,
+              "top": 212.11000061035202,
+              "bottom": 5.889999389647997,
+              "width": 310.0,
+              "height": 82.0,
+              "pivotX": 155.0,
+              "pivotY": 41.0
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_Login_Btn_Login_qq_Image",
+                "name": "Image",
+                "path": "Layer/Login/Btn_Login_qq/Image",
+                "className": "ccui.ImageView",
+                "tag": 5738,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 50.0,
+                    "y": 41.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 69.0,
+                    "h": 83.0
+                  },
+                  "scale": {
+                    "x": 0.69999998807907,
+                    "y": 0.69999998807907
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 50.0,
+                    "y": 41.0
+                  },
+                  "sizeDelta": {
+                    "x": 69.0,
+                    "y": 83.0
+                  },
+                  "localScale": {
+                    "x": 0.69999998807907,
+                    "y": 0.69999998807907,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 15.5,
+                  "top": -0.5,
+                  "bottom": -0.5,
+                  "width": 69.0,
+                  "height": 83.0,
+                  "pivotX": 34.5,
+                  "pivotY": 41.5
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              },
+              {
+                "id": "Layer_Login_Btn_Login_qq_Text",
+                "name": "Text",
+                "path": "Layer/Login/Btn_Login_qq/Text",
+                "className": "ccui.Text",
+                "tag": 5735,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 176.04899597168,
+                    "y": 43.763401031494
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 148.0,
+                    "h": 42.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 176.04899597168,
+                    "y": 43.763401031494
+                  },
+                  "sizeDelta": {
+                    "x": 148.0,
+                    "y": 42.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 102.04899597168,
+                  "top": 17.236598968506,
+                  "bottom": 22.763401031494,
+                  "width": 148.0,
+                  "height": 42.0,
+                  "pivotX": 74.0,
+                  "pivotY": 21.0
+                },
+                "text": "QQ登录",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Login_Btn_Login_wx",
+            "name": "Btn_Login_wx",
+            "path": "Layer/Login/Btn_Login_wx",
+            "className": "ccui.Button",
+            "tag": 5736,
+            "localZOrder": 0,
+            "visible": false,
+            "depth": 2,
+            "sourceIndex": 11,
+            "cocos": {
+              "position": {
+                "x": 485.0,
+                "y": 46.889999389648
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 310.0,
+                "h": 82.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 485.0,
+                "y": 46.889999389648
+              },
+              "sizeDelta": {
+                "x": 310.0,
+                "y": 82.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 330.0,
+              "top": 212.11000061035202,
+              "bottom": 5.889999389647997,
+              "width": 310.0,
+              "height": 82.0,
+              "pivotX": 155.0,
+              "pivotY": 41.0
+            },
+            "text": "",
+            "color": "#e8684a",
+            "children": [
+              {
+                "id": "Layer_Login_Btn_Login_wx_Image",
+                "name": "Image",
+                "path": "Layer/Login/Btn_Login_wx/Image",
+                "className": "ccui.ImageView",
+                "tag": 5739,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 60.0,
+                    "y": 41.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 100.0,
+                    "h": 80.0
+                  },
+                  "scale": {
+                    "x": 0.69999998807907,
+                    "y": 0.69999998807907
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 60.0,
+                    "y": 41.0
+                  },
+                  "sizeDelta": {
+                    "x": 100.0,
+                    "y": 80.0
+                  },
+                  "localScale": {
+                    "x": 0.69999998807907,
+                    "y": 0.69999998807907,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 10.0,
+                  "top": 1.0,
+                  "bottom": 1.0,
+                  "width": 100.0,
+                  "height": 80.0,
+                  "pivotX": 50.0,
+                  "pivotY": 40.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              },
+              {
+                "id": "Layer_Login_Btn_Login_wx_Text",
+                "name": "Text",
+                "path": "Layer/Login/Btn_Login_wx/Text",
+                "className": "ccui.Text",
+                "tag": 5737,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 192.19999694824,
+                    "y": 41.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 160.0,
+                    "h": 42.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 192.19999694824,
+                    "y": 41.0
+                  },
+                  "sizeDelta": {
+                    "x": 160.0,
+                    "y": 42.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 112.19999694824,
+                  "top": 20.0,
+                  "bottom": 20.0,
+                  "width": 160.0,
+                  "height": 42.0,
+                  "pivotX": 80.0,
+                  "pivotY": 21.0
+                },
+                "text": "微信登录",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

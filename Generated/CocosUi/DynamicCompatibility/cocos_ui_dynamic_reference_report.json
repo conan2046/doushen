@@ -1,0 +1,61 @@
+{
+  "generatedAtUtc": "2026-08-12T02:33:25.605993+00:00",
+  "success": true,
+  "scope": "Static source evidence only; no Lua execution, business data, protocol, server, save, map switch, or steam_game access.",
+  "counts": {
+    "addChild": 645,
+    "clone": 317,
+    "dynamicCsb": 20,
+    "dynamicGetChildByName": 89
+  },
+  "expectedCounts": {
+    "dynamicCsb": 20,
+    "dynamicGetChildByName": 89,
+    "clone": 317,
+    "addChild": 645
+  },
+  "proofStatusCounts": {
+    "bounded-source-candidates": 337,
+    "inactive-comment": 94,
+    "source-proven": 404,
+    "unresolved-static": 236
+  },
+  "classificationCounts": {
+    "business_data_clone": 7,
+    "business_data_driven": 63,
+    "dynamic_list_or_container_template": 115,
+    "frontend_or_runtime_container_unresolved": 389,
+    "inactive_comment": 94,
+    "source_proven_frontend_lookup": 99,
+    "template_copy": 230,
+    "unable_to_prove_statically": 74
+  },
+  "cppEvidence": [
+    {
+      "sourcePath": "client/ProjectX/frameworks/cocos2d-x/cocos/2d/CCNode.cpp",
+      "sha256": "C37D96567676530E8A2E3941EC4E7B36E644FEE26A9BCE11F43AE7732D71E4C1"
+    },
+    {
+      "sourcePath": "client/ProjectX/frameworks/cocos2d-x/cocos/ui/UIWidget.cpp",
+      "sha256": "826E972471D2864F19240C6F895F5FEE102804F3ACBFC8D6E5D0C4C3D5EC8794"
+    }
+  ],
+  "knownSourceGaps": [
+    "client/ProjectX/src/View/KaPaiPet/PetBagPetSubUI.lua:28 -> csd/yingxiongbeibaoUI.csb",
+    "client/ProjectX/src/View/tmp/CultivateJingLianUI.lua:40 -> csd/zhuangbeijinglian.csb",
+    "client/ProjectX/src/View/tmp/CultivateJueXingUI.lua:41 -> csd/zhuangbeijuexing.csb"
+  ],
+  "limitations": [
+    "A variable is resolved only from explicit string assignments; its name is never treated as evidence.",
+    "Function context is the nearest preceding Lua function declaration and is reported as lexical context, not a claimed full Lua AST scope.",
+    "Unresolved generic framework calls and business/protocol-driven values remain frozen.",
+    "Commented matches remain in the matrix because the authoritative baseline counts them lexically, but they are marked inactive."
+  ],
+  "errors": [],
+  "evidence": {
+    "manifestPath": "unity_game/Generated/CocosUi/DynamicCompatibility/cocos_ui_dynamic_reference_manifest.json",
+    "manifestBytes": 1534440,
+    "manifestSha256": "ACC81FF728FB37DF7730480D2E110E92E5EED95ED8F940DF54EBBF514CE758EE",
+    "authoritativeManifestSha256": "EA1B485901E06221EEDFFA929E5AC0277092880DE6898E0BD88850E48BF10D3F"
+  }
+}

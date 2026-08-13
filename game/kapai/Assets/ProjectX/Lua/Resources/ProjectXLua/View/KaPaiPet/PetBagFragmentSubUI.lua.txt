@@ -1,0 +1,46 @@
+
+local PetBagFragmentSubUI = LUIBase:New()
+PetBagFragmentSubUI.__index = PetBagFragmentSubUI
+--local this = LTcpSocket
+function PetBagFragmentSubUI:New()
+	local o = LUIBase:New()
+	setmetatable(o,PetBagFragmentSubUI)	
+    o:Init()
+	return o
+end
+
+--注册事件
+-- -----------------------------------
+function PetBagFragmentSubUI:RegistMsgs()
+    self.msgIds = 
+    {
+    }
+    self:RegistSelf(self,self.msgIds)
+end
+
+-- -----------------------------------
+function PetBagFragmentSubUI:ProcessEvent(msg)
+
+end
+
+function PetBagFragmentSubUI:Init()
+
+    self.m_pUILayer = cc.CSLoader:createNode("csd/SocialLayer.csb")
+    self.m_pUILayer:setContentSize(AppDef.frameSize)
+    ccui.Helper:doLayout(self.m_pUILayer)
+
+   local function onNodeEvent(event)        
+        if "exit" == event then
+            self:onExit()
+        end
+    end
+    self.m_pUILayer:registerScriptHandler(onNodeEvent)
+
+end
+
+function PetBagFragmentSubUI:onExit()
+    self.m_pUILayer = nil
+    self:Destory()
+end
+
+return PetBagFragmentSubUI

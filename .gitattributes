@@ -1,0 +1,15 @@
+* text=auto
+*.cs text eol=lf
+*.lua text eol=lf
+*.py text eol=lf
+*.ps1 text eol=crlf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Only scenes near or above GitHub's 100 MB per-file limit use LFS.
+game/kapai/Assets/ProjectX/Migration/Scenes/CocosMainWorld.unity filter=lfs diff=lfs merge=lfs -text
+game/kapai/Assets/ProjectX/Migration/Scenes/CocosAniPlaybackAcceptance.unity filter=lfs diff=lfs merge=lfs -text
+game/kapai/Assets/ProjectX/Migration/Scenes/CocosReferencedFxGallery.unity filter=lfs diff=lfs merge=lfs -text
+game/kapai/Assets/ProjectX/Migration/Scenes/CocosExpandedCharacterCoverageAcceptance.unity filter=lfs diff=lfs merge=lfs -text

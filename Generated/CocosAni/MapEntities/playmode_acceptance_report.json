@@ -1,0 +1,71 @@
+{
+  "generatedAtUtc": "2026-08-11T08:16:00Z",
+  "scenePath": "Assets/ProjectX/Migration/Scenes/CocosMainWorld.unity",
+  "unityVersion": "2022.3.62f3c1",
+  "mapId": 1,
+  "playModePassed": true,
+  "runtimeNpcCount": 5,
+  "runtimeMonsterCount": 0,
+  "projectErrorCount": 0,
+  "projectWarningCount": 0,
+  "toolWarningCount": 1,
+  "toolWarning": "MCP batch execution ran sequentially on Unity's main thread; this is not a project runtime warning.",
+  "initialDepthOrder": [
+    "8:MainCharacterWorldPlayer:CocosY=144.0",
+    "9:NPC_501_灵雾村顽童:CocosY=483.0",
+    "10:NPC_506_灵雾村村长:CocosY=632.0",
+    "11:NPC_530_怜花姑娘:CocosY=831.0",
+    "12:NPC_531_樵夫:CocosY=880.0",
+    "13:NPC_74_南极仙翁:CocosY=1240.0"
+  ],
+  "depthCrossingChecks": [
+    {
+      "playerCocosPosition": [976.0, 1264.0],
+      "playerSibling": 13,
+      "npcInstanceId": 74,
+      "npcCocosY": 1240.0,
+      "npcSibling": 12,
+      "passed": true
+    },
+    {
+      "playerCocosPosition": [848.0, 1200.0],
+      "playerSibling": 12,
+      "npcInstanceId": 74,
+      "npcCocosY": 1240.0,
+      "npcSibling": 13,
+      "passed": true
+    }
+  ],
+  "cameraChecks": [
+    {
+      "playerCocosPosition": [848.0, 1200.0],
+      "cameraPosition": [8.48, 4.50, -10.0]
+    },
+    {
+      "playerCocosPosition": [2384.0, 752.0],
+      "cameraPosition": [22.0, 8.61, -10.0]
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "Assets/ProjectX/Migration/Evidence/MapEntities/MapEntities_PlayMode_Initial.png",
+      "sha256": "e3b9d51b80184a2bf17f31e46d5d71dbd0781c8e9f82c5e8a91ff49f8273cd92",
+      "bytes": 1346930
+    },
+    {
+      "path": "Assets/ProjectX/Migration/Evidence/MapEntities/MapEntities_PlayMode_NanJi_DepthAfter.png",
+      "sha256": "a4ef7b1798f87bad2edbd5628353f8feb8db662113a53587787a470616758f66",
+      "bytes": 1513610
+    },
+    {
+      "path": "Assets/ProjectX/Migration/Evidence/MapEntities/MapEntities_PlayMode_NanJi_DepthBefore.png",
+      "sha256": "58a7ef40395dfb19aa98aa32cc82912738313511022c0e038a5d32fc49ff1675",
+      "bytes": 1502396
+    },
+    {
+      "path": "Assets/ProjectX/Migration/Evidence/MapEntities/MapEntities_PlayMode_VillageEast_CameraMoved.png",
+      "sha256": "c782a6d459d2e4a79b3de5acbd382779e9931018754bd8f12a6188e3d3178580",
+      "bytes": 1466648
+    }
+  ]
+}

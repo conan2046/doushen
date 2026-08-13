@@ -1,0 +1,185 @@
+{
+    "generatedAtUtc": "2026-08-11T09:43:03.5749671Z",
+    "sourcePolicy": "client/ProjectX source code plus migrated CSB node paths; no protocol, save or steam_game input",
+    "prefabs": [
+        {
+            "cocosSource": "client/ProjectX/src/View/WorldMap/WorldMapSubUI.lua",
+            "cocosSourceSha256": "430712d54a71fdb9b7ea18183f2081aab6db0fc8c8cc707cbc049f42d400eadc",
+            "prefabPath": "Assets/ProjectX/GeneratedPrefabs/CocosUi/csd_WorldMapLayer.prefab",
+            "prefabSha256": "b18b2178eefac5326607d79211fd406235a980cb15b57c3d6a8de177d0cbae0e",
+            "bindings": [
+                {
+                    "id": "world_map_role",
+                    "resourcePath": "UI/role",
+                    "targetPath": "Layer/Panel_13",
+                    "localPosition": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "localScale": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "actionIndex": 0,
+                    "localZOrder": 0,
+                    "playMode": 1,
+                    "placementMode": 1,
+                    "sourceFile": "client/ProjectX/src/View/WorldMap/WorldMapSubUI.lua",
+                    "sourceLineStart": 86,
+                    "sourceLineEnd": 90,
+                    "sourceExpression": "Panel_13:addChild(UI/role); position follows selected map tag"
+                }
+            ]
+        },
+        {
+            "cocosSource": "client/ProjectX/src/View/WorldMap/CurMapSubUI.lua",
+            "cocosSourceSha256": "6121e62e2b037fef5a137862525313fa761524aeb0d9a56e4ea162012b5f8a70",
+            "prefabPath": "Assets/ProjectX/GeneratedPrefabs/CocosUi/csd_CurMapLayer.prefab",
+            "prefabSha256": "d6b60017a2adf4152d2e265f45b714809b0aaab3ce905cf0f4d5af7699e3cd91",
+            "bindings": [
+                {
+                    "id": "cur_map_role",
+                    "resourcePath": "UI/role",
+                    "targetPath": "Layer/Panel_1/mapScrollView",
+                    "localPosition": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "localScale": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "actionIndex": 0,
+                    "localZOrder": 0,
+                    "playMode": 1,
+                    "placementMode": 2,
+                    "sourceFile": "client/ProjectX/src/View/WorldMap/CurMapSubUI.lua",
+                    "sourceLineStart": 320,
+                    "sourceLineEnd": 325,
+                    "sourceExpression": "mini-map image child; runtime position follows hero coordinate scale"
+                },
+                {
+                    "id": "quest_available",
+                    "resourcePath": "UI/renwuweijie",
+                    "targetPath": "Layer/Panel_1/mapScrollView",
+                    "localPosition": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "localScale": {
+                        "x": 0.8700000047683716,
+                        "y": 0.8700000047683716
+                    },
+                    "actionIndex": 0,
+                    "localZOrder": 0,
+                    "playMode": 1,
+                    "placementMode": 2,
+                    "sourceFile": "client/ProjectX/src/View/WorldMap/CurMapSubUI.lua",
+                    "sourceLineStart": 477,
+                    "sourceLineEnd": 486,
+                    "sourceExpression": "NPC state 1; mini-map image child; scale 0.87"
+                },
+                {
+                    "id": "quest_incomplete",
+                    "resourcePath": "UI/renwuweiwancheng",
+                    "targetPath": "Layer/Panel_1/mapScrollView",
+                    "localPosition": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "localScale": {
+                        "x": 0.8700000047683716,
+                        "y": 0.8700000047683716
+                    },
+                    "actionIndex": 0,
+                    "localZOrder": 0,
+                    "playMode": 1,
+                    "placementMode": 2,
+                    "sourceFile": "client/ProjectX/src/View/WorldMap/CurMapSubUI.lua",
+                    "sourceLineStart": 477,
+                    "sourceLineEnd": 486,
+                    "sourceExpression": "NPC state 2; mini-map image child; scale 0.87"
+                },
+                {
+                    "id": "quest_complete",
+                    "resourcePath": "UI/renwuyiwancheng",
+                    "targetPath": "Layer/Panel_1/mapScrollView",
+                    "localPosition": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "localScale": {
+                        "x": 0.8700000047683716,
+                        "y": 0.8700000047683716
+                    },
+                    "actionIndex": 0,
+                    "localZOrder": 0,
+                    "playMode": 1,
+                    "placementMode": 2,
+                    "sourceFile": "client/ProjectX/src/View/WorldMap/CurMapSubUI.lua",
+                    "sourceLineStart": 477,
+                    "sourceLineEnd": 486,
+                    "sourceExpression": "NPC state 3; mini-map image child; scale 0.87"
+                }
+            ]
+        },
+        {
+            "cocosSource": "client/ProjectX/src/View/Monopoly/MonopolyUI.lua",
+            "cocosSourceSha256": "ef2ef3dacbdf8136eb19d253aa02f0ae713bb2db61830ad5d67706f37acdd462",
+            "prefabPath": "Assets/ProjectX/GeneratedPrefabs/CocosUi/csd_GameLayer.prefab",
+            "prefabSha256": "407fc5942d6a09a93d44dedf6f21ad0e03a8fd5dc00d72dc085ee1ba3b318205",
+            "bindings": [
+                {
+                    "id": "monopoly_dice",
+                    "resourcePath": "UI/shaizi",
+                    "targetPath": "Layer/Panel/BtnPanel",
+                    "localPosition": {
+                        "x": -204.49090576171876,
+                        "y": 301.06561279296877
+                    },
+                    "localScale": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "actionIndex": 0,
+                    "localZOrder": 5,
+                    "playMode": 0,
+                    "placementMode": 0,
+                    "sourceFile": "client/ProjectX/src/View/Monopoly/MonopolyUI.lua",
+                    "sourceLineStart": 416,
+                    "sourceLineEnd": 422,
+                    "sourceExpression": "BtnPanel child z=5; EnterBtn position plus source offset (-350,+130)"
+                }
+            ]
+        },
+        {
+            "cocosSource": "client/ProjectX/src/View/MainUI.lua",
+            "cocosSourceSha256": "8f2f859f5c07b3aaa80db1462375d46458c689df5d6b76362753a6d9cd9230fd",
+            "prefabPath": "Assets/ProjectX/GeneratedPrefabs/CocosUi/csd_UImainLayer.prefab",
+            "prefabSha256": "9fb83db17e112158e036a46aa63d4c52050c682da59329891e4fb32c48816ac9",
+            "bindings": [
+                {
+                    "id": "main_exp_fly",
+                    "resourcePath": "UI/green_experience",
+                    "targetPath": "Layer",
+                    "localPosition": {
+                        "x": 0.0,
+                        "y": 0.0
+                    },
+                    "localScale": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "actionIndex": 0,
+                    "localZOrder": 0,
+                    "playMode": 0,
+                    "placementMode": 1,
+                    "sourceFile": "client/ProjectX/src/View/MainUI.lua",
+                    "sourceLineStart": 3303,
+                    "sourceLineEnd": 3308,
+                    "sourceExpression": "UI layer or parent child; starts at runtime task effect position"
+                }
+            ]
+        }
+    ]
+}

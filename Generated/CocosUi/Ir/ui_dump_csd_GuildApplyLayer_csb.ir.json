@@ -1,0 +1,2990 @@
+{
+  "source": "csd/GuildApplyLayer.csb",
+  "dumpFile": "ui_dump_csd_GuildApplyLayer_csb.json",
+  "rootSize": {
+    "w": 1334.0,
+    "h": 750.0
+  },
+  "nodeCount": 37,
+  "zeroSizeNodeCount": 1,
+  "classCounts": {
+    "cc.Node": 2,
+    "ccui.Layout": 3,
+    "ccui.ImageView": 11,
+    "ccui.Text": 15,
+    "ccui.Button": 5,
+    "ccui.TextField": 1
+  },
+  "root": {
+    "id": "Layer",
+    "name": "Layer",
+    "path": "Layer",
+    "className": "cc.Node",
+    "tag": 803,
+    "localZOrder": 0,
+    "visible": true,
+    "depth": 0,
+    "sourceIndex": 0,
+    "cocos": {
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "size": {
+        "w": 1334.0,
+        "h": 750.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "rotation": 0.0,
+      "opacity": 255,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      }
+    },
+    "unityRect": {
+      "anchorMin": {
+        "x": 0,
+        "y": 0
+      },
+      "anchorMax": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchoredPosition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "sizeDelta": {
+        "x": 1334.0,
+        "y": 750.0
+      },
+      "localScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1
+      },
+      "localRotationEuler": {
+        "x": 0,
+        "y": 0,
+        "z": -0.0
+      }
+    },
+    "htmlRect": {
+      "left": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "width": 1334.0,
+      "height": 750.0,
+      "pivotX": 0.0,
+      "pivotY": 750.0
+    },
+    "text": "",
+    "color": "#78818f",
+    "children": [
+      {
+        "id": "Layer_Panel",
+        "name": "Panel",
+        "path": "Layer/Panel",
+        "className": "cc.Node",
+        "tag": 2609,
+        "localZOrder": 0,
+        "visible": true,
+        "depth": 1,
+        "sourceIndex": 0,
+        "cocos": {
+          "position": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "anchor": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "size": {
+            "w": 0.0,
+            "h": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "rotation": 0.0,
+          "opacity": 255,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          }
+        },
+        "unityRect": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "anchoredPosition": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "sizeDelta": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "localScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1
+          },
+          "localRotationEuler": {
+            "x": 0,
+            "y": 0,
+            "z": -0.0
+          }
+        },
+        "htmlRect": {
+          "left": 667.0,
+          "top": 375.0,
+          "bottom": 375.0,
+          "width": 0.0,
+          "height": 0.0,
+          "pivotX": 0.0,
+          "pivotY": 0.0
+        },
+        "text": "",
+        "color": "#78818f",
+        "children": [
+          {
+            "id": "Layer_Panel_ApplyGuild",
+            "name": "ApplyGuild",
+            "path": "Layer/Panel/ApplyGuild",
+            "className": "ccui.Layout",
+            "tag": 683,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 0,
+            "cocos": {
+              "position": {
+                "x": -503.0,
+                "y": -285.0
+              },
+              "anchor": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "size": {
+                "w": 1000.0,
+                "h": 560.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": -503.0,
+                "y": -285.0
+              },
+              "sizeDelta": {
+                "x": 1000.0,
+                "y": 560.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -503.0,
+              "top": 475.0,
+              "bottom": -285.0,
+              "width": 1000.0,
+              "height": 560.0,
+              "pivotX": 0.0,
+              "pivotY": 560.0
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_Panel_ApplyGuild_TheCharts",
+                "name": "TheCharts",
+                "path": "Layer/Panel/ApplyGuild/TheCharts",
+                "className": "ccui.Layout",
+                "tag": 736,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 0.0,
+                    "y": 125.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 750.0,
+                    "h": 429.48510742188
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 0.0,
+                    "y": 125.0
+                  },
+                  "sizeDelta": {
+                    "x": 750.0,
+                    "y": 429.48510742188
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 5.514892578119998,
+                  "bottom": 125.0,
+                  "width": 750.0,
+                  "height": 429.48510742188,
+                  "pivotX": 0.0,
+                  "pivotY": 429.48510742188
+                },
+                "text": "",
+                "color": "#d6a23a",
+                "children": [
+                  {
+                    "id": "Layer_Panel_ApplyGuild_TheCharts_TitleImage",
+                    "name": "TitleImage",
+                    "path": "Layer/Panel/ApplyGuild/TheCharts/TitleImage",
+                    "className": "ccui.ImageView",
+                    "tag": 737,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 3.0,
+                        "y": 425.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 1.0
+                      },
+                      "size": {
+                        "w": 743.0,
+                        "h": 50.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 1.0
+                      },
+                      "anchoredPosition": {
+                        "x": 3.0,
+                        "y": 425.0
+                      },
+                      "sizeDelta": {
+                        "x": 743.0,
+                        "y": 50.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 3.0,
+                      "top": 4.485107421880002,
+                      "bottom": 375.0,
+                      "width": 743.0,
+                      "height": 50.0,
+                      "pivotX": 0.0,
+                      "pivotY": 0.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": [
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_TitleImage_TitleName1",
+                        "name": "TitleName1",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/TitleImage/TitleName1",
+                        "className": "ccui.Text",
+                        "tag": 738,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 32.000198364258,
+                            "y": 35.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "size": {
+                            "w": 40.0,
+                            "h": 21.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "anchoredPosition": {
+                            "x": 32.000198364258,
+                            "y": 35.0
+                          },
+                          "sizeDelta": {
+                            "x": 40.0,
+                            "y": 21.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 32.000198364258,
+                          "top": 15.0,
+                          "bottom": 14.0,
+                          "width": 40.0,
+                          "height": 21.0,
+                          "pivotX": 0.0,
+                          "pivotY": 0.0
+                        },
+                        "text": "等级",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_TitleImage_TitleName2",
+                        "name": "TitleName2",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/TitleImage/TitleName2",
+                        "className": "ccui.Text",
+                        "tag": 739,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 1,
+                        "cocos": {
+                          "position": {
+                            "x": 166.00039672852,
+                            "y": 35.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "size": {
+                            "w": 40.0,
+                            "h": 21.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "anchoredPosition": {
+                            "x": 166.00039672852,
+                            "y": 35.0
+                          },
+                          "sizeDelta": {
+                            "x": 40.0,
+                            "y": 21.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 166.00039672852,
+                          "top": 15.0,
+                          "bottom": 14.0,
+                          "width": 40.0,
+                          "height": 21.0,
+                          "pivotX": 0.0,
+                          "pivotY": 0.0
+                        },
+                        "text": "名称",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_TitleImage_TitleName3",
+                        "name": "TitleName3",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/TitleImage/TitleName3",
+                        "className": "ccui.Text",
+                        "tag": 740,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 2,
+                        "cocos": {
+                          "position": {
+                            "x": 296.00109863281,
+                            "y": 35.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "size": {
+                            "w": 40.0,
+                            "h": 21.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "anchoredPosition": {
+                            "x": 296.00109863281,
+                            "y": 35.0
+                          },
+                          "sizeDelta": {
+                            "x": 40.0,
+                            "y": 21.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 296.00109863281,
+                          "top": 15.0,
+                          "bottom": 14.0,
+                          "width": 40.0,
+                          "height": 21.0,
+                          "pivotX": 0.0,
+                          "pivotY": 0.0
+                        },
+                        "text": "人数",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_TitleImage_TitleName4",
+                        "name": "TitleName4",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/TitleImage/TitleName4",
+                        "className": "ccui.Text",
+                        "tag": 741,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 3,
+                        "cocos": {
+                          "position": {
+                            "x": 401.99951171875,
+                            "y": 35.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "size": {
+                            "w": 80.0,
+                            "h": 21.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "anchoredPosition": {
+                            "x": 401.99951171875,
+                            "y": 35.0
+                          },
+                          "sizeDelta": {
+                            "x": 80.0,
+                            "y": 21.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 401.99951171875,
+                          "top": 15.0,
+                          "bottom": 14.0,
+                          "width": 80.0,
+                          "height": 21.0,
+                          "pivotX": 0.0,
+                          "pivotY": 0.0
+                        },
+                        "text": "植物数量",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_TitleImage_TitleName5",
+                        "name": "TitleName5",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/TitleImage/TitleName5",
+                        "className": "ccui.Text",
+                        "tag": 784,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 4,
+                        "cocos": {
+                          "position": {
+                            "x": 571.99841308594,
+                            "y": 35.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "size": {
+                            "w": 40.0,
+                            "h": 21.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 1.0
+                          },
+                          "anchoredPosition": {
+                            "x": 571.99841308594,
+                            "y": 35.0
+                          },
+                          "sizeDelta": {
+                            "x": 40.0,
+                            "y": 21.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 571.99841308594,
+                          "top": 15.0,
+                          "bottom": 14.0,
+                          "width": 40.0,
+                          "height": 21.0,
+                          "pivotX": 0.0,
+                          "pivotY": 0.0
+                        },
+                        "text": "帮主",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_TitleImage_LineImage",
+                        "name": "LineImage",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/TitleImage/LineImage",
+                        "className": "ccui.ImageView",
+                        "tag": 742,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 5,
+                        "cocos": {
+                          "position": {
+                            "x": 89.000999450684,
+                            "y": 25.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 5.0,
+                            "h": 40.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 89.000999450684,
+                            "y": 25.0
+                          },
+                          "sizeDelta": {
+                            "x": 5.0,
+                            "y": 40.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 86.500999450684,
+                          "top": 5.0,
+                          "bottom": 5.0,
+                          "width": 5.0,
+                          "height": 40.0,
+                          "pivotX": 2.5,
+                          "pivotY": 20.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_TitleImage_LineImage_2",
+                        "name": "LineImage",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/TitleImage/LineImage#2",
+                        "className": "ccui.ImageView",
+                        "tag": 743,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 6,
+                        "cocos": {
+                          "position": {
+                            "x": 266.00048828125,
+                            "y": 25.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 5.0,
+                            "h": 40.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 266.00048828125,
+                            "y": 25.0
+                          },
+                          "sizeDelta": {
+                            "x": 5.0,
+                            "y": 40.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 263.50048828125,
+                          "top": 5.0,
+                          "bottom": 5.0,
+                          "width": 5.0,
+                          "height": 40.0,
+                          "pivotX": 2.5,
+                          "pivotY": 20.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_TitleImage_LineImage_3",
+                        "name": "LineImage",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/TitleImage/LineImage#3",
+                        "className": "ccui.ImageView",
+                        "tag": 744,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 7,
+                        "cocos": {
+                          "position": {
+                            "x": 375.00009155273,
+                            "y": 25.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 5.0,
+                            "h": 40.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 375.00009155273,
+                            "y": 25.0
+                          },
+                          "sizeDelta": {
+                            "x": 5.0,
+                            "y": 40.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 372.50009155273,
+                          "top": 5.0,
+                          "bottom": 5.0,
+                          "width": 5.0,
+                          "height": 40.0,
+                          "pivotX": 2.5,
+                          "pivotY": 20.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_TitleImage_LineImage_4",
+                        "name": "LineImage",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/TitleImage/LineImage#4",
+                        "className": "ccui.ImageView",
+                        "tag": 783,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 8,
+                        "cocos": {
+                          "position": {
+                            "x": 514.00018310547,
+                            "y": 25.0
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 5.0,
+                            "h": 40.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 514.00018310547,
+                            "y": 25.0
+                          },
+                          "sizeDelta": {
+                            "x": 5.0,
+                            "y": 40.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 511.50018310547,
+                          "top": 5.0,
+                          "bottom": 5.0,
+                          "width": 5.0,
+                          "height": 40.0,
+                          "pivotX": 2.5,
+                          "pivotY": 20.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "id": "Layer_Panel_ApplyGuild_TheCharts_List",
+                    "name": "List",
+                    "path": "Layer/Panel/ApplyGuild/TheCharts/List",
+                    "className": "ccui.Layout",
+                    "tag": 745,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 3.0,
+                        "y": 5.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 743.0,
+                        "h": 370.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 3.0,
+                        "y": 5.0
+                      },
+                      "sizeDelta": {
+                        "x": 743.0,
+                        "y": 370.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 3.0,
+                      "top": 54.48510742188,
+                      "bottom": 5.0,
+                      "width": 743.0,
+                      "height": 370.0,
+                      "pivotX": 0.0,
+                      "pivotY": 370.0
+                    },
+                    "text": "",
+                    "color": "#d6a23a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Panel_ApplyGuild_TheCharts_Name",
+                    "name": "Name",
+                    "path": "Layer/Panel/ApplyGuild/TheCharts/Name",
+                    "className": "ccui.Button",
+                    "tag": 758,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 2,
+                    "cocos": {
+                      "position": {
+                        "x": 3.274199962616,
+                        "y": 312.7799987793
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 744.0,
+                        "h": 60.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 3.274199962616,
+                        "y": 312.7799987793
+                      },
+                      "sizeDelta": {
+                        "x": 744.0,
+                        "y": 60.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 3.274199962616,
+                      "top": 56.70510864258,
+                      "bottom": 312.7799987793,
+                      "width": 744.0,
+                      "height": 60.0,
+                      "pivotX": 0.0,
+                      "pivotY": 60.0
+                    },
+                    "text": "",
+                    "color": "#e8684a",
+                    "children": [
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_Name_Bg",
+                        "name": "Bg",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/Name/Bg",
+                        "className": "ccui.ImageView",
+                        "tag": 759,
+                        "localZOrder": 0,
+                        "visible": false,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "size": {
+                            "w": 744.0,
+                            "h": 60.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "anchoredPosition": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "sizeDelta": {
+                            "x": 744.0,
+                            "y": 60.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 0.0,
+                          "top": 0.0,
+                          "bottom": 0.0,
+                          "width": 744.0,
+                          "height": 60.0,
+                          "pivotX": 0.0,
+                          "pivotY": 60.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_Name_ChooseBg",
+                        "name": "ChooseBg",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/Name/ChooseBg",
+                        "className": "ccui.ImageView",
+                        "tag": 760,
+                        "localZOrder": 0,
+                        "visible": false,
+                        "depth": 5,
+                        "sourceIndex": 1,
+                        "cocos": {
+                          "position": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "size": {
+                            "w": 744.0,
+                            "h": 60.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "anchoredPosition": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "sizeDelta": {
+                            "x": 744.0,
+                            "y": 60.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 0.0,
+                          "top": 0.0,
+                          "bottom": 0.0,
+                          "width": 744.0,
+                          "height": 60.0,
+                          "pivotX": 0.0,
+                          "pivotY": 60.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_Name_PlaceNum",
+                        "name": "PlaceNum",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/Name/PlaceNum",
+                        "className": "ccui.Text",
+                        "tag": 764,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 2,
+                        "cocos": {
+                          "position": {
+                            "x": 52.000198364258,
+                            "y": 30.000200271606
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 14.0,
+                            "h": 26.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 52.000198364258,
+                            "y": 30.000200271606
+                          },
+                          "sizeDelta": {
+                            "x": 14.0,
+                            "y": 26.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 45.000198364258,
+                          "top": 16.999799728393995,
+                          "bottom": 17.000200271606,
+                          "width": 14.0,
+                          "height": 26.0,
+                          "pivotX": 7.0,
+                          "pivotY": 13.0
+                        },
+                        "text": "4",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_Name_PlaceName",
+                        "name": "PlaceName",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/Name/PlaceName",
+                        "className": "ccui.Text",
+                        "tag": 765,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 3,
+                        "cocos": {
+                          "position": {
+                            "x": 186.00019836426,
+                            "y": 30.000200271606
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 96.0,
+                            "h": 26.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 186.00019836426,
+                            "y": 30.000200271606
+                          },
+                          "sizeDelta": {
+                            "x": 96.0,
+                            "y": 26.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 138.00019836426,
+                          "top": 16.999799728393995,
+                          "bottom": 17.000200271606,
+                          "width": 96.0,
+                          "height": 26.0,
+                          "pivotX": 48.0,
+                          "pivotY": 13.0
+                        },
+                        "text": "玩家昵称",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_Name_PeopleNum",
+                        "name": "PeopleNum",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/Name/PeopleNum",
+                        "className": "ccui.Text",
+                        "tag": 766,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 4,
+                        "cocos": {
+                          "position": {
+                            "x": 315.99990844727,
+                            "y": 30.000200271606
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 38.0,
+                            "h": 26.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 315.99990844727,
+                            "y": 30.000200271606
+                          },
+                          "sizeDelta": {
+                            "x": 38.0,
+                            "y": 26.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 296.99990844727,
+                          "top": 16.999799728393995,
+                          "bottom": 17.000200271606,
+                          "width": 38.0,
+                          "height": 26.0,
+                          "pivotX": 19.0,
+                          "pivotY": 13.0
+                        },
+                        "text": "100",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_Name_PlantNum",
+                        "name": "PlantNum",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/Name/PlantNum",
+                        "className": "ccui.Text",
+                        "tag": 767,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 5,
+                        "cocos": {
+                          "position": {
+                            "x": 440.95510864258,
+                            "y": 30.000200271606
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 80.0,
+                            "h": 26.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 440.95510864258,
+                            "y": 30.000200271606
+                          },
+                          "sizeDelta": {
+                            "x": 80.0,
+                            "y": 26.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 400.95510864258,
+                          "top": 16.999799728393995,
+                          "bottom": 17.000200271606,
+                          "width": 80.0,
+                          "height": 26.0,
+                          "pivotX": 40.0,
+                          "pivotY": 13.0
+                        },
+                        "text": "123456",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_Name_LeaderName",
+                        "name": "LeaderName",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/Name/LeaderName",
+                        "className": "ccui.Text",
+                        "tag": 785,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 6,
+                        "cocos": {
+                          "position": {
+                            "x": 591.99462890625,
+                            "y": 30.000200271606
+                          },
+                          "anchor": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "size": {
+                            "w": 96.0,
+                            "h": 26.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.5,
+                            "y": 0.5
+                          },
+                          "anchoredPosition": {
+                            "x": 591.99462890625,
+                            "y": 30.000200271606
+                          },
+                          "sizeDelta": {
+                            "x": 96.0,
+                            "y": 26.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 543.99462890625,
+                          "top": 16.999799728393995,
+                          "bottom": 17.000200271606,
+                          "width": 96.0,
+                          "height": 26.0,
+                          "pivotX": 48.0,
+                          "pivotY": 13.0
+                        },
+                        "text": "帮主昵称",
+                        "color": "#28a36a",
+                        "children": []
+                      },
+                      {
+                        "id": "Layer_Panel_ApplyGuild_TheCharts_Name_AppliedImage",
+                        "name": "AppliedImage",
+                        "path": "Layer/Panel/ApplyGuild/TheCharts/Name/AppliedImage",
+                        "className": "ccui.ImageView",
+                        "tag": 192,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 7,
+                        "cocos": {
+                          "position": {
+                            "x": 650.0,
+                            "y": 10.0
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "size": {
+                            "w": 80.0,
+                            "h": 45.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "anchoredPosition": {
+                            "x": 650.0,
+                            "y": 10.0
+                          },
+                          "sizeDelta": {
+                            "x": 80.0,
+                            "y": 45.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 650.0,
+                          "top": 5.0,
+                          "bottom": 10.0,
+                          "width": 80.0,
+                          "height": 45.0,
+                          "pivotX": 0.0,
+                          "pivotY": 45.0
+                        },
+                        "text": "",
+                        "color": "#4f8cff",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_ApplyGuild_SearchBg",
+                "name": "SearchBg",
+                "path": "Layer/Panel/ApplyGuild/SearchBg",
+                "className": "ccui.ImageView",
+                "tag": 786,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 10.0,
+                    "y": 40.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 478.38800048828,
+                    "h": 40.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 10.0,
+                    "y": 40.0
+                  },
+                  "sizeDelta": {
+                    "x": 478.38800048828,
+                    "y": 40.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 10.0,
+                  "top": 480.0,
+                  "bottom": 40.0,
+                  "width": 478.38800048828,
+                  "height": 40.0,
+                  "pivotX": 0.0,
+                  "pivotY": 40.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_ApplyGuild_SearchBg_TextField",
+                    "name": "TextField",
+                    "path": "Layer/Panel/ApplyGuild/SearchBg/TextField",
+                    "className": "ccui.TextField",
+                    "tag": 975,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 15.0,
+                        "y": 5.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 450.0,
+                        "h": 25.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 15.0,
+                        "y": 5.0
+                      },
+                      "sizeDelta": {
+                        "x": 450.0,
+                        "y": 25.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 15.0,
+                      "top": 10.0,
+                      "bottom": 5.0,
+                      "width": 450.0,
+                      "height": 25.0,
+                      "pivotX": 0.0,
+                      "pivotY": 25.0
+                    },
+                    "text": "输入名称进行搜索",
+                    "color": "#28a36a",
+                    "children": []
+                  },
+                  {
+                    "id": "Layer_Panel_ApplyGuild_SearchBg_SearchBtn",
+                    "name": "SearchBtn",
+                    "path": "Layer/Panel/ApplyGuild/SearchBg/SearchBtn",
+                    "className": "ccui.Button",
+                    "tag": 974,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 1,
+                    "cocos": {
+                      "position": {
+                        "x": 500.0,
+                        "y": -10.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 60.0,
+                        "h": 60.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 500.0,
+                        "y": -10.0
+                      },
+                      "sizeDelta": {
+                        "x": 60.0,
+                        "y": 60.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 500.0,
+                      "top": -10.0,
+                      "bottom": -10.0,
+                      "width": 60.0,
+                      "height": 60.0,
+                      "pivotX": 0.0,
+                      "pivotY": 60.0
+                    },
+                    "text": "",
+                    "color": "#e8684a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_ApplyGuild_TitleBg",
+                "name": "TitleBg",
+                "path": "Layer/Panel/ApplyGuild/TitleBg",
+                "className": "ccui.ImageView",
+                "tag": 976,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 790.0,
+                    "y": 500.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 180.0,
+                    "h": 36.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 790.0,
+                    "y": 500.0
+                  },
+                  "sizeDelta": {
+                    "x": 180.0,
+                    "y": 36.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 790.0,
+                  "top": 24.0,
+                  "bottom": 500.0,
+                  "width": 180.0,
+                  "height": 36.0,
+                  "pivotX": 0.0,
+                  "pivotY": 36.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_ApplyGuild_TitleBg_TitleName",
+                    "name": "TitleName",
+                    "path": "Layer/Panel/ApplyGuild/TitleBg/TitleName",
+                    "className": "ccui.Text",
+                    "tag": 977,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 90.0,
+                        "y": 18.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 80.0,
+                        "h": 21.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 90.0,
+                        "y": 18.0
+                      },
+                      "sizeDelta": {
+                        "x": 80.0,
+                        "y": 21.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 50.0,
+                      "top": 7.5,
+                      "bottom": 7.5,
+                      "width": 80.0,
+                      "height": 21.0,
+                      "pivotX": 40.0,
+                      "pivotY": 10.5
+                    },
+                    "text": "帮派公告",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_ApplyGuild_GuildNotice",
+                "name": "GuildNotice",
+                "path": "Layer/Panel/ApplyGuild/GuildNotice",
+                "className": "ccui.ImageView",
+                "tag": 5593,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 3,
+                "cocos": {
+                  "position": {
+                    "x": 765.26647949219,
+                    "y": 267.13519287109
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 230.0,
+                    "h": 225.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 765.26647949219,
+                    "y": 267.13519287109
+                  },
+                  "sizeDelta": {
+                    "x": 230.0,
+                    "y": 225.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 765.26647949219,
+                  "top": 67.86480712891,
+                  "bottom": 267.13519287109,
+                  "width": 230.0,
+                  "height": 225.0,
+                  "pivotX": 0.0,
+                  "pivotY": 225.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_ApplyGuild_GuildNotice_Text",
+                    "name": "Text",
+                    "path": "Layer/Panel/ApplyGuild/GuildNotice/Text",
+                    "className": "ccui.Text",
+                    "tag": 978,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 4.9024000167847,
+                        "y": 13.671500205994
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "size": {
+                        "w": 220.0,
+                        "h": 200.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.0
+                      },
+                      "anchoredPosition": {
+                        "x": 4.9024000167847,
+                        "y": 13.671500205994
+                      },
+                      "sizeDelta": {
+                        "x": 220.0,
+                        "y": 200.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 4.9024000167847,
+                      "top": 11.328499794006007,
+                      "bottom": 13.671500205994,
+                      "width": 220.0,
+                      "height": 200.0,
+                      "pivotX": 0.0,
+                      "pivotY": 200.0
+                    },
+                    "text": "帮派公告内容",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_ApplyGuild_Btn1",
+                "name": "Btn1",
+                "path": "Layer/Panel/ApplyGuild/Btn1",
+                "className": "ccui.Button",
+                "tag": 1000,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 4,
+                "cocos": {
+                  "position": {
+                    "x": 780.0,
+                    "y": 180.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 204.0,
+                    "h": 68.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 780.0,
+                    "y": 180.0
+                  },
+                  "sizeDelta": {
+                    "x": 204.0,
+                    "y": 68.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 780.0,
+                  "top": 312.0,
+                  "bottom": 180.0,
+                  "width": 204.0,
+                  "height": 68.0,
+                  "pivotX": 0.0,
+                  "pivotY": 68.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Panel_ApplyGuild_Btn1_BtnName",
+                    "name": "BtnName",
+                    "path": "Layer/Panel/ApplyGuild/Btn1/BtnName",
+                    "className": "ccui.Text",
+                    "tag": 1001,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 100.0,
+                        "y": 35.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 130.0,
+                        "h": 30.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 100.0,
+                        "y": 35.0
+                      },
+                      "sizeDelta": {
+                        "x": 130.0,
+                        "y": 30.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 35.0,
+                      "top": 18.0,
+                      "bottom": 20.0,
+                      "width": 130.0,
+                      "height": 30.0,
+                      "pivotX": 65.0,
+                      "pivotY": 15.0
+                    },
+                    "text": "申请加入",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_ApplyGuild_Btn2",
+                "name": "Btn2",
+                "path": "Layer/Panel/ApplyGuild/Btn2",
+                "className": "ccui.Button",
+                "tag": 1002,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 5,
+                "cocos": {
+                  "position": {
+                    "x": 780.0,
+                    "y": 100.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 204.0,
+                    "h": 68.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 780.0,
+                    "y": 100.0
+                  },
+                  "sizeDelta": {
+                    "x": 204.0,
+                    "y": 68.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 780.0,
+                  "top": 392.0,
+                  "bottom": 100.0,
+                  "width": 204.0,
+                  "height": 68.0,
+                  "pivotX": 0.0,
+                  "pivotY": 68.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Panel_ApplyGuild_Btn2_BtnName",
+                    "name": "BtnName",
+                    "path": "Layer/Panel/ApplyGuild/Btn2/BtnName",
+                    "className": "ccui.Text",
+                    "tag": 1003,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 100.0,
+                        "y": 35.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 130.0,
+                        "h": 30.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 100.0,
+                        "y": 35.0
+                      },
+                      "sizeDelta": {
+                        "x": 130.0,
+                        "y": 30.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 35.0,
+                      "top": 18.0,
+                      "bottom": 20.0,
+                      "width": 130.0,
+                      "height": 30.0,
+                      "pivotX": 65.0,
+                      "pivotY": 15.0
+                    },
+                    "text": "创建帮派",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_ApplyGuild_Btn3",
+                "name": "Btn3",
+                "path": "Layer/Panel/ApplyGuild/Btn3",
+                "className": "ccui.Button",
+                "tag": 1004,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 6,
+                "cocos": {
+                  "position": {
+                    "x": 780.0,
+                    "y": 20.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 204.0,
+                    "h": 68.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 780.0,
+                    "y": 20.0
+                  },
+                  "sizeDelta": {
+                    "x": 204.0,
+                    "y": 68.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 780.0,
+                  "top": 472.0,
+                  "bottom": 20.0,
+                  "width": 204.0,
+                  "height": 68.0,
+                  "pivotX": 0.0,
+                  "pivotY": 68.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Panel_ApplyGuild_Btn3_BtnName",
+                    "name": "BtnName",
+                    "path": "Layer/Panel/ApplyGuild/Btn3/BtnName",
+                    "className": "ccui.Text",
+                    "tag": 1005,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 100.0,
+                        "y": 35.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 130.0,
+                        "h": 30.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 100.0,
+                        "y": 35.0
+                      },
+                      "sizeDelta": {
+                        "x": 130.0,
+                        "y": 30.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 35.0,
+                      "top": 18.0,
+                      "bottom": 20.0,
+                      "width": 130.0,
+                      "height": 30.0,
+                      "pivotX": 65.0,
+                      "pivotY": 15.0
+                    },
+                    "text": "进入领地",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

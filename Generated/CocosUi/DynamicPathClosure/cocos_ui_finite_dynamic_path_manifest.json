@@ -1,0 +1,3778 @@
+{
+  "schemaVersion": 1,
+  "summary": {
+    "generatedAtUtc": "2026-08-12T02:48:18.794664+00:00",
+    "success": true,
+    "scope": "Finite literal Lua child-name families only; no Lua execution, business collection length, function-parameter inference, protocol, server, save, or steam_game access.",
+    "activeDynamicChildCalls": 43,
+    "sourceProvenFiniteCalls": 30,
+    "sourceProvenFiniteNames": 161,
+    "uniqueRuntimeCases": 153,
+    "proofStatusCounts": {
+      "source-proven-finite-family": 30,
+      "unresolved": 13
+    },
+    "errors": [],
+    "limitations": [
+      "Only literal numeric loops, literal string concatenation, one-%d string.format, and literal string tables are evaluated.",
+      "Runtime collection sizes, pairs/ipairs data, function parameters, imported constants, and ambiguous CSB callers remain frozen."
+    ]
+  },
+  "calls": [
+    {
+      "recordId": "dynamicGetChildByName:0009",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1851,
+      "function": {
+        "name": "Utils:setVisible",
+        "declarationLine": 1850,
+        "parameters": "pNode, name, visible"
+      },
+      "argumentExpression": "name",
+      "candidateCsbPaths": [],
+      "resolvedNames": [],
+      "receiverExpression": "pNode",
+      "candidateParentPaths": [],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0010",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1870,
+      "function": {
+        "name": "_FindNodeByName",
+        "declarationLine": 1862,
+        "parameters": "pNode, nameVec, idx"
+      },
+      "argumentExpression": "nameVec[idx]",
+      "candidateCsbPaths": [],
+      "resolvedNames": [],
+      "receiverExpression": "pNode",
+      "candidateParentPaths": [],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0011",
+      "sourceFile": "client/ProjectX/src/Common/Utils.lua",
+      "line": 1881,
+      "function": {
+        "name": "_FindNodeByName",
+        "declarationLine": 1862,
+        "parameters": "pNode, nameVec, idx"
+      },
+      "argumentExpression": "path",
+      "candidateCsbPaths": [],
+      "resolvedNames": [],
+      "receiverExpression": "rootNode",
+      "candidateParentPaths": [],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0039",
+      "sourceFile": "client/ProjectX/src/Logic/LBattleLogic.lua",
+      "line": 177,
+      "function": {
+        "name": "LBattleLogic:InitBattle",
+        "declarationLine": 166,
+        "parameters": "battleLayer"
+      },
+      "argumentExpression": "tmpStr .. i",
+      "candidateCsbPaths": [],
+      "resolvedNames": [],
+      "receiverExpression": "battleLayer",
+      "candidateParentPaths": [],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0078",
+      "sourceFile": "client/ProjectX/src/packages/mvc/ViewBase.lua",
+      "line": 48,
+      "function": {
+        "name": "ViewBase:createResourceBinding",
+        "declarationLine": 45,
+        "parameters": "binding"
+      },
+      "argumentExpression": "nodeName",
+      "candidateCsbPaths": [],
+      "resolvedNames": [],
+      "receiverExpression": "self.resourceNode_",
+      "candidateParentPaths": [],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0141",
+      "sourceFile": "client/ProjectX/src/View/Activity/TreasureMapAwardUI.lua",
+      "line": 59,
+      "function": {
+        "name": "onNodeEvent",
+        "declarationLine": 43,
+        "parameters": "event"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/CangbaotuLayer.csb"
+      ],
+      "resolvedNames": [
+        "Icon_Bg1",
+        "Icon_Bg10",
+        "Icon_Bg11",
+        "Icon_Bg12",
+        "Icon_Bg13",
+        "Icon_Bg14",
+        "Icon_Bg15",
+        "Icon_Bg2",
+        "Icon_Bg3",
+        "Icon_Bg4",
+        "Icon_Bg5",
+        "Icon_Bg6",
+        "Icon_Bg7",
+        "Icon_Bg8",
+        "Icon_Bg9"
+      ],
+      "receiverExpression": "ImageList",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg1",
+          "name": "Icon_Bg1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg10",
+          "name": "Icon_Bg10",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg11",
+          "name": "Icon_Bg11",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg12",
+          "name": "Icon_Bg12",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg13",
+          "name": "Icon_Bg13",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg14",
+          "name": "Icon_Bg14",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg15",
+          "name": "Icon_Bg15",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg2",
+          "name": "Icon_Bg2",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg3",
+          "name": "Icon_Bg3",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg4",
+          "name": "Icon_Bg4",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg5",
+          "name": "Icon_Bg5",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg6",
+          "name": "Icon_Bg6",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg7",
+          "name": "Icon_Bg7",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg8",
+          "name": "Icon_Bg8",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/CangbaotuLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg9",
+          "name": "Icon_Bg9",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 57,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 58,
+          "expression": "string.format(\"Icon_Bg%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0206",
+      "sourceFile": "client/ProjectX/src/View/BangPai/BangPaiXiuLian.lua",
+      "line": 57,
+      "function": {
+        "name": "BangPaiXiuLian:initUIControl",
+        "declarationLine": 48,
+        "parameters": "..."
+      },
+      "argumentExpression": "strTemp",
+      "candidateCsbPaths": [
+        "csd/GuildSkillLayer.csb"
+      ],
+      "resolvedNames": [
+        "SkillIconBg1",
+        "SkillIconBg2",
+        "SkillIconBg3",
+        "SkillIconBg4",
+        "SkillIconBg5",
+        "SkillIconBg6",
+        "SkillIconBg7",
+        "SkillIconBg8"
+      ],
+      "receiverExpression": "list",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/GuildSkillLayer.csb",
+          "nodePath": "Layer/Panel/SkillBg/List"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/GuildSkillLayer.csb",
+          "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg1",
+          "name": "SkillIconBg1",
+          "className": "ccui.Layout"
+        },
+        {
+          "csbPath": "csd/GuildSkillLayer.csb",
+          "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg2",
+          "name": "SkillIconBg2",
+          "className": "ccui.Layout"
+        },
+        {
+          "csbPath": "csd/GuildSkillLayer.csb",
+          "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg3",
+          "name": "SkillIconBg3",
+          "className": "ccui.Layout"
+        },
+        {
+          "csbPath": "csd/GuildSkillLayer.csb",
+          "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg4",
+          "name": "SkillIconBg4",
+          "className": "ccui.Layout"
+        },
+        {
+          "csbPath": "csd/GuildSkillLayer.csb",
+          "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg5",
+          "name": "SkillIconBg5",
+          "className": "ccui.Layout"
+        },
+        {
+          "csbPath": "csd/GuildSkillLayer.csb",
+          "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg6",
+          "name": "SkillIconBg6",
+          "className": "ccui.Layout"
+        },
+        {
+          "csbPath": "csd/GuildSkillLayer.csb",
+          "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg7",
+          "name": "SkillIconBg7",
+          "className": "ccui.Layout"
+        },
+        {
+          "csbPath": "csd/GuildSkillLayer.csb",
+          "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg8",
+          "name": "SkillIconBg8",
+          "className": "ccui.Layout"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 55,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 56,
+          "expression": "string.format(\"SkillIconBg%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0225",
+      "sourceFile": "client/ProjectX/src/View/Battle/BattleUI.lua",
+      "line": 1084,
+      "function": {
+        "name": "BattleUI:updateFormationUI",
+        "declarationLine": 970,
+        "parameters": "type, id, lv, posX"
+      },
+      "argumentExpression": "string.format(\"Attribute_%d\", i)",
+      "candidateCsbPaths": [
+        "csd/FightLayer.csb"
+      ],
+      "resolvedNames": [],
+      "receiverExpression": "self._formationInfo",
+      "candidateParentPaths": [],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0226",
+      "sourceFile": "client/ProjectX/src/View/Battle/BattleUI.lua",
+      "line": 1097,
+      "function": {
+        "name": "sortFunc",
+        "declarationLine": 1089,
+        "parameters": "a, b"
+      },
+      "argumentExpression": "string.format(\"Attribute_%d\", i)",
+      "candidateCsbPaths": [
+        "csd/FightLayer.csb"
+      ],
+      "resolvedNames": [],
+      "receiverExpression": "self._formationInfo",
+      "candidateParentPaths": [],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0227",
+      "sourceFile": "client/ProjectX/src/View/Battle/BattleUI.lua",
+      "line": 1158,
+      "function": {
+        "name": "sortFunc",
+        "declarationLine": 1089,
+        "parameters": "a, b"
+      },
+      "argumentExpression": "string.format(\"Attribute_%d\", i)",
+      "candidateCsbPaths": [
+        "csd/FightLayer.csb"
+      ],
+      "resolvedNames": [],
+      "receiverExpression": "self._formationInfo",
+      "candidateParentPaths": [],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0284",
+      "sourceFile": "client/ProjectX/src/View/Common/BoxAwardList.lua",
+      "line": 78,
+      "function": {
+        "name": "BoxAwardList:initControlUI",
+        "declarationLine": 61,
+        "parameters": "..."
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/guaiwubaoxiangLayer.csb"
+      ],
+      "resolvedNames": [
+        "Icon_Bg1",
+        "Icon_Bg2",
+        "Icon_Bg3",
+        "Icon_Bg4"
+      ],
+      "receiverExpression": "ImageList",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/guaiwubaoxiangLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/guaiwubaoxiangLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg1",
+          "name": "Icon_Bg1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/guaiwubaoxiangLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg2",
+          "name": "Icon_Bg2",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/guaiwubaoxiangLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg3",
+          "name": "Icon_Bg3",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/guaiwubaoxiangLayer.csb",
+          "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg4",
+          "name": "Icon_Bg4",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 76,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 77,
+          "expression": "string.format(\"Icon_Bg%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0291",
+      "sourceFile": "client/ProjectX/src/View/Common/FanPaiRewardUI.lua",
+      "line": 91,
+      "function": {
+        "name": "exitEvent",
+        "declarationLine": 66,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/fanpai.csb"
+      ],
+      "resolvedNames": [
+        "Card_1",
+        "Card_2",
+        "Card_3",
+        "Card_4",
+        "Card_5"
+      ],
+      "receiverExpression": "panel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/fanpai.csb",
+          "nodePath": "Layer/fanpaiUI"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/fanpai.csb",
+          "nodePath": "Layer/fanpaiUI/Card_1",
+          "name": "Card_1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/fanpai.csb",
+          "nodePath": "Layer/fanpaiUI/Card_2",
+          "name": "Card_2",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/fanpai.csb",
+          "nodePath": "Layer/fanpaiUI/Card_3",
+          "name": "Card_3",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/fanpai.csb",
+          "nodePath": "Layer/fanpaiUI/Card_4",
+          "name": "Card_4",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/fanpai.csb",
+          "nodePath": "Layer/fanpaiUI/Card_5",
+          "name": "Card_5",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 89,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 90,
+          "expression": "\"Card_\" .. i"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0396",
+      "sourceFile": "client/ProjectX/src/View/FirstAward/FristAward.lua",
+      "line": 167,
+      "function": {
+        "name": "FirstAwardUI:UpdateUI",
+        "declarationLine": 149,
+        "parameters": "userData"
+      },
+      "argumentExpression": "name",
+      "candidateCsbPaths": [
+        "csd/FirstRewardLayer.csb",
+        "csd/ItemIconLayer.csb"
+      ],
+      "resolvedNames": [
+        "IconBtn1",
+        "IconBtn2",
+        "IconBtn3"
+      ],
+      "receiverExpression": "self.itmelist",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/FirstRewardLayer.csb",
+          "nodePath": "Layer/Reward/IconBg/List"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/FirstRewardLayer.csb",
+          "nodePath": "Layer/Reward/IconBg/List/IconBtn1",
+          "name": "IconBtn1",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/FirstRewardLayer.csb",
+          "nodePath": "Layer/Reward/IconBg/List/IconBtn2",
+          "name": "IconBtn2",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/FirstRewardLayer.csb",
+          "nodePath": "Layer/Reward/IconBg/List/IconBtn3",
+          "name": "IconBtn3",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 165,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 166,
+          "expression": "\"IconBtn\"..i"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0484",
+      "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetBreakUpSucUI.lua",
+      "line": 66,
+      "function": {
+        "name": "PetBreakUpSucUI:InitMembers",
+        "declarationLine": 40,
+        "parameters": ""
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/yingxiongtupoLayer.csb"
+      ],
+      "resolvedNames": [
+        "Attribute_1",
+        "Attribute_2",
+        "Attribute_3",
+        "Attribute_4"
+      ],
+      "receiverExpression": "jichu",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_1",
+          "name": "Attribute_1",
+          "className": "ccui.Text"
+        },
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_2",
+          "name": "Attribute_2",
+          "className": "ccui.Text"
+        },
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_3",
+          "name": "Attribute_3",
+          "className": "ccui.Text"
+        },
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_4",
+          "name": "Attribute_4",
+          "className": "ccui.Text"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 63,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 64,
+          "expression": "\"Attribute_\"..i"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0485",
+      "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetBreakUpSucUI.lua",
+      "line": 67,
+      "function": {
+        "name": "PetBreakUpSucUI:InitMembers",
+        "declarationLine": 40,
+        "parameters": ""
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/yingxiongtupoLayer.csb"
+      ],
+      "resolvedNames": [
+        "Attribute_1",
+        "Attribute_2",
+        "Attribute_3",
+        "Attribute_4"
+      ],
+      "receiverExpression": "jichu",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_1",
+          "name": "Attribute_1",
+          "className": "ccui.Text"
+        },
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_2",
+          "name": "Attribute_2",
+          "className": "ccui.Text"
+        },
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_3",
+          "name": "Attribute_3",
+          "className": "ccui.Text"
+        },
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_4",
+          "name": "Attribute_4",
+          "className": "ccui.Text"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 63,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 64,
+          "expression": "\"Attribute_\"..i"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0486",
+      "sourceFile": "client/ProjectX/src/View/KaPaiPet/PetBreakUpSucUI.lua",
+      "line": 68,
+      "function": {
+        "name": "PetBreakUpSucUI:InitMembers",
+        "declarationLine": 40,
+        "parameters": ""
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/yingxiongtupoLayer.csb"
+      ],
+      "resolvedNames": [
+        "Attribute_1",
+        "Attribute_2",
+        "Attribute_3",
+        "Attribute_4"
+      ],
+      "receiverExpression": "jichu",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_1",
+          "name": "Attribute_1",
+          "className": "ccui.Text"
+        },
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_2",
+          "name": "Attribute_2",
+          "className": "ccui.Text"
+        },
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_3",
+          "name": "Attribute_3",
+          "className": "ccui.Text"
+        },
+        {
+          "csbPath": "csd/yingxiongtupoLayer.csb",
+          "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_4",
+          "name": "Attribute_4",
+          "className": "ccui.Text"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 63,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 64,
+          "expression": "\"Attribute_\"..i"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0510",
+      "sourceFile": "client/ProjectX/src/View/Login/RoleCreateUI.lua",
+      "line": 79,
+      "function": {
+        "name": "RoleCreateUI:InitData",
+        "declarationLine": 57,
+        "parameters": ""
+      },
+      "argumentExpression": "curName",
+      "candidateCsbPaths": [
+        "csd/RoleCreateLayer.csb"
+      ],
+      "resolvedNames": [
+        "Profession_1",
+        "Profession_2",
+        "Profession_3",
+        "Profession_4",
+        "Profession_5",
+        "Profession_6"
+      ],
+      "receiverExpression": "panel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession_1",
+          "name": "Profession_1",
+          "className": "ccui.CheckBox"
+        },
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession_2",
+          "name": "Profession_2",
+          "className": "ccui.CheckBox"
+        },
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession_3",
+          "name": "Profession_3",
+          "className": "ccui.CheckBox"
+        },
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession_4",
+          "name": "Profession_4",
+          "className": "ccui.CheckBox"
+        },
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession_5",
+          "name": "Profession_5",
+          "className": "ccui.CheckBox"
+        },
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession_6",
+          "name": "Profession_6",
+          "className": "ccui.CheckBox"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 76,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 77,
+          "expression": "boxName..i"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0511",
+      "sourceFile": "client/ProjectX/src/View/Login/RoleCreateUI.lua",
+      "line": 81,
+      "function": {
+        "name": "RoleCreateUI:InitData",
+        "declarationLine": 57,
+        "parameters": ""
+      },
+      "argumentExpression": "curTitle",
+      "candidateCsbPaths": [
+        "csd/RoleCreateLayer.csb"
+      ],
+      "resolvedNames": [
+        "Text_1",
+        "Text_2",
+        "Text_3",
+        "Text_4",
+        "Text_5",
+        "Text_6"
+      ],
+      "receiverExpression": "titleBg",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession/Text_1",
+          "name": "Text_1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession/Text_2",
+          "name": "Text_2",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession/Text_3",
+          "name": "Text_3",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession/Text_4",
+          "name": "Text_4",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession/Text_5",
+          "name": "Text_5",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/RoleCreateLayer.csb",
+          "nodePath": "Layer/RoleCreateUI/Profession/Text_6",
+          "name": "Text_6",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 76,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 78,
+          "expression": "titleName..i"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0592",
+      "sourceFile": "client/ProjectX/src/View/MainUI.lua",
+      "line": 673,
+      "function": {
+        "name": "MainUI:initButtonGroup",
+        "declarationLine": 617,
+        "parameters": ""
+      },
+      "argumentExpression": "BTN_NAME_zhekou1..1",
+      "candidateCsbPaths": [
+        "csd/UImainLayer.csb"
+      ],
+      "resolvedNames": [
+        "btn_zhekou_1"
+      ],
+      "receiverExpression": "pButtonGroup7",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ButtonGroup7"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ButtonGroup7/btn_zhekou_1",
+          "name": "btn_zhekou_1",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-expression",
+          "line": 673,
+          "expression": "BTN_NAME_zhekou1..1"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0593",
+      "sourceFile": "client/ProjectX/src/View/MainUI.lua",
+      "line": 674,
+      "function": {
+        "name": "MainUI:initButtonGroup",
+        "declarationLine": 617,
+        "parameters": ""
+      },
+      "argumentExpression": "BTN_NAME_zhekou1..2",
+      "candidateCsbPaths": [
+        "csd/UImainLayer.csb"
+      ],
+      "resolvedNames": [
+        "btn_zhekou_2"
+      ],
+      "receiverExpression": "pButtonGroup7",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ButtonGroup7"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ButtonGroup7/btn_zhekou_2",
+          "name": "btn_zhekou_2",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-expression",
+          "line": 674,
+          "expression": "BTN_NAME_zhekou1..2"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0594",
+      "sourceFile": "client/ProjectX/src/View/MainUI.lua",
+      "line": 675,
+      "function": {
+        "name": "MainUI:initButtonGroup",
+        "declarationLine": 617,
+        "parameters": ""
+      },
+      "argumentExpression": "BTN_NAME_zhekou1..3",
+      "candidateCsbPaths": [
+        "csd/UImainLayer.csb"
+      ],
+      "resolvedNames": [
+        "btn_zhekou_3"
+      ],
+      "receiverExpression": "pButtonGroup7",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ButtonGroup7"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ButtonGroup7/btn_zhekou_3",
+          "name": "btn_zhekou_3",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-expression",
+          "line": 675,
+          "expression": "BTN_NAME_zhekou1..3"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0603",
+      "sourceFile": "client/ProjectX/src/View/MainUI.lua",
+      "line": 709,
+      "function": {
+        "name": "MainUI:GetButtonByName",
+        "declarationLine": 706,
+        "parameters": "index, name"
+      },
+      "argumentExpression": "name",
+      "candidateCsbPaths": [
+        "csd/UImainLayer.csb"
+      ],
+      "resolvedNames": [],
+      "receiverExpression": "pButtonGroup",
+      "candidateParentPaths": [],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0604",
+      "sourceFile": "client/ProjectX/src/View/MainUI.lua",
+      "line": 2920,
+      "function": {
+        "name": "MainUI:SetShortBtnsPosition",
+        "declarationLine": 2915,
+        "parameters": ""
+      },
+      "argumentExpression": "btnArrs[i]",
+      "candidateCsbPaths": [
+        "csd/UImainLayer.csb"
+      ],
+      "resolvedNames": [
+        "Chat",
+        "Mail",
+        "Team",
+        "tisheng",
+        "tishi"
+      ],
+      "receiverExpression": "self.m_pShortBtnGp",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ShortcutButtonGroup"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ShortcutButtonGroup/Chat",
+          "name": "Chat",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ShortcutButtonGroup/Mail",
+          "name": "Mail",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ShortcutButtonGroup/Team",
+          "name": "Team",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ShortcutButtonGroup/tisheng",
+          "name": "tisheng",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/UImainLayer.csb",
+          "nodePath": "Layer/Main_UI/ShortcutButtonGroup/tishi",
+          "name": "tishi",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 2919,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 2920,
+          "expression": "btnArrs[i]"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0825",
+      "sourceFile": "client/ProjectX/src/View/Skill/SkillUI.lua",
+      "line": 248,
+      "function": {
+        "name": "SkillUI:InitUIControl",
+        "declarationLine": 192,
+        "parameters": ""
+      },
+      "argumentExpression": "namestr",
+      "candidateCsbPaths": [
+        "csd/SkillLayer.csb"
+      ],
+      "resolvedNames": [],
+      "receiverExpression": "leftpanel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/SkillLayer.csb",
+          "nodePath": "Layer/Panel/SkillBg"
+        }
+      ],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0985",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/NationalDayGiftUI.lua",
+      "line": 178,
+      "function": {
+        "name": "NationalDayGiftUI:updateData",
+        "declarationLine": 152,
+        "parameters": "data"
+      },
+      "argumentExpression": "strCong",
+      "candidateCsbPaths": [
+        "csd/ZengsongLayer.csb"
+      ],
+      "resolvedNames": [
+        "Reward_1",
+        "Reward_2",
+        "Reward_3"
+      ],
+      "receiverExpression": "self.PersonalBg",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/ZengsongLayer.csb",
+          "nodePath": "Layer/Zengsong/TheCharts/PersonalBg"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/ZengsongLayer.csb",
+          "nodePath": "Layer/Zengsong/TheCharts/PersonalBg/Reward_1",
+          "name": "Reward_1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/ZengsongLayer.csb",
+          "nodePath": "Layer/Zengsong/TheCharts/PersonalBg/Reward_2",
+          "name": "Reward_2",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/ZengsongLayer.csb",
+          "nodePath": "Layer/Zengsong/TheCharts/PersonalBg/Reward_3",
+          "name": "Reward_3",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 176,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 177,
+          "expression": "\"Reward_\"..i"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0986",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/NationalDayGiftUI.lua",
+      "line": 190,
+      "function": {
+        "name": "NationalDayGiftUI:updateData",
+        "declarationLine": 152,
+        "parameters": "data"
+      },
+      "argumentExpression": "strCong",
+      "candidateCsbPaths": [
+        "csd/ZengsongLayer.csb"
+      ],
+      "resolvedNames": [],
+      "receiverExpression": "self.PersonalBg",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/ZengsongLayer.csb",
+          "nodePath": "Layer/Zengsong/TheCharts/PersonalBg"
+        }
+      ],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0987",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/NationalDayGiftUI.lua",
+      "line": 391,
+      "function": {
+        "name": "NationalDayGiftUI:ShowCellInfo",
+        "declarationLine": 327,
+        "parameters": "cellChild, idx, type"
+      },
+      "argumentExpression": "strCong",
+      "candidateCsbPaths": [
+        "csd/ZengsongLayer.csb"
+      ],
+      "resolvedNames": [
+        "Title_1",
+        "Title_2",
+        "Title_3"
+      ],
+      "receiverExpression": "cellChild",
+      "candidateParentPaths": [],
+      "matchedNodes": [],
+      "missingNames": [
+        "Title_1",
+        "Title_2",
+        "Title_3"
+      ],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 389,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 390,
+          "expression": "\"Title_\"..i"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:0988",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/NationalDayGiftUI.lua",
+      "line": 399,
+      "function": {
+        "name": "NationalDayGiftUI:ShowCellInfo",
+        "declarationLine": 327,
+        "parameters": "cellChild, idx, type"
+      },
+      "argumentExpression": "strCong",
+      "candidateCsbPaths": [
+        "csd/ZengsongLayer.csb"
+      ],
+      "resolvedNames": [],
+      "receiverExpression": "cellChild",
+      "candidateParentPaths": [],
+      "matchedNodes": [],
+      "missingNames": [],
+      "evidence": [],
+      "resolution": "no-literal-finite-bound",
+      "proofStatus": "unresolved"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1005",
+      "sourceFile": "client/ProjectX/src/View/WelfareActivity/SevenDaysCharge.lua",
+      "line": 110,
+      "function": {
+        "name": "GetAwardEvent",
+        "declarationLine": 98,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/SevenDaysLayer.csb"
+      ],
+      "resolvedNames": [
+        "Image_1",
+        "Image_2",
+        "Image_3",
+        "Image_4",
+        "Image_5",
+        "Image_6",
+        "Image_7"
+      ],
+      "receiverExpression": "loading",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/SevenDaysLayer.csb",
+          "nodePath": "Layer/SevenDays/Into/Loading"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/SevenDaysLayer.csb",
+          "nodePath": "Layer/SevenDays/Into/Loading/Image_1",
+          "name": "Image_1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/SevenDaysLayer.csb",
+          "nodePath": "Layer/SevenDays/Into/Loading/Image_2",
+          "name": "Image_2",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/SevenDaysLayer.csb",
+          "nodePath": "Layer/SevenDays/Into/Loading/Image_3",
+          "name": "Image_3",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/SevenDaysLayer.csb",
+          "nodePath": "Layer/SevenDays/Into/Loading/Image_4",
+          "name": "Image_4",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/SevenDaysLayer.csb",
+          "nodePath": "Layer/SevenDays/Into/Loading/Image_5",
+          "name": "Image_5",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/SevenDaysLayer.csb",
+          "nodePath": "Layer/SevenDays/Into/Loading/Image_6",
+          "name": "Image_6",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/SevenDaysLayer.csb",
+          "nodePath": "Layer/SevenDays/Into/Loading/Image_7",
+          "name": "Image_7",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 108,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 109,
+          "expression": "string.format(\"Image_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1053",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 174,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 142,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "Road_1_1",
+        "Road_1_10",
+        "Road_1_11",
+        "Road_1_12",
+        "Road_1_13",
+        "Road_1_14",
+        "Road_1_15",
+        "Road_1_16",
+        "Road_1_2",
+        "Road_1_3",
+        "Road_1_4",
+        "Road_1_5",
+        "Road_1_6",
+        "Road_1_7",
+        "Road_1_8",
+        "Road_1_9"
+      ],
+      "receiverExpression": "roadPanel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_1",
+          "name": "Road_1_1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_10",
+          "name": "Road_1_10",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_11",
+          "name": "Road_1_11",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_12",
+          "name": "Road_1_12",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_13",
+          "name": "Road_1_13",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_14",
+          "name": "Road_1_14",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_15",
+          "name": "Road_1_15",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_16",
+          "name": "Road_1_16",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_2",
+          "name": "Road_1_2",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_3",
+          "name": "Road_1_3",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_4",
+          "name": "Road_1_4",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_5",
+          "name": "Road_1_5",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_6",
+          "name": "Road_1_6",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_7",
+          "name": "Road_1_7",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_8",
+          "name": "Road_1_8",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_1_9",
+          "name": "Road_1_9",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 172,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 173,
+          "expression": "string.format(\"Road_1_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1054",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 182,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 142,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "Road_2_1",
+        "Road_2_2",
+        "Road_2_3",
+        "Road_2_4",
+        "Road_2_5",
+        "Road_2_6",
+        "Road_2_7",
+        "Road_2_8"
+      ],
+      "receiverExpression": "roadPanel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_2_1",
+          "name": "Road_2_1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_2_2",
+          "name": "Road_2_2",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_2_3",
+          "name": "Road_2_3",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_2_4",
+          "name": "Road_2_4",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_2_5",
+          "name": "Road_2_5",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_2_6",
+          "name": "Road_2_6",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_2_7",
+          "name": "Road_2_7",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_2_8",
+          "name": "Road_2_8",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 180,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 181,
+          "expression": "string.format(\"Road_2_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1055",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 189,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 142,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "Road_3_1",
+        "Road_3_2",
+        "Road_3_3",
+        "Road_3_4"
+      ],
+      "receiverExpression": "roadPanel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_3_1",
+          "name": "Road_3_1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_3_2",
+          "name": "Road_3_2",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_3_3",
+          "name": "Road_3_3",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_3_4",
+          "name": "Road_3_4",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 187,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 188,
+          "expression": "string.format(\"Road_3_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1056",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 196,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 142,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "Road_4_1",
+        "Road_4_2"
+      ],
+      "receiverExpression": "roadPanel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_4_1",
+          "name": "Road_4_1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Road_4_2",
+          "name": "Road_4_2",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 194,
+          "variable": "i",
+          "values": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 195,
+          "expression": "string.format(\"Road_4_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1057",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 204,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 142,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "Button_1_1",
+        "Button_1_2",
+        "Button_1_3",
+        "Button_1_4",
+        "Button_1_5",
+        "Button_1_6",
+        "Button_1_7",
+        "Button_1_8"
+      ],
+      "receiverExpression": "roadPanel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_1_1",
+          "name": "Button_1_1",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_1_2",
+          "name": "Button_1_2",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_1_3",
+          "name": "Button_1_3",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_1_4",
+          "name": "Button_1_4",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_1_5",
+          "name": "Button_1_5",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_1_6",
+          "name": "Button_1_6",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_1_7",
+          "name": "Button_1_7",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_1_8",
+          "name": "Button_1_8",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 202,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 203,
+          "expression": "string.format(\"Button_1_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1058",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 211,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 142,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "CheckBox_1_1",
+        "CheckBox_1_2",
+        "CheckBox_1_3",
+        "CheckBox_1_4",
+        "CheckBox_1_5",
+        "CheckBox_1_6",
+        "CheckBox_1_7",
+        "CheckBox_1_8"
+      ],
+      "receiverExpression": "roadPanel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_1",
+          "name": "CheckBox_1_1",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_2",
+          "name": "CheckBox_1_2",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_3",
+          "name": "CheckBox_1_3",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_4",
+          "name": "CheckBox_1_4",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_5",
+          "name": "CheckBox_1_5",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_6",
+          "name": "CheckBox_1_6",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_7",
+          "name": "CheckBox_1_7",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_8",
+          "name": "CheckBox_1_8",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 202,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 210,
+          "expression": "string.format(\"CheckBox_1_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1059",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 224,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 142,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "Button_2_1",
+        "Button_2_2",
+        "Button_2_3",
+        "Button_2_4"
+      ],
+      "receiverExpression": "roadPanel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_2_1",
+          "name": "Button_2_1",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_2_2",
+          "name": "Button_2_2",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_2_3",
+          "name": "Button_2_3",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_2_4",
+          "name": "Button_2_4",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 222,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 223,
+          "expression": "string.format(\"Button_2_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1060",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 231,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 142,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "CheckBox_2_1",
+        "CheckBox_2_2",
+        "CheckBox_2_3",
+        "CheckBox_2_4"
+      ],
+      "receiverExpression": "roadPanel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_2_1",
+          "name": "CheckBox_2_1",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_2_2",
+          "name": "CheckBox_2_2",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_2_3",
+          "name": "CheckBox_2_3",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_2_4",
+          "name": "CheckBox_2_4",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 222,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 230,
+          "expression": "string.format(\"CheckBox_2_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1061",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 243,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 142,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "Button_3_1",
+        "Button_3_2"
+      ],
+      "receiverExpression": "roadPanel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_3_1",
+          "name": "Button_3_1",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/Button_3_2",
+          "name": "Button_3_2",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 241,
+          "variable": "i",
+          "values": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 242,
+          "expression": "string.format(\"Button_3_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1062",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 251,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 142,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "CheckBox_3_1",
+        "CheckBox_3_2"
+      ],
+      "receiverExpression": "roadPanel",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_3_1",
+          "name": "CheckBox_3_1",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/Road/CheckBox_3_2",
+          "name": "CheckBox_3_2",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 241,
+          "variable": "i",
+          "values": [
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 250,
+          "expression": "string.format(\"CheckBox_3_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1063",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 290,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 273,
+        "parameters": "sender"
+      },
+      "argumentExpression": "strBox",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "CheckBox_1",
+        "CheckBox_2",
+        "CheckBox_3",
+        "CheckBox_4",
+        "CheckBox_5",
+        "CheckBox_6",
+        "CheckBox_7",
+        "CheckBox_8"
+      ],
+      "receiverExpression": "listLeft",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Left"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_1",
+          "name": "CheckBox_1",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_2",
+          "name": "CheckBox_2",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_3",
+          "name": "CheckBox_3",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_4",
+          "name": "CheckBox_4",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_5",
+          "name": "CheckBox_5",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_6",
+          "name": "CheckBox_6",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_7",
+          "name": "CheckBox_7",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_8",
+          "name": "CheckBox_8",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 288,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 289,
+          "expression": "string.format(\"CheckBox_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1064",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 303,
+      "function": {
+        "name": "CheckBoxClicked",
+        "declarationLine": 273,
+        "parameters": "sender"
+      },
+      "argumentExpression": "strBox",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "CheckBox_1",
+        "CheckBox_2",
+        "CheckBox_3",
+        "CheckBox_4",
+        "CheckBox_5",
+        "CheckBox_6",
+        "CheckBox_7",
+        "CheckBox_8"
+      ],
+      "receiverExpression": "listRight",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Right"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_1",
+          "name": "CheckBox_1",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_2",
+          "name": "CheckBox_2",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_3",
+          "name": "CheckBox_3",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_4",
+          "name": "CheckBox_4",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_5",
+          "name": "CheckBox_5",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_6",
+          "name": "CheckBox_6",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_7",
+          "name": "CheckBox_7",
+          "className": "ccui.Button"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_8",
+          "name": "CheckBox_8",
+          "className": "ccui.Button"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 301,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 302,
+          "expression": "string.format(\"CheckBox_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1065",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/PreliminnaryUI.lua",
+      "line": 395,
+      "function": {
+        "name": "qianwangEvent",
+        "declarationLine": 381,
+        "parameters": "sender"
+      },
+      "argumentExpression": "str",
+      "candidateCsbPaths": [
+        "csd/zhengba_2.csb"
+      ],
+      "resolvedNames": [
+        "Round_1",
+        "Round_2",
+        "Round_3",
+        "Round_4",
+        "Round_5"
+      ],
+      "receiverExpression": "round",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/Round"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/Round/Round_1",
+          "name": "Round_1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/Round/Round_2",
+          "name": "Round_2",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/Round/Round_3",
+          "name": "Round_3",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/Round/Round_4",
+          "name": "Round_4",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/zhengba_2.csb",
+          "nodePath": "Layer/Panel/Round/Round_5",
+          "name": "Round_5",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 393,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 394,
+          "expression": "string.format(\"Round_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    },
+    {
+      "recordId": "dynamicGetChildByName:1068",
+      "sourceFile": "client/ProjectX/src/View/ZhengBa/TianYuanZhengBa.lua",
+      "line": 100,
+      "function": {
+        "name": "enterbattleEvent",
+        "declarationLine": 81,
+        "parameters": "sender"
+      },
+      "argumentExpression": "strConfig",
+      "candidateCsbPaths": [
+        "csd/ZhengbaLayer.csb"
+      ],
+      "resolvedNames": [
+        "BaseImage_1",
+        "BaseImage_2",
+        "BaseImage_3",
+        "BaseImage_4",
+        "BaseImage_5"
+      ],
+      "receiverExpression": "roleList",
+      "candidateParentPaths": [
+        {
+          "csbPath": "csd/ZhengbaLayer.csb",
+          "nodePath": "Layer/Panel_0/RoleList"
+        }
+      ],
+      "matchedNodes": [
+        {
+          "csbPath": "csd/ZhengbaLayer.csb",
+          "nodePath": "Layer/Panel_0/RoleList/BaseImage_1",
+          "name": "BaseImage_1",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/ZhengbaLayer.csb",
+          "nodePath": "Layer/Panel_0/RoleList/BaseImage_2",
+          "name": "BaseImage_2",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/ZhengbaLayer.csb",
+          "nodePath": "Layer/Panel_0/RoleList/BaseImage_3",
+          "name": "BaseImage_3",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/ZhengbaLayer.csb",
+          "nodePath": "Layer/Panel_0/RoleList/BaseImage_4",
+          "name": "BaseImage_4",
+          "className": "ccui.ImageView"
+        },
+        {
+          "csbPath": "csd/ZhengbaLayer.csb",
+          "nodePath": "Layer/Panel_0/RoleList/BaseImage_5",
+          "name": "BaseImage_5",
+          "className": "ccui.ImageView"
+        }
+      ],
+      "missingNames": [],
+      "evidence": [
+        {
+          "kind": "literal-numeric-loop",
+          "line": 98,
+          "variable": "i",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "kind": "literal-expression",
+          "line": 99,
+          "expression": "string.format(\"BaseImage_%d\", i)"
+        }
+      ],
+      "resolution": "resolved",
+      "proofStatus": "source-proven-finite-family"
+    }
+  ],
+  "runtimeCases": [
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg1",
+      "name": "Icon_Bg1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg10",
+      "name": "Icon_Bg10",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg11",
+      "name": "Icon_Bg11",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg12",
+      "name": "Icon_Bg12",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg13",
+      "name": "Icon_Bg13",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg14",
+      "name": "Icon_Bg14",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg15",
+      "name": "Icon_Bg15",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg2",
+      "name": "Icon_Bg2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg3",
+      "name": "Icon_Bg3",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg4",
+      "name": "Icon_Bg4",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg5",
+      "name": "Icon_Bg5",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg6",
+      "name": "Icon_Bg6",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg7",
+      "name": "Icon_Bg7",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg8",
+      "name": "Icon_Bg8",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/CangbaotuLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg9",
+      "name": "Icon_Bg9",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/fanpai.csb",
+      "nodePath": "Layer/fanpaiUI/Card_1",
+      "name": "Card_1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/fanpai.csb",
+      "nodePath": "Layer/fanpaiUI/Card_2",
+      "name": "Card_2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/fanpai.csb",
+      "nodePath": "Layer/fanpaiUI/Card_3",
+      "name": "Card_3",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/fanpai.csb",
+      "nodePath": "Layer/fanpaiUI/Card_4",
+      "name": "Card_4",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/fanpai.csb",
+      "nodePath": "Layer/fanpaiUI/Card_5",
+      "name": "Card_5",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/FirstRewardLayer.csb",
+      "nodePath": "Layer/Reward/IconBg/List/IconBtn1",
+      "name": "IconBtn1",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/FirstRewardLayer.csb",
+      "nodePath": "Layer/Reward/IconBg/List/IconBtn2",
+      "name": "IconBtn2",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/FirstRewardLayer.csb",
+      "nodePath": "Layer/Reward/IconBg/List/IconBtn3",
+      "name": "IconBtn3",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/guaiwubaoxiangLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg1",
+      "name": "Icon_Bg1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/guaiwubaoxiangLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg2",
+      "name": "Icon_Bg2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/guaiwubaoxiangLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg3",
+      "name": "Icon_Bg3",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/guaiwubaoxiangLayer.csb",
+      "nodePath": "Layer/Cangbaotu/bg/Image_bg/IconList/Icon_Bg4",
+      "name": "Icon_Bg4",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/GuildSkillLayer.csb",
+      "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg1",
+      "name": "SkillIconBg1",
+      "className": "ccui.Layout"
+    },
+    {
+      "csbPath": "csd/GuildSkillLayer.csb",
+      "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg2",
+      "name": "SkillIconBg2",
+      "className": "ccui.Layout"
+    },
+    {
+      "csbPath": "csd/GuildSkillLayer.csb",
+      "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg3",
+      "name": "SkillIconBg3",
+      "className": "ccui.Layout"
+    },
+    {
+      "csbPath": "csd/GuildSkillLayer.csb",
+      "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg4",
+      "name": "SkillIconBg4",
+      "className": "ccui.Layout"
+    },
+    {
+      "csbPath": "csd/GuildSkillLayer.csb",
+      "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg5",
+      "name": "SkillIconBg5",
+      "className": "ccui.Layout"
+    },
+    {
+      "csbPath": "csd/GuildSkillLayer.csb",
+      "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg6",
+      "name": "SkillIconBg6",
+      "className": "ccui.Layout"
+    },
+    {
+      "csbPath": "csd/GuildSkillLayer.csb",
+      "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg7",
+      "name": "SkillIconBg7",
+      "className": "ccui.Layout"
+    },
+    {
+      "csbPath": "csd/GuildSkillLayer.csb",
+      "nodePath": "Layer/Panel/SkillBg/List/SkillIconBg8",
+      "name": "SkillIconBg8",
+      "className": "ccui.Layout"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession/Text_1",
+      "name": "Text_1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession/Text_2",
+      "name": "Text_2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession/Text_3",
+      "name": "Text_3",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession/Text_4",
+      "name": "Text_4",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession/Text_5",
+      "name": "Text_5",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession/Text_6",
+      "name": "Text_6",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession_1",
+      "name": "Profession_1",
+      "className": "ccui.CheckBox"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession_2",
+      "name": "Profession_2",
+      "className": "ccui.CheckBox"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession_3",
+      "name": "Profession_3",
+      "className": "ccui.CheckBox"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession_4",
+      "name": "Profession_4",
+      "className": "ccui.CheckBox"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession_5",
+      "name": "Profession_5",
+      "className": "ccui.CheckBox"
+    },
+    {
+      "csbPath": "csd/RoleCreateLayer.csb",
+      "nodePath": "Layer/RoleCreateUI/Profession_6",
+      "name": "Profession_6",
+      "className": "ccui.CheckBox"
+    },
+    {
+      "csbPath": "csd/SevenDaysLayer.csb",
+      "nodePath": "Layer/SevenDays/Into/Loading/Image_1",
+      "name": "Image_1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/SevenDaysLayer.csb",
+      "nodePath": "Layer/SevenDays/Into/Loading/Image_2",
+      "name": "Image_2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/SevenDaysLayer.csb",
+      "nodePath": "Layer/SevenDays/Into/Loading/Image_3",
+      "name": "Image_3",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/SevenDaysLayer.csb",
+      "nodePath": "Layer/SevenDays/Into/Loading/Image_4",
+      "name": "Image_4",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/SevenDaysLayer.csb",
+      "nodePath": "Layer/SevenDays/Into/Loading/Image_5",
+      "name": "Image_5",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/SevenDaysLayer.csb",
+      "nodePath": "Layer/SevenDays/Into/Loading/Image_6",
+      "name": "Image_6",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/SevenDaysLayer.csb",
+      "nodePath": "Layer/SevenDays/Into/Loading/Image_7",
+      "name": "Image_7",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/UImainLayer.csb",
+      "nodePath": "Layer/Main_UI/ButtonGroup7/btn_zhekou_1",
+      "name": "btn_zhekou_1",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/UImainLayer.csb",
+      "nodePath": "Layer/Main_UI/ButtonGroup7/btn_zhekou_2",
+      "name": "btn_zhekou_2",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/UImainLayer.csb",
+      "nodePath": "Layer/Main_UI/ButtonGroup7/btn_zhekou_3",
+      "name": "btn_zhekou_3",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/UImainLayer.csb",
+      "nodePath": "Layer/Main_UI/ShortcutButtonGroup/Chat",
+      "name": "Chat",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/UImainLayer.csb",
+      "nodePath": "Layer/Main_UI/ShortcutButtonGroup/Mail",
+      "name": "Mail",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/UImainLayer.csb",
+      "nodePath": "Layer/Main_UI/ShortcutButtonGroup/Team",
+      "name": "Team",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/UImainLayer.csb",
+      "nodePath": "Layer/Main_UI/ShortcutButtonGroup/tisheng",
+      "name": "tisheng",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/UImainLayer.csb",
+      "nodePath": "Layer/Main_UI/ShortcutButtonGroup/tishi",
+      "name": "tishi",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/yingxiongtupoLayer.csb",
+      "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_1",
+      "name": "Attribute_1",
+      "className": "ccui.Text"
+    },
+    {
+      "csbPath": "csd/yingxiongtupoLayer.csb",
+      "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_2",
+      "name": "Attribute_2",
+      "className": "ccui.Text"
+    },
+    {
+      "csbPath": "csd/yingxiongtupoLayer.csb",
+      "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_3",
+      "name": "Attribute_3",
+      "className": "ccui.Text"
+    },
+    {
+      "csbPath": "csd/yingxiongtupoLayer.csb",
+      "nodePath": "Layer/shenjiangInfoUI/Info/jichu/Attribute_4",
+      "name": "Attribute_4",
+      "className": "ccui.Text"
+    },
+    {
+      "csbPath": "csd/ZengsongLayer.csb",
+      "nodePath": "Layer/Zengsong/TheCharts/PersonalBg/Reward_1",
+      "name": "Reward_1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/ZengsongLayer.csb",
+      "nodePath": "Layer/Zengsong/TheCharts/PersonalBg/Reward_2",
+      "name": "Reward_2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/ZengsongLayer.csb",
+      "nodePath": "Layer/Zengsong/TheCharts/PersonalBg/Reward_3",
+      "name": "Reward_3",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_1",
+      "name": "CheckBox_1",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_2",
+      "name": "CheckBox_2",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_3",
+      "name": "CheckBox_3",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_4",
+      "name": "CheckBox_4",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_5",
+      "name": "CheckBox_5",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_6",
+      "name": "CheckBox_6",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_7",
+      "name": "CheckBox_7",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Left/CheckBox_8",
+      "name": "CheckBox_8",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_1",
+      "name": "CheckBox_1",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_2",
+      "name": "CheckBox_2",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_3",
+      "name": "CheckBox_3",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_4",
+      "name": "CheckBox_4",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_5",
+      "name": "CheckBox_5",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_6",
+      "name": "CheckBox_6",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_7",
+      "name": "CheckBox_7",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/List_Right/CheckBox_8",
+      "name": "CheckBox_8",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_1_1",
+      "name": "Button_1_1",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_1_2",
+      "name": "Button_1_2",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_1_3",
+      "name": "Button_1_3",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_1_4",
+      "name": "Button_1_4",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_1_5",
+      "name": "Button_1_5",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_1_6",
+      "name": "Button_1_6",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_1_7",
+      "name": "Button_1_7",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_1_8",
+      "name": "Button_1_8",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_2_1",
+      "name": "Button_2_1",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_2_2",
+      "name": "Button_2_2",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_2_3",
+      "name": "Button_2_3",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_2_4",
+      "name": "Button_2_4",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_3_1",
+      "name": "Button_3_1",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Button_3_2",
+      "name": "Button_3_2",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_1",
+      "name": "CheckBox_1_1",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_2",
+      "name": "CheckBox_1_2",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_3",
+      "name": "CheckBox_1_3",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_4",
+      "name": "CheckBox_1_4",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_5",
+      "name": "CheckBox_1_5",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_6",
+      "name": "CheckBox_1_6",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_7",
+      "name": "CheckBox_1_7",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_1_8",
+      "name": "CheckBox_1_8",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_2_1",
+      "name": "CheckBox_2_1",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_2_2",
+      "name": "CheckBox_2_2",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_2_3",
+      "name": "CheckBox_2_3",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_2_4",
+      "name": "CheckBox_2_4",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_3_1",
+      "name": "CheckBox_3_1",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/CheckBox_3_2",
+      "name": "CheckBox_3_2",
+      "className": "ccui.Button"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_1",
+      "name": "Road_1_1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_10",
+      "name": "Road_1_10",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_11",
+      "name": "Road_1_11",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_12",
+      "name": "Road_1_12",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_13",
+      "name": "Road_1_13",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_14",
+      "name": "Road_1_14",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_15",
+      "name": "Road_1_15",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_16",
+      "name": "Road_1_16",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_2",
+      "name": "Road_1_2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_3",
+      "name": "Road_1_3",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_4",
+      "name": "Road_1_4",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_5",
+      "name": "Road_1_5",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_6",
+      "name": "Road_1_6",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_7",
+      "name": "Road_1_7",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_8",
+      "name": "Road_1_8",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_1_9",
+      "name": "Road_1_9",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_2_1",
+      "name": "Road_2_1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_2_2",
+      "name": "Road_2_2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_2_3",
+      "name": "Road_2_3",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_2_4",
+      "name": "Road_2_4",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_2_5",
+      "name": "Road_2_5",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_2_6",
+      "name": "Road_2_6",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_2_7",
+      "name": "Road_2_7",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_2_8",
+      "name": "Road_2_8",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_3_1",
+      "name": "Road_3_1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_3_2",
+      "name": "Road_3_2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_3_3",
+      "name": "Road_3_3",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_3_4",
+      "name": "Road_3_4",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_4_1",
+      "name": "Road_4_1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/RoleList/Road/Road_4_2",
+      "name": "Road_4_2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/Round/Round_1",
+      "name": "Round_1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/Round/Round_2",
+      "name": "Round_2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/Round/Round_3",
+      "name": "Round_3",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/Round/Round_4",
+      "name": "Round_4",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/zhengba_2.csb",
+      "nodePath": "Layer/Panel/Round/Round_5",
+      "name": "Round_5",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/ZhengbaLayer.csb",
+      "nodePath": "Layer/Panel_0/RoleList/BaseImage_1",
+      "name": "BaseImage_1",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/ZhengbaLayer.csb",
+      "nodePath": "Layer/Panel_0/RoleList/BaseImage_2",
+      "name": "BaseImage_2",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/ZhengbaLayer.csb",
+      "nodePath": "Layer/Panel_0/RoleList/BaseImage_3",
+      "name": "BaseImage_3",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/ZhengbaLayer.csb",
+      "nodePath": "Layer/Panel_0/RoleList/BaseImage_4",
+      "name": "BaseImage_4",
+      "className": "ccui.ImageView"
+    },
+    {
+      "csbPath": "csd/ZhengbaLayer.csb",
+      "nodePath": "Layer/Panel_0/RoleList/BaseImage_5",
+      "name": "BaseImage_5",
+      "className": "ccui.ImageView"
+    }
+  ]
+}

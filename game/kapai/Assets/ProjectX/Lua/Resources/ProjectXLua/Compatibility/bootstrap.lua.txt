@@ -1,0 +1,44 @@
+cc = cc or {}
+cc.CSLoader = cc.CSLoader or {}
+
+function cc.CSLoader:createNode(path)
+    return __unityBridge:LoadCsb(path)
+end
+
+ccui = ccui or {}
+ccui.Helper = ccui.Helper or {}
+
+function ccui.Helper:doLayout(node)
+    return node ~= nil
+end
+
+AppDef = AppDef or {}
+AppDef.frameSize = { width = 1334, height = 750 }
+
+LUIBase = LUIBase or {}
+LUIBase.__index = LUIBase
+
+function LUIBase:New()
+    local instance = {}
+    setmetatable(instance, self)
+    return instance
+end
+
+function LUIBase:RegistSelf(owner, messageIds)
+    self.__registeredMessageCount = #(messageIds or {})
+end
+
+function LUIBase:Destory()
+    if self.m_pUILayer then
+        self.m_pUILayer:destroy()
+        self.m_pUILayer = nil
+    end
+end
+
+function LUIBase:MarkIntaractCObj(node)
+    __unityBridge:RecordInteractiveMark(node)
+end
+
+function LUIBase:SendMsg(message)
+    __unityBridge:RecordMessageDispatch(message)
+end

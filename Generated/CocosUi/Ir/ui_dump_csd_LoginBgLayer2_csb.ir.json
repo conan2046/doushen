@@ -1,0 +1,982 @@
+{
+  "source": "csd/LoginBgLayer2.csb",
+  "dumpFile": "ui_dump_csd_LoginBgLayer2_csb.json",
+  "rootSize": {
+    "w": 1334.0,
+    "h": 750.0
+  },
+  "nodeCount": 12,
+  "zeroSizeNodeCount": 1,
+  "classCounts": {
+    "cc.Node": 2,
+    "ccui.Layout": 2,
+    "ccui.ImageView": 2,
+    "ccui.Text": 4,
+    "cc.Sprite": 1,
+    "ccui.LoadingBar": 1
+  },
+  "root": {
+    "id": "Layer",
+    "name": "Layer",
+    "path": "Layer",
+    "className": "cc.Node",
+    "tag": 40,
+    "localZOrder": 0,
+    "visible": true,
+    "depth": 0,
+    "sourceIndex": 0,
+    "cocos": {
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "size": {
+        "w": 1334.0,
+        "h": 750.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "rotation": 0.0,
+      "opacity": 255,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      }
+    },
+    "unityRect": {
+      "anchorMin": {
+        "x": 0,
+        "y": 0
+      },
+      "anchorMax": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchoredPosition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "sizeDelta": {
+        "x": 1334.0,
+        "y": 750.0
+      },
+      "localScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1
+      },
+      "localRotationEuler": {
+        "x": 0,
+        "y": 0,
+        "z": -0.0
+      }
+    },
+    "htmlRect": {
+      "left": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "width": 1334.0,
+      "height": 750.0,
+      "pivotX": 0.0,
+      "pivotY": 750.0
+    },
+    "text": "",
+    "color": "#78818f",
+    "children": [
+      {
+        "id": "Layer_UI_Login",
+        "name": "UI_Login",
+        "path": "Layer/UI_Login",
+        "className": "ccui.Layout",
+        "tag": 41,
+        "localZOrder": 0,
+        "visible": true,
+        "depth": 1,
+        "sourceIndex": 0,
+        "cocos": {
+          "position": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "size": {
+            "w": 1334.0,
+            "h": 750.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "rotation": 0.0,
+          "opacity": 255,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          }
+        },
+        "unityRect": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "anchoredPosition": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "sizeDelta": {
+            "x": 1334.0,
+            "y": 750.0
+          },
+          "localScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1
+          },
+          "localRotationEuler": {
+            "x": 0,
+            "y": 0,
+            "z": -0.0
+          }
+        },
+        "htmlRect": {
+          "left": 0.0,
+          "top": 0.0,
+          "bottom": 0.0,
+          "width": 1334.0,
+          "height": 750.0,
+          "pivotX": 667.0,
+          "pivotY": 375.0
+        },
+        "text": "",
+        "color": "#d6a23a",
+        "children": [
+          {
+            "id": "Layer_UI_Login_Bg",
+            "name": "Bg",
+            "path": "Layer/UI_Login/Bg",
+            "className": "ccui.ImageView",
+            "tag": 42,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 0,
+            "cocos": {
+              "position": {
+                "x": 667.0,
+                "y": 375.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "size": {
+                "w": 1334.0,
+                "h": 750.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 667.0,
+                "y": 375.0
+              },
+              "sizeDelta": {
+                "x": 1334.0,
+                "y": 750.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 0.0,
+              "top": 0.0,
+              "bottom": 0.0,
+              "width": 1334.0,
+              "height": 750.0,
+              "pivotX": 667.0,
+              "pivotY": 375.0
+            },
+            "text": "",
+            "color": "#4f8cff",
+            "children": []
+          },
+          {
+            "id": "Layer_UI_Login_Panel_1",
+            "name": "Panel_1",
+            "path": "Layer/UI_Login/Panel_1",
+            "className": "ccui.Layout",
+            "tag": 1550,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 1,
+            "cocos": {
+              "position": {
+                "x": 667.00238037109,
+                "y": 0.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "size": {
+                "w": 2068.0,
+                "h": 120.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": 667.00238037109,
+                "y": 0.0
+              },
+              "sizeDelta": {
+                "x": 2068.0,
+                "y": 120.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -366.99761962891,
+              "top": 630.0,
+              "bottom": 0.0,
+              "width": 2068.0,
+              "height": 120.0,
+              "pivotX": 1034.0,
+              "pivotY": 120.0
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_UI_Login_Panel_1_Info",
+                "name": "Info",
+                "path": "Layer/UI_Login/Panel_1/Info",
+                "className": "ccui.Text",
+                "tag": 1551,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 1034.0,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 2068.0,
+                    "h": 42.770801544189
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 1034.0,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 2068.0,
+                    "y": 42.770801544189
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 77.229198455811,
+                  "bottom": 0.0,
+                  "width": 2068.0,
+                  "height": 42.770801544189,
+                  "pivotX": 1034.0,
+                  "pivotY": 42.770801544189
+                },
+                "text": "\n抵制不良游戏，拒绝盗版游戏。注意自我保护，谨防受骗上当。适度游戏益脑，沉迷游戏伤身。合理安排时间，享受健康生活。",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_UI_Login_Panel_1_Text_1",
+                "name": "Text_1",
+                "path": "Layer/UI_Login/Panel_1/Text_1",
+                "className": "ccui.Text",
+                "tag": 1552,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 1034.0,
+                    "y": 25.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 588.0,
+                    "h": 54.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 1034.0,
+                    "y": 25.0
+                  },
+                  "sizeDelta": {
+                    "x": 588.0,
+                    "y": 54.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 740.0,
+                  "top": 41.0,
+                  "bottom": 25.0,
+                  "width": 588.0,
+                  "height": 54.0,
+                  "pivotX": 294.0,
+                  "pivotY": 54.0
+                },
+                "text": "著作权人：深圳市伊尔三思科技有限公司        登记号：2018SR274467\n出版单位：河北冠林数字出版有限公司           出版物号：ISBN 978-7-498-05832-4 \n运营单位：北京奕晖科技有限公司                 批准文号：国新出审[2019]301号",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_UI_Login_Logo",
+            "name": "Logo",
+            "path": "Layer/UI_Login/Logo",
+            "className": "cc.Sprite",
+            "tag": 43,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 2,
+            "cocos": {
+              "position": {
+                "x": 835.5,
+                "y": 735.0
+              },
+              "anchor": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "size": {
+                "w": 693.0,
+                "h": 241.0
+              },
+              "scale": {
+                "x": 0.60000002384186,
+                "y": 0.60000002384186
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.5,
+                "y": 1.0
+              },
+              "anchoredPosition": {
+                "x": 835.5,
+                "y": 735.0
+              },
+              "sizeDelta": {
+                "x": 693.0,
+                "y": 241.0
+              },
+              "localScale": {
+                "x": 0.60000002384186,
+                "y": 0.60000002384186,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 489.0,
+              "top": 15.0,
+              "bottom": 494.0,
+              "width": 693.0,
+              "height": 241.0,
+              "pivotX": 346.5,
+              "pivotY": 0.0
+            },
+            "text": "",
+            "color": "#4f8cff",
+            "children": []
+          },
+          {
+            "id": "Layer_UI_Login_Versions",
+            "name": "Versions",
+            "path": "Layer/UI_Login/Versions",
+            "className": "ccui.Text",
+            "tag": 44,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 3,
+            "cocos": {
+              "position": {
+                "x": 1300.0,
+                "y": 700.0
+              },
+              "anchor": {
+                "x": 1.0,
+                "y": 0.5
+              },
+              "size": {
+                "w": 141.0,
+                "h": 30.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 1.0,
+                "y": 0.5
+              },
+              "anchoredPosition": {
+                "x": 1300.0,
+                "y": 700.0
+              },
+              "sizeDelta": {
+                "x": 141.0,
+                "y": 30.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 1159.0,
+              "top": 35.0,
+              "bottom": 685.0,
+              "width": 141.0,
+              "height": 30.0,
+              "pivotX": 141.0,
+              "pivotY": 15.0
+            },
+            "text": "版本：V1.0.0",
+            "color": "#28a36a",
+            "children": []
+          },
+          {
+            "id": "Layer_UI_Login_Update",
+            "name": "Update",
+            "path": "Layer/UI_Login/Update",
+            "className": "cc.Node",
+            "tag": 1008,
+            "localZOrder": 0,
+            "visible": false,
+            "depth": 2,
+            "sourceIndex": 4,
+            "cocos": {
+              "position": {
+                "x": 667.0,
+                "y": 87.800399780273
+              },
+              "anchor": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "size": {
+                "w": 0.0,
+                "h": 0.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": 667.0,
+                "y": 87.800399780273
+              },
+              "sizeDelta": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 667.0,
+              "top": 662.199600219727,
+              "bottom": 87.800399780273,
+              "width": 0.0,
+              "height": 0.0,
+              "pivotX": 0.0,
+              "pivotY": 0.0
+            },
+            "text": "",
+            "color": "#78818f",
+            "children": [
+              {
+                "id": "Layer_UI_Login_Update_bg_LoadingBar",
+                "name": "bg_LoadingBar",
+                "path": "Layer/UI_Login/Update/bg_LoadingBar",
+                "className": "ccui.ImageView",
+                "tag": 1007,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 1000.0,
+                    "h": 30.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 1000.0,
+                    "y": 30.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": -500.0,
+                  "top": 735.0,
+                  "bottom": -15.0,
+                  "width": 1000.0,
+                  "height": 30.0,
+                  "pivotX": 500.0,
+                  "pivotY": 15.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": []
+              },
+              {
+                "id": "Layer_UI_Login_Update_LoadingBar",
+                "name": "LoadingBar",
+                "path": "Layer/UI_Login/Update/LoadingBar",
+                "className": "ccui.LoadingBar",
+                "tag": 1006,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 990.0,
+                    "h": 20.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 990.0,
+                    "y": 20.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": -495.0,
+                  "top": 740.0,
+                  "bottom": -10.0,
+                  "width": 990.0,
+                  "height": 20.0,
+                  "pivotX": 495.0,
+                  "pivotY": 10.0
+                },
+                "text": "",
+                "color": "#78818f",
+                "children": []
+              },
+              {
+                "id": "Layer_UI_Login_Update_Text",
+                "name": "Text",
+                "path": "Layer/UI_Login/Update/Text",
+                "className": "ccui.Text",
+                "tag": 1005,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": -492.8053894043,
+                    "y": 44.269199371338
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 192.0,
+                    "h": 28.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": -492.8053894043,
+                    "y": 44.269199371338
+                  },
+                  "sizeDelta": {
+                    "x": 192.0,
+                    "y": 28.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": -492.8053894043,
+                  "top": 691.730800628662,
+                  "bottom": 30.269199371337997,
+                  "width": 192.0,
+                  "height": 28.0,
+                  "pivotX": 0.0,
+                  "pivotY": 14.0
+                },
+                "text": "正在加载游戏资源",
+                "color": "#28a36a",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

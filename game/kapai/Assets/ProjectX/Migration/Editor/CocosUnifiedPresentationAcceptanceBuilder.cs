@@ -1,0 +1,44 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Newtonsoft.Json;
+using ProjectX.Migration;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace ProjectX.Migration.Editor
+{
+    public static class CocosUnifiedPresentationAcceptanceBuilder
+    {
+        private const string ScenePath="Assets/ProjectX/Migration/Scenes/CocosUnifiedPresentationAcceptance.unity";
+        private const string PrefabPath="Assets/ProjectX/GeneratedPrefabs/FeatureSamples/CocosUnifiedPresentationAcceptance.prefab";
+        private sealed class AudioEntry{public string source;public bool referenced;}
+        [Serializable]private sealed class BuildReport{public string generatedAtUtc;public string scenePath=ScenePath;public string prefabPath=PrefabPath;public int fonts;public int aniSamples;public int audioPaths;public int particlePaths;public List<string> errors=new List<string>();public List<string>warnings=new List<string>();}
+        [MenuItem("ProjectX/Cocos Presentation/Build Unified Acceptance")]
+        public static void Build()
+        {
+            string workspace=Path.GetFullPath(Path.Combine(Application.dataPath,"../../../../"));string audioInventory=Path.Combine(workspace,"unity_game","Generated","CocosAudio","Inventory","audio_inventory.json");string outputRoot=Path.Combine(workspace,"unity_game","Generated","CocosPresentation","UnifiedAcceptance");Directory.CreateDirectory(outputRoot);
+            List<AudioEntry> audio=JsonConvert.DeserializeObject<List<AudioEntry>>(File.ReadAllText(audioInventory)).Where(x=>x.referenced).ToList();BuildReport report=new BuildReport{generatedAtUtc=DateTime.UtcNow.ToString("o"),fonts=2,aniSamples=2,audioPaths=audio.Count,particlePaths=7};if(audio.Count!=120)report.errors.Add("Audio path count changed: "+audio.Count);
+            Font fontA=AssetDatabase.LoadAssetAtPath<Font>("Assets/ProjectX/CocosAssets/Fonts/STXINWEI.TTF");Font fontB=AssetDatabase.LoadAssetAtPath<Font>("Assets/ProjectX/CocosAssets/Fonts/MicrosoftArial.ttf");if(fontA==null||fontB==null)report.errors.Add("Source font assets missing.");
+            Scene scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);GameObject cameraObject=new GameObject("Main Camera",typeof(Camera),typeof(AudioListener));cameraObject.tag="MainCamera";cameraObject.transform.position=new Vector3(0,0,-10);Camera camera=cameraObject.GetComponent<Camera>();camera.clearFlags=CameraClearFlags.SolidColor;camera.backgroundColor=new Color(.008f,.015f,.03f);new GameObject("Directional Light",typeof(Light));
+            GameObject root=new GameObject("CocosUnifiedPresentationAcceptance",typeof(RectTransform),typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster),typeof(CocosUnifiedPresentationAcceptanceDemo),typeof(CocosAudioAcceptanceDemo),typeof(CocosParticleAcceptanceDemo));Canvas canvas=root.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceCamera;canvas.worldCamera=camera;canvas.overrideSorting=true;canvas.sortingOrder=100;CanvasScaler scaler=root.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(1920,1080);
+            CreateText(root.transform,"Unified Cocos Presentation Acceptance",fontB,50,new Vector2(0,450),new Vector2(1750,70),Color.white);CreateText(root.transform,"Fonts + ANI + Particles + Audio  |  one fresh Play Mode gate",fontB,28,new Vector2(0,370),new Vector2(1700,55),new Color(.55f,.9f,1f));
+            Text textA=CreateText(root.transform,"封神字体  STXINWEI  ABC123",fontA,34,new Vector2(-480,210),new Vector2(800,70),Color.white);Text textB=CreateText(root.transform,"封神字体  MicrosoftArial  ABC123",fontB,34,new Vector2(480,210),new Vector2(800,70),Color.white);
+            CocosAniPlayer aniA=CreateAni(root.transform,"item/equipLight",new Vector2(-420,-40),.9f);CocosAniPlayer aniB=CreateAni(root.transform,"res2/fx/loading",new Vector2(420,-40),1.1f);CreateText(root.transform,"item/equipLight",fontB,24,new Vector2(-420,-190),new Vector2(500,50),Color.white);CreateText(root.transform,"res2/fx/loading",fontB,24,new Vector2(420,-190),new Vector2(500,50),Color.white);
+            Text audioStatus=CreateText(root.transform,"Audio: running 120",fontB,18,new Vector2(-430,-315),new Vector2(700,40),new Color(.6f,.8f,1f));Text particleStatus=CreateText(root.transform,"Particles: running 7",fontB,18,new Vector2(430,-315),new Vector2(700,40),new Color(.6f,.8f,1f));Text status=CreateText(root.transform,"RUNNING  |  Waiting for fresh subsystem reports...",fontB,25,new Vector2(0,-440),new Vector2(1800,60),new Color(1f,.75f,.25f));
+            CocosUnifiedPresentationAcceptanceDemo unified=root.GetComponent<CocosUnifiedPresentationAcceptanceDemo>();unified.fonts=new[]{fontA,fontB};unified.fontSamples=new[]{textA,textB};unified.aniPlayers=new[]{aniA,aniB};unified.status=status;
+            CocosAudioAcceptanceDemo audioDemo=root.GetComponent<CocosAudioAcceptanceDemo>();audioDemo.relativePaths=audio.Select(x=>"ProjectX/CocosAudio/"+x.source).ToArray();audioDemo.bgmPath="ProjectX/CocosAudio/res2/Sound/BGM/denglu.mp3";audioDemo.effectPath="ProjectX/CocosAudio/res2/Sound/UI_Sound/Btn_Click.mp3";audioDemo.bgmSource=root.AddComponent<AudioSource>();audioDemo.effectSource=root.AddComponent<AudioSource>();audioDemo.status=audioStatus;
+            CocosParticleAcceptanceDemo particleDemo=root.GetComponent<CocosParticleAcceptanceDemo>();particleDemo.status=particleStatus;particleDemo.particles=new[]{P("CopyRes/jinbi.plist",-1000,1,false,3),P("CopyRes/yuanbao.plist",-1000,1,false,3),P("effect/par2986.plist",-1000,.01f,false,8),P("effect/par2987.plist",-1000,.01f,false,8),P("effect/par2988.plist",-1000,.01f,false,8),P("res/UI/ui_common/huo.plist",-1000,.01f,true,0),P("Default/defaultParticle.plist",-1000,.01f,true,0)};
+            EditorSceneManager.SaveScene(scene,ScenePath);PrefabUtility.SaveAsPrefabAsset(root,PrefabPath);File.WriteAllText(Path.Combine(outputRoot,"cocos_presentation_unified_build_report.json"),JsonUtility.ToJson(report,true));AssetDatabase.SaveAssets();if(report.errors.Count>0)throw new InvalidOperationException(string.Join(" | ",report.errors));Debug.Log("Unified Cocos presentation acceptance built: fonts=2, ANI=2, audio=120, particles=7, errors=0, warnings=0.");
+        }
+        [MenuItem("ProjectX/Cocos Presentation/Capture Unified Acceptance 1920x1080")]
+        public static void Capture(){Camera camera=Camera.main;if(camera==null)throw new InvalidOperationException("Main Camera missing.");string assetPath="Assets/ProjectX/Migration/Evidence/CocosPresentation/CocosPresentation_Unified_PlayMode_1920x1080.png";string full=Path.GetFullPath(Path.Combine(Application.dataPath,"..",assetPath));Directory.CreateDirectory(Path.GetDirectoryName(full));RenderTexture old=camera.targetTexture,active=RenderTexture.active;RenderTexture rt=new RenderTexture(1920,1080,24);Texture2D tex=new Texture2D(1920,1080,TextureFormat.RGB24,false);try{camera.targetTexture=rt;camera.Render();RenderTexture.active=rt;tex.ReadPixels(new Rect(0,0,1920,1080),0,0);tex.Apply();File.WriteAllBytes(full,tex.EncodeToPNG());}finally{camera.targetTexture=old;RenderTexture.active=active;UnityEngine.Object.DestroyImmediate(tex);UnityEngine.Object.DestroyImmediate(rt);}AssetDatabase.ImportAsset(assetPath,ImportAssetOptions.ForceSynchronousImport);Debug.Log("Unified presentation evidence captured: "+assetPath+" (1920x1080).");}
+        private static CocosParticleAcceptanceDemo.ParticleSpec P(string p,float x,float s,bool loop,float completion)=>new CocosParticleAcceptanceDemo.ParticleSpec{plist=p,position=new Vector3(x,0,0),scale=Vector3.one*s,loop=loop,completionSeconds=completion};
+        private static CocosAniPlayer CreateAni(Transform parent,string path,Vector2 pos,float scale){GameObject go=new GameObject(Path.GetFileName(path),typeof(RectTransform),typeof(CocosAniPlayer));go.transform.SetParent(parent,false);RectTransform r=go.GetComponent<RectTransform>();r.anchorMin=r.anchorMax=r.pivot=new Vector2(.5f,.5f);r.anchoredPosition=pos;r.localScale=Vector3.one*scale;CocosAniPlayer player=go.GetComponent<CocosAniPlayer>();if(!player.ConfigureAndLoad(path,0,true))throw new InvalidOperationException(player.LoadError);player.SetPlaybackEnabled(false);return player;}
+        private static Text CreateText(Transform p,string value,Font font,int size,Vector2 pos,Vector2 dims,Color color){GameObject go=new GameObject("Text",typeof(RectTransform),typeof(Text));go.transform.SetParent(p,false);RectTransform r=go.GetComponent<RectTransform>();r.anchorMin=r.anchorMax=new Vector2(.5f,.5f);r.anchoredPosition=pos;r.sizeDelta=dims;Text t=go.GetComponent<Text>();t.text=value;t.font=font;t.fontSize=size;t.alignment=TextAnchor.MiddleCenter;t.color=color;t.raycastTarget=false;return t;}
+    }
+}

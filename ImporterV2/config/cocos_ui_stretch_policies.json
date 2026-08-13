@@ -1,0 +1,115 @@
+{
+  "rules": [
+    {
+      "source": "csd/UImainLayer.csb",
+      "nodePath": "Layer/Main_UI/EXPBar",
+      "mode": "sliced",
+      "capInsets": { "x": 2, "y": 2, "w": 4, "h": 4 },
+      "note": "Eight-pixel EXP strip: preserve the edge pixels and stretch only the center."
+    },
+    {
+      "source": "csd/TargetLayer.csb",
+      "nodePath": "Layer/Panel_0/Reward/RewardBg/TaskBg/TitleImage/LoadingBg",
+      "mode": "sliced",
+      "capInsets": { "x": 5, "y": 5, "w": 8, "h": 8 },
+      "note": "Rounded progress background: preserve all four corners."
+    },
+    {
+      "source": "csd/PlatinumLayer.csb",
+      "nodePath": "Layer/PlatinumUI/Image/Bg",
+      "mode": "sliced",
+      "capInsets": { "x": 4, "y": 2, "w": 312, "h": 4 },
+      "note": "Thin panel background: preserve its horizontal edge bands."
+    },
+    {
+      "source": "csd/PlatinumLayer.csb",
+      "nodePath": "Layer/PlatinumUI/Tequan_1/Bg",
+      "mode": "sliced",
+      "capInsets": { "x": 4, "y": 2, "w": 312, "h": 4 },
+      "note": "Thin privilege background: preserve its horizontal edge bands."
+    },
+    {
+      "source": "csd/PlatinumLayer.csb",
+      "nodePath": "Layer/PlatinumUI/Tequan_2/Bg",
+      "mode": "sliced",
+      "capInsets": { "x": 4, "y": 2, "w": 312, "h": 4 },
+      "note": "Thin privilege background: preserve its horizontal edge bands."
+    },
+    {
+      "source": "csd/PlatinumLayer.csb",
+      "nodePath": "Layer/PlatinumUI/Tequan_3/Bg",
+      "mode": "sliced",
+      "capInsets": { "x": 4, "y": 2, "w": 312, "h": 4 },
+      "note": "Thin privilege background: preserve its horizontal edge bands."
+    },
+    {
+      "source": "csd/PlatinumLayer.csb",
+      "nodePath": "Layer/PlatinumUI/Tequan_4/Bg",
+      "mode": "sliced",
+      "capInsets": { "x": 4, "y": 2, "w": 312, "h": 4 },
+      "note": "Thin privilege background: preserve its horizontal edge bands."
+    },
+    {
+      "source": "csd/UImainLayer.csb",
+      "nodePath": "Layer/Main_UI/Map/Image_2",
+      "mode": "sliced",
+      "capInsets": { "x": 0, "y": 3, "w": 192, "h": 4 },
+      "note": "Map title band only stretches vertically."
+    },
+    {
+      "source": "csd/UImainLayer.csb",
+      "nodePath": "Layer/Main_UI/Map/Image_2_0",
+      "mode": "sliced",
+      "capInsets": { "x": 0, "y": 3, "w": 192, "h": 4 },
+      "note": "Map title band only stretches vertically."
+    },
+    {
+      "source": "csd/ArenaLayer.csb",
+      "nodePath": "Layer/Panel/WarReportBg/Report/LineImage",
+      "mode": "tiled",
+      "note": "Two-pixel divider repeats horizontally."
+    },
+    {
+      "source": "csd/PetRewardLayer.csb",
+      "nodePath": "Layer/Panel/Reward/Line",
+      "mode": "tiled",
+      "note": "Two-pixel divider repeats horizontally."
+    },
+    {
+      "source": "csd/LoginCarnivalLayer.csb",
+      "nodePath": "Layer/LoginCarnivalUI/ItemBtn",
+      "mode": "intentional_simple",
+      "note": "Arrow tab is a single silhouette and must not be sliced or tiled."
+    },
+    {
+      "source": "csd/LoginCarnivalLayer.csb",
+      "nodePath": "Layer/LoginCarnivalUI/ItemBtn/Choose",
+      "mode": "intentional_simple",
+      "note": "Selected arrow tab is a single silhouette and must not be sliced or tiled."
+    },
+    {
+      "source": "csd/OneLevelLayer.csb",
+      "nodePath": "Layer/Panel_12/Title/bg",
+      "mode": "intentional_simple",
+      "note": "Original 1334-wide title strip intentionally stretches its four-pixel vertical gradient."
+    },
+    {
+      "source": "csd/yingxiongxinxiLayer.csb",
+      "nodePath": "Layer/Panel_12/Title/bg",
+      "mode": "intentional_simple",
+      "note": "Original 1334-wide title strip intentionally stretches its four-pixel vertical gradient."
+    },
+    {
+      "source": "csd/kapaiguaiwuLayer.csb",
+      "nodePath": "Layer/ScrollView_4/Image_99",
+      "mode": "intentional_simple",
+      "note": "Source CSB explicitly authors bg3.jpg at 3x scale; preserve the original Simple rendering until replacement art exists."
+    },
+    {
+      "source": "csd/Plist/kapaiguaiwuLayer.csb",
+      "nodePath": "Layer/ScrollView_4/Image_99",
+      "mode": "intentional_simple",
+      "note": "Source CSB explicitly authors bg3.jpg at 3x scale; preserve the original Simple rendering until replacement art exists."
+    }
+  ]
+}

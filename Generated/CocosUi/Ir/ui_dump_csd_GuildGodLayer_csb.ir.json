@@ -1,0 +1,2677 @@
+{
+  "source": "csd/GuildGodLayer.csb",
+  "dumpFile": "ui_dump_csd_GuildGodLayer_csb.json",
+  "rootSize": {
+    "w": 1334.0,
+    "h": 750.0
+  },
+  "nodeCount": 33,
+  "zeroSizeNodeCount": 2,
+  "classCounts": {
+    "cc.Node": 3,
+    "ccui.Layout": 3,
+    "ccui.ImageView": 9,
+    "ccui.Text": 12,
+    "ccui.ListView": 1,
+    "ccui.LoadingBar": 1,
+    "ccui.Button": 4
+  },
+  "root": {
+    "id": "Layer",
+    "name": "Layer",
+    "path": "Layer",
+    "className": "cc.Node",
+    "tag": 1568,
+    "localZOrder": 0,
+    "visible": true,
+    "depth": 0,
+    "sourceIndex": 0,
+    "cocos": {
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchor": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "size": {
+        "w": 1334.0,
+        "h": 750.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0
+      },
+      "rotation": 0.0,
+      "opacity": 255,
+      "color": {
+        "b": 255,
+        "g": 255,
+        "r": 255
+      }
+    },
+    "unityRect": {
+      "anchorMin": {
+        "x": 0,
+        "y": 0
+      },
+      "anchorMax": {
+        "x": 0,
+        "y": 0
+      },
+      "pivot": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "anchoredPosition": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "sizeDelta": {
+        "x": 1334.0,
+        "y": 750.0
+      },
+      "localScale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1
+      },
+      "localRotationEuler": {
+        "x": 0,
+        "y": 0,
+        "z": -0.0
+      }
+    },
+    "htmlRect": {
+      "left": 0.0,
+      "top": 0.0,
+      "bottom": 0.0,
+      "width": 1334.0,
+      "height": 750.0,
+      "pivotX": 0.0,
+      "pivotY": 750.0
+    },
+    "text": "",
+    "color": "#78818f",
+    "children": [
+      {
+        "id": "Layer_Panel",
+        "name": "Panel",
+        "path": "Layer/Panel",
+        "className": "cc.Node",
+        "tag": 1599,
+        "localZOrder": 0,
+        "visible": true,
+        "depth": 1,
+        "sourceIndex": 0,
+        "cocos": {
+          "position": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "anchor": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "size": {
+            "w": 0.0,
+            "h": 0.0
+          },
+          "scale": {
+            "x": 1.0,
+            "y": 1.0
+          },
+          "rotation": 0.0,
+          "opacity": 255,
+          "color": {
+            "b": 255,
+            "g": 255,
+            "r": 255
+          }
+        },
+        "unityRect": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 0
+          },
+          "pivot": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "anchoredPosition": {
+            "x": 667.0,
+            "y": 375.0
+          },
+          "sizeDelta": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "localScale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1
+          },
+          "localRotationEuler": {
+            "x": 0,
+            "y": 0,
+            "z": -0.0
+          }
+        },
+        "htmlRect": {
+          "left": 667.0,
+          "top": 375.0,
+          "bottom": 375.0,
+          "width": 0.0,
+          "height": 0.0,
+          "pivotX": 0.0,
+          "pivotY": 0.0
+        },
+        "text": "",
+        "color": "#78818f",
+        "children": [
+          {
+            "id": "Layer_Panel_ListBg",
+            "name": "ListBg",
+            "path": "Layer/Panel/ListBg",
+            "className": "ccui.Layout",
+            "tag": 1662,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 0,
+            "cocos": {
+              "position": {
+                "x": -500.0,
+                "y": -285.0
+              },
+              "anchor": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "size": {
+                "w": 250.0,
+                "h": 555.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": -500.0,
+                "y": -285.0
+              },
+              "sizeDelta": {
+                "x": 250.0,
+                "y": 555.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -500.0,
+              "top": 480.0,
+              "bottom": -285.0,
+              "width": 250.0,
+              "height": 555.0,
+              "pivotX": 0.0,
+              "pivotY": 555.0
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_Panel_ListBg_TitleBg",
+                "name": "TitleBg",
+                "path": "Layer/Panel/ListBg/TitleBg",
+                "className": "ccui.ImageView",
+                "tag": 1848,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 125.0,
+                    "y": 555.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 1.0
+                  },
+                  "size": {
+                    "w": 250.0,
+                    "h": 60.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 1.0
+                  },
+                  "anchoredPosition": {
+                    "x": 125.0,
+                    "y": 555.0
+                  },
+                  "sizeDelta": {
+                    "x": 250.0,
+                    "y": 60.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 0.0,
+                  "bottom": 495.0,
+                  "width": 250.0,
+                  "height": 60.0,
+                  "pivotX": 125.0,
+                  "pivotY": 0.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_ListBg_TitleBg_Title",
+                    "name": "Title",
+                    "path": "Layer/Panel/ListBg/TitleBg/Title",
+                    "className": "ccui.Text",
+                    "tag": 1849,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 125.0,
+                        "y": 30.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 120.0,
+                        "h": 32.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 125.0,
+                        "y": 30.0
+                      },
+                      "sizeDelta": {
+                        "x": 120.0,
+                        "y": 32.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 65.0,
+                      "top": 14.0,
+                      "bottom": 14.0,
+                      "width": 120.0,
+                      "height": 32.0,
+                      "pivotX": 60.0,
+                      "pivotY": 16.0
+                    },
+                    "text": "上仙列表",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_ListBg_ListView",
+                "name": "ListView",
+                "path": "Layer/Panel/ListBg/ListView",
+                "className": "ccui.ListView",
+                "tag": 1850,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "size": {
+                    "w": 250.0,
+                    "h": 495.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "anchoredPosition": {
+                    "x": 0.0,
+                    "y": 0.0
+                  },
+                  "sizeDelta": {
+                    "x": 250.0,
+                    "y": 495.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 0.0,
+                  "top": 60.0,
+                  "bottom": 0.0,
+                  "width": 250.0,
+                  "height": 495.0,
+                  "pivotX": 0.0,
+                  "pivotY": 495.0
+                },
+                "text": "",
+                "color": "#c455a0",
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "Layer_Panel_RoleBg",
+            "name": "RoleBg",
+            "path": "Layer/Panel/RoleBg",
+            "className": "ccui.Layout",
+            "tag": 1851,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 1,
+            "cocos": {
+              "position": {
+                "x": -245.0,
+                "y": -285.0
+              },
+              "anchor": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "size": {
+                "w": 500.0,
+                "h": 550.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": -245.0,
+                "y": -285.0
+              },
+              "sizeDelta": {
+                "x": 500.0,
+                "y": 550.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": -245.0,
+              "top": 485.0,
+              "bottom": -285.0,
+              "width": 500.0,
+              "height": 550.0,
+              "pivotX": 0.0,
+              "pivotY": 550.0
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_Panel_RoleBg_ImageBg",
+                "name": "ImageBg",
+                "path": "Layer/Panel/RoleBg/ImageBg",
+                "className": "ccui.ImageView",
+                "tag": 1985,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 250.0,
+                    "y": 330.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 300.0,
+                    "h": 300.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 250.0,
+                    "y": 330.0
+                  },
+                  "sizeDelta": {
+                    "x": 300.0,
+                    "y": 300.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 100.0,
+                  "top": 70.0,
+                  "bottom": 180.0,
+                  "width": 300.0,
+                  "height": 300.0,
+                  "pivotX": 150.0,
+                  "pivotY": 150.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_RoleBg_ImageBg_BaseBg",
+                    "name": "BaseBg",
+                    "path": "Layer/Panel/RoleBg/ImageBg/BaseBg",
+                    "className": "ccui.ImageView",
+                    "tag": 1988,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 150.0,
+                        "y": 0.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 170.0,
+                        "h": 82.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 150.0,
+                        "y": 0.0
+                      },
+                      "sizeDelta": {
+                        "x": 170.0,
+                        "y": 82.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 65.0,
+                      "top": 259.0,
+                      "bottom": -41.0,
+                      "width": 170.0,
+                      "height": 82.0,
+                      "pivotX": 85.0,
+                      "pivotY": 41.0
+                    },
+                    "text": "",
+                    "color": "#4f8cff",
+                    "children": [
+                      {
+                        "id": "Layer_Panel_RoleBg_ImageBg_BaseBg_Node",
+                        "name": "Node",
+                        "path": "Layer/Panel/RoleBg/ImageBg/BaseBg/Node",
+                        "className": "cc.Node",
+                        "tag": 2007,
+                        "localZOrder": 0,
+                        "visible": true,
+                        "depth": 5,
+                        "sourceIndex": 0,
+                        "cocos": {
+                          "position": {
+                            "x": 85.0,
+                            "y": 57.400001525879
+                          },
+                          "anchor": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "size": {
+                            "w": 0.0,
+                            "h": 0.0
+                          },
+                          "scale": {
+                            "x": 1.0,
+                            "y": 1.0
+                          },
+                          "rotation": 0.0,
+                          "opacity": 255,
+                          "color": {
+                            "b": 255,
+                            "g": 255,
+                            "r": 255
+                          }
+                        },
+                        "unityRect": {
+                          "anchorMin": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "anchorMax": {
+                            "x": 0,
+                            "y": 0
+                          },
+                          "pivot": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "anchoredPosition": {
+                            "x": 85.0,
+                            "y": 57.400001525879
+                          },
+                          "sizeDelta": {
+                            "x": 0.0,
+                            "y": 0.0
+                          },
+                          "localScale": {
+                            "x": 1.0,
+                            "y": 1.0,
+                            "z": 1
+                          },
+                          "localRotationEuler": {
+                            "x": 0,
+                            "y": 0,
+                            "z": -0.0
+                          }
+                        },
+                        "htmlRect": {
+                          "left": 85.0,
+                          "top": 24.599998474121,
+                          "bottom": 57.400001525879,
+                          "width": 0.0,
+                          "height": 0.0,
+                          "pivotX": 0.0,
+                          "pivotY": 0.0
+                        },
+                        "text": "",
+                        "color": "#78818f",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_RoleBg_NameBg",
+                "name": "NameBg",
+                "path": "Layer/Panel/RoleBg/NameBg",
+                "className": "ccui.ImageView",
+                "tag": 1986,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 75.0,
+                    "y": 385.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 30.0,
+                    "h": 156.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 75.0,
+                    "y": 385.0
+                  },
+                  "sizeDelta": {
+                    "x": 30.0,
+                    "y": 156.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 60.0,
+                  "top": 87.0,
+                  "bottom": 307.0,
+                  "width": 30.0,
+                  "height": 156.0,
+                  "pivotX": 15.0,
+                  "pivotY": 78.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_RoleBg_NameBg_Name",
+                    "name": "Name",
+                    "path": "Layer/Panel/RoleBg/NameBg/Name",
+                    "className": "ccui.Text",
+                    "tag": 1987,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 15.0,
+                        "y": 80.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 20.0,
+                        "h": 113.06729888916
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 15.0,
+                        "y": 80.0
+                      },
+                      "sizeDelta": {
+                        "x": 20.0,
+                        "y": 113.06729888916
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 5.0,
+                      "top": 19.466350555419993,
+                      "bottom": 23.46635055542,
+                      "width": 20.0,
+                      "height": 113.06729888916,
+                      "pivotX": 10.0,
+                      "pivotY": 56.53364944458
+                    },
+                    "text": "上仙名称",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_RoleBg_LoadingBg",
+                "name": "LoadingBg",
+                "path": "Layer/Panel/RoleBg/LoadingBg",
+                "className": "ccui.ImageView",
+                "tag": 1998,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 250.0,
+                    "y": 110.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 346.0,
+                    "h": 18.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 250.0,
+                    "y": 110.0
+                  },
+                  "sizeDelta": {
+                    "x": 346.0,
+                    "y": 18.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 77.0,
+                  "top": 431.0,
+                  "bottom": 101.0,
+                  "width": 346.0,
+                  "height": 18.0,
+                  "pivotX": 173.0,
+                  "pivotY": 9.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_RoleBg_LoadingBg_LoadingBar",
+                    "name": "LoadingBar",
+                    "path": "Layer/Panel/RoleBg/LoadingBg/LoadingBar",
+                    "className": "ccui.LoadingBar",
+                    "tag": 2000,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 173.0,
+                        "y": 9.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 346.0,
+                        "h": 18.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 173.0,
+                        "y": 9.0
+                      },
+                      "sizeDelta": {
+                        "x": 346.0,
+                        "y": 18.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 0.0,
+                      "top": 0.0,
+                      "bottom": 0.0,
+                      "width": 346.0,
+                      "height": 18.0,
+                      "pivotX": 173.0,
+                      "pivotY": 9.0
+                    },
+                    "text": "",
+                    "color": "#78818f",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_RoleBg_Btn_1",
+                "name": "Btn_1",
+                "path": "Layer/Panel/RoleBg/Btn_1",
+                "className": "ccui.Button",
+                "tag": 2001,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 3,
+                "cocos": {
+                  "position": {
+                    "x": 90.0,
+                    "y": 55.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 150.0,
+                    "h": 60.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 90.0,
+                    "y": 55.0
+                  },
+                  "sizeDelta": {
+                    "x": 150.0,
+                    "y": 60.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 15.0,
+                  "top": 465.0,
+                  "bottom": 25.0,
+                  "width": 150.0,
+                  "height": 60.0,
+                  "pivotX": 75.0,
+                  "pivotY": 30.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Panel_RoleBg_Btn_1_Text",
+                    "name": "Text",
+                    "path": "Layer/Panel/RoleBg/Btn_1/Text",
+                    "className": "ccui.Text",
+                    "tag": 2002,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 75.0,
+                        "y": 30.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 48.0,
+                        "h": 28.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 75.0,
+                        "y": 30.0
+                      },
+                      "sizeDelta": {
+                        "x": 48.0,
+                        "y": 28.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 51.0,
+                      "top": 16.0,
+                      "bottom": 16.0,
+                      "width": 48.0,
+                      "height": 28.0,
+                      "pivotX": 24.0,
+                      "pivotY": 14.0
+                    },
+                    "text": "交游",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_RoleBg_Btn_2",
+                "name": "Btn_2",
+                "path": "Layer/Panel/RoleBg/Btn_2",
+                "className": "ccui.Button",
+                "tag": 2003,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 4,
+                "cocos": {
+                  "position": {
+                    "x": 250.0,
+                    "y": 55.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 150.0,
+                    "h": 60.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 250.0,
+                    "y": 55.0
+                  },
+                  "sizeDelta": {
+                    "x": 150.0,
+                    "y": 60.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 175.0,
+                  "top": 465.0,
+                  "bottom": 25.0,
+                  "width": 150.0,
+                  "height": 60.0,
+                  "pivotX": 75.0,
+                  "pivotY": 30.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Panel_RoleBg_Btn_2_Text",
+                    "name": "Text",
+                    "path": "Layer/Panel/RoleBg/Btn_2/Text",
+                    "className": "ccui.Text",
+                    "tag": 2004,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 75.0,
+                        "y": 30.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 48.0,
+                        "h": 28.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 75.0,
+                        "y": 30.0
+                      },
+                      "sizeDelta": {
+                        "x": 48.0,
+                        "y": 28.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 51.0,
+                      "top": 16.0,
+                      "bottom": 16.0,
+                      "width": 48.0,
+                      "height": 28.0,
+                      "pivotX": 24.0,
+                      "pivotY": 14.0
+                    },
+                    "text": "奇谋",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_RoleBg_Btn_3",
+                "name": "Btn_3",
+                "path": "Layer/Panel/RoleBg/Btn_3",
+                "className": "ccui.Button",
+                "tag": 2005,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 5,
+                "cocos": {
+                  "position": {
+                    "x": 410.0,
+                    "y": 55.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 150.0,
+                    "h": 60.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 410.0,
+                    "y": 55.0
+                  },
+                  "sizeDelta": {
+                    "x": 150.0,
+                    "y": 60.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 335.0,
+                  "top": 465.0,
+                  "bottom": 25.0,
+                  "width": 150.0,
+                  "height": 60.0,
+                  "pivotX": 75.0,
+                  "pivotY": 30.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Panel_RoleBg_Btn_3_Text",
+                    "name": "Text",
+                    "path": "Layer/Panel/RoleBg/Btn_3/Text",
+                    "className": "ccui.Text",
+                    "tag": 2006,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 75.0,
+                        "y": 30.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 48.0,
+                        "h": 28.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 75.0,
+                        "y": 30.0
+                      },
+                      "sizeDelta": {
+                        "x": 48.0,
+                        "y": 28.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 51.0,
+                      "top": 16.0,
+                      "bottom": 16.0,
+                      "width": 48.0,
+                      "height": 28.0,
+                      "pivotX": 24.0,
+                      "pivotY": 14.0
+                    },
+                    "text": "拉拢",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "Layer_Panel_DesBg",
+            "name": "DesBg",
+            "path": "Layer/Panel/DesBg",
+            "className": "ccui.Layout",
+            "tag": 2008,
+            "localZOrder": 0,
+            "visible": true,
+            "depth": 2,
+            "sourceIndex": 2,
+            "cocos": {
+              "position": {
+                "x": 260.0,
+                "y": -285.0
+              },
+              "anchor": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "size": {
+                "w": 235.0,
+                "h": 550.0
+              },
+              "scale": {
+                "x": 1.0,
+                "y": 1.0
+              },
+              "rotation": 0.0,
+              "opacity": 255,
+              "color": {
+                "b": 255,
+                "g": 255,
+                "r": 255
+              }
+            },
+            "unityRect": {
+              "anchorMin": {
+                "x": 0,
+                "y": 0
+              },
+              "anchorMax": {
+                "x": 0,
+                "y": 0
+              },
+              "pivot": {
+                "x": 0.0,
+                "y": 0.0
+              },
+              "anchoredPosition": {
+                "x": 260.0,
+                "y": -285.0
+              },
+              "sizeDelta": {
+                "x": 235.0,
+                "y": 550.0
+              },
+              "localScale": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1
+              },
+              "localRotationEuler": {
+                "x": 0,
+                "y": 0,
+                "z": -0.0
+              }
+            },
+            "htmlRect": {
+              "left": 260.0,
+              "top": 485.0,
+              "bottom": -285.0,
+              "width": 235.0,
+              "height": 550.0,
+              "pivotX": 0.0,
+              "pivotY": 550.0
+            },
+            "text": "",
+            "color": "#d6a23a",
+            "children": [
+              {
+                "id": "Layer_Panel_DesBg_CareerBg",
+                "name": "CareerBg",
+                "path": "Layer/Panel/DesBg/CareerBg",
+                "className": "ccui.ImageView",
+                "tag": 2009,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 0,
+                "cocos": {
+                  "position": {
+                    "x": 117.5,
+                    "y": 522.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 180.0,
+                    "h": 36.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 117.5,
+                    "y": 522.5
+                  },
+                  "sizeDelta": {
+                    "x": 180.0,
+                    "y": 36.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 27.5,
+                  "top": 9.5,
+                  "bottom": 504.5,
+                  "width": 180.0,
+                  "height": 36.0,
+                  "pivotX": 90.0,
+                  "pivotY": 18.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_DesBg_CareerBg_Title",
+                    "name": "Title",
+                    "path": "Layer/Panel/DesBg/CareerBg/Title",
+                    "className": "ccui.Text",
+                    "tag": 2010,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 90.0,
+                        "y": 18.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 80.0,
+                        "h": 21.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 90.0,
+                        "y": 18.0
+                      },
+                      "sizeDelta": {
+                        "x": 80.0,
+                        "y": 21.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 50.0,
+                      "top": 7.5,
+                      "bottom": 7.5,
+                      "width": 80.0,
+                      "height": 21.0,
+                      "pivotX": 40.0,
+                      "pivotY": 10.5
+                    },
+                    "text": "所属派系",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_DesBg_Career",
+                "name": "Career",
+                "path": "Layer/Panel/DesBg/Career",
+                "className": "ccui.Text",
+                "tag": 2011,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 1,
+                "cocos": {
+                  "position": {
+                    "x": 117.5,
+                    "y": 484.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 60.0,
+                    "h": 21.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 117.5,
+                    "y": 484.0
+                  },
+                  "sizeDelta": {
+                    "x": 60.0,
+                    "y": 21.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 87.5,
+                  "top": 55.5,
+                  "bottom": 473.5,
+                  "width": 60.0,
+                  "height": 21.0,
+                  "pivotX": 30.0,
+                  "pivotY": 10.5
+                },
+                "text": "昆仑山",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_Panel_DesBg_Image",
+                "name": "Image",
+                "path": "Layer/Panel/DesBg/Image",
+                "className": "ccui.ImageView",
+                "tag": 2256,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 2,
+                "cocos": {
+                  "position": {
+                    "x": 80.0,
+                    "y": 440.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 36.0,
+                    "h": 36.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 80.0,
+                    "y": 440.0
+                  },
+                  "sizeDelta": {
+                    "x": 36.0,
+                    "y": 36.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 62.0,
+                  "top": 92.0,
+                  "bottom": 422.0,
+                  "width": 36.0,
+                  "height": 36.0,
+                  "pivotX": 18.0,
+                  "pivotY": 18.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_DesBg_Image_Text",
+                    "name": "Text",
+                    "path": "Layer/Panel/DesBg/Image/Text",
+                    "className": "ccui.Text",
+                    "tag": 2257,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 45.000301361084,
+                        "y": 18.0
+                      },
+                      "anchor": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 20.0,
+                        "h": 21.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.0,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 45.000301361084,
+                        "y": 18.0
+                      },
+                      "sizeDelta": {
+                        "x": 20.0,
+                        "y": 21.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 45.000301361084,
+                      "top": 7.5,
+                      "bottom": 7.5,
+                      "width": 20.0,
+                      "height": 21.0,
+                      "pivotX": 0.0,
+                      "pivotY": 10.5
+                    },
+                    "text": "10",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_DesBg_AttributeBg",
+                "name": "AttributeBg",
+                "path": "Layer/Panel/DesBg/AttributeBg",
+                "className": "ccui.ImageView",
+                "tag": 2258,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 3,
+                "cocos": {
+                  "position": {
+                    "x": 117.5,
+                    "y": 385.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 180.0,
+                    "h": 36.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 117.5,
+                    "y": 385.0
+                  },
+                  "sizeDelta": {
+                    "x": 180.0,
+                    "y": 36.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 27.5,
+                  "top": 147.0,
+                  "bottom": 367.0,
+                  "width": 180.0,
+                  "height": 36.0,
+                  "pivotX": 90.0,
+                  "pivotY": 18.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_DesBg_AttributeBg_Title",
+                    "name": "Title",
+                    "path": "Layer/Panel/DesBg/AttributeBg/Title",
+                    "className": "ccui.Text",
+                    "tag": 2259,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 90.0,
+                        "y": 18.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 80.0,
+                        "h": 21.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 90.0,
+                        "y": 18.0
+                      },
+                      "sizeDelta": {
+                        "x": 80.0,
+                        "y": 21.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 50.0,
+                      "top": 7.5,
+                      "bottom": 7.5,
+                      "width": 80.0,
+                      "height": 21.0,
+                      "pivotX": 40.0,
+                      "pivotY": 10.5
+                    },
+                    "text": "上仙特效",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_DesBg_AttributeB",
+                "name": "AttributeB",
+                "path": "Layer/Panel/DesBg/AttributeB",
+                "className": "ccui.Text",
+                "tag": 2260,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 4,
+                "cocos": {
+                  "position": {
+                    "x": 30.0,
+                    "y": 360.28408813477
+                  },
+                  "anchor": {
+                    "x": 0.0,
+                    "y": 1.0
+                  },
+                  "size": {
+                    "w": 180.0,
+                    "h": 90.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.0,
+                    "y": 1.0
+                  },
+                  "anchoredPosition": {
+                    "x": 30.0,
+                    "y": 360.28408813477
+                  },
+                  "sizeDelta": {
+                    "x": 180.0,
+                    "y": 90.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 30.0,
+                  "top": 189.71591186523,
+                  "bottom": 270.28408813477,
+                  "width": 180.0,
+                  "height": 90.0,
+                  "pivotX": 0.0,
+                  "pivotY": 0.0
+                },
+                "text": "全体帮派成员防御+100",
+                "color": "#28a36a",
+                "children": []
+              },
+              {
+                "id": "Layer_Panel_DesBg_RewardBg",
+                "name": "RewardBg",
+                "path": "Layer/Panel/DesBg/RewardBg",
+                "className": "ccui.ImageView",
+                "tag": 2261,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 5,
+                "cocos": {
+                  "position": {
+                    "x": 117.5,
+                    "y": 220.0
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 180.0,
+                    "h": 36.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 117.5,
+                    "y": 220.0
+                  },
+                  "sizeDelta": {
+                    "x": 180.0,
+                    "y": 36.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 27.5,
+                  "top": 312.0,
+                  "bottom": 202.0,
+                  "width": 180.0,
+                  "height": 36.0,
+                  "pivotX": 90.0,
+                  "pivotY": 18.0
+                },
+                "text": "",
+                "color": "#4f8cff",
+                "children": [
+                  {
+                    "id": "Layer_Panel_DesBg_RewardBg_Title",
+                    "name": "Title",
+                    "path": "Layer/Panel/DesBg/RewardBg/Title",
+                    "className": "ccui.Text",
+                    "tag": 2262,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 90.0,
+                        "y": 18.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 80.0,
+                        "h": 21.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 90.0,
+                        "y": 18.0
+                      },
+                      "sizeDelta": {
+                        "x": 80.0,
+                        "y": 21.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": 50.0,
+                      "top": 7.5,
+                      "bottom": 7.5,
+                      "width": 80.0,
+                      "height": 21.0,
+                      "pivotX": 40.0,
+                      "pivotY": 10.5
+                    },
+                    "text": "上仙密宝",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "id": "Layer_Panel_DesBg_IconBg",
+                "name": "IconBg",
+                "path": "Layer/Panel/DesBg/IconBg",
+                "className": "ccui.Button",
+                "tag": 2263,
+                "localZOrder": 0,
+                "visible": true,
+                "depth": 3,
+                "sourceIndex": 6,
+                "cocos": {
+                  "position": {
+                    "x": 117.5,
+                    "y": 137.5
+                  },
+                  "anchor": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "size": {
+                    "w": 88.0,
+                    "h": 88.0
+                  },
+                  "scale": {
+                    "x": 1.0,
+                    "y": 1.0
+                  },
+                  "rotation": 0.0,
+                  "opacity": 255,
+                  "color": {
+                    "b": 255,
+                    "g": 255,
+                    "r": 255
+                  }
+                },
+                "unityRect": {
+                  "anchorMin": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "anchorMax": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "pivot": {
+                    "x": 0.5,
+                    "y": 0.5
+                  },
+                  "anchoredPosition": {
+                    "x": 117.5,
+                    "y": 137.5
+                  },
+                  "sizeDelta": {
+                    "x": 88.0,
+                    "y": 88.0
+                  },
+                  "localScale": {
+                    "x": 1.0,
+                    "y": 1.0,
+                    "z": 1
+                  },
+                  "localRotationEuler": {
+                    "x": 0,
+                    "y": 0,
+                    "z": -0.0
+                  }
+                },
+                "htmlRect": {
+                  "left": 73.5,
+                  "top": 368.5,
+                  "bottom": 93.5,
+                  "width": 88.0,
+                  "height": 88.0,
+                  "pivotX": 44.0,
+                  "pivotY": 44.0
+                },
+                "text": "",
+                "color": "#e8684a",
+                "children": [
+                  {
+                    "id": "Layer_Panel_DesBg_IconBg_Text",
+                    "name": "Text",
+                    "path": "Layer/Panel/DesBg/IconBg/Text",
+                    "className": "ccui.Text",
+                    "tag": 2264,
+                    "localZOrder": 0,
+                    "visible": true,
+                    "depth": 4,
+                    "sourceIndex": 0,
+                    "cocos": {
+                      "position": {
+                        "x": 44.0,
+                        "y": -44.0
+                      },
+                      "anchor": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "size": {
+                        "w": 120.0,
+                        "h": 21.0
+                      },
+                      "scale": {
+                        "x": 1.0,
+                        "y": 1.0
+                      },
+                      "rotation": 0.0,
+                      "opacity": 255,
+                      "color": {
+                        "b": 255,
+                        "g": 255,
+                        "r": 255
+                      }
+                    },
+                    "unityRect": {
+                      "anchorMin": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "anchorMax": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "pivot": {
+                        "x": 0.5,
+                        "y": 0.5
+                      },
+                      "anchoredPosition": {
+                        "x": 44.0,
+                        "y": -44.0
+                      },
+                      "sizeDelta": {
+                        "x": 120.0,
+                        "y": 21.0
+                      },
+                      "localScale": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1
+                      },
+                      "localRotationEuler": {
+                        "x": 0,
+                        "y": 0,
+                        "z": -0.0
+                      }
+                    },
+                    "htmlRect": {
+                      "left": -16.0,
+                      "top": 121.5,
+                      "bottom": -54.5,
+                      "width": 120.0,
+                      "height": 21.0,
+                      "pivotX": 60.0,
+                      "pivotY": 10.5
+                    },
+                    "text": "大额金币礼包",
+                    "color": "#28a36a",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+local moduleNames = {
+    "View.FuBenMap.DailyFuBenUI",
+    "View.KaPaiPet.PetBagFragmentSubUI",
+    "View.Social.MasterUI",
+}
+
+local modules = {}
+for index, moduleName in ipairs(moduleNames) do
+    modules[index] = require(moduleName)
+end
+
+function RunFrontendBatchAcceptance(firstPreviewParent, secondPreviewParent, thirdPreviewParent, testParent)
+    local previewParents = { firstPreviewParent, secondPreviewParent, thirdPreviewParent }
+    local previewRoots = {}
+    local createdViews = 0
+    local attachedViews = 0
+    local emptyMessageRegistrations = 0
+    local hiddenViews = 0
+    local shownViews = 0
+    local exitCallbacks = 0
+    local destroyRequests = 0
+
+    for index, viewType in ipairs(modules) do
+        local preview = viewType:New()
+        assert(preview and preview.m_pUILayer, moduleNames[index] .. " preview create failed")
+        preview:RegistMsgs()
+        assert(preview.__registeredMessageCount == 0, moduleNames[index] .. " registered business messages")
+        assert(previewParents[index]:addChild(preview.m_pUILayer), moduleNames[index] .. " preview attach failed")
+        previewRoots[index] = preview.m_pUILayer
+        createdViews = createdViews + 1
+        attachedViews = attachedViews + 1
+        emptyMessageRegistrations = emptyMessageRegistrations + 1
+
+        local instance = viewType:New()
+        local root = assert(instance.m_pUILayer, moduleNames[index] .. " test create failed")
+        instance:RegistMsgs()
+        assert(instance.__registeredMessageCount == 0, moduleNames[index] .. " test registered business messages")
+        assert(testParent:addChild(root), moduleNames[index] .. " test attach failed")
+        createdViews = createdViews + 1
+        attachedViews = attachedViews + 1
+        emptyMessageRegistrations = emptyMessageRegistrations + 1
+
+        root:setVisible(false)
+        if not root:isVisible() then hiddenViews = hiddenViews + 1 end
+        root:setVisible(true)
+        if root:isVisible() then shownViews = shownViews + 1 end
+        root:destroy()
+        if instance.m_pUILayer == nil then
+            exitCallbacks = exitCallbacks + 1
+            destroyRequests = destroyRequests + 1
+        end
+    end
+
+    return {
+        previewRoot1 = previewRoots[1],
+        previewRoot2 = previewRoots[2],
+        previewRoot3 = previewRoots[3],
+        requiredModules = #modules,
+        createdViews = createdViews,
+        attachedViews = attachedViews,
+        emptyMessageRegistrations = emptyMessageRegistrations,
+        hiddenViews = hiddenViews,
+        shownViews = shownViews,
+        exitCallbacks = exitCallbacks,
+        destroyRequests = destroyRequests,
+    }
+end

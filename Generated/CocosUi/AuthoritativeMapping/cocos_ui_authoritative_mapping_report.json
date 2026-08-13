@@ -1,0 +1,81 @@
+{
+  "generatedAtUtc": "2026-08-12T02:12:35.723777+00:00",
+  "success": true,
+  "scope": "Static authoritative mapping only; no Lua business execution and no steam_game access.",
+  "counts": {
+    "dumps": 232,
+    "csbMapped": 232,
+    "prefabsMapped": 232,
+    "nodesMapped": 12177,
+    "resourceReferences": 8475,
+    "resourceExact": 7695,
+    "resourceVariantSets": 780,
+    "resourceSourceOnlyUnbound": 0,
+    "luaFiles": 538,
+    "luaReferences": 6432,
+    "addChild": 645,
+    "clone": 317,
+    "dynamicCsb": 20,
+    "dynamicGetChildByName": 89,
+    "literalAssetPaths": 691,
+    "literalCreateNode": 213,
+    "literalCreateTimeline": 9,
+    "literalGetChildByName": 6210,
+    "cppSemanticEvidence": 3
+  },
+  "gates": {
+    "csb232Of232": true,
+    "prefab232Of232": true,
+    "nodes12177Of12177": true,
+    "uniqueCsbSources": true,
+    "uniquePrefabPaths": true,
+    "resourceReferencesClassified": true,
+    "stlitiSourceProven": true
+  },
+  "limitations": [
+    "Static analysis cannot prove variable-derived CSB/resource paths or runtime business state.",
+    "getChildByName coverage is conservative when a Lua file loads multiple CSBs or receives nodes from callers.",
+    "Scale9 resource entries retain the complete source-linked Unity variant set; the exact selected GUID remains serialized in each Prefab component.",
+    "C++ evidence records engine semantics and hashes; C++ is not copied into Unity Assets."
+  ],
+  "fontEvidence": {
+    "sourcePath": "client/ProjectX/res/STLITI.TTF",
+    "exists": true,
+    "bytes": 4111960,
+    "sha256": "CF135C073D731EF7E7AE86E715B7EFCCAD41FE915D620BFF393A07D70A190865",
+    "authorizationNote": "User identified this original client file as the legal source; commercial license documentation remains external evidence."
+  },
+  "cppEvidence": [
+    {
+      "semantic": "CSLoader",
+      "sourcePath": "client/ProjectX/frameworks/cocos2d-x/cocos/editor-support/cocostudio/ActionTimeline/CSLoader.cpp",
+      "exists": true,
+      "sha256": "2CC502EA4731B26BAC65C32AD20F743B80A59D9F70CC8ECE426ADF8390708CD7"
+    },
+    {
+      "semantic": "Node.getChildByName",
+      "sourcePath": "client/ProjectX/frameworks/cocos2d-x/cocos/2d/CCNode.cpp",
+      "exists": true,
+      "sha256": "C37D96567676530E8A2E3941EC4E7B36E644FEE26A9BCE11F43AE7732D71E4C1"
+    },
+    {
+      "semantic": "ScrollView.getChildByName",
+      "sourcePath": "client/ProjectX/frameworks/cocos2d-x/cocos/ui/UIScrollView.cpp",
+      "exists": true,
+      "sha256": "300DE6FB6CBC7F398176F301EC38108301BA06C0573A80D459F6CEABE612634E"
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "Lua literal CSB missing: client/ProjectX/src/View/KaPaiPet/PetBagPetSubUI.lua:28 csd/yingxiongbeibaoUI.csb",
+    "Lua literal CSB missing: client/ProjectX/src/View/tmp/CultivateJingLianUI.lua:40 csd/zhuangbeijinglian.csb",
+    "Lua literal CSB missing: client/ProjectX/src/View/tmp/CultivateJueXingUI.lua:41 csd/zhuangbeijuexing.csb"
+  ],
+  "evidence": {
+    "manifestPath": "unity_game/Generated/CocosUi/AuthoritativeMapping/cocos_ui_authoritative_mapping_manifest.json",
+    "manifestBytes": 12173721,
+    "manifestSha256": "EA1B485901E06221EEDFFA929E5AC0277092880DE6898E0BD88850E48BF10D3F",
+    "spriteIndexPath": "unity_game/game/kapai/Assets/ProjectX/CocosAssets/cocos_sprite_index.json",
+    "spriteIndexSha256": "32C1392AABB58D56037CD3321BBE793A4CDD20064F949009DF70F5CFA9CB045E"
+  }
+}
