@@ -16,6 +16,12 @@ SOURCE_PATH = "client/ProjectX/src/Logic/LGameLogic.lua"
 LOGICAL_ID = "standalone.login_defaults"
 
 
+def write_text_lf(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as stream:
+        stream.write(content)
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -107,7 +113,7 @@ def main() -> int:
     output.mkdir(parents=True, exist_ok=True)
     table_path = output / f"{LOGICAL_ID}.json"
     report_path = output / "normalize_report.json"
-    table_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(table_path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     report = {
         "schema_version": "projectx-normalize-report-v1",
         "generated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
@@ -119,7 +125,7 @@ def main() -> int:
         "output_sha256": sha256(table_path),
         "strict_failures": sorted(set(failures)),
     }
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(report_path, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 1 if args.strict and failures else 0
 

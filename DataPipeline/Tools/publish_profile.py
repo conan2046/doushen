@@ -24,8 +24,15 @@ def sha256(path: Path) -> str:
 def atomic_write(path: Path, content: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
-    temporary.write_text(content, encoding="utf-8")
+    with temporary.open("w", encoding="utf-8", newline="\n") as stream:
+        stream.write(content)
     os.replace(temporary, path)
+
+
+def write_text_lf(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as stream:
+        stream.write(content)
 
 
 def main() -> int:
@@ -71,6 +78,7 @@ def main() -> int:
 
     if not entries:
         failures.append("no validated tables to publish")
+    pruned = []
     if not failures:
         for source, destination in prepared:
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -86,6 +94,15 @@ def main() -> int:
             "tables": entries,
         }
         atomic_write(publish_root / "catalog.json", json.dumps(catalog, ensure_ascii=False, indent=2) + "\n")
+        referenced = {entry["file"] for entry in entries}
+        table_root = publish_root / "tables"
+        for stale in table_root.glob("*.json"):
+            relative = stale.relative_to(publish_root).as_posix()
+            if relative in referenced:
+                continue
+            stale.unlink()
+            stale.with_suffix(stale.suffix + ".meta").unlink(missing_ok=True)
+            pruned.append(relative)
 
     report = {
         "schema_version": "projectx-publish-report-v1",
@@ -98,9 +115,10 @@ def main() -> int:
         "strict_failures": sorted(set(failures)),
         "passed": not failures,
         "activation": "content-addressed files then atomic catalog replace",
+        "pruned_stale_tables": sorted(pruned),
     }
     report_path.parent.mkdir(parents=True, exist_ok=True)
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(report_path, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 1 if args.strict and failures else 0
 

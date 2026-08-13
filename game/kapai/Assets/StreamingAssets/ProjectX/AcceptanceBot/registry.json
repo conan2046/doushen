@@ -1,0 +1,76 @@
+{
+  "schema_version": "projectx-standalone-acceptance-bot-registry-v1",
+  "default_mode": "safe",
+  "execution": "serial",
+  "step_timeout_seconds": 5,
+  "modules": [
+    {
+      "id": "standalone.login_defaults.profile",
+      "scenario_resource": "ProjectXLua/Acceptance/standalone_bot_login_profile.lua",
+      "phases": ["A", "B"],
+      "safe": true,
+      "destructive": false,
+      "phase_a_actions": [
+        "snapshot_fixture",
+        "open_profile",
+        "save_revision",
+        "reload_profile",
+        "assert_identity"
+      ],
+      "phase_b_actions": [
+        "load_restart",
+        "assert_identity",
+        "restore_fixture",
+        "assert_residual_zero"
+      ],
+      "required_actions": [
+        "snapshot_fixture",
+        "open_profile",
+        "save_revision",
+        "reload_profile",
+        "assert_identity",
+        "load_restart",
+        "restore_fixture",
+        "assert_residual_zero"
+      ],
+      "state_scope": "standalone.login_defaults and singleplayer local profile",
+      "actual_ui_claim": "harness_only_login_ui_not_opened"
+    },
+    {
+      "id": "standalone.pet_equipment.vertical_slice",
+      "scenario_resource": "ProjectXLua/Acceptance/standalone_bot_login_profile.lua",
+      "phases": ["A", "B"],
+      "safe": true,
+      "destructive": false,
+      "phase_a_actions": [
+        "snapshot_equipment_fixture",
+        "open_equipment_bag",
+        "equip_selected_item",
+        "assert_equipped",
+        "persist_equipment_state"
+      ],
+      "phase_b_actions": [
+        "load_equipment_restart",
+        "assert_equipped",
+        "unequip_selected_item",
+        "assert_unequipped",
+        "restore_equipment_fixture",
+        "assert_equipment_residual_zero"
+      ],
+      "required_actions": [
+        "snapshot_equipment_fixture",
+        "open_equipment_bag",
+        "equip_selected_item",
+        "assert_equipped",
+        "persist_equipment_state",
+        "load_equipment_restart",
+        "unequip_selected_item",
+        "assert_unequipped",
+        "restore_equipment_fixture",
+        "assert_equipment_residual_zero"
+      ],
+      "state_scope": "standalone.pet_equipment.catalog and pet_equipment local state",
+      "actual_ui_claim": "acceptance_harness_pet_equipment_panel_opened"
+    }
+  ]
+}

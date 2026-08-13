@@ -11,6 +11,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
+def write_text_lf(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as stream:
+        stream.write(content)
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -24,6 +30,12 @@ def check_type(value, kind: str) -> bool:
         return isinstance(value, int) and not isinstance(value, bool)
     if kind == "string":
         return isinstance(value, str)
+    if kind == "array":
+        return isinstance(value, list)
+    if kind == "object":
+        return isinstance(value, dict)
+    if kind == "boolean":
+        return isinstance(value, bool)
     if kind == "sha256":
         return isinstance(value, str) and len(value) == 64 and all(c in "0123456789ABCDEF" for c in value)
     return False
@@ -84,9 +96,29 @@ def main() -> int:
         for field in schema.get("non_empty", []):
             if not isinstance(table.get(field), str) or not table[field]:
                 table_failures.append(f"empty field {field}")
-        source_path = workspace / table.get("source_path", "")
-        if not source_path.is_file() or sha256(source_path) != table.get("source_sha256"):
-            table_failures.append("source SHA mismatch")
+        source_path_value = table.get("source_path")
+        source_sha_value = table.get("source_sha256")
+        if source_path_value:
+            source_path = workspace / source_path_value
+            if not source_path.is_file() or sha256(source_path) != source_sha_value:
+                table_failures.append("source SHA mismatch")
+        else:
+            sources = table.get("sources") or []
+            if not sources:
+                table_failures.append("source evidence missing")
+            for source in sources:
+                source_path = workspace / source.get("path", "")
+                if not source_path.is_file() or sha256(source_path) != source.get("sha256"):
+                    table_failures.append("source SHA mismatch: " + source.get("path", "<missing>"))
+        if logical_id == "standalone.pet_equipment.catalog":
+            heroes = table.get("heroes") or []
+            equipment = table.get("equipment") or []
+            if len(heroes) != 1 or heroes[0].get("id") != 10 or 9 not in heroes[0].get("recommended_suits", []):
+                table_failures.append("acceptance hero source invariant mismatch")
+            ids = [row.get("id") for row in equipment]
+            sample = next((row for row in equipment if row.get("id") == 1801), None)
+            if len(equipment) != 60 or len(ids) != len(set(ids)) or not sample or sample.get("part") != 1 or sample.get("suit") != 9:
+                table_failures.append("equipment catalog source invariant mismatch")
         failures.extend(f"{logical_id}: {failure}" for failure in table_failures)
         tables.append({
             "logical_id": logical_id,
@@ -94,8 +126,8 @@ def main() -> int:
             "content_sha256": sha256(table_path),
             "schema_path": schema_path.relative_to(workspace).as_posix(),
             "schema_sha256": sha256(schema_path),
-            "source_path": table.get("source_path"),
-            "source_sha256": table.get("source_sha256"),
+            "source_path": table.get("source_path") or "+".join(source.get("path", "") for source in table.get("sources", [])),
+            "source_sha256": table.get("source_sha256") or hashlib.sha256("".join(source.get("sha256", "") for source in table.get("sources", [])).encode("ascii")).hexdigest().upper(),
             "failures": table_failures,
         })
 
@@ -113,7 +145,7 @@ def main() -> int:
         "strict_failures": sorted(set(failures)),
         "passed": not failures and len(tables) == len(profile.get("tables", [])) and len(tables) > 0,
     }
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(report_path, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 1 if args.strict and not report["passed"] else 0
 

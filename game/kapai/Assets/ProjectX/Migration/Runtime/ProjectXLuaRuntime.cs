@@ -19,6 +19,8 @@ namespace ProjectX.Migration
             "View.tmp.CultivateJiBanUI",
             "View.Activity.LunDaoTaskDelegate",
             "View.TouchUI",
+            "View.Pet.PetUIDef",
+            "View.Pet.PetEquipSubUI",
         };
 
         private LuaEnv luaEnv;
@@ -60,6 +62,7 @@ namespace ProjectX.Migration
                 ExecuteResource("ProjectXLua/Acceptance/literal_property_acceptance.lua", "@Acceptance/literal_property_acceptance.lua");
                 ExecuteResource("ProjectXLua/Acceptance/standalone_profile_acceptance.lua", "@Acceptance/standalone_profile_acceptance.lua");
                 ExecuteResource("ProjectXLua/Acceptance/standalone_player_acceptance.lua", "@Acceptance/standalone_player_acceptance.lua");
+                ExecuteResource("ProjectXLua/Acceptance/standalone_bot_login_profile.lua", "@Acceptance/standalone_bot_login_profile.lua");
                 WriteLocalLog("INFO", "LuaEnv initialized with audited module loader.");
             }
             catch (Exception exception)
@@ -243,6 +246,30 @@ namespace ProjectX.Migration
             finally
             {
                 luaEnv.Global.Set<string, ProjectXStandalonePlayerAcceptanceBridge>("__standalonePlayer", null);
+                function.Dispose();
+            }
+        }
+
+        public bool RunStandaloneAcceptanceBot(string moduleId, string phase, ProjectXStandaloneAcceptanceBotBridge botBridge)
+        {
+            if (luaEnv == null) throw new InvalidOperationException("xLua environment is not initialized.");
+            if (botBridge == null) throw new ArgumentNullException(nameof(botBridge));
+            LuaFunction function = luaEnv.Global.Get<LuaFunction>("RunStandaloneAcceptanceBot");
+            if (function == null) throw new InvalidOperationException("Standalone Acceptance Bot Lua was not loaded.");
+            luaEnv.Global.Set("__standaloneBot", botBridge);
+            try
+            {
+                object[] values = function.Call(moduleId, phase);
+                return values != null && values.Length == 1 && values[0] is bool passed && passed;
+            }
+            catch (Exception exception)
+            {
+                RecordFailure("RunStandaloneAcceptanceBot", exception);
+                throw;
+            }
+            finally
+            {
+                luaEnv.Global.Set<string, ProjectXStandaloneAcceptanceBotBridge>("__standaloneBot", null);
                 function.Dispose();
             }
         }

@@ -1,0 +1,286 @@
+{
+  "schema": "projectx.m3.bag-equipment.protocol-g1@1",
+  "generatedAtUtc": "2026-08-13T06:56:31.645302+00:00",
+  "workspace": "D:\\xuancai\\Project-kapai",
+  "gate": "G1",
+  "protocolId": 319,
+  "status": "passed_with_versioned_standalone_adapter",
+  "strictSourceAuditPassed": true,
+  "strictFailures": [],
+  "wirePrimitives": {
+    "byte": {
+      "bytes": 1
+    },
+    "word_ushort": {
+      "bytes": 2,
+      "endianness": "little"
+    },
+    "uint": {
+      "bytes": 4,
+      "endianness": "little"
+    },
+    "string": "u16 byte length followed by UTF-16LE bytes"
+  },
+  "requestMatrix": {
+    "op1_list": {
+      "clientWrite": [
+        "msgId:u16=319",
+        "op:u8=1"
+      ],
+      "serverRead": [
+        "transportType:u16=319",
+        "op:u8=1"
+      ],
+      "headerCompatible": true
+    },
+    "op2_wear": {
+      "clientWriteAfterType": [
+        "op:u8=2",
+        "petId:u16",
+        "equipUid:u32"
+      ],
+      "serverReadAfterType": [
+        "op:u8=2",
+        "formationPos:u8",
+        "equipUid:u32"
+      ],
+      "compatible": false
+    },
+    "op3_take_off": {
+      "clientWriteAfterType": [
+        "op:u8=3",
+        "petId:u16",
+        "equipUid:u32"
+      ],
+      "serverReadAfterType": [
+        "op:u8=3",
+        "formationPos:u8",
+        "equipUid:u32"
+      ],
+      "compatible": false
+    }
+  },
+  "responseMatrix": {
+    "op1Header": {
+      "serverBuild": [
+        "op:u8=1",
+        "total:u16",
+        "packetCount:u8",
+        "packetIndex:u8",
+        "recordCount:u8"
+      ],
+      "clientRead": [
+        "op:u8=1",
+        "total:u16",
+        "packetCount:u8",
+        "packetIndex:u8",
+        "recordCount:u8"
+      ],
+      "compatible": true
+    },
+    "op1RecordCompatible": false
+  },
+  "legalIdentityEvidence": {
+    "serverEquipConfig": "server/config/xml/pet_equip.xml contains 60 records, ids 1001..1906, parts 1..6, suits 1..10",
+    "serverFormationPosition": "WearPetEquip rejects formationPos >= 5, therefore legal server positions are 0..4",
+    "clientWearIdentity": "PetEquipSubUI assigns m_pPetId=petData.id and passes it to QueryPetEquip",
+    "crossEndLegalSample": "standalone v1 uses heroId=10 and equipTemplateId=1801; the legacy server formation position field is not reused",
+    "datState": "frozen; no DAT was read or decoded"
+  },
+  "mismatches": [
+    {
+      "id": "M3-G1-REQ-OP2-3-WIDTH-SEMANTIC",
+      "severity": "versioned_compatibility_difference",
+      "clientWrite": [
+        "op:u8",
+        "petId:u16",
+        "equipUid:u32"
+      ],
+      "serverRead": [
+        "op:u8",
+        "formationPos:u8",
+        "equipUid:u32"
+      ],
+      "firstDivergentByteOffsetAfterOp": 1,
+      "effect": "server consumes only the low byte of petId as formationPos; equipUid begins one byte early",
+      "semanticConflict": "client passes petData.id; server validates formationPos < 5"
+    },
+    {
+      "id": "M3-G1-RESP-OP1-EQUIP-RECORD",
+      "severity": "versioned_compatibility_difference",
+      "clientRead": [
+        "uid:u32",
+        "id:u16",
+        "suitType:u8",
+        "wpos:u8",
+        "star:u8",
+        "stoneLevel:u8",
+        "locked:u8",
+        "baseCount:u8",
+        "base[attrType:u16,attrValue:u32]",
+        "addCount:u8",
+        "add[attrType:u16,attrValue:u32]"
+      ],
+      "serverBuild": [
+        "uid:u32",
+        "id:u16",
+        "type:u8",
+        "wpos:u8",
+        "formationPos:u8",
+        "name:utf16-string",
+        "strongCount:u8",
+        "strong[type:u8,level:u16]",
+        "baseAttr[attrType:u16,attrValue:i32]",
+        "four typed multi-attribute blocks"
+      ],
+      "firstDivergentField": "byte 8 after uid/id/type/wpos: client=star, server=formationPos",
+      "effect": "the following server name length/data is parsed as stoneLevel/locked/counts, so record boundaries cannot remain aligned"
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "role": "client_writer",
+      "path": "client/ProjectX/src/NetWork/LuaNetSendMsg.lua",
+      "sha256": "5911D99A311C51ED03DDC422D436BF41A56E95FE5801435FDE8FD8A7A750651B",
+      "bytes": 188916
+    },
+    {
+      "role": "client_reader",
+      "path": "client/ProjectX/src/NetWork/LuaNetRecvdMsg.lua",
+      "sha256": "CFE829C9797D2B83A20C027C7FBF2C342AC6F1BA9F5BBF69F8E5B6C9D5454D59",
+      "bytes": 545128
+    },
+    {
+      "role": "client_wire",
+      "path": "client/ProjectX/frameworks/runtime-src/Classes/Frame/Net/NetMsgBase.cpp",
+      "sha256": "EBECEF6D14E62E9A2941E3BBCA265C03E19BE16354790E9214E9CEAC295BD173",
+      "bytes": 8177
+    },
+    {
+      "role": "client_ui",
+      "path": "client/ProjectX/src/View/Pet/PetEquipSubUI.lua",
+      "sha256": "B7686EB35B9381AA996481CC7E36E3BCC9EB2EF618F7D835B217CDA2872C6E78",
+      "bytes": 47605
+    },
+    {
+      "role": "server_dispatch",
+      "path": "server/src/pack_deal.cpp",
+      "sha256": "72048532A18F1C013D3DD9C083539D0ABDD64F44CD6FC4CFA2516E2B7E22C0EE",
+      "bytes": 756845
+    },
+    {
+      "role": "server_builder",
+      "path": "server/src/pet_equip_manage.cpp",
+      "sha256": "6C464689CC7FF8B2AB986179584DE10D073A485B508DB12362D13E4631F8CD3C",
+      "bytes": 35906
+    },
+    {
+      "role": "server_model",
+      "path": "server/src/pet_equip_manage.h",
+      "sha256": "6B7F5B1FF3B85574591BCE2C1CBC1CB1B63270E62CD041DA6651E1DD41C38F44",
+      "bytes": 9201
+    },
+    {
+      "role": "server_wire_h",
+      "path": "server/src/net_msg.h",
+      "sha256": "0E6D2904EEDB253451F41E6DACEBB53F45CEDD358E1206CCBF041CD00D2617DB",
+      "bytes": 3195
+    },
+    {
+      "role": "server_wire_cpp",
+      "path": "server/src/net_msg.cpp",
+      "sha256": "DF3CDD297A3BFEDA0B026509D41748932A5BFFE75DDE4DF4928FF2473456147F",
+      "bytes": 4949
+    },
+    {
+      "role": "server_protocol",
+      "path": "server/src/protocol.h",
+      "sha256": "D2487E69F08C1CE8266EF81487F6FFFBCF82E5781A4BC6FA0196EDD15D4168D8",
+      "bytes": 14329
+    },
+    {
+      "role": "server_config",
+      "path": "server/config/xml/pet_equip.xml",
+      "sha256": "C4CD0C3735C2566317C7044D9D1597EED58713222A2C50853E7668EB8C82B195",
+      "bytes": 17689
+    }
+  ],
+  "sourceLineEvidence": {
+    "client_writer": {
+      "WriteUShort(LuaNetCmd.MGS_PETEQUIP_BAG)": 5702,
+      "self.m_pStream:WriteByte(op)": 190,
+      "self.m_pStream:WriteWord(petId)": 5554,
+      "self.m_pStream:WriteUInt(uid)": 5711
+    },
+    "client_reader": {
+      "local enum = stream:ReadWord()": 1424,
+      "this.ReadPetEquipData(value, stream)": 1450,
+      "value.m_uid = stream:ReadUInt()": 5114,
+      "value.m_id = stream:ReadWord()": 5115,
+      "value.m_suitType = stream:ReadByte()": 5116,
+      "value.m_wpos = stream:ReadByte()": 5117,
+      "value.m_star = stream:ReadByte()": 5118,
+      "value.m_stoneLevel = stream:ReadByte()": 5119,
+      "value.m_locked = stream:ReadByte()": 5120
+    },
+    "client_wire": {
+      "void NetMsgBase::WriteWord": 337,
+      "aa[0] = (unsigned char)(l_word & 0xff)": 340,
+      "void NetMsgBase::WriteUInt": 352
+    },
+    "client_ui": {
+      "self.m_pPetId = petData.id": 107,
+      "LuaNetSendMsg:QueryPetEquip(2,uid,self.m_pPetId)": 1282
+    },
+    "server_dispatch": {
+      "void CPackageDeal::DealPetEquipOperate": 27944,
+      "case 1: // 拉取整个列表": 27955,
+      "equipMgr.SendPetEquipList(pUser, msg)": 27956,
+      "equipMgr.WearPetEquip(pUser, msg)": 27959,
+      "equipMgr.TakeOffPetEquip(pUser, msg)": 27962
+    },
+    "server_builder": {
+      "listMsg << (uint8)1 << uint16(sumNum) << (uint8)maxIdx << (uint8)idx": 1239,
+      "it->second.MakeMsg(listMsg)": 1247,
+      "msg << uid << id << type << wpos << fpos << name": 600,
+      "msg >> fpos >> id": 1271,
+      "if (fpos >= 5)": 1278
+    },
+    "server_model": {
+      "uint32 uid;": 283,
+      "uint16 id;": 38,
+      "uint8 type;": 285,
+      "uint8 wpos;": 286,
+      "uint8 fpos; // 站位": 287,
+      "string name;": 65
+    },
+    "server_wire_h": {
+      "WriteData(&val,sizeof(val))": 35,
+      "ReadData(&val,sizeof(val))": 42
+    },
+    "server_wire_cpp": {},
+    "server_protocol": {
+      "const int PET_EQUIP_OPERATE = 319": 454
+    },
+    "server_config": {}
+  },
+  "resolution": {
+    "contract": "projectx.standalone.pet-equipment.v1",
+    "authority": "current client writer/reader consumption contract",
+    "requestIdentity": "heroId:u16",
+    "responseRecord": "uid:u32,id:u16,suitType:u8,wpos:u8,star:u8,stoneLevel:u8,locked:u8,baseAttrs,addAttrs",
+    "legacyServerTreatment": "recorded historical incompatible version; not used by the standalone runtime",
+    "businessRuleSources": [
+      "server/config/xml/pet_basic_config.xml",
+      "server/config/xml/pet_equip.xml"
+    ],
+    "authorization": "user authorized filling missing standalone modules and resolving discoverable rules on 2026-08-13"
+  },
+  "authorizedProgress": [
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6"
+  ]
+}

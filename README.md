@@ -35,3 +35,12 @@ Do not use the old Git Unity `Resources` folder as the asset source.
 - Unity-owned authoring, schema, profile, validation and publish layout: `DataPipeline/README.md`
 - `steam_game` is an evolving read-only snapshot for comparison, never a direct Unity runtime dependency.
 - Legacy XML/JSON/DAT generators are evidence inputs only; do not execute or copy their outputs into Unity outside the gated data pipeline.
+
+## Standalone Acceptance Bot
+
+- Registry and contract: `AcceptanceBot/README.md` and `game/kapai/Assets/StreamingAssets/ProjectX/AcceptanceBot/registry.json`.
+- Static gate: `python AcceptanceBot/Tools/audit_standalone_acceptance_bot.py --workspace D:\xuancai\Project-kapai --strict`.
+- Build-only Unity entry: `ProjectX/Standalone Acceptance Bot/Build M3 Player Bot`.
+- Two-process Player acceptance: `python AcceptanceBot/Tools/run_standalone_acceptance_bot.py --workspace D:\xuancai\Project-kapai --strict`.
+- The Bot uses a fixed local build path and a non-Development Player. It requires no network access and should not trigger a Windows Firewall permission prompt.
+- Scenarios must use real semantic actions, fixture snapshot/restore, exact SHA assertions and residual-zero checks. Placeholder IDs/positions, empty responses and fabricated business data are forbidden.

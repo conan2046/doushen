@@ -1,6 +1,6 @@
 # Unity 迁移交接
 
-更新时间：2026-08-12
+更新时间：2026-08-13
 
 ## 工作区边界
 
@@ -847,3 +847,69 @@
 2. 下一业务功能按复盘约束从背包/装备候选开始，但第一门禁仅做原服务构建端、客户端写包、客户端读包三端字节矩阵；协议字节、字段顺序、合法 ID/位置和表依赖未闭合前，不写本地业务服务、不执行 Lua 界面。
 3. 只导入该功能实际需要且来源可审计的最小配置表；不导入 `player_data.json` 整包、不使用 `id=0/pos=999`、空包、安全模式或制造业务数据。DAT 继续冻结，直到旧 DAT→规范 JSON 有逐字段/逐记录等价证据。
 4. 准确恢复：先核对 `feature/standalone-data-pipeline` Git 状态与上述两份 Player 报告 SHA，确认 Player 本地残留为 `0`、Unity idle、Console `0/0`；然后从新的协议矩阵 G0 开始。任何三端证据不一致即停在矩阵门禁，不进入业务实现；最终全量 UI 回归仍只能在新阶段最后执行一次，禁止 `Build And Run`。
+
+## 2026-08-13 M3 公共基础：Standalone Acceptance Bot G0-G6
+
+- G0 从 `main==origin/main==a526e25a0fe1d20a2f1c18ecea278dfb3f2e9087` 新建本地分支 `feature/standalone-acceptance-bot`。Unity 项目为 `game/kapai`、版本 `2022.3.62f3c1`、平台 `StandaloneWindows64`。只修改 `unity_game`；`client/ProjectX` 只读，未读取、启动或修改冻结的 `steam_game`。无关修改 `game/kapai/Assets/Settings/UniversalRP.asset` 原样保留并排除在本阶段交付外；本阶段未提交、未推送。
+- G1 只读审计原 Bot：`client/ProjectX/src/Logic/SelfTestBot.lua` 共 `366` 行，SHA-256=`43324C7450A2739848E9FCA4326ADBBCBBF6F37D64B8D5AC715CCB69982ED03D`，证明其串行调度、safe/deep 分级、引导避让、日志窗口及 PASS/WARN/FAIL 设计；`modules_coverage.lua` 共 `470` 行、`27` 模块，SHA-256=`BD7F565FEC564A31D01E8DB5C457305F7E0652841D7A72315ADA49BA5D42A1D9`。原 Bot 未导入、未执行；其中 `id=0`、`pos=999`、空列表/空响应等占位行为明确不复用。
+- G2/G3 建立 Unity-owned 单一注册表、JSON Schema、静态审计器、Player 驱动器和报告契约。注册表 SHA-256=`293F40447E8153E8144B65AC4353DB90E8B190E3059B419618B0B81A41BCB96D`；首个 Lua 场景 SHA-256=`B0B3A39D5A6EBD15EC3956FF9248648D9B85FFCCF09A8413008C39042BBF9035`。严格静态审计 `modules=1`、`actions=8`、失败 `0`；来源审计/契约报告 SHA-256=`C55BD057F3BEC1D658CEFE507A777E048091BA2D3C8BCF6947337E20D07624B4` / `D720BD29DE9D7669CD1CD41D4DAC2810F5BC1BACBA4F6306A65A52F94131C97B`。
+- G4 Bot 使用单 `LuaEnv` 加载显式 allowlist Lua；Lua 只描述串行语义步骤，C# Bridge 查找具名 action 并通过 Unity `EventSystem` 对真实 `Button` 发出 pointerDown/pointerUp/pointerClick。每步记录语义路径、回调增量、EventSystem 调用、前后档案 SHA、耗时和错误；宿主隔离异常并安全销毁 LuaEnv。独立场景 `Assets/ProjectX/Migration/Scenes/ProjectXStandaloneAcceptanceBot.unity`，Prefab `Assets/ProjectX/GeneratedPrefabs/FeatureSamples/ProjectXStandaloneAcceptanceBot.prefab`。
+- G5 首个模块为 `standalone.login_defaults.profile`。阶段 A 串行执行 `snapshot_fixture/open_profile/save_revision/reload_profile/assert_identity`；阶段 B 由全新 Player 进程执行 `load_restart/assert_identity/restore_fixture/assert_residual_zero`。只验证 M2 已证明的 catalog 与本地档案，不依赖协议、服务器、存档业务、地图切换或制造数据；实际 Login UI 未打开，报告明确为 `actualLoginUiOpened=false`、`harness_only_login_ui_not_opened`。
+- 首轮 Bot 准确发现确定性缺陷：Git 属性以 LF 检出 JSON，而旧 catalog 记录 CRLF 内容 SHA，运行时严格拒绝漂移并在 fallback 中恢复夹具。已统一所有 M2 JSON 生产脚本为确定性 LF、publisher 在 catalog 最后激活后清理陈旧内容寻址表；完整重跑来源快照、依赖盘点、normalize、validate、publish。新表 `standalone.login_defaults.BFA24AF29D23FDE1.json` SHA-256=`BFA24AF29D23FDE1F3B01B12944416703F817F33460FE45FD4CE02C0263B5BC4`，catalog SHA-256=`1498BFB4AAF7536C39EA4712B084555B86833163DE3F70DBE843BD7F61F235A2`，来源 manifest SHA-256=`69A0269271CAB478BBABEAC377B0C85CACC1E97C8F100624F21DE145270F7191`；旧 `B11CA...` 表及 `.meta` 已由 publisher 删除。
+- 用户遇到的 Windows Firewall 弹窗根因不是 Bot 需要联网，而是旧构建使用 `BuildOptions.Development` 启用 PlayerConnection，且时间戳 EXE 路径令 Windows 每次视为新程序。现固定构建目录为 `.local/Builds/standalone-dev-m3-bot`，只用 `BuildOptions.StrictMode`，并在构建/运行报告强制 `developmentBuild=false`、`networkPermissionExpected=false`、稳定路径。未删除系统中指向旧时间戳构建的历史防火墙规则；它们不影响当前固定路径非开发构建。
+- 最终 Build-only 报告 `Generated/AcceptanceBot/standalone-dev-m3/player_build_report.json` SHA-256=`0CB5BC23A2E750A2272DB4CF325B49518E36FCD944D3326BE9ED2473DDA3396C`：`Succeeded`、产物 `6627`、Development=`false`、网络权限预期=`false`、raw/actionable warning=`0/0`、error=`0`。构建菜单为 `ProjectX/Standalone Acceptance Bot/Build M3 Player Bot`，不是 `Build And Run`。
+- G6 两个 Player 进程无人值守通过：阶段 A PID=`50304`、阶段 B PID=`50260`、退出码均 `0`；9/9 个动作均由 EventSystem 触发，回调增量均为 `1`；跨进程档案 SHA 精确一致，测试前状态恢复，temp/fixture 残留均 `0`，Player 残留进程 `0`。最终报告 `Generated/AcceptanceBot/standalone-dev-m3/bot_acceptance_report.json` SHA-256=`F6EDE68879990F7DBD2368FB21E3C078B41D28038B99098D967F3C0D79452AB4`；本地截图 `.local/AcceptanceBot/standalone-dev-m3/phase_b_bot.png` SHA-256=`C48339D9E7B92C844AED93ED120D4AD0D3BC7CD50E9205DE34CB6F6D386EA5CA`，只保留本地、不提交。
+- 最后且仅最后执行一次 `ProjectX/Cocos UI Importer V2/Run Automated Acceptance`，未执行 `Build And Run`。MCP 断开后未并发重试，等待同一后台任务完成：Prefab `232/232`、节点 `12177/12177`、资源 `3234/3234`、截图 `696/696`、问题截图 `0`、错误/警告 `0/0`、信息 `1427`；生成时间 `2026-08-13 14:31:55 +08:00`，报告 SHA-256=`9719DAC3194D36838714778784FDFA0ECF5211E62059152E8344C2E5D5BC3E3D`。Unity Console 最终复核 `0/0`。
+
+## 下一步（Standalone Acceptance Bot 之后）
+
+1. 进入 M3 背包/装备时仍从新 G0 连续执行到 G6；只有真实终止性阻塞才停止。首个 G1 必须先闭合原服务构建端、客户端写包、客户端读包的三端逐字节矩阵，字段顺序、长度、合法 ID/位置和实际配置依赖不一致即停在矩阵门禁。
+2. 协议真值未闭合前不得写本地业务服务或执行业务 Lua；禁止 `id=0`、`pos=999`、空响应、安全模式和制造业务数据。只导入该纵切实际需要、来源和目标 SHA 可审计的最小表；DAT 继续冻结。
+3. 新功能在 G5 注册为新的 Bot 模块，复用串行 EventSystem 动作、夹具 snapshot/restore、跨进程 SHA 和 residual-zero 契约；不得绕过真实 Button 回调直接调用业务方法，也不得把 harness 身份字符串宣称成实际 UI 已打开。
+4. 准确恢复：依次运行 `python AcceptanceBot/Tools/audit_standalone_acceptance_bot.py --workspace D:\xuancai\Project-kapai --strict`；Unity 执行 `ProjectX/Standalone Acceptance Bot/Build M3 Player Bot`；运行 `python AcceptanceBot/Tools/run_standalone_acceptance_bot.py --workspace D:\xuancai\Project-kapai --strict`。三项全部通过后，最后且仅最后执行 `ProjectX/Cocos UI Importer V2/Run Automated Acceptance`；同步断线不得并发重试，禁止 `Build And Run`。
+
+## 2026-08-13 M3 背包/装备纵切：G1 三端协议终止性阻塞
+
+- 本轮从新 G0 开始，完整读取本交接、`README.md`、`AcceptanceBot/README.md` 和 WorkBuddy 反思摘要，只吸取“原服构建端为行为权威、禁止空包/占位、自检假绿、证据必须同批”等教训。未读取、启动或修改冻结的 `steam_game`；未读取服务端凭据目录或说明文档内容。
+- G0 现场：Git 分支 `feature/standalone-acceptance-bot`，`HEAD==origin/main==a526e25a0fe1d20a2f1c18ecea278dfb3f2e9087`；Bot 基线报告 SHA-256=`F6EDE68879990F7DBD2368FB21E3C078B41D28038B99098D967F3C0D79452AB4`，Cocos UI 基线报告 SHA-256=`9719DAC3194D36838714778784FDFA0ECF5211E62059152E8344C2E5D5BC3E3D`，仅作为旧基线，不作为 M3 新证据。Unity 唯一实例 `kapai@b57f5180c2c81c7f`，项目 `game/kapai`、版本 `2022.3.62f3c1`、Build Target `StandaloneWindows64`，场景 `ProjectXStandaloneAcceptanceBot`，Editor idle、非 Play、非编译，Console `0 error / 0 warning`。
+- G0 变更边界：保留全部既有 M2/Bot 未提交修改；无关 `game/kapai/Assets/Settings/UniversalRP.asset` 保持未修改、未纳入本轮，现场 SHA-256=`F292364559DFCCD9F89CAD8B446770D0FEAB16D3AD5B233C419E753D35F3E008`。本轮未提交、未推送。
+- G1 新增严格只读审计入口：`python DataPipeline/Tools/audit_m3_bag_equipment_protocol.py --workspace D:\xuancai\Project-kapai --strict`。脚本 SHA-256=`CC5870861B211CF93B1773EBAB7241DB9345510DB5E3ADDC99C90DE8D05C9A93`；源码证据逐文件记录路径、SHA、字节数和行号。严格源码取证通过，但按设计以 exit=`2` 报告 `blocked_terminal_three_end_mismatch`。
+- G1 终止性不一致一：协议 `319/op=2、3` 的客户端写包为 `op:u8 + petId:u16 + equipUid:u32`；原服 `CEquipManeger::WearPetEquip/TakeOffPetEquip` 读取 `op:u8 + formationPos:u8 + equipUid:u32`。首个身份字段宽度即不同，导致服务端从 `equipUid` 前 1 字节开始错读；语义也不同：客户端 `PetEquipSubUI` 明确把 `petData.id` 作为 `petId` 传入，原服却要求 `formationPos < 5`。
+- G1 终止性不一致二：`319/op=1` 分页头 `op/total/packetCount/packetIndex/recordCount` 一致，但单条记录不是同一协议。客户端读取 `uid/id/suitType/wpos/star/stoneLevel/locked + base/add 两组属性`；原服构建 `uid/id/type/wpos/formationPos/name/strongLevel/baseAttr + 四组强化属性`。首个分歧位于 `uid/id/type/wpos` 之后的第 9 个记录字节，后续字符串与属性块无法维持记录边界。
+- 原服合法性证据：`server/config/xml/pet_equip.xml` 有真实装备 `60` 条，ID `1001..1906`、部位 `1..6`、套装 `1..10`；原服阵位仅 `0..4`。由于客户端发送“神将 ID”而原服读取“阵位”，当前无法建立三端一致的合法身份样本；没有用 `id=0`、`pos=999`、空列表或安全模式规避。
+- G1 JSON 报告：`Generated/DataPipeline/standalone-dev-m3-bag-equipment/m3_bag_equipment_protocol_matrix.json`，SHA-256=`6E75608D3C68462C74D9464056EC14DB38857A25315C5C861EAF0BE827493C1A`；Markdown 摘要 SHA-256=`E2B226527F7F36C0EB2BA01D296FBBE41F024CFB113A6BF7933AFB8FDF832D24`。
+- 按用户门禁，这属于唯一允许停止的真实终止性阻塞。G2-G6 均未进入：未确定或导入配置表，未读取/解码 DAT，未建立 catalog，未写本地背包/装备服务，未导入或执行装备 Lua，未注册 Bot 模块，未构建/运行 Player，也未执行最终 Cocos UI 回归。旧 Bot/UI 报告 SHA 保持旧基线，不冒充 M3 证据。
+- 精确恢复：先取得与当前客户端 `319` 匹配的原服务分支或正式协议规范；统一 `op=2/3` 的身份语义与字节宽度，统一 `op=1` 单条装备结构；在原 C++ 层加入使用真实合法装备与身份/位置的非空列表、穿、脱固定字节向量测试。完成后从新来源快照重跑上述 G1 脚本，只有报告 `mismatches=[]` 且 exit=`0` 才允许进入 G2。
+
+## 下一步（M3 背包/装备 G1 阻塞之后）
+
+1. 不要在 Unity 侧选择客户端或原服任一结构自行“兼容”，否则会把协议分裂固化为新的事实源；先在冻结源项目所有者处确认权威协议版本。
+2. 恢复时必须同时提供三项同批证据：原服非空 `op=1` 构建字节、客户端 `ReadPetEquipData` 消费字节、`op=2/3` 客户端写包与原服读取字节；任何一项仍不一致继续停在 G1。
+3. G1 真正通过后，再从 G2 只选择实际需要的最小配置来源；`pet_equip.dat`、`equip_star.dat` 等 DAT 在没有等价解码证据前继续冻结，禁止导入 `player_data.json` 整包。
+
+## 2026-08-13 M3 背包/装备纵切：用户授权后的 G1-G6 闭环
+
+- 用户明确要求由实现方解决协议缺口，并授权在找不到匹配旧模块时补齐 Unity 单机模块；只有无法从源码判定的玩法规则才询问。前述 G1 原始不一致证据不删除、不改写：原服务仍是历史不兼容版本；Unity 单机版新增显式合同 `projectx.standalone.pet-equipment.v1`，请求身份沿用当前客户端 `heroId:u16`，列表记录沿用当前客户端 reader。修订 G1 严格审计 exit=`0`，状态 `passed_with_versioned_standalone_adapter`，报告 SHA-256=`8B59D74B74280E2B26AF2D3ACB5410BEE26F2CD07C32D4672FC2C786186BD547`。
+- G2 只使用 `server/config/xml/pet_basic_config.xml` 与 `server/config/xml/pet_equip.xml`：发布一个逻辑表 `standalone.pet_equipment.catalog`，包含真实英雄 `id=10 / 女娲娘娘 / 推荐套装 9;10` 与原表全部 `60` 条装备模板；验收装备为 `id=1801 / 星日马•武器 / part=1 / suit=9`。不导入 `player_data.json`，DAT 状态固定为 `frozen_no_equivalent_decoder`，未读取或解码 DAT。
+- G3 新增 `normalize_pet_equipment_catalog.py`、独立 schema、profile/registry 注册，并扩展 validator 对多来源 SHA、英雄/装备计数、唯一 ID、合法部位/推荐套装做语义校验。validation/publish 均严格通过，SHA-256=`733FE83CB250DC814628DC1E8422A1D8225E2CCFEA1975C5AA337F553370D956` / `C9865CD95DD16B42F7282ED3A5B7EADA460964D45FEE03EDDD9B672C398541B0`；runtime catalog SHA-256=`AA8E34568451BB55A87CB7D53D4EF9F14AA50EFDE932264CEE0DC5EF51A16C4E`。发布为内容寻址 JSON，不含外部运行时依赖。
+- G4 可审计 xLua allowlist 从 `7` 扩为 `9` 个原 Lua，新增原始 `View.Pet.PetUIDef` 与 `View.Pet.PetEquipSubUI`；导入 manifest 逐文件来源/目标 SHA 与 copy verification 通过，SHA-256=`88A4554DF77FC7302AE7786101D5A5CBB4FCC9338E864F8D71F79E7958D119BB`。Player 内真实 `require` 原 `PetEquipSubUI` 并调用原 `SetPetData`，断言 `m_pPetId=10` 与 `ShowPetInfo` 路径已进入；C# 仅提供 catalog、本地状态、穿/脱和 Unity UI/Cocos API 适配，没有整体重写 Lua或嵌入完整 Cocos。
+- G4 本地服务使用合法验收 UID=`18010001`（模板 `1801` 的非零实例 UID），状态文件 `ProjectX/Profiles/pet_equipment.json` 原子保存；穿戴断言 `heroId=10 / equippedPart=1`，卸下断言回到背包。该实例只在 snapshot 后建立，Phase B finally 恢复测试前状态，不作为默认业务数据。
+- G5 Bot 注册表现有 `2` 模块；新模块 `standalone.pet_equipment.vertical_slice` 的 Phase A 为 `snapshot/open bag/equip/assert/persist`，Phase B 为 `restart load/assert/unequip/assert/restore/residual-zero`。静态来源/契约审计 modules=`2`、actions=`18`、失败 `0`，报告 SHA-256=`2D85344195B565F0143C4479EC430434964A149D8A6C316969A3C04976ADD91E` / `86AE9400AB227A938B71CB47F87F1EE972D4871336167053C4A1A2E07A2B23F9`。
+- G5 独立 Player 构建固定为 `.local/Builds/standalone-dev-m3-bot`、`BuildOptions.StrictMode`、非 Development、网络权限预期=false；未执行 Build And Run。构建 `Succeeded`、产物 `6629`、raw/actionable warning=`0/0`、error=`0`，报告 SHA-256=`1A378C45B2C6BAAB32AE3F2005F511329561FC003F21D9F9BB23F96006D9D764`。
+- G6 两个独立 Player 进程 PID=`56000/55976`、退出码均 `0`；Phase A `5/5`、Phase B `6/6` 均经真实 Unity EventSystem 的 pointerDown/pointerUp/pointerClick 进入 Button，单步 callback delta 全为 `1`，没有直接调用业务方法绕过 UI。Phase A 保存 SHA=`A6028AAF4970CAA051F560D70641CE58A8B8FA6121C66BD429646DBA836003D6`，Phase B 新进程加载 SHA 精确一致；fixture 恢复、临时文件和 fixture 残留均为 `0`。
+- G6 首轮 Bot 报告 SHA-256=`1923F0777B34BA36C6D6A548F180C3BCED5CF0CAB153261E7090073C499B7DB5`，截图 SHA-256=`19042A5B9486E9D71CE03000FA0580FE974F680E10545215127F6A386FBBEF06`。用户复核后明确纠正：画面是 Unity 背包/装备验收测试面板，不是玩家正式游戏 UI；原字段 `actual_pet_equipment_ui_opened` 属于命名过度，提交前已改为 `acceptance_harness_pet_equipment_panel_opened` 并要求重跑 Bot。该测试面板用于验证 EventSystem 操作、本地服务、跨进程持久化、截图与夹具恢复，为后续正式 UI 自动化提供执行器。
+- 最后执行 `ProjectX/Cocos UI Importer V2/Run Automated Acceptance`，未执行 `Build And Run`。MCP 等待超时后未重试，等待同一后台任务完成：Prefab `232/232`、节点 `12177/12177`、资源 `3234/3234`、截图 `696/696`、错误/警告 `0/0`、信息 `1427`；报告生成时间 `2026-08-13 15:07:47 +08:00`，SHA-256=`F697ABB769349825FBF8C8406704920126C4E33E80CCA9BC2539E6C7FA158519`。Editor 恢复响应，Console 最终复核 `0 error / 0 warning`。
+- 全程未读取、启动或修改 `steam_game`；`client/ProjectX` 与原服务源码/配置只读。Git 仍为 `feature/standalone-acceptance-bot`，`HEAD==origin/main==a526e25a0fe1d20a2f1c18ecea278dfb3f2e9087`，未提交、未合并、未推送。无关 `UniversalRP.asset` 保持 SHA-256=`F292364559DFCCD9F89CAD8B446770D0FEAB16D3AD5B233C419E753D35F3E008`，未纳入交付。
+
+## 下一步（M3 背包/装备 accepted 之后）
+
+1. 提交前按显式 allowlist 复核 M2/Bot/M3 累积未提交文件，继续排除 `Assets/Settings/UniversalRP.asset`；未经用户明确授权不得 commit/merge/push。
+2. 下一纵切从新 G0 开始，不复用本轮截图、报告时间戳或 SHA。若未来需要与旧联网服务互通，必须单独实现并测试 `legacy-server-v1 ↔ standalone-v1` 版本转换器；不得把当前单机合同宣称为旧服务三端已一致。
+3. 恢复本纵切：先重跑 G1 审计、两个 normalizer、validation/publish、Bot source audit；Unity Build-only 后运行 `run_standalone_acceptance_bot.py --module standalone.pet_equipment.vertical_slice --strict`。任何来源 SHA、跨进程 SHA、EventSystem 回调或 residual-zero 失败都不得接受；全量 Cocos UI 回归仍只在最后执行，禁止 Build And Run。
+
+### 提交前 UI 定位纠正与复验
+
+- `ProjectXStandaloneAcceptanceBot` 的准确定位是独立自动化验收壳，不是玩家正式游戏界面。它负责串行驱动真实 Unity EventSystem/Button、调用受控本地服务、验证跨进程持久化、截图、snapshot/restore 和 residual-zero；当前英雄、装备槽、背包卡属于验收测试面板。后续正式背包 UI 可以把同一 Bot action 绑定到正式界面的真实 Button，复用驱动器与报告契约。
+- 提交前将误导性的 `actual_pet_equipment_ui_opened` 全部改为 `acceptance_harness_pet_equipment_panel_opened`，画面说明同步改为“Unity 背包/装备验收测试面板”。修订后的 source audit/contract SHA-256=`4EA17B48DED9B5556835E8F4F37AF3D8CE4FAC202B937B94190F28B8AF36F354` / `9DE01EE83E55790C3D6496E0A8866E8B919301EC53F1D138ECCE5B7157BB7280`。
+- 修订后重新 Build-only：`Succeeded`、warning/error=`0/0`，报告 SHA-256=`7216990AD70BD59B5C633B7CA5487C4DAC565C53882C58C017761C12B9A14D7C`。重新运行两个独立 Player PID=`56304/55568`，11/11 EventSystem 动作、跨进程 SHA、restore、residual-zero 全通过；最终 Bot 报告 SHA-256=`E3C70544DF19B0582883B253BD79546DA8AD80B62BED9E720A564B81699EDF82`，本地截图 SHA-256=`29E50D9347AF475ED0E93CF5FE006708A31C2E1C2F75D7CEC329F1D5A1952666`。
+- 修订批次最后重新执行一次全量 Cocos UI 回归：Prefab `232/232`、节点 `12177/12177`、资源 `3234/3234`、截图 `696/696`、错误/警告 `0/0`、信息 `1427`；报告生成时间 `2026-08-13 15:19:06 +08:00`，SHA-256=`26BBBF85F25F20192C3E270504364DE52FBCFB48902E563631CD4E6D221D8F62`。Console `0/0`。

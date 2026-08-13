@@ -1,0 +1,23 @@
+{
+  "schema_version": "projectx-minimal-schema-v1",
+  "required": {
+    "schema_version": "integer",
+    "logical_id": "string",
+    "protocol_contract": "string",
+    "acceptance_hero_id": "integer",
+    "acceptance_equipment_template_id": "integer",
+    "heroes": "array",
+    "equipment": "array",
+    "sources": "array",
+    "dat_state": "string"
+  },
+  "constants": {
+    "schema_version": 1,
+    "logical_id": "standalone.pet_equipment.catalog",
+    "protocol_contract": "projectx.standalone.pet-equipment.v1",
+    "acceptance_hero_id": 10,
+    "acceptance_equipment_template_id": 1801,
+    "dat_state": "frozen_no_equivalent_decoder"
+  },
+  "non_empty": ["protocol_contract", "dat_state"]
+}

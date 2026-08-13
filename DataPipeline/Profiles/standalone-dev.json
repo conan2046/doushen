@@ -9,6 +9,14 @@
       "adapter": "unity_game/DataPipeline/Tools/normalize_login_defaults.py",
       "schema": "unity_game/DataPipeline/Schemas/standalone.login_defaults.schema.json",
       "staging_file": "standalone.login_defaults.json"
+    },
+    {
+      "logical_id": "standalone.pet_equipment.catalog",
+      "source": "server/config/xml/pet_basic_config.xml + server/config/xml/pet_equip.xml",
+      "source_manifest": "unity_game/Generated/DataPipeline/standalone-dev-m3-bag-equipment/m3_bag_equipment_protocol_matrix.json",
+      "adapter": "unity_game/DataPipeline/Tools/normalize_pet_equipment_catalog.py",
+      "schema": "unity_game/DataPipeline/Schemas/standalone.pet_equipment.catalog.schema.json",
+      "staging_file": "standalone.pet_equipment.catalog.json"
     }
   ]
 }

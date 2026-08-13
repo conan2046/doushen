@@ -1,6 +1,6 @@
 {
   "schema": "projectx-xlua-import-manifest-v2",
-  "generated_at": "2026-08-13T12:42:12+08:00",
+  "generated_at": "2026-08-13T14:57:47+08:00",
   "xlua": {
     "repository": "https://github.com/Tencent/xLua.git",
     "tag": "v2.1.16",
@@ -53,6 +53,18 @@
       "source": "View/TouchUI.lua",
       "source_sha256": "F104AEEFEA8A25558743F7E07A4B8BF459E9522955D7C642B1479312E7228B70",
       "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/TouchUI.lua.txt"
+    },
+    {
+      "module": "View.Pet.PetUIDef",
+      "source": "View/Pet/PetUIDef.lua",
+      "source_sha256": "42D179003BB9EE4FAD5629697605D89B01A19D605680CC46312EF0BB45AFF9F9",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Pet/PetUIDef.lua.txt"
+    },
+    {
+      "module": "View.Pet.PetEquipSubUI",
+      "source": "View/Pet/PetEquipSubUI.lua",
+      "source_sha256": "B7686EB35B9381AA996481CC7E36E3BCC9EB2EF618F7D835B217CDA2872C6E78",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Pet/PetEquipSubUI.lua.txt"
     }
   ],
   "files": [
@@ -1099,6 +1111,24 @@
       "destination_sha256": "F104AEEFEA8A25558743F7E07A4B8BF459E9522955D7C642B1479312E7228B70",
       "copy_verified": true,
       "bytes": 856
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Pet\\PetUIDef.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Pet\\PetUIDef.lua.txt",
+      "source_sha256": "42D179003BB9EE4FAD5629697605D89B01A19D605680CC46312EF0BB45AFF9F9",
+      "destination_sha256": "42D179003BB9EE4FAD5629697605D89B01A19D605680CC46312EF0BB45AFF9F9",
+      "copy_verified": true,
+      "bytes": 1014
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Pet\\PetEquipSubUI.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Pet\\PetEquipSubUI.lua.txt",
+      "source_sha256": "B7686EB35B9381AA996481CC7E36E3BCC9EB2EF618F7D835B217CDA2872C6E78",
+      "destination_sha256": "B7686EB35B9381AA996481CC7E36E3BCC9EB2EF618F7D835B217CDA2872C6E78",
+      "copy_verified": true,
+      "bytes": 47605
     }
   ]
 }

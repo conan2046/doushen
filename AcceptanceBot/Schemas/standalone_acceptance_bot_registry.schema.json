@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "projectx-standalone-acceptance-bot-registry-v1",
+  "type": "object",
+  "required": ["schema_version", "default_mode", "execution", "modules"],
+  "properties": {
+    "schema_version": { "const": "projectx-standalone-acceptance-bot-registry-v1" },
+    "default_mode": { "const": "safe" },
+    "execution": { "const": "serial" },
+    "modules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "scenario_resource", "phases", "safe", "destructive", "phase_a_actions", "phase_b_actions", "required_actions", "state_scope", "actual_ui_claim"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "scenario_resource": { "type": "string", "minLength": 1 },
+          "phases": { "type": "array", "items": { "enum": ["A", "B"] }, "minItems": 1 },
+          "safe": { "const": true },
+          "destructive": { "const": false },
+          "phase_a_actions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "phase_b_actions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "required_actions": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "state_scope": { "type": "string", "minLength": 1 },
+          "actual_ui_claim": { "const": "harness_only_login_ui_not_opened" }
+        }
+      }
+    }
+  }
+}

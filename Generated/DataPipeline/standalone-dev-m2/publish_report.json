@@ -1,20 +1,23 @@
 {
   "schema_version": "projectx-publish-report-v1",
-  "generated_at": "2026-08-13T13:14:00+08:00",
+  "generated_at": "2026-08-13T14:17:56+08:00",
   "profile": "standalone-dev",
   "build_id": "standalone-dev-m2",
   "catalog_path": "unity_game/game/kapai/Assets/StreamingAssets/ProjectX/Data/standalone-dev/catalog.json",
-  "catalog_sha256": "63739E92078D44F452FF09432D74ED31D0726C337687448CC4B73DDED48201B0",
+  "catalog_sha256": "1498BFB4AAF7536C39EA4712B084555B86833163DE3F70DBE843BD7F61F235A2",
   "tables": [
     {
       "logical_id": "standalone.login_defaults",
-      "file": "tables/standalone.login_defaults.B11CA283B5D7B15C.json",
-      "content_sha256": "B11CA283B5D7B15C990234CFDD003D1E1C93C0236E007DA60738893ECACF9F6C",
+      "file": "tables/standalone.login_defaults.BFA24AF29D23FDE1.json",
+      "content_sha256": "BFA24AF29D23FDE1F3B01B12944416703F817F33460FE45FD4CE02C0263B5BC4",
       "schema_sha256": "7208FC95E8E6EBD09320AC6CA1872BF1B4B2FBF8B275891484AA776B38A8DC38",
       "source_sha256": "499C8EF4C35B9056B705DEFA236E59F04895D36972D1C2642B624952919F1A0C"
     }
   ],
   "strict_failures": [],
   "passed": true,
-  "activation": "content-addressed files then atomic catalog replace"
+  "activation": "content-addressed files then atomic catalog replace",
+  "pruned_stale_tables": [
+    "tables/standalone.login_defaults.B11CA283B5D7B15C.json"
+  ]
 }

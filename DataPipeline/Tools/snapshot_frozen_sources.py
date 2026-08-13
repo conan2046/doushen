@@ -18,6 +18,12 @@ from pathlib import Path
 SCHEMA_VERSION = "projectx-frozen-source-manifest-v1"
 
 
+def write_text_lf(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as stream:
+        stream.write(content)
+
+
 SOURCE_RULES = (
     {
         "id": "original_lua",
@@ -240,8 +246,8 @@ def main() -> int:
     output.mkdir(parents=True, exist_ok=True)
     json_path = output / "standalone_m2_frozen_sources.json"
     md_path = output / "standalone_m2_frozen_sources.md"
-    json_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    md_path.write_text(markdown(manifest), encoding="utf-8")
+    write_text_lf(json_path, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    write_text_lf(md_path, markdown(manifest))
     print(json.dumps({
         "sources": {source["id"]: source["file_count"] for source in sources},
         "evidence_files": len(evidence),

@@ -23,6 +23,12 @@ KNOWN_LOCAL_FILES = (
 )
 
 
+def write_text_lf(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as stream:
+        stream.write(content)
+
+
 def sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as stream:
@@ -228,7 +234,7 @@ def main() -> int:
         "warnings": warnings,
     }
     generated.mkdir(parents=True, exist_ok=True)
-    final_path.write_text(json.dumps(final, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(final_path, json.dumps(final, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({
         "accepted": accepted,
         "completion_state": final["completion_state"],

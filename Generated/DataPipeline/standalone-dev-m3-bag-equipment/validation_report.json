@@ -1,0 +1,33 @@
+{
+  "schema_version": "projectx-validation-report-v1",
+  "generated_at": "2026-08-13T14:56:32+08:00",
+  "build_id": "standalone-dev-m3-bag-equipment",
+  "profile": "standalone-dev",
+  "profile_sha256": "BE6BEC7DB6A46C8E3938392EC18E9916B510C17C1DFFDCBFB1434BE7050183AF",
+  "registry_sha256": "2B93744888B2BB511740C468F8F841E4790FC9BC29A63141A0DF9F652473FF41",
+  "source_manifest_sha256": "69A0269271CAB478BBABEAC377B0C85CACC1E97C8F100624F21DE145270F7191",
+  "tables": [
+    {
+      "logical_id": "standalone.login_defaults",
+      "staging_path": "unity_game/.local/DataPipeline/staging/standalone-dev/standalone.login_defaults.json",
+      "content_sha256": "BFA24AF29D23FDE1F3B01B12944416703F817F33460FE45FD4CE02C0263B5BC4",
+      "schema_path": "unity_game/DataPipeline/Schemas/standalone.login_defaults.schema.json",
+      "schema_sha256": "7208FC95E8E6EBD09320AC6CA1872BF1B4B2FBF8B275891484AA776B38A8DC38",
+      "source_path": "client/ProjectX/src/Logic/LGameLogic.lua",
+      "source_sha256": "499C8EF4C35B9056B705DEFA236E59F04895D36972D1C2642B624952919F1A0C",
+      "failures": []
+    },
+    {
+      "logical_id": "standalone.pet_equipment.catalog",
+      "staging_path": "unity_game/.local/DataPipeline/staging/standalone-dev/standalone.pet_equipment.catalog.json",
+      "content_sha256": "B2505AB20BC3CDB4C0EC1BF1F3266F2F6317B5EAF752E69D78431904B10B2FA9",
+      "schema_path": "unity_game/DataPipeline/Schemas/standalone.pet_equipment.catalog.schema.json",
+      "schema_sha256": "5579DBE976D65BDB2830E7C4C6B3E22A181AC563E27C8E5E68D2C5CC694DD65E",
+      "source_path": "server/config/xml/pet_basic_config.xml+server/config/xml/pet_equip.xml",
+      "source_sha256": "5708B542ADBB2FC0CAAD5CD02379EAE3FE2C4AB9A11B2209DEC8CB1CE07DB367",
+      "failures": []
+    }
+  ],
+  "strict_failures": [],
+  "passed": true
+}

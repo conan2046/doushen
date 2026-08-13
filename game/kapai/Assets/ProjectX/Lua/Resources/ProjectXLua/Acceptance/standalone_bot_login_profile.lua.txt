@@ -1,0 +1,48 @@
+function RunStandaloneAcceptanceBot(moduleId, phase)
+    assert(__standaloneBot ~= nil, "standalone bot bridge missing")
+    if moduleId == "standalone.pet_equipment.vertical_slice" then
+        if phase == "A" then
+            GUITips = setmetatable({}, { __index = function() return "" end })
+            LUIBase = { New = function() return {} end }
+            LPetDataMgr = { FindPetDataById = function(_, id) return { id = id } end }
+            local original = require "View.Pet.PetEquipSubUI"
+            local probe = { ShowPetInfo = function(self) self.sourceShowCalled = true end }
+            original.SetPetData(probe, { id=10, level=55, zhandouli=1, petEquips={}, petSuits={}, equipAttrs={} })
+            assert(probe.m_pPetId == 10 and probe.sourceShowCalled, "original PetEquipSubUI source probe failed")
+            __standaloneBot:RecordOriginalLuaPetSelection(probe.m_pPetId)
+            __standaloneBot:InvokeSemanticAction("snapshot_equipment_fixture")
+            __standaloneBot:InvokeSemanticAction("open_equipment_bag")
+            __standaloneBot:InvokeSemanticAction("equip_selected_item")
+            __standaloneBot:InvokeSemanticAction("assert_equipped")
+            __standaloneBot:InvokeSemanticAction("persist_equipment_state")
+            return true
+        end
+        if phase == "B" then
+            __standaloneBot:InvokeSemanticAction("load_equipment_restart")
+            __standaloneBot:InvokeSemanticAction("assert_equipped")
+            __standaloneBot:InvokeSemanticAction("unequip_selected_item")
+            __standaloneBot:InvokeSemanticAction("assert_unequipped")
+            __standaloneBot:InvokeSemanticAction("restore_equipment_fixture")
+            __standaloneBot:InvokeSemanticAction("assert_equipment_residual_zero")
+            return true
+        end
+        error("unsupported equipment bot phase: " .. tostring(phase))
+    end
+    assert(moduleId == "standalone.login_defaults.profile", "unexpected bot module")
+    if phase == "A" then
+        __standaloneBot:InvokeSemanticAction("snapshot_fixture")
+        __standaloneBot:InvokeSemanticAction("open_profile")
+        __standaloneBot:InvokeSemanticAction("save_revision")
+        __standaloneBot:InvokeSemanticAction("reload_profile")
+        __standaloneBot:InvokeSemanticAction("assert_identity")
+        return true
+    end
+    if phase == "B" then
+        __standaloneBot:InvokeSemanticAction("load_restart")
+        __standaloneBot:InvokeSemanticAction("assert_identity")
+        __standaloneBot:InvokeSemanticAction("restore_fixture")
+        __standaloneBot:InvokeSemanticAction("assert_residual_zero")
+        return true
+    end
+    error("unsupported bot phase: " .. tostring(phase))
+end

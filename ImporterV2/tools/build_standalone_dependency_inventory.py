@@ -21,6 +21,12 @@ from pathlib import Path
 TEXT_ENCODINGS = ("utf-8-sig", "utf-8", "gb18030")
 
 
+def write_text_lf(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as stream:
+        stream.write(content)
+
+
 def read_text(path: Path) -> str:
     raw = path.read_bytes()
     for encoding in TEXT_ENCODINGS:
@@ -517,18 +523,10 @@ def main() -> int:
         "tables": tables,
         "strict_failures": failures,
     }
-    (output / "feature_protocol_config_matrix.json").write_text(
-        json.dumps(matrix, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    (output / "table_pipeline_inventory.json").write_text(
-        json.dumps(inventory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    (output / "feature_protocol_config_matrix.md").write_text(
-        markdown_report(frontend, frontend_meta, server, tables, generated_at), encoding="utf-8"
-    )
-    (output / "table_pipeline_inventory.md").write_text(
-        pipeline_markdown(tables, generated_at), encoding="utf-8"
-    )
+    write_text_lf(output / "feature_protocol_config_matrix.json", json.dumps(matrix, ensure_ascii=False, indent=2) + "\n")
+    write_text_lf(output / "table_pipeline_inventory.json", json.dumps(inventory, ensure_ascii=False, indent=2) + "\n")
+    write_text_lf(output / "feature_protocol_config_matrix.md", markdown_report(frontend, frontend_meta, server, tables, generated_at))
+    write_text_lf(output / "table_pipeline_inventory.md", pipeline_markdown(tables, generated_at))
     summary = {
         "generated_at": generated_at,
         "features": len(frontend["features"]),

@@ -27,6 +27,8 @@ ORIGINAL_LUA = (
     ("View.tmp.CultivateJiBanUI", Path("View/tmp/CultivateJiBanUI.lua")),
     ("View.Activity.LunDaoTaskDelegate", Path("View/Activity/LunDaoTaskDelegate.lua")),
     ("View.TouchUI", Path("View/TouchUI.lua")),
+    ("View.Pet.PetUIDef", Path("View/Pet/PetUIDef.lua")),
+    ("View.Pet.PetEquipSubUI", Path("View/Pet/PetEquipSubUI.lua")),
 )
 
 

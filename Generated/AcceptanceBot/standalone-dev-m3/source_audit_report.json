@@ -1,0 +1,44 @@
+{
+  "schema_version": "projectx-standalone-bot-source-audit-v1",
+  "generated_at_utc": "2026-08-13T07:14:31.212636+00:00",
+  "read_only_sources": [
+    {
+      "path": "client/ProjectX/src/Logic/SelfTestBot.lua",
+      "sha256": "43324C7450A2739848E9FCA4326ADBBCBBF6F37D64B8D5AC715CCB69982ED03D",
+      "lines": 366
+    },
+    {
+      "path": "client/ProjectX/src/Logic/modules_coverage.lua",
+      "sha256": "BD7F565FEC564A31D01E8DB5C457305F7E0652841D7A72315ADA49BA5D42A1D9",
+      "lines": 470
+    }
+  ],
+  "source_module_count": 27,
+  "source_capabilities": {
+    "serial_dispatch": "DelayToCallFunc chain",
+    "modes": [
+      "safe",
+      "deep"
+    ],
+    "module_selection": "selftest.on",
+    "windowed_log_analysis": "local_protocol.log sequence window",
+    "summary_verdicts": [
+      "PASS",
+      "WARN",
+      "FAIL"
+    ]
+  },
+  "not_reused": [
+    "Cocos Director and Utils:OpenFunction dependencies",
+    "live protocol dispatch and server reply assumptions",
+    "placeholder id=0 or pos=999 destructive actions",
+    "empty-list or generic one-byte replies as functional success",
+    "persistent done file as a substitute for fresh acceptance"
+  ],
+  "source_placeholder_lexical_hits": {
+    "id_zero": 55,
+    "pos_999": 18,
+    "empty_list": 3
+  },
+  "failures": []
+}
