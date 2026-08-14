@@ -46,7 +46,8 @@ namespace ProjectX.Migration
             for (int i = 0; i < spriteItemIds.Length; i++) itemSprites[spriteItemIds[i]] = sprites[i];
             qualitySprites = sourceQualitySprites ?? Array.Empty<Sprite>();
             inventoryService = new ProjectXStandaloneMainCharacterInventoryService(
-                inventorySeed, profile.money, profile.shenHun, saveId: saveId);
+                inventorySeed, profile.money, profile.shenHun, saveId: saveId,
+                initialPlayerName: profile.playerName, forbiddenNameWords: LoadRenameForbiddenWords());
             Reload();
         }
 
@@ -57,7 +58,7 @@ namespace ProjectX.Migration
         public string RoleId => ProjectXStandaloneMainCharacterInventoryService
             .GetTimestampRoleIdForDisplay(state.roleId);
         public bool RoleIdKnown => !string.IsNullOrWhiteSpace(RoleId);
-        public string PlayerName => profile.playerName;
+        public string PlayerName => state.playerName;
         public int Professional => profile.professional;
         public string ProfessionalName => profile.professionalName;
         public int Level => profile.level;
@@ -196,6 +197,17 @@ namespace ProjectX.Migration
 
         public string CreateTransactionId() => Guid.NewGuid().ToString("N");
 
+        public string RenamePlayer(string transactionId, string requestedName)
+        {
+            ProjectXInventoryTransactionResult result = inventoryService.RenamePlayer(transactionId, requestedName);
+            CaptureTransaction(result);
+            if (result.Success) ApplyState(result.state);
+            return result.ErrorCode;
+        }
+
+        public int GetBagItemCountById(int itemId) => state.bag
+            .Where(value => value.id == itemId && value.isEquip == 0).Sum(value => value.num);
+
         private void CaptureTransaction(ProjectXInventoryTransactionResult result)
         {
             LastTransactionReplayed = result != null && result.replayed;
@@ -258,6 +270,15 @@ namespace ProjectX.Migration
         {
             state = value ?? throw new InvalidOperationException("Inventory mutation returned no state.");
             computed = calculator.Compute(profile, state);
+        }
+
+        private static string[] LoadRenameForbiddenWords()
+        {
+            TextAsset source = Resources.Load<TextAsset>("ProjectXLua/Config/rename_forbidden_words");
+            if (source == null)
+                throw new InvalidOperationException("Authoritative rename forbidden-word resource is missing.");
+            return source.text.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(value => value.Trim()).Where(value => value.Length > 0).Distinct(StringComparer.Ordinal).ToArray();
         }
 
         public bool ApplyItemTexture(LuaCocosNode node, int itemId)

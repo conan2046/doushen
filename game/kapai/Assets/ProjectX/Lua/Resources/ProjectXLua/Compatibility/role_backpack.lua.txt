@@ -76,7 +76,7 @@ LUIRoleDataChangeEvent = {
 }
 LUIBagEvent = { BagDataChanged=120, BagUnLock=121, RefreshUnLockTime=122, SelectTab=123, ResolveSucess=124 }
 LUIPetEvent = { PetResolveInfo=125, ResolveSucess=126, PetEquipResolveSuc=127, GotPetEquip=128 }
-LUILogicEvent = { changeNameSuc=130, InitUI=131, DeleteUI=132, ShowItemInfo=133, ShowNumInputUI=134 }
+LUILogicEvent = { changeNameSuc=130, changeBpNameSuc=136, InitUI=131, DeleteUI=132, ShowItemInfo=133, ShowNumInputUI=134 }
 LUIFClassBgEvent = { SetTitle=140, SetCloseCallback=141, AddTabBtn=142, SelectTab=143 }
 LUIMsgBoxEvent = { ShowMsgBox=150 }
 
@@ -94,6 +94,7 @@ GUITips = GUITips or {
     UI_Btn_Equip_PutOff="卸下", UI_Btn_Equip_PutOn="穿戴",
     UI_Btn_Item_Discard="丢弃", UI_Btn_Item_Fenjie="分解", UI_Btn_Item_From="来源",
     UI_Btn_Item_Hecheng="合成", UI_Btn_Item_Sale="出售", UI_Btn_Item_Use="使用",
+    REI_TIPS_LIMITE_WORLD="含有非法字符", RSI_BP_CHANGENAME_TIPS="帮派改名",
 }
 UICOLOR_YELLOW_PALE = UICOLOR_YELLOW_PALE or {r=255,g=238,b=180}
 UICOLOR_PURPLE_TIPS = UICOLOR_PURPLE_TIPS or {r=210,g=140,b=255}
@@ -188,9 +189,19 @@ function Utils:ShowAttrLabel(typeLabel, attrType, valueLabel, value)
     if attrType == 33 then roleAttrTextStyleSource = nil end
 end
 function Utils:CheckModelNotOpened(_) return false end
-function Utils:InitUI(...) end
+function Utils:InitUI(module, _, payload)
+    LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.InitUI, module, payload)
+    LUIManager:SendMsg(LGameMsg.m_initUIMsg)
+end
+function Utils:DeleteUI(module)
+    LGameMsg.m_deleteUIMsg:ChangeWithMsgId(LUILogicEvent.DeleteUI, module)
+    LUIManager:SendMsg(LGameMsg.m_deleteUIMsg)
+end
 function Utils:OpenFunction(...) end
 function Utils:ShowScrollTips(...) end
+-- 最终校验由本地原子事务读取从原AppSettingDef.LllegalCharacter生成的8937词资源；
+-- 原GaiMingUI仍保留这一前置调用，避免在Lua层另维护第二份敏感词真值。
+function Utils:IsLimitedMsg(_) return false end
 function Utils:SafeLoadTexture(node, path, _)
     local quality = tonumber(string.match(path or "", "quality_(%d+)"))
     if quality then return data:ApplyQualityTexture(node, quality) end
@@ -444,8 +455,21 @@ function ProjectXApplyRoleAttrCompatibility(roleAttr)
     end
 end
 
+function ProjectXApplyRoleBagCompatibility(roleBag)
+    if roleBag == nil or roleBag.__projectXStandalonePatched then return end
+    roleBag.__projectXStandalonePatched = true
+    local sourceShowRoleName = roleBag.ShowRoleName
+    function roleBag:ShowRoleName()
+        sourceShowRoleName(self)
+        -- RoleAttrUI与RoleBagUI复用同一个竖排姓名节点。切到背包页时原Lua会再次
+        -- setString，因此必须在该页面自己的刷新函数末尾重放同一竖排适配。
+        self.m_pNameLabel:setRuntimeVerticalText(LRoleDataMgr.MyHeroInfo.name)
+    end
+end
+
 local function syncRoleInventory()
     data:Reload()
+    hero.name = data.PlayerName
     hero.zhanDouLi = data.CombatPower
     hero.LightEffect = data:GetCurrentWeaponEffectId()
     detail.Money, detail.shenHun = data.Money, data.ShenHun
@@ -476,6 +500,11 @@ local transactionErrors = {
     EMPTY_EQUIPMENT_SLOT="该装备槽为空",
     INVALID_TRANSACTION_ID="事务编号无效",
     SAVE_FAILED="存档失败，本次操作未生效",
+    EMPTY_NAME="请输入角色名",
+    NAME_UNCHANGED="新名字不能与当前名字相同",
+    INVALID_LENGTH="角色名长度必须为1至6个字符",
+    ILLEGAL_NAME="含有非法字符",
+    RENAME_CARD_MISSING="缺少改名卡",
 }
 
 local function dispatchTransactionError(code)
@@ -527,4 +556,18 @@ LuaNetSendMsg = {
     QueryResolvePet=function() end,
     QueryPetEquip=function() end,
     SendPetEquipFenjieReq=function() end,
+    QueryAcrossSerChatMsg=function(_, itemId, name)
+        if itemId ~= 2503 then
+            dispatchTransactionError("UNSUPPORTED_RENAME_ITEM")
+            return
+        end
+        local errorCode = data:RenamePlayer(data:CreateTransactionId(), name)
+        if errorCode ~= "" then
+            dispatchTransactionError(errorCode)
+            return
+        end
+        syncRoleInventory()
+        LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.changeNameSuc, name)
+        LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+    end,
 }

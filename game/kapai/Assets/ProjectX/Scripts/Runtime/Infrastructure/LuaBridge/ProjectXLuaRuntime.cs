@@ -27,6 +27,7 @@ namespace ProjectX.Migration
             "View.Role.RoleMainUI",
             "View.Role.RoleAttrUI",
             "View.Role.RoleBagUI",
+            "View.Role.GaiMingUI",
             "View.Role.RoleSynthesisUI",
             "View.Role.RoleResolve",
             "View.Role.PetEquipResolveUI",
@@ -40,6 +41,7 @@ namespace ProjectX.Migration
             "View.Role.RoleMainUI",
             "View.Role.RoleAttrUI",
             "View.Role.RoleBagUI",
+            "View.Role.GaiMingUI",
             "View.Role.RoleSynthesisUI",
             "View.Role.RoleResolve",
             "View.Role.PetEquipResolveUI",
@@ -242,6 +244,8 @@ namespace ProjectX.Migration
                 values = luaEnv.DoString(
                     "local attr=require('View.Role.RoleAttrUI'); " +
                     "if ProjectXApplyRoleAttrCompatibility then ProjectXApplyRoleAttrCompatibility(attr) end; " +
+                    "local bag=require('View.Role.RoleBagUI'); " +
+                    "if ProjectXApplyRoleBagCompatibility then ProjectXApplyRoleBagCompatibility(bag) end; " +
                     "local view=require('View.Role.RoleMainUI'):New(" + Mathf.Clamp(openTab, 1, 5) + "); return view",
                     "@RoleBackpackOpen/View/Role/RoleMainUI");
             }
@@ -333,7 +337,14 @@ namespace ProjectX.Migration
             if (msgIdValue == null) return;
             int msgId = Convert.ToInt32(msgIdValue);
             object payload = message.Get<object>("value");
-            if (msgId == 132) CloseOriginalRoleOverlay();
+            if (msgId == 131)
+            {
+                if (!(payload is LuaTable arguments) ||
+                    !string.Equals(arguments.Get<string>(1), "Role.GaiMingUI", StringComparison.Ordinal))
+                    throw new InvalidOperationException("Unsupported original role overlay request.");
+                OpenOriginalRoleOverlay("View.Role.GaiMingUI", arguments.Get<object>(2));
+            }
+            else if (msgId == 132) CloseOriginalRoleOverlay();
             else if (msgId == 133) OpenOriginalRoleOverlay("View.Common.ItemInfoUI", payload);
             else if (msgId == 134) OpenOriginalRoleOverlay("View.Common.InputNumUI", payload);
         }
@@ -1582,15 +1593,48 @@ namespace ProjectX.Migration
         public void setString(object value)
         {
             if (GameObject == null) return;
+            InputField input = GameObject.GetComponent<InputField>();
+            if (input != null)
+            {
+                input.text = value?.ToString() ?? string.Empty;
+                return;
+            }
             Text text = GameObject.GetComponent<Text>() ?? GameObject.GetComponentInChildren<Text>(true);
             if (text != null) text.text = value?.ToString() ?? string.Empty;
         }
 
         public string getString()
         {
+            InputField input = GameObject != null ? GameObject.GetComponent<InputField>() : null;
+            if (input != null) return input.text ?? string.Empty;
             Text text = GameObject != null ? GameObject.GetComponent<Text>() ??
                 GameObject.GetComponentInChildren<Text>(true) : null;
             return text != null ? text.text : string.Empty;
+        }
+
+        public void setCursorEnabled(bool enabled)
+        {
+            if (GameObject == null) return;
+            InputField input = GameObject.GetComponent<InputField>();
+            if (input == null)
+            {
+                Text text = GameObject.GetComponent<Text>() ?? GameObject.AddComponent<Text>();
+                Text style = GameObject.transform.root.GetComponentsInChildren<Text>(true)
+                    .FirstOrDefault(value => value != text && value.font != null);
+                text.font = style != null ? style.font : Resources.GetBuiltinResource<Font>("Arial.ttf");
+                text.fontSize = style != null ? style.fontSize : 24;
+                text.color = style != null ? style.color : Color.white;
+                text.alignment = TextAnchor.MiddleCenter;
+                text.supportRichText = false;
+                text.raycastTarget = true;
+                input = GameObject.AddComponent<InputField>();
+                input.textComponent = text;
+                input.targetGraphic = text;
+                input.lineType = InputField.LineType.SingleLine;
+            }
+            input.interactable = enabled;
+            if (enabled) input.ActivateInputField();
+            else input.DeactivateInputField();
         }
 
         public void setPercent(float value)
@@ -1705,7 +1749,9 @@ namespace ProjectX.Migration
             childRect.pivot = new Vector2(0f, 1f);
             float height = Mathf.Max(2f, childRect.rect.height > 0f ? childRect.rect.height : childRect.sizeDelta.y);
             childRect.anchoredPosition = new Vector2(0f, -listContent.sizeDelta.y);
-            listContent.sizeDelta = new Vector2(0f, listContent.sizeDelta.y + height + 4f);
+            RectTransform viewport = GameObject.GetComponent<RectTransform>();
+            float contentWidth = viewport != null ? Mathf.Max(0f, viewport.rect.width) : listContent.sizeDelta.x;
+            listContent.sizeDelta = new Vector2(contentWidth, listContent.sizeDelta.y + height + 4f);
             return true;
         }
         public void removeAllItems() => removeAllChildren();
@@ -1754,12 +1800,16 @@ namespace ProjectX.Migration
                 GameObject contentObject = new GameObject("__LuaListContent", typeof(RectTransform));
                 keep = contentObject.GetComponent<RectTransform>();
                 keep.SetParent(GameObject.transform, false);
-                keep.anchorMin = new Vector2(0f, 1f);
-                keep.anchorMax = new Vector2(1f, 1f);
-                keep.pivot = new Vector2(0f, 1f);
-                keep.anchoredPosition = Vector2.zero;
-                keep.sizeDelta = Vector2.zero;
             }
+            // Cocos ListView 的运行内容宽度等于原视口宽度。显式固定宽度，避免
+            // ScrollRect 在 content 宽度为 0 时将其横向居中，导致按钮被 RectMask2D 裁掉一半。
+            RectTransform viewport = GameObject.GetComponent<RectTransform>();
+            keep.anchorMin = new Vector2(0f, 1f);
+            keep.anchorMax = new Vector2(0f, 1f);
+            keep.pivot = new Vector2(0f, 1f);
+            keep.anchoredPosition = Vector2.zero;
+            keep.sizeDelta = new Vector2(viewport != null ? Mathf.Max(0f, viewport.rect.width) : 0f,
+                keep.sizeDelta.y);
             keep.gameObject.SetActive(true);
             listContent = keep;
             ScrollRect scroll = GameObject.GetComponent<ScrollRect>();

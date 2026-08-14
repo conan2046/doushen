@@ -78,6 +78,8 @@ namespace ProjectX.Migration
         // 单机版角色身份使用建档时的 Unix 秒级时间戳；防碰撞序号只用于存档身份，
         // 界面按用户确认只显示连字符前的时间戳部分。全链路保持字符串避免精度损失。
         public string roleId;
+        // 单机角色名与背包、装备共用同一saveId存档，保证改名和改名卡扣除可原子提交。
+        public string playerName;
         // 原服角色快照把当前生命与生命上限分开保存。单机新档首次按当时的真实
         // 计算上限初始化为满血，之后只读写此字段，打开人物页不会再次补满。
         public bool currentHpInitialized;
@@ -108,6 +110,8 @@ namespace ProjectX.Migration
         public const string DefaultSaveId = "default";
         public const int EquipSlotCount = 8;
         public const int BagCapacity = 200;
+        public const int RenameCardItemId = 2503;
+        public const int RenameCardItemType = 22;
         private static readonly object RoleIdLock = new object();
         private static long lastIssuedRoleUnixSeconds = -1;
         private static int lastIssuedRoleSequence = -1;
@@ -116,12 +120,15 @@ namespace ProjectX.Migration
         private readonly IProjectXSaveStore saveStore;
         private readonly IProjectXSaveStore legacySaveStore;
         private readonly ProjectXMainCharacterInventoryState seedState;
+        private readonly string defaultPlayerName;
+        private readonly string[] forbiddenPlayerNameWords;
         private readonly Dictionary<string, ProjectXInventoryTransactionRecord> transientFailures =
             new Dictionary<string, ProjectXInventoryTransactionRecord>(StringComparer.Ordinal);
 
         public ProjectXStandaloneMainCharacterInventoryService(TextAsset sourceSeed, int initialMoney, int initialShenHun,
             string statePath = null, string saveId = null, IProjectXSaveStore store = null,
-            IProjectXSaveStore legacyStore = null)
+            IProjectXSaveStore legacyStore = null, string initialPlayerName = "Player",
+            IEnumerable<string> forbiddenNameWords = null)
         {
             seedAsset = sourceSeed != null ? sourceSeed : throw new ArgumentNullException(nameof(sourceSeed));
             SaveId = ValidateSaveId(string.IsNullOrWhiteSpace(saveId) ? DefaultSaveId : saveId);
@@ -134,7 +141,11 @@ namespace ProjectX.Migration
             legacySaveStore = legacyStore ?? (statePath == null && SaveId == DefaultSaveId
                 ? new ProjectXJsonFileSaveStore(LegacyStatePath)
                 : null);
+            defaultPlayerName = NormalizeAndValidateDefaultPlayerName(initialPlayerName);
+            forbiddenPlayerNameWords = (forbiddenNameWords ?? Array.Empty<string>())
+                .Where(value => !string.IsNullOrWhiteSpace(value)).Distinct(StringComparer.Ordinal).ToArray();
             seedState = Parse(seedAsset.text, initialMoney, initialShenHun, SaveId, true);
+            seedState.playerName = defaultPlayerName;
             Validate(seedState, true);
         }
 
@@ -158,6 +169,7 @@ namespace ProjectX.Migration
                 ProjectXMainCharacterInventoryState migrated = Parse(legacySaveStore.Read(),
                     seedState.money, seedState.shenHun, SaveId, false);
                 migrated.logicalId = "standalone.main_character_inventory.state";
+                if (string.IsNullOrWhiteSpace(migrated.playerName)) migrated.playerName = defaultPlayerName;
                 if (string.IsNullOrWhiteSpace(migrated.roleId))
                     migrated.roleId = CreateTimestampRoleId(Path.GetDirectoryName(Path.GetDirectoryName(StatePath)));
                 Save(migrated);
@@ -170,6 +182,7 @@ namespace ProjectX.Migration
                 SaveId, true);
             seed.logicalId = "standalone.main_character_inventory.state";
             seed.roleId = CreateTimestampRoleId(Path.GetDirectoryName(Path.GetDirectoryName(StatePath)));
+            seed.playerName = defaultPlayerName;
             Save(seed);
             return seed;
         }
@@ -181,6 +194,8 @@ namespace ProjectX.Migration
                 "\\\"roleId\\\"\\s*:\\s*\\\"(?<id>[^\\\"]*)\\\"");
             string storedRoleId = storedRoleIdMatch.Success ? storedRoleIdMatch.Groups["id"].Value : string.Empty;
             ProjectXMainCharacterInventoryState state = Parse(json, seedState.money, seedState.shenHun, SaveId, false);
+            bool playerNameMissing = string.IsNullOrWhiteSpace(state.playerName);
+            if (playerNameMissing) state.playerName = defaultPlayerName;
             if (string.IsNullOrWhiteSpace(state.roleId))
             {
                 // v1旧存档没有本地角色ID。只在首次迁移时生成并原子落盘；以后打开人物页
@@ -196,8 +211,65 @@ namespace ProjectX.Migration
                 Save(state);
                 return state;
             }
+            if (playerNameMissing)
+            {
+                // 加法迁移不算玩家业务事务，因此不推进revision；只把静态档案名落入当前saveId。
+                Save(state);
+                return state;
+            }
             Validate(state, false);
             return state;
+        }
+
+        /// <summary>
+        /// 单机改名事务：校验姓名并在同一状态副本中扣除一张2503改名卡；
+        /// Commit只进行一次原子写入，成功revision恰好加一，失败不落盘。
+        /// </summary>
+        public ProjectXInventoryTransactionResult RenamePlayer(string transactionId, string requestedName)
+        {
+            ProjectXMainCharacterInventoryState state = LoadOrCreate();
+            ProjectXInventoryTransactionResult replay = Replay(state, transactionId);
+            if (replay != null) return replay;
+
+            string normalized = (requestedName ?? string.Empty).Trim();
+            string validationError = ValidatePlayerName(normalized, state.playerName, forbiddenPlayerNameWords);
+            if (!string.IsNullOrEmpty(validationError))
+                return Fail(state, transactionId, "rename", validationError);
+
+            ProjectXMainCharacterBagItem card = state.bag.FirstOrDefault(value =>
+                value.id == RenameCardItemId && value.type == RenameCardItemType && value.isEquip == 0);
+            if (card == null || card.num < 1)
+                return Fail(state, transactionId, "rename", "RENAME_CARD_MISSING");
+
+            card.num--;
+            int cardPosition = card.pos;
+            if (card.num == 0) state.bag = state.bag.Where(value => value != card).ToArray();
+            state.playerName = normalized;
+            return Commit(state, transactionId, "rename", 0, cardPosition, -1);
+        }
+
+        public static string ValidatePlayerName(string requestedName, string currentName,
+            IEnumerable<string> forbiddenNameWords = null)
+        {
+            if (string.IsNullOrWhiteSpace(requestedName)) return "EMPTY_NAME";
+            string normalized = requestedName.Trim();
+            if (string.Equals(normalized, currentName, StringComparison.Ordinal)) return "NAME_UNCHANGED";
+            int length = new StringInfo(normalized).LengthInTextElements;
+            if (length < 1 || length > 6) return "INVALID_LENGTH";
+            if (Regex.IsMatch(normalized, "[&'\"\\\\/|\\[\\]#,;@%\\s]") ||
+                normalized.IndexOf("gm", StringComparison.OrdinalIgnoreCase) >= 0)
+                return "ILLEGAL_NAME";
+            if ((forbiddenNameWords ?? Array.Empty<string>()).Any(value =>
+                    !string.IsNullOrEmpty(value) && normalized.Contains(value)))
+                return "ILLEGAL_NAME";
+            return string.Empty;
+        }
+
+        private static string NormalizeAndValidateDefaultPlayerName(string value)
+        {
+            string normalized = (value ?? string.Empty).Trim();
+            if (string.IsNullOrEmpty(normalized)) throw new ArgumentException("Default player name is empty.", nameof(value));
+            return normalized;
         }
 
         /// <summary>
@@ -566,6 +638,8 @@ namespace ProjectX.Migration
                 throw new InvalidDataException("Main-character wallet state is invalid.");
             if (state.currentHp < 0)
                 throw new InvalidDataException("Main-character current HP is invalid.");
+            if (string.IsNullOrWhiteSpace(state.playerName))
+                throw new InvalidDataException("Main-character player name is invalid.");
             if (seed && state.logicalId != "standalone.main_character_inventory.seed")
                 throw new InvalidDataException("Main-character inventory seed logical id is invalid.");
             if (!seed && !Regex.IsMatch(state.roleId ?? string.Empty, "^[0-9]{10,12}-[0-9]{4,}$"))

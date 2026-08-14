@@ -1,0 +1,110 @@
+
+local GaiMingUI = LUIBase:New()
+GaiMingUI.__index = GaiMingUI
+--local this = LTcpSocket
+local PLAYERNAME = 1
+local BPNAME = 2
+
+function GaiMingUI:New(type)
+	local o = LUIBase:New()
+	setmetatable(o,GaiMingUI)	
+    o:Init(type)
+	return o
+end
+
+--注册事件
+-- -----------------------------------
+function GaiMingUI:RegistMsgs()
+    self.msgIds = 
+    {
+        LUILogicEvent.changeNameSuc,
+        LUILogicEvent.changeBpNameSuc,
+    }
+    self:RegistSelf(self,self.msgIds)
+end
+
+-- -----------------------------------
+function GaiMingUI:ProcessEvent(msg)
+    if msg.msgId == LUILogicEvent.changeNameSuc then
+        -- self._textField:setString("")
+        self:closeDialog()
+    elseif msg.msgId == LUILogicEvent.changeBpNameSuc then
+        -- self._textField:setString("")
+        self:closeDialog()
+    end
+end
+
+function GaiMingUI:Init(type)
+
+    self.m_pUILayer = cc.CSLoader:createNode("csd/NameLayer.csb")
+    self.m_pUILayer:setContentSize(AppDef.frameSize)
+    ccui.Helper:doLayout(self.m_pUILayer)
+
+    self._type = type
+    local function onNodeEvent(event)        
+        if "exit" == event then
+            self:onExit()
+        end
+    end
+    self.m_pUILayer:registerScriptHandler(onNodeEvent)
+    self:RegistMsgs()
+    self:initControlUI()
+end
+
+function GaiMingUI:initControlUI( ... )
+    -- body
+    local panel = self.m_pUILayer:getChildByName("gaiming")
+    local btn_Confirm = panel:getChildByName("Btn_Confirm")
+    local function changeNameEvent( sender )
+        -- body
+        local str = self._textField:getString()
+        print("initControlUI str =>", str)
+        if string.len(str) < 1 then
+            return
+        end
+        --改名卡
+        --屏蔽字
+        local islimiteMsg = Utils:IsLimitedMsg(str)
+        if islimiteMsg then
+            self._textField:setString("")
+            Utils:ShowScrollTips(GUITips.REI_TIPS_LIMITE_WORLD)
+            return
+        end
+        if self._type == PLAYERNAME then
+            LuaNetSendMsg:QueryAcrossSerChatMsg(2503, str)
+        else
+            LuaNetSendMsg:QueryAcrossSerChatMsg(2504, str)
+        end
+        
+    end
+    btn_Confirm:addClickEventListener(changeNameEvent)
+    -------------------------------------------------------------
+    local bg = panel:getChildByName("bg")
+    local Btn_close = bg:getChildByName("Btn_close")
+    local function closeEvent( sender )
+        -- body
+        self:closeDialog()
+    end
+    Btn_close:addClickEventListener(closeEvent)
+
+    self._title = bg:getChildByName("Title")
+    if self._type == BPNAME then
+        self._title:setString(GUITips.RSI_BP_CHANGENAME_TIPS)
+    end
+    -------------------------------------------------------------
+    self._textField = panel:getChildByName("TextField")
+    self._textField:setCursorEnabled(true)
+end
+
+function GaiMingUI:closeDialog( ... )
+    -- body
+    Utils:DeleteUI("Role.GaiMingUI")
+end
+
+function GaiMingUI:onExit()
+    self.m_pUILayer = nil
+    self:Destory()
+    self._textField = nil
+end
+
+return GaiMingUI

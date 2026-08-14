@@ -561,7 +561,8 @@ namespace ProjectX.Migration
 
             if (mainCharacterInventoryService == null)
                 mainCharacterInventoryService = new ProjectXStandaloneMainCharacterInventoryService(
-                    mainCharacterInventorySeedAsset, profile.money, profile.shenHun);
+                    mainCharacterInventorySeedAsset, profile.money, profile.shenHun,
+                    initialPlayerName: profile.playerName);
             mainCharacterInventoryState = mainCharacterInventoryService.LoadOrCreate();
             itemUseService = itemUseService ?? new ProjectXRoleItemUseService(
                 mainCharacterInventoryService, itemViewCatalog);
