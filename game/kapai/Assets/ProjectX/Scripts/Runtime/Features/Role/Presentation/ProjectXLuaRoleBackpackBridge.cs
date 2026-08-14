@@ -30,7 +30,7 @@ namespace ProjectX.Migration
 
         public ProjectXLuaRoleBackpackBridge(TextAsset profileAsset, TextAsset inventorySeed,
             ProjectXMainCharacterItemDefinition[] sourceDefinitions, ProjectXRoleAttributeRule[] attributeRules,
-            int[] spriteItemIds, Sprite[] sprites, Sprite[] sourceQualitySprites)
+            int[] spriteItemIds, Sprite[] sprites, Sprite[] sourceQualitySprites, string saveId = null)
         {
             if (profileAsset == null) throw new ArgumentNullException(nameof(profileAsset));
             if (inventorySeed == null) throw new ArgumentNullException(nameof(inventorySeed));
@@ -46,12 +46,13 @@ namespace ProjectX.Migration
             for (int i = 0; i < spriteItemIds.Length; i++) itemSprites[spriteItemIds[i]] = sprites[i];
             qualitySprites = sourceQualitySprites ?? Array.Empty<Sprite>();
             inventoryService = new ProjectXStandaloneMainCharacterInventoryService(
-                inventorySeed, profile.money, profile.shenHun);
+                inventorySeed, profile.money, profile.shenHun, saveId: saveId);
             Reload();
         }
 
         public int Revision => state.revision;
         public string SaveId => state.saveId;
+        public string StatePath => inventoryService.StatePath;
         // 存档保留“-序号”处理同秒碰撞；原 Lua 人物页只接收用户确认的 Unix 秒级时间戳。
         public string RoleId => ProjectXStandaloneMainCharacterInventoryService
             .GetTimestampRoleIdForDisplay(state.roleId);
@@ -109,6 +110,25 @@ namespace ProjectX.Migration
         public int GetBagItemPosition(int zeroBasedIndex) => state.bag[zeroBasedIndex].pos;
         public bool GetBagItemIsEquip(int zeroBasedIndex) => state.bag[zeroBasedIndex].isEquip == 1;
 
+        /// <summary>把 schema v2 的完整装备实例无损暴露给原 Lua ItemInfo；不在此处计算属性或战力。</summary>
+        public int GetInstanceStrengthenLevel(bool equipped, int index) => Instance(equipped, index).strengthenLevel;
+        public string GetInstanceCustomName(bool equipped, int index) => Instance(equipped, index).customName ?? string.Empty;
+        public int GetInstanceAttributeCount(bool equipped, int index, int family) =>
+            AttributeFamily(Instance(equipped, index), family).Length;
+        public int GetInstanceAttributeType(bool equipped, int index, int family, int zeroBasedAttribute) =>
+            Attribute(AttributeFamily(Instance(equipped, index), family), zeroBasedAttribute).type;
+        public double GetInstanceAttributeValue(bool equipped, int index, int family, int zeroBasedAttribute) =>
+            Attribute(AttributeFamily(Instance(equipped, index), family), zeroBasedAttribute).value;
+        public int GetInstanceAttributeStar(bool equipped, int index, int family, int zeroBasedAttribute) =>
+            Attribute(AttributeFamily(Instance(equipped, index), family), zeroBasedAttribute).star;
+
+        /// <summary>原存档没有独立 LightEffect 时按已装备武器 type 的职业位回退；空武器返回0。</summary>
+        public int GetCurrentWeaponEffectId()
+        {
+            int type = GetEquipType(5);
+            return type > 0 ? ProjectXStandaloneMainCharacterInventoryService.ProfessionForType(type) : 0;
+        }
+
         public int GetItemType(int itemId) => Definition(itemId).type;
         public int GetItemQuality(int itemId) => Definition(itemId).quality;
         public int GetItemPictureId(int itemId) => Definition(itemId).pictureId;
@@ -129,10 +149,10 @@ namespace ProjectX.Migration
         public bool GetItemCanUse(int itemId) => (Definition(itemId).useRewardOptions?.Length ?? 0) > 0;
         public bool GetItemIsEquipment(int itemId)
         {
-            int type = Definition(itemId).type;
-            return type == 1 || type == 31 || type == 41 || type == 51 ||
-                   type == 61 || type == 71 || type == 81 || type == 91;
+            return ProjectXStandaloneMainCharacterInventoryService.SlotForType(Definition(itemId).type) > 0;
         }
+        public bool IsEquipmentType(int type) =>
+            ProjectXStandaloneMainCharacterInventoryService.SlotForType(type) > 0;
         public string GetItemName(int itemId) => Definition(itemId).name;
         public string GetItemDescription(int itemId) => Definition(itemId).description;
 
@@ -281,6 +301,28 @@ namespace ProjectX.Migration
             if (!definitions.TryGetValue(itemId, out ProjectXMainCharacterItemDefinition value))
                 throw new InvalidOperationException("Original item definition missing: " + itemId);
             return value;
+        }
+
+        private ProjectXMainCharacterItemInstance Instance(bool equipped, int index)
+        {
+            ProjectXMainCharacterItemInstance value = equipped
+                ? state.equip.SingleOrDefault(item => item.slot == index)
+                : index >= 0 && index < state.bag.Length ? state.bag[index] : null;
+            return value ?? throw new InvalidOperationException("Role equipment instance is missing.");
+        }
+
+        private static ProjectXEquipmentAttribute[] AttributeFamily(ProjectXMainCharacterItemInstance item, int family)
+        {
+            if (family == 1) return item.cuilian ?? Array.Empty<ProjectXEquipmentAttribute>();
+            if (family == 2) return item.xilian ?? Array.Empty<ProjectXEquipmentAttribute>();
+            if (family == 3) return item.savedXilian ?? Array.Empty<ProjectXEquipmentAttribute>();
+            throw new ArgumentOutOfRangeException(nameof(family));
+        }
+
+        private static ProjectXEquipmentAttribute Attribute(ProjectXEquipmentAttribute[] attributes, int index)
+        {
+            if (index < 0 || index >= attributes.Length) throw new ArgumentOutOfRangeException(nameof(index));
+            return attributes[index];
         }
     }
 }

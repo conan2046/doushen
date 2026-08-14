@@ -90,7 +90,7 @@ namespace ProjectX.Migration
             int valueWeaponEffectId = 1)
         {
             professional = Mathf.Clamp(valueProfessional, 1, ProfessionPrefixes.Length);
-            weaponEffectId = Math.Max(1, valueWeaponEffectId);
+            weaponEffectId = Math.Max(0, valueWeaponEffectId);
             mountId = Math.Max(0, valueMountId);
             wingId = Math.Max(0, valueWingId);
             artifactId = Math.Max(0, valueArtifactId);
@@ -127,7 +127,7 @@ namespace ProjectX.Migration
                 ApplyFaceAndOrder();
 
                 loaded = bodyLayer.IsLoaded &&
-                         weaponLayer.IsLoaded &&
+                         (weaponEffectId == 0 || weaponLayer.IsLoaded) &&
                          (mount == null || rideLayer.IsLoaded) &&
                          (wingId == 0 || wingLayer.IsLoaded) &&
                          (artifactId == 0 || artifactLayer.IsLoaded);
@@ -261,6 +261,8 @@ namespace ProjectX.Migration
 
         private void ConfigureWeapon(string prefix, CocosMountData mount, bool stand, string suffix)
         {
+            weaponLayer.gameObject.SetActive(weaponEffectId > 0);
+            if (weaponEffectId <= 0) return;
             string ending = mount == null ? (stand ? "fd" : "pb") : suffix;
             string root = mount == null ? "hero/" : "Ride/";
             string basePath = root + prefix + "_" + weaponEffectId + "_d_";

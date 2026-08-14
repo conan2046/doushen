@@ -1,0 +1,74 @@
+{
+  "generatedAtUtc": "2026-08-14T12:41:09.9206110Z",
+  "baseline": {
+    "branch": "main",
+    "head": "309b270a5013017a5206b2f6a3c427369620c747"
+  },
+  "result": "PASS",
+  "scope": "Role02 non-Development Player cross-process A/B",
+  "build": {
+    "report": "Generated/OriginalRoleUi/Role02/role02_player_build_report.json",
+    "reportSha256": "FC6A81B8790A2DF4B87C9B53CD80EDE60EC56759FABD04F43E396FA773C45CF5",
+    "result": "Succeeded",
+    "developmentBuild": false,
+    "serializedMarker": "projectx-role02-player-acceptance-v2",
+    "serializedAcceptanceComponents": 1,
+    "totalWarnings": 5,
+    "totalErrors": 0,
+    "playerSha256": "059C313352892718258A120B87BDC6FC7C23CE67181084ABE14F86F204F5DDDB",
+    "level0Sha256": "EA3B0ED0728A4A2DEAD5171DB6FC1AE669E00BBC7D2E6FCFB282423985874E86",
+    "assemblyCSharpSha256": "F290C8713C7767ED63E258B778698B36FF2D2358D004BF2DD1A3730EEF50420F"
+  },
+  "runDirectory": ".local/Role02Acceptance/Run-AB-20260814-204039",
+  "phaseA": {
+    "processId": 98216,
+    "exitCode": 0,
+    "reportSha256": "A5ACEDF18C20FC55B3D58BD65ECBC5BA5AFB03FB04047861D7DE0D6D2EA6C002",
+    "saveId": "role02-player-20260814-204039",
+    "isolationSaveId": "role02-player-isolation-20260814-204039",
+    "loadedRevision": 1,
+    "revision": 2,
+    "stateSha256": "822DD8984D184FE09AB9D06024E2C6BDDA67D1591B30049DA33F49AFC6D387E5",
+    "isolationStateSha256": "DE58665504686C9D15BA7F72EC68F5E754DCEF158ED3CF059A00F71F90CEFA01",
+    "transactionAdvancedOnce": true,
+    "isolationUnchanged": true,
+    "residualTransient": 0
+  },
+  "phaseB": {
+    "processId": 53576,
+    "exitCode": 0,
+    "reportSha256": "6D29D0C8191D942C5BB601B01E0721298AAB3C5280561CC5BF08A1475798B682",
+    "loadedRevision": 2,
+    "revision": 3,
+    "loadedStateSha256": "822DD8984D184FE09AB9D06024E2C6BDDA67D1591B30049DA33F49AFC6D387E5",
+    "expectedPhaseAStateSha256": "822DD8984D184FE09AB9D06024E2C6BDDA67D1591B30049DA33F49AFC6D387E5",
+    "finalStateSha256": "2EEAF456212DD7DF724DA0B8F339FF743CB58000096475CE9CCF40E33FD124A8",
+    "isolationStateSha256": "DE58665504686C9D15BA7F72EC68F5E754DCEF158ED3CF059A00F71F90CEFA01",
+    "restartPersistenceVerified": true,
+    "transactionAdvancedOnce": true,
+    "isolationUnchanged": true,
+    "fixtureRestoreVerified": true,
+    "restoredStateSha256": "MISSING",
+    "restoredIsolationStateSha256": "MISSING",
+    "residualFixtureFiles": 0,
+    "residualTransient": 0
+  },
+  "editorRoleModelLifecycleRegression": {
+    "sequence": "attribute -> bag -> attribute -> bag; close -> reopen -> bag -> attribute",
+    "activeWindowModels": 1,
+    "activeRoleModelProxies": 1,
+    "consoleErrors": 0,
+    "consoleWarnings": 0
+  },
+  "finalResidual": {
+    "primarySaveExists": false,
+    "isolationSaveExists": false,
+    "playerProcessCount": 0
+  },
+  "sourceSha256": {
+    "ProjectXLuaRuntime.cs": "C5AA3F868283203A94B7E7CC45B2755D5FBC6FEF665C627B48A4BE7362A380B1",
+    "ProjectXRole02PlayerAcceptance.cs": "8D8598743EAB3A1BD9A4AA478EE96E6C6480830106CDABF47748487A45FEF60C",
+    "ProjectXRole02PlayerAcceptanceBuilder.cs": "6BE27110378DD89F2240EF4B7874BFEC53F96C2BA492E4EB301279104F7DFFE4"
+  },
+  "frozenOutOfScope": "Attribute and combat-power formulas remain frozen pending a same-version real role_info.equipment + package + role attribute/combat-power fixture or a recoverable server fixture."
+}

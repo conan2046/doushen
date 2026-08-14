@@ -65,6 +65,7 @@ namespace ProjectX.Migration
         [SerializeField] private int[] roleBackpackSpriteItemIds;
         [SerializeField] private Sprite[] roleBackpackItemSprites;
         [SerializeField] private Sprite[] roleBackpackQualitySprites;
+        [SerializeField] private string roleBackpackSaveId = ProjectXStandaloneMainCharacterInventoryService.DefaultSaveId;
 
         public bool IsInitialized => luaEnv != null;
         public int NodeLookupCount => bridge?.NodeLookupCount ?? 0;
@@ -104,7 +105,7 @@ namespace ProjectX.Migration
                     roleBackpackBridge = new ProjectXLuaRoleBackpackBridge(
                         roleBackpackProfile, roleBackpackInventorySeed, roleBackpackItemDefinitions,
                         roleBackpackAttributeRules, roleBackpackSpriteItemIds, roleBackpackItemSprites,
-                        roleBackpackQualitySprites);
+                        roleBackpackQualitySprites, ResolveRoleBackpackSaveId());
                     luaEnv.Global.Set("__roleBackpackData", roleBackpackBridge);
                     ExecuteResource("ProjectXLua/Compatibility/role_backpack.lua", "@Compatibility/role_backpack.lua");
                     ExecuteResource("ProjectXLua/View/Global/ItemCellUI.lua", "@View/Global/ItemCellUI.lua");
@@ -167,7 +168,7 @@ namespace ProjectX.Migration
 
         public void ConfigureRoleBackpack(TextAsset profile, TextAsset inventorySeed,
             ProjectXMainCharacterItemDefinition[] itemDefinitions, ProjectXRoleAttributeRule[] attributeRules,
-            int[] spriteItemIds, Sprite[] itemSprites, Sprite[] qualitySprites)
+            int[] spriteItemIds, Sprite[] itemSprites, Sprite[] qualitySprites, string saveId = null)
         {
             if (luaEnv != null) throw new InvalidOperationException("Configure role/backpack before Lua initialization.");
             roleBackpackProfile = profile;
@@ -177,6 +178,17 @@ namespace ProjectX.Migration
             roleBackpackSpriteItemIds = spriteItemIds;
             roleBackpackItemSprites = itemSprites;
             roleBackpackQualitySprites = qualitySprites;
+            roleBackpackSaveId = string.IsNullOrWhiteSpace(saveId)
+                ? ProjectXStandaloneMainCharacterInventoryService.DefaultSaveId
+                : saveId;
+        }
+
+        private string ResolveRoleBackpackSaveId()
+        {
+            const string prefix = "--projectx-role-save-id=";
+            string commandLine = Environment.GetCommandLineArgs()
+                .FirstOrDefault(value => value.StartsWith(prefix, StringComparison.Ordinal));
+            return commandLine != null ? commandLine.Substring(prefix.Length) : roleBackpackSaveId;
         }
 
         public LuaCocosNode OpenOriginalRoleSubView(string module, Transform host)
@@ -291,17 +303,24 @@ namespace ProjectX.Migration
             liveRoleModelController = null;
         }
 
-        private LuaCocosNode CreateLiveRoleModelProxy(ProjectXLuaBridge owner)
+        private LuaCocosNode CreateLiveRoleModelProxy(ProjectXLuaBridge owner, object[] arguments)
         {
             if (liveRoleHost == null || liveRoleModelController == null || compatibilityRuntime == null)
                 throw new InvalidOperationException("Original Lua role-model host is unavailable.");
             if (liveRoleModelProxy != null && liveRoleModelProxy.IsAlive)
-                throw new InvalidOperationException("Original Lua role model already has one live proxy.");
+            {
+                // 原 RoleMainUI 切页只隐藏旧子页；RoleAttrUI 与 RoleBagUI 会各自创建
+                // ModelAniNode。Unity 窗口必须保持唯一展示模型，因此让新子页接管代理，
+                // 同步销毁旧代理及其模型，再由本次原 Lua 参数重建唯一实例。
+                LuaCocosNode previousProxy = liveRoleModelProxy;
+                liveRoleModelProxy = null;
+                previousProxy.destroy();
+            }
             GameObject proxy = compatibilityRuntime.CreateTransientContainer("cc.Node", null);
             proxy.transform.SetParent(null, false);
             proxy.name = "__LuaRoleModelProxy";
             proxy.hideFlags = HideFlags.HideInHierarchy;
-            liveRoleModelController.CreateFromCurrentCharacter();
+            liveRoleModelController.CreateFromLuaArguments(arguments);
             liveRoleModelProxy = LuaCocosNode.WrapRoleModelProxy(
                 compatibilityRuntime, proxy, owner, liveRoleModelController);
             return liveRoleModelProxy;
@@ -728,7 +747,7 @@ namespace ProjectX.Migration
 
         private readonly CocosUiCompatibilityRuntime compatibility;
         private readonly Action<object> messageDispatcher;
-        private readonly Func<ProjectXLuaBridge, LuaCocosNode> roleModelFactory;
+        private readonly Func<ProjectXLuaBridge, object[], LuaCocosNode> roleModelFactory;
         private readonly Dictionary<int, bool> touchEnabled = new Dictionary<int, bool>();
         private readonly Dictionary<int, bool> swallowTouches = new Dictionary<int, bool>();
         private readonly Dictionary<int, LuaCocosNode> clickOwners = new Dictionary<int, LuaCocosNode>();
@@ -739,7 +758,7 @@ namespace ProjectX.Migration
         private readonly HashSet<int> prefabAuthoredNodes = new HashSet<int>();
 
         public ProjectXLuaBridge(CocosUiCompatibilityRuntime compatibilityRuntime, Action<object> dispatchMessage = null,
-            Func<ProjectXLuaBridge, LuaCocosNode> createRoleModel = null)
+            Func<ProjectXLuaBridge, object[], LuaCocosNode> createRoleModel = null)
         {
             compatibility = compatibilityRuntime ?? throw new ArgumentNullException(nameof(compatibilityRuntime));
             messageDispatcher = dispatchMessage;
@@ -1183,7 +1202,7 @@ namespace ProjectX.Migration
         public LuaCocosNode CreateRoleModelProxy(params object[] ignored)
         {
             return roleModelFactory != null
-                ? roleModelFactory(this)
+                ? roleModelFactory(this, ignored)
                 : throw new InvalidOperationException("Original Lua role-model factory is unavailable.");
         }
 
@@ -1677,6 +1696,10 @@ namespace ProjectX.Migration
             RectTransform childRect = child.GameObject.GetComponent<RectTransform>();
             if (childRect == null) return false;
             childRect.SetParent(listContent, false);
+            // 最终 ItemInfo Prefab 把五个动作模板保持为隐藏态，避免旧 C# 按钮泄漏。
+            // 原 Cocos ListView::pushBackCustomItem 接收的是要显示的运行期条目；克隆体
+            // 进入 Lua 专属 content 后必须显式激活，来源 Prefab 模板本身仍保持隐藏。
+            child.GameObject.SetActive(true);
             childRect.anchorMin = new Vector2(0f, 1f);
             childRect.anchorMax = new Vector2(0f, 1f);
             childRect.pivot = new Vector2(0f, 1f);
@@ -1763,9 +1786,9 @@ namespace ProjectX.Migration
             catch { }
         }
         public void runAction(LuaFunction action) { action?.Call(); }
-        public void InitAni(params object[] ignored)
+        public void InitAni(params object[] arguments)
         {
-            roleModelController?.CreateFromCurrentCharacter();
+            roleModelController?.CreateFromLuaArguments(arguments);
         }
         public void PlayStand(params object[] ignored) { }
         public void setTouchEnabled(bool enabled) => bridge?.SetTouchEnabled(GameObject, enabled);
