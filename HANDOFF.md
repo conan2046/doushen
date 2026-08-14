@@ -1092,3 +1092,38 @@
 - 用户继续要求明确是否引入 YooAsset、Easy Save 3（ES3），并规范 C#脚本与项目资源目录。只读审计确认：当前 ProjectX 有143个C#脚本，85个位于 `Migration/Runtime`、58个位于 `Migration/Editor`，程序集定义文件为0；YooAsset未安装，ES3未安装，当前只有 `IProjectXSaveStore` 抽象和 JSON 原子写入后端。
 - 已确认 `MigrationSpecs/PROJECT_STRUCTURE_AND_PLUGIN_STANDARD.md` v1.1。建议在角色大模块验收后、第二个大模块前独立引入 YooAsset；ES3 仅在用户提供正版授权资源包后作为 `IProjectXSaveStore` 后端引入。两者均禁止被业务脚本直接调用。
 - v1.1 同时规定目标 `Scripts/Runtime/Core/Infrastructure/Shared/Features`、`Editor`、`Tests` 目录，程序集最小拆分，以及正式运行资源、迁移源、生成资源、第三方插件和测试证据分区。插件安装、文件移动和程序集调整仍须各自先审计、再确认、后实施。
+
+## 2026-08-14 迁移规范 v1.2 确认与角色模块下一停点
+
+- 用户已用原文“确认没问题，下一个什么？我们新窗口继续”确认 `MigrationSpecs/MIGRATION_STANDARD_V1.md` 与 `MigrationSpecs/PROJECT_STRUCTURE_AND_PLUGIN_STANDARD.md` v1.2。
+- v1.2 新增：中文小模块文件名、正式UI顺序与前置依赖告知、单次实施边界、未知值初始化、多存档字符串ID、运行时视觉适配白名单、编辑器/独立程序分级验收、结构化报告及发布纳入/排除清单。
+- 本地角色ID合同已按用户纠正改为字符串 `<Unix秒级时间戳>-<同秒序号>`：例如 `1786697729-0000`；同秒序号单调递增，进程重启、时间回拨、旧档导入产生碰撞时继续增加序号。人物页只显示 `1786697729` 时间戳主体，不显示 `yyyyMMdd...` 明文日期。
+- 角色模块按 `MigrationSpecs/Role/00-角色大模块UI顺序与功能盘点.md` 的正式UI顺序继续。下一个小模块是 `02 主角装备展示、详情、卸下/穿戴/交换与属性联动`。
+- 新窗口不得直接实施02。首先从新G0复核01尚未通过的独立运行程序门禁：`csd_UImainLayer.prefab`存在本轮之前的SHA漂移，必须判断该文件是用户修改、已提交基线还是应更新来源门禁；禁止覆盖。若证明为与角色窗口无重叠的范围外修改，按v1.2记录外部阻断/隔离证据和精确恢复动作，再决定是否允许进入02审计。
+- 02只允许先创建 `MigrationSpecs/Role/02-主角装备展示详情与穿脱交换.md` 源码审计，完整覆盖原Lua/C++、服务器协议17、配置表、逐字段收发、八个有效槽、详情、穿戴/卸下/交换、属性与模型联动、正式存档及失败回滚。审计交用户确认前禁止修改业务代码、Prefab、场景和正式存档。
+- 当前分支/本地HEAD/远端SHA：`feature/standalone-acceptance-bot` / `0ca43fce191c27d3811b2acfa472d9c0c8608009` / `0ca43fce191c27d3811b2acfa472d9c0c8608009`。v1.2规范、模板、`AGENTS.md`及本段HANDOFF尚未提交或推送。
+- 继续保留全部无关工作树内容：`csd_UImainLayer.prefab`、`UniversalRP.asset`、角色截图、可重建大场景及`Captures`；未经用户明确授权不得纳入提交。
+
+## 2026-08-14 角色02首批事务层实施（整体仍未通过）
+
+- 用户确认：01 G5保持外部阻断但允许02准备；协议77本地不模拟尾字节并登记“旧协议保留字段，当前无业务语义”；交换采用服务器两分支；授权 `main-character-inventory` schema v2多存档与保留v1源文件的加法迁移；同 transactionId只执行一次；属性真值只接受真实服务器 fixture/数据库实例快照。
+- `server/sql/role_xiuxian.txt` 虽含真实数据库导出，但属于修仙机器人表；示例 id80 解压后首模板ID=88，与当前从5001起的 `item_template` 异版本，不能闭合正式角色属性真值。属性/战力继续冻结；恢复动作是提供同版本 `role_info.equipment/package + 角色属性/战力` 快照或运行服务器fixture。
+- 已实现 `projectx.standalone.main-character-inventory.v2`：字符串 saveId/roleId/transactionId、每档独立路径、v1只读加法迁移、强化/淬炼/当前及备选洗炼/自定义名承载、职业失败、首空格/满包交换、卸下满包失败、成功事务幂等记录和保存故障回滚。
+- 原 Lua仍控制穿脱调用、失败提示、成功事件和槽5模型事件；C#只返回本地服务结果并桥接。未接入属性/战力新公式。
+- Unity纯内存验收报告 `Library/Role02Acceptance/role02_inventory_acceptance_report.json`：`10/10 PASS`、`0 FAIL`，已覆盖日期ID迁移、Unix秒显示、同秒防碰撞与STXINWEI字体资产；刷新/编译/验收后 Console=`0 error / 0 warning`。正式v1存档SHA仍为 `74516CDA91C6BF4E340E18B9CDB1B9E82D29CDE643FB77E7E33DAFA55B8398C6`。
+- 审计与函数级备注：`MigrationSpecs/Role/02-主角装备展示详情与穿脱交换.md`、`02-主角装备展示详情与穿脱交换-代码调整备注.md`。
+- 02整体仍未通过：缺真实属性fixture、正式Lua UI/EventSystem、动态详情、槽5唯一模型、跨进程Player及完整恢复矩阵。未改Prefab/场景，未安装YooAsset/ES3，未移动资源，未提交、未推送；UImain、UniversalRP、截图、场景、Captures继续隔离。
+
+### ItemInfo 重复瞬态文本缺陷修复
+
+- 用户实测发现：每次点击装备重新打开详情，`infoListView/__LuaListContent` 下都会继续增加 `__CocosTransient__ccui_Text`，造成数据重复和排版错误。根因是原 Cocos 每次销毁 ItemInfo 节点，而 Unity 为保留最终视觉复用同一个 `RoleItemInfoLayer` Prefab；旧关闭流程只隐藏来源节点，没有清掉 Lua 动态子树。
+- `ProjectXLuaRuntime.cs` 新增复用型 Prefab 瞬态子树清理：只删除绑定完成后由 Lua 创建的非来源节点；先隐藏并脱离层级，再延迟销毁，覆盖同一帧关闭后立即重开。来源 Prefab 节点和构建期序列化节点全部保留。
+- 真实 EventSystem 逐槽验收：星耀冠、天衣、珠翠玉环、平步青云、黑炎刀、秘魔灵珠、石中戒、三清护手 `8/8` 均打开各自名称与内容；每次打开活动瞬态文本/列表固定 `4/2`，关闭后 `0/0`。乱序 `5→2→8→1` 复点内容随装备正确切换，关闭残留始终 `0`；另做3轮同帧开关压力，未累积。
+- 修复后脚本 SHA-256=`FA57D62A0F701723F158CEE2805FDD8E1C7320DD29D371090B7A284D87816CA6`；截图 `game/kapai/Captures/Role02/role02_iteminfo_slot5_after_multi_slot_regression.png`；Unity Console=`0 error / 0 warning`。02整体状态仍不因该Bug修复升级为完全通过。
+
+### 角色ID Unix时间戳与字体纠正
+
+- 用户明确要求：ID字体为 `STXINWEI`；ID显示截图中的 Unix 秒级时间戳，不显示 `yyyyMMdd...` 明文日期。
+- `IDNum` 当前正式 Prefab 已绑定 `Assets/ProjectX/CocosAssets/Fonts/STXINWEI.TTF`，未改写 Prefab。存档身份改为 `<Unix秒级时间戳>-<同秒序号>`，界面只显示时间戳主体；现有日期格式和v1 Unix纪元100纳秒格式均支持加法迁移。
+- 正式默认v2档已从 `20260814083429382-0000` 原子迁移为 `1786696469-0000`；revision=`12`、equip=`8`、bag=`17`。真实EventSystem点击Head后：`IDNum.text=1786696469`、`font=STXINWEI`、10位时间戳断言通过。
+- 验收截图：`game/kapai/Captures/Role02/role02_unix_timestamp_stxinwei_verified.png`；InventoryService SHA-256=`A1FC55D249624318E6913C0B121D8225EA22B27411AB9401E98C259D16604CC4`，Bridge SHA-256=`8CA5F6A88C1A78B3CC4F43C33A4C740047CE429627B4713CA7DCE9A741151066`；Console=`0 error / 0 warning`。

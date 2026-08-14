@@ -31,17 +31,25 @@ namespace ProjectX.Migration
         public void Write(string content)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Location));
-            string temporary = Location + ".tmp";
-            File.WriteAllText(temporary, content, new UTF8Encoding(false));
-            if (!File.Exists(Location))
+            string suffix = "." + Guid.NewGuid().ToString("N");
+            string temporary = Location + suffix + ".tmp";
+            string backup = Location + suffix + ".replace-backup";
+            try
             {
-                File.Move(temporary, Location);
-                return;
-            }
+                File.WriteAllText(temporary, content, new UTF8Encoding(false));
+                if (!File.Exists(Location))
+                {
+                    File.Move(temporary, Location);
+                    return;
+                }
 
-            string backup = Location + ".replace-backup";
-            try { File.Replace(temporary, Location, backup); }
-            finally { if (File.Exists(backup)) File.Delete(backup); }
+                File.Replace(temporary, Location, backup);
+            }
+            finally
+            {
+                if (File.Exists(temporary)) File.Delete(temporary);
+                if (File.Exists(backup)) File.Delete(backup);
+            }
         }
     }
 }

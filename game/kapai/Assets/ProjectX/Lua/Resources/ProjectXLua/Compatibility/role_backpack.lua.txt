@@ -69,6 +69,7 @@ LUIRoleEquipChangeEvent = { UnEquip=101, Equiped=102 }
 LUIRoleDataChangeEvent = {
     AttrChanged=110, PowerChanged=111, TongBaoChanged=112, BindTongBaoChanged=113,
     MoneyChanged=114, CompeteScoreChanged=115, ShenHunChanged=116, ClickBuffItem=117,
+    HeroModelChanged=118,
 }
 LUIBagEvent = { BagDataChanged=120, BagUnLock=121, RefreshUnLockTime=122, SelectTab=123, ResolveSucess=124 }
 LUIPetEvent = { PetResolveInfo=125, ResolveSucess=126, PetEquipResolveSuc=127, GotPetEquip=128 }
@@ -231,6 +232,10 @@ function hero:GetWeaponId() return data:GetEquipItemId(5) end
 function hero:GetHorseId() return 0 end
 function hero:GetShenQiId() return 0 end
 function hero:GetDetailData() return self.DetailData end
+function hero:SendHeroModelChangedMsg()
+    LGameMsg.m_baseMsgWithOne:Change(LUIRoleDataChangeEvent.HeroModelChanged, self:GetWeaponId())
+    LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+end
 for slot=1,LRoleData.MAX_EQUIP_NUM do
     local id = data:GetEquipItemId(slot)
     hero.EquipList[slot] = makeItem(id, data:GetEquipType(slot), 1, slot, id > 0)
@@ -410,6 +415,35 @@ local function syncRoleInventory()
     end
 end
 
+local transactionErrors = {
+    BAG_FULL="背包已满",
+    WRONG_PROFESSION="职业不符，无法穿戴",
+    INVALID_BAG_POSITION="背包位置无效",
+    NOT_EQUIPMENT="该位置没有可穿戴装备",
+    INVALID_EQUIPMENT_TYPE="装备部位无效",
+    INVALID_EQUIPMENT_SLOT="装备槽无效",
+    EMPTY_EQUIPMENT_SLOT="该装备槽为空",
+    INVALID_TRANSACTION_ID="事务编号无效",
+    SAVE_FAILED="存档失败，本次操作未生效",
+}
+
+local function dispatchTransactionError(code)
+    LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.ShowSrcollTips or 135,
+        transactionErrors[code] or code)
+    LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+end
+
+local function dispatchEquipSuccess(eventId)
+    if data.LastTransactionReplayed then return end
+    local slot = data.LastTransactionSlot
+    syncRoleInventory()
+    LGameMsg.m_baseMsgWithOne:Change(eventId, slot)
+    LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+    LGameMsg.m_baseMsgWithOne:Change(LUIBagEvent.BagDataChanged, data.LastDisplacedBagPosition)
+    LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+    if slot == 5 then hero:SendHeroModelChangedMsg() end
+end
+
 LuaNetSendMsg = {
     QueryWorldLevel=function() end,
     SendOpenPackageReq=function() end,
@@ -417,10 +451,14 @@ LuaNetSendMsg = {
         data:SortBag(); syncRoleInventory()
     end,
     QueryPutOnEquip=function(_, position)
-        data:PutOnEquipment(position); syncRoleInventory()
+        local errorCode = data:PutOnEquipment(data:CreateTransactionId(), position)
+        if errorCode == "" then dispatchEquipSuccess(LUIRoleEquipChangeEvent.Equiped)
+        else dispatchTransactionError(errorCode) end
     end,
     QueryPutOffEquip=function(_, position)
-        data:PutOffEquipment(position); syncRoleInventory()
+        local errorCode = data:PutOffEquipment(data:CreateTransactionId(), position)
+        if errorCode == "" then dispatchEquipSuccess(LUIRoleEquipChangeEvent.UnEquip)
+        else dispatchTransactionError(errorCode) end
     end,
     SendDiscardItemReq=function(_, position, amount)
         data:DiscardItem(position, amount); syncRoleInventory()

@@ -24,6 +24,9 @@ namespace ProjectX.Migration
         public int ItemTextureApplyAttempts { get; private set; }
         public int ItemTextureApplySuccesses { get; private set; }
         public int LastItemTextureId { get; private set; }
+        public bool LastTransactionReplayed { get; private set; }
+        public int LastTransactionSlot { get; private set; }
+        public int LastDisplacedBagPosition { get; private set; } = -1;
 
         public ProjectXLuaRoleBackpackBridge(TextAsset profileAsset, TextAsset inventorySeed,
             ProjectXMainCharacterItemDefinition[] sourceDefinitions, ProjectXRoleAttributeRule[] attributeRules,
@@ -48,8 +51,11 @@ namespace ProjectX.Migration
         }
 
         public int Revision => state.revision;
-        public string RoleId => state.roleId;
-        public bool RoleIdKnown => !string.IsNullOrWhiteSpace(state.roleId);
+        public string SaveId => state.saveId;
+        // 存档保留“-序号”处理同秒碰撞；原 Lua 人物页只接收用户确认的 Unix 秒级时间戳。
+        public string RoleId => ProjectXStandaloneMainCharacterInventoryService
+            .GetTimestampRoleIdForDisplay(state.roleId);
+        public bool RoleIdKnown => !string.IsNullOrWhiteSpace(RoleId);
         public string PlayerName => profile.playerName;
         public int Professional => profile.professional;
         public string ProfessionalName => profile.professionalName;
@@ -138,14 +144,43 @@ namespace ProjectX.Migration
 
         public int PutOnEquipment(int zeroBasedBagPosition)
         {
-            ApplyState(inventoryService.WearFromBag(zeroBasedBagPosition));
+            string error = PutOnEquipment(Guid.NewGuid().ToString("N"), zeroBasedBagPosition);
+            if (!string.IsNullOrEmpty(error)) throw new InvalidOperationException(error);
             return state.revision;
+        }
+
+        public string PutOnEquipment(string transactionId, int zeroBasedBagPosition)
+        {
+            ProjectXInventoryTransactionResult result = inventoryService.WearFromBag(
+                transactionId, zeroBasedBagPosition, profile.professional);
+            CaptureTransaction(result);
+            if (result.Success) ApplyState(result.state);
+            return result.ErrorCode;
         }
 
         public int PutOffEquipment(int zeroBasedEquipPosition)
         {
-            ApplyState(inventoryService.UnequipToBag(zeroBasedEquipPosition + 1));
+            string error = PutOffEquipment(Guid.NewGuid().ToString("N"), zeroBasedEquipPosition);
+            if (!string.IsNullOrEmpty(error)) throw new InvalidOperationException(error);
             return state.revision;
+        }
+
+        public string PutOffEquipment(string transactionId, int zeroBasedEquipPosition)
+        {
+            ProjectXInventoryTransactionResult result = inventoryService.UnequipToBag(
+                transactionId, zeroBasedEquipPosition + 1);
+            CaptureTransaction(result);
+            if (result.Success) ApplyState(result.state);
+            return result.ErrorCode;
+        }
+
+        public string CreateTransactionId() => Guid.NewGuid().ToString("N");
+
+        private void CaptureTransaction(ProjectXInventoryTransactionResult result)
+        {
+            LastTransactionReplayed = result != null && result.replayed;
+            LastTransactionSlot = result?.record?.slot ?? 0;
+            LastDisplacedBagPosition = result?.record?.displacedBagPosition ?? -1;
         }
 
         public int DiscardItem(int zeroBasedBagPosition, int amount)

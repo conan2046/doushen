@@ -808,6 +808,47 @@ namespace ProjectX.Migration
         }
 
         /// <summary>
+        /// 清理由原 Lua 在复用型最终 Prefab 下创建的瞬态子树。
+        /// Cocos 的 ItemInfoLayer 每次打开都会新建并在关闭时销毁；Unity 为保留最终视觉 Prefab
+        /// 会复用同一根节点，因此关闭时必须主动移除 __LuaListContent、ccui.Text、按钮 clone 等
+        /// 非来源节点。先脱离并隐藏再延迟销毁，保证同一帧关闭后重开也看不到上一轮内容。
+        /// </summary>
+        internal int ReleaseTransientChildrenInHierarchy(GameObject root)
+        {
+            if (root == null) return 0;
+            Transform[] descendants = root.GetComponentsInChildren<Transform>(true);
+            var transientRoots = new List<GameObject>();
+            for (int i = 0; i < descendants.Length; i++)
+            {
+                Transform current = descendants[i];
+                if (current == null || current.gameObject == root ||
+                    prefabAuthoredNodes.Contains(current.gameObject.GetInstanceID()))
+                    continue;
+                Transform parent = current.parent;
+                if (parent != null && !prefabAuthoredNodes.Contains(parent.gameObject.GetInstanceID()))
+                    continue;
+                transientRoots.Add(current.gameObject);
+            }
+
+            for (int i = 0; i < transientRoots.Count; i++)
+            {
+                GameObject transientRoot = transientRoots[i];
+                if (transientRoot == null) continue;
+                foreach (Transform node in transientRoot.GetComponentsInChildren<Transform>(true))
+                {
+                    int id = node.gameObject.GetInstanceID();
+                    touchEnabled.Remove(id);
+                    swallowTouches.Remove(id);
+                    clickOwners.Remove(id);
+                }
+                transientRoot.SetActive(false);
+                transientRoot.transform.SetParent(null, false);
+                UnityEngine.Object.Destroy(transientRoot);
+            }
+            return transientRoots.Count;
+        }
+
+        /// <summary>
         /// 原 CSB 名只作为 Lua 逻辑键；视觉与层级始终取当前 RoleCharacterPage。
         /// 节点名称是当前 Prefab 的显式适配表，缺少节点时立即失败，禁止回退旧 CSB。
         /// </summary>
@@ -1979,6 +2020,7 @@ namespace ProjectX.Migration
                 finally { handler.Dispose(); }
             }
             bridge?.ReleaseCallbacksInHierarchy(GameObject);
+            if (prefabBound) bridge?.ReleaseTransientChildrenInHierarchy(GameObject);
             if (visibilityTargets != null)
             {
                 for (int i = 0; i < visibilityTargets.Length; i++)
