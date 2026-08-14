@@ -64,7 +64,10 @@ LGameMsg = LGameMsg or {
     m_deleteUIMsg = message(),
 }
 LUIManager = LUIManager or {}
-function LUIManager:SendMsg(message) __unityBridge:RecordMessageDispatch(message) end
+function LUIManager:SendMsg(message)
+    ProjectXDispatchLuaMessage(message)
+    __unityBridge:RecordMessageDispatch(message)
+end
 LUIRoleEquipChangeEvent = { UnEquip=101, Equiped=102 }
 LUIRoleDataChangeEvent = {
     AttrChanged=110, PowerChanged=111, TongBaoChanged=112, BindTongBaoChanged=113,
@@ -134,6 +137,19 @@ function AppDef:GetItemQualityColor(quality)
     }
     return colors[quality or 1] or colors[1]
 end
+AppDef.UIColor = AppDef.UIColor or {
+    WHITE={r=255,g=255,b=255}, GREEN={r=74,g=220,b=105}, BLUE={r=77,g=178,b=255},
+    PURPLE={r=202,g=110,b=255}, ORANGE={r=255,g=180,b=76}, YELLOW={r=255,g=224,b=120},
+    PINK={r=255,g=92,b=170}, RED={r=255,g=104,b=104},
+}
+-- client/ProjectX/src/View/Forge/ForgeFunction.lua::DZ_GetAttrQualityColor 原分支等价。
+function DZ_GetAttrQualityColor(quality)
+    local colors = {
+        AppDef.UIColor.WHITE, AppDef.UIColor.GREEN, AppDef.UIColor.BLUE, AppDef.UIColor.PURPLE,
+        AppDef.UIColor.ORANGE, AppDef.UIColor.YELLOW, AppDef.UIColor.PINK, AppDef.UIColor.RED,
+    }
+    return colors[quality] or AppDef.UIColor.RED
+end
 AppDef.EModuleID = { EMID_HERO=1, EMID_BEIBAO=2, EMID_HECHENG=3, EMID_SJEQUIP=4, EMID_JINGJI=5 }
 function AppDef:GetHeroProfessionalName(_) return data.ProfessionalName end
 function AppDef:ShowHeroProAttrImg(_, _) end
@@ -189,7 +205,7 @@ end
 function Utils:UnbindAsyncImg(_) end
 
 LRoleData = { MAX_EQUIP_NUM=8 }
-local function makeItem(itemId, itemType, number, position, equip)
+local function makeItem(itemId, itemType, number, position, instanceEquipped, instanceIndex)
     if not itemId or itemId <= 0 then return { m_id=0, m_num=0, m_pos=position or 0, IsEquip=function() return false end } end
     local baseTypes, baseValues = {}, {}
     for attrType=1,9 do
@@ -199,19 +215,52 @@ local function makeItem(itemId, itemType, number, position, equip)
             table.insert(baseValues, value)
         end
     end
+    local strengthenLevel, customName = 0, ""
+    local cuilianType, cuilianVal, cuilianStar = {}, {}, {}
+    local xilianType, xilianVal, xilianStar = {}, {}, {}
+    local savedXilianType, savedXilianVal, savedXilianStar = {}, {}, {}
+    local cuilianCount, xilianCount, savedXilianCount = 0, 0, 0
+    if instanceIndex ~= nil then
+        strengthenLevel = data:GetInstanceStrengthenLevel(instanceEquipped == true, instanceIndex)
+        customName = data:GetInstanceCustomName(instanceEquipped == true, instanceIndex)
+        local families = {
+            {types=cuilianType, values=cuilianVal, stars=cuilianStar},
+            {types=xilianType, values=xilianVal, stars=xilianStar},
+            {types=savedXilianType, values=savedXilianVal, stars=savedXilianStar},
+        }
+        for family=1,3 do
+            local count = data:GetInstanceAttributeCount(instanceEquipped == true, instanceIndex, family)
+            if family == 1 then cuilianCount = count
+            elseif family == 2 then xilianCount = count
+            else savedXilianCount = count end
+            for attribute=0,count-1 do
+                table.insert(families[family].types,
+                    data:GetInstanceAttributeType(instanceEquipped == true, instanceIndex, family, attribute))
+                table.insert(families[family].values,
+                    data:GetInstanceAttributeValue(instanceEquipped == true, instanceIndex, family, attribute))
+                table.insert(families[family].stars,
+                    data:GetInstanceAttributeStar(instanceEquipped == true, instanceIndex, family, attribute))
+            end
+        end
+    end
     local item = {
         m_id=itemId, m_type=itemType, m_num=number or 1, m_pos=position or 0,
         m_quality=data:GetItemQuality(itemId), m_name=data:GetItemName(itemId),
-        m_desc=data:GetItemDescription(itemId), m_qhLevel=0, m_locked=false, m_targetPos=0,
+        m_desc=data:GetItemDescription(itemId), m_qhLevel=strengthenLevel, m_locked=false, m_targetPos=0,
+        m_customName=customName,
         m_roleLevel=data:GetItemRequiredLevel(itemId), m_from=data:GetItemOrigin(itemId), m_source={},
-        addCuiLianAttrNum=0, addCuiLianAttrType={}, addCuiLianAttrVal={},
-        addXiLianAttrNum=0, addXiLianAttrType={}, addXiLianAttrVal={},
+        addCuiLianAttrNum=cuilianCount, addCuiLianAttrType=cuilianType,
+        addCuiLianAttrVal=cuilianVal, addCuiLianAttrStar=cuilianStar,
+        addXiLianAttrNum=xilianCount, addXiLianAttrType=xilianType,
+        addXiLianAttrVal=xilianVal, addXiLianAttrStar=xilianStar,
+        addSaveXiLianAttrNum=savedXilianCount, addSaveXiLianAttrType=savedXilianType,
+        addSaveXiLianAttrVal=savedXilianVal, addSaveXiLianAttrStar=savedXilianStar,
         m_item={ m_id=itemId, m_type=data:GetItemType(itemId), m_quality=data:GetItemQuality(itemId),
                  m_pic=itemId, m_name=data:GetItemName(itemId), m_desc=data:GetItemDescription(itemId),
                  m_sell=data:GetItemSell(itemId), m_source={}, m_from=data:GetItemOrigin(itemId),
                  m_baseAttrTypes=baseTypes, m_baseAttrValues=baseValues },
     }
-    function item:IsEquip() return equip == true end
+    function item:IsEquip() return data:IsEquipmentType(itemType) end
     return item
 end
 
@@ -225,7 +274,7 @@ for i=1,#advancedTypes do detail.attrs[advancedTypes[i]] = data:GetAdvancedBasis
 local hero = {
     id=data.RoleId, name=data.PlayerName, professional=data.Professional, level=data.Level,
     zhanDouLi=data.CombatPower, attackType=data.AttackType, DetailData=detail,
-    LightEffect=0, WingsId=0, m_BufferList={}, nextOpenPackageTime=data.NextOpenPackageTime,
+    LightEffect=data:GetCurrentWeaponEffectId(), WingsId=0, m_BufferList={}, nextOpenPackageTime=data.NextOpenPackageTime,
     EquipList={},
 }
 function hero:GetWeaponId() return data:GetEquipItemId(5) end
@@ -238,7 +287,7 @@ function hero:SendHeroModelChangedMsg()
 end
 for slot=1,LRoleData.MAX_EQUIP_NUM do
     local id = data:GetEquipItemId(slot)
-    hero.EquipList[slot] = makeItem(id, data:GetEquipType(slot), 1, slot, id > 0)
+    hero.EquipList[slot] = makeItem(id, data:GetEquipType(slot), 1, slot, id > 0, id > 0 and slot or nil)
 end
 
 LRoleDataMgr = {
@@ -262,7 +311,7 @@ for index=0,data:GetBagItemCount()-1 do
     local position = data:GetBagItemPosition(index)
     LRoleDataMgr.Equip.PackageList[position + 1] = makeItem(
         data:GetBagItemId(index), data:GetBagItemType(index), data:GetBagItemNum(index), position + 1,
-        data:GetBagItemIsEquip(index))
+        false, index)
 end
 function LRoleDataMgr:GetPacSize() return data.BagCapacity end
 function LRoleDataMgr:GetPItemFromBagById(itemId)
@@ -282,10 +331,11 @@ function LItemMgr:IsResolveItem(itemId) return data:GetItemResolveTargetId(itemI
 function LItemMgr:GetCompoundItemTargetId(itemId) return data:GetItemCompoundTargetId(itemId) end
 function LItemMgr:IsCompoundItem(itemId) return data:GetItemCompoundTargetId(itemId) > 0 end
 function LItemMgr:IsEquip(itemType)
-    return itemType == 1 or itemType == 31 or itemType == 41 or itemType == 51 or
-           itemType == 61 or itemType == 71 or itemType == 81 or itemType == 91
+    return data:IsEquipmentType(itemType)
 end
-function LItemMgr:CalcFTP(item) return item and data:GetItemBasePower(item.m_id) or 0 end
+-- 属性/战力真值尚未由同版本服务器fixture闭合。返回0让原ItemInfo隐藏战力行，
+-- 禁止把模板基础值冒充包含强化/淬炼/洗炼的实例战力。
+function LItemMgr:CalcFTP(_) return 0 end
 function LItemMgr:GetQiangHuaVal(...) return 0 end
 function LItemMgr:IsGiftBox(itemId) return data:GetItemCanUse(itemId) end
 
@@ -397,11 +447,12 @@ end
 local function syncRoleInventory()
     data:Reload()
     hero.zhanDouLi = data.CombatPower
+    hero.LightEffect = data:GetCurrentWeaponEffectId()
     detail.Money, detail.shenHun = data.Money, data.ShenHun
     hero.EquipList = {}
     for slot=1,LRoleData.MAX_EQUIP_NUM do
         local id = data:GetEquipItemId(slot)
-        hero.EquipList[slot] = makeItem(id, data:GetEquipType(slot), 1, slot, id > 0)
+        hero.EquipList[slot] = makeItem(id, data:GetEquipType(slot), 1, slot, id > 0, id > 0 and slot or nil)
     end
     LRoleDataMgr.Equip.PackageList = {}
     for position=1,data.BagCapacity do
@@ -411,7 +462,7 @@ local function syncRoleInventory()
         local position = data:GetBagItemPosition(index)
         LRoleDataMgr.Equip.PackageList[position + 1] = makeItem(
             data:GetBagItemId(index), data:GetBagItemType(index), data:GetBagItemNum(index),
-            position + 1, data:GetBagItemIsEquip(index))
+            position + 1, false, index)
     end
 end
 

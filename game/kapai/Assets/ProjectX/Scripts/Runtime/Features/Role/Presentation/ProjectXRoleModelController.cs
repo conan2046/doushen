@@ -42,6 +42,24 @@ namespace ProjectX.Migration
                 throw new InvalidOperationException("RoleWindow current role model failed: " + model.LoadError);
         }
 
+        /// <summary>按原 ModelAniNode:create/InitAni 参数刷新窗口唯一模型，并同步地图唯一主角武器表现。</summary>
+        public void CreateFromLuaArguments(object[] arguments)
+        {
+            CocosMainCharacterController current = FindObjectsOfType<CocosMainCharacterController>(true)
+                .FirstOrDefault(value => value != null && value.gameObject.scene.IsValid());
+            CocosMainCharacterData character = current?.Character;
+            if (character == null) throw new InvalidOperationException("RoleWindow current main-character data is unavailable.");
+            int weaponEffect = arguments != null && arguments.Length > 3
+                ? Mathf.Max(0, Convert.ToInt32(arguments[3]))
+                : character.weaponEffectId;
+            character.weaponEffectId = weaponEffect;
+            CocosModelFace face = current.Model != null ? current.Model.Face : CocosModelFace.Down;
+            bool running = current.Model != null && current.Model.IsRunning;
+            if (current != null && !current.Configure(character, face, running))
+                throw new InvalidOperationException("Main-world role weapon refresh failed.");
+            CreateFromCurrentCharacter();
+        }
+
         public void DestroyModel()
         {
             if (model == null) return;

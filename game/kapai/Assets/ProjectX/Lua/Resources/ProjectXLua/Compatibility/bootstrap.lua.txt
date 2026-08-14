@@ -39,6 +39,27 @@ AppDef.frameSize = { width = 1334, height = 750 }
 
 LUIBase = LUIBase or {}
 LUIBase.__index = LUIBase
+local projectXMessageOwners = {}
+
+local function unregisterMessageOwner(owner)
+    for msgId, owners in pairs(projectXMessageOwners) do
+        for index = #owners, 1, -1 do
+            if owners[index] == owner then table.remove(owners, index) end
+        end
+        if #owners == 0 then projectXMessageOwners[msgId] = nil end
+    end
+end
+
+function ProjectXDispatchLuaMessage(message)
+    local owners = message and projectXMessageOwners[message.msgId] or nil
+    if owners == nil then return end
+    local snapshot = {}
+    for index = 1, #owners do snapshot[index] = owners[index] end
+    for index = 1, #snapshot do
+        local owner = snapshot[index]
+        if owner ~= nil and owner.ProcessEvent ~= nil then owner:ProcessEvent(message) end
+    end
+end
 
 function LUIBase:New()
     local instance = {}
@@ -47,10 +68,18 @@ function LUIBase:New()
 end
 
 function LUIBase:RegistSelf(owner, messageIds)
+    unregisterMessageOwner(owner)
     self.__registeredMessageCount = #(messageIds or {})
+    self.__registeredMessageOwner = owner
+    for _, msgId in ipairs(messageIds or {}) do
+        local owners = projectXMessageOwners[msgId] or {}
+        table.insert(owners, owner)
+        projectXMessageOwners[msgId] = owners
+    end
 end
 
 function LUIBase:Destory()
+    unregisterMessageOwner(self.__registeredMessageOwner or self)
     if self.m_pUILayer then
         self.m_pUILayer:destroy()
         self.m_pUILayer = nil
@@ -62,5 +91,6 @@ function LUIBase:MarkIntaractCObj(node)
 end
 
 function LUIBase:SendMsg(message)
+    ProjectXDispatchLuaMessage(message)
     __unityBridge:RecordMessageDispatch(message)
 end

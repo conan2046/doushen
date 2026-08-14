@@ -1128,6 +1128,17 @@
 - 正式默认v2档已从 `20260814083429382-0000` 原子迁移为 `1786696469-0000`；revision=`12`、equip=`8`、bag=`17`。真实EventSystem点击Head后：`IDNum.text=1786696469`、`font=STXINWEI`、10位时间戳断言通过。
 - 验收截图：`game/kapai/Captures/Role02/role02_unix_timestamp_stxinwei_verified.png`；InventoryService SHA-256=`A1FC55D249624318E6913C0B121D8225EA22B27411AB9401E98C259D16604CC4`，Bridge SHA-256=`8CA5F6A88C1A78B3CC4F43C33A4C740047CE429627B4713CA7DCE9A741151066`；Console=`0 error / 0 warning`。
 
+## 2026-08-14 Role02 当前 main 可完成门禁收口
+
+- 基线固定为 `main / 309b270a5013017a5206b2f6a3c427369620c747`。已完成新G0，只为 `csd_RoleCharacterPage.prefab` 与 `csd_ItemInfoLayer.prefab` 生成逐节点Markdown（264/33节点），两个Prefab生成前后SHA不变；未批量生成其他界面文档。
+- 已修复正式Lua链路：背包装备实例与“已穿戴状态”分离；动态强化、自定义名、淬炼、当前/备选洗炼进入ItemInfo；原Lua消息注册/派发恢复；动态动作克隆激活；槽5LightEffect驱动人物页与地图唯一模型武器层。未新增或猜测属性/战力公式，详情明确不显示未验证战力。
+- Editor正式EventSystem已通过：8/8有效装备槽详情；有空格卸下/穿戴；200/200满包交换；错职业零写；同事务幂等；保存故障回滚；A/B多存档隔离；窗口关闭瞬态残留0；人物页与地图模型武器层同步且无重复角色模型。
+- 最新事务报告 `game/kapai/Library/Role02Acceptance/role02_inventory_acceptance_report.json` 为 `10/10 PASS / 0 FAIL`，生成时间 `2026-08-14T11:53:36.5585780Z`；最终Unity刷新/编译 Console=`0 error / 0 warning`。临时Role02夹具已精确删除，残留0；这些新建测试档不可恢复，正式默认档未作为夹具使用。
+- 非Development Player仅完成build-only。三个独立Phase A进程均正常加载场景后超时，没有报告、测试档或Phase B证据；因此Player跨进程门禁为真实终止阻断，Role02整体仍**未通过**。下一任务先验证最终构建场景验收组件和最早Awake命令行，再只跑A；A成功后才能跑B。测试Builder已改为SessionState门控，验收组件不会注入其他普通构建。
+- 属性/战力继续冻结。恢复条件仍是同版本真实 `role_info.equipment + package + 角色属性/战力` 快照或可恢复服务器fixture，经独立审计确认后再实施。
+- 本轮误触一次ModelAni源码等价菜单，受保护报告内容仍为16/16，Git差异仅时间戳；因文件任务前已脏，无法恢复任务开始瞬间值，已停止触碰并在Role02代码备注登记。
+- 未读取/启动/修改`steam_game`，未执行696截图验收，未执行Build And Run，未开始程序集拆分或新业务模块，未提交、未推送；UImain、UniversalRP、截图、大场景、Captures及其他用户脏文件继续隔离。
+
 ## 2026-08-14 CSharp脚本目录整改审计
 
 - 用户要求“目前cs脚本很多了，还是尽快进行项目目录整理”。已建立独立分支 `feature/project-structure-cleanup`，未混入角色业务修复。
@@ -1148,3 +1159,13 @@
 - 新增 Unity 菜单 `ProjectX/Documentation/Generate Selected Cocos UI Node Markdown`。在 Project 窗口选中本次目标 Prefab 后，只生成该界面的节点级 Markdown。
 - 单界面文档包含完整层级路径、激活状态、RectTransform、组件、资源引用、交互配置和人工调整入口；Prefab 结构或关键节点属性改变时，与该界面变更同批更新。
 - 重新导入生成 Prefab 前先保护用户人工细化，禁止未经授权批量覆盖。工具编译与抽样生成验证均为 Console 0错误/0警告，未运行696截图。
+
+## 2026-08-14 Role02 非Development Player门禁解除
+
+- 基线保持`main / 309b270a5013017a5206b2f6a3c427369620c747`，沿用当前本地脏工作区，未提交、未推送。
+- 已确认旧Player阻断根因：`SessionState + PostProcessScene`没有把验收组件序列化进最终场景。Builder现改为构建临时场景副本，显式加入并校验唯一验收组件，构建结束恢复原场景并删除临时资产；最新构建`Succeeded`、`developmentBuild=false`、组件数1、错误0。构建报告记录5条warning，最终Unity Console为`0 error / 0 warning`。
+- Phase A独立PID=`98216`、exit=`0`，revision `1→2`，状态SHA=`822DD8984D184FE09AB9D06024E2C6BDDA67D1591B30049DA33F49AFC6D387E5`；Phase B独立PID=`53576`、exit=`0`，逐字节读取同一A状态SHA，revision `2→3`，事务只推进一次，隔离档SHA不变。
+- Phase B恢复后主档和隔离档均为`MISSING`，夹具文件残留0、瞬态残留0、Player进程残留0。聚合证据：`Generated/OriginalRoleUi/Role02/role02_player_acceptance_report.json`；构建证据：同目录`role02_player_build_report.json`。
+- 用户复现的`Original Lua role model already has one live proxy`已修复。原Lua的属性/背包子页会各自创建`ModelAniNode`，Unity现在由新子页接管唯一代理；真实Play模式`属性→背包→属性→背包`及关闭重开回归后，活动窗口模型1、活动代理1、Console `0/0`。
+- 结论：Role02当前可实施的非Development Player跨进程A/B门禁真正通过。属性/战力公式仍冻结，直到取得同版本真实`role_info.equipment + package + 角色属性/战力`fixture或可恢复服务器fixture；不得据此开始程序集拆分或新业务模块。
+- 未读取/启动/修改`steam_game`，未执行696截图或Build And Run；受保护报告、Prefab、场景、截图、Captures继续隔离。
