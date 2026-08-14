@@ -26,6 +26,7 @@ namespace ProjectX.Migration
         public int LastItemTextureId { get; private set; }
         public bool LastTransactionReplayed { get; private set; }
         public int LastTransactionSlot { get; private set; }
+        public int LastTransactionBagPosition { get; private set; } = -1;
         public int LastDisplacedBagPosition { get; private set; } = -1;
 
         public ProjectXLuaRoleBackpackBridge(TextAsset profileAsset, TextAsset inventorySeed,
@@ -74,13 +75,17 @@ namespace ProjectX.Migration
         public int TongBao => profile.tongBao;
         public int ShenHun => state.shenHun;
         public int CompeteScore => profile.competeScoreKnown ? profile.competeScore : 0;
-        public int BagCapacity => state.unlockedBagCapacity;
+        public int BagCapacity => state.bagCapacity;
+        public int UnlockedBagCapacity => state.unlockedBagCapacity;
         public uint NextOpenPackageTime => state.nextOpenPackageTime;
         public bool FactionKnown => profile.factionKnown;
         public uint FactionId => profile.factionId;
         public int FactionRank => profile.factionRank;
         public string FactionName => profile.factionKnown ? profile.factionName : "-";
         public bool ShowFactionName => profile.showFactionName;
+
+        /// <summary>当前单机角色窗口只授权已完成的人物与背包页；其余页签继续冻结。</summary>
+        public bool IsRoleModuleAvailable(int moduleId) => moduleId == 1 || moduleId == 2;
 
         public void Reload()
         {
@@ -212,6 +217,7 @@ namespace ProjectX.Migration
         {
             LastTransactionReplayed = result != null && result.replayed;
             LastTransactionSlot = result?.record?.slot ?? 0;
+            LastTransactionBagPosition = result?.record?.bagPosition ?? -1;
             LastDisplacedBagPosition = result?.record?.displacedBagPosition ?? -1;
         }
 

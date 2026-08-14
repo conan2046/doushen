@@ -1168,4 +1168,11 @@
 - Phase B恢复后主档和隔离档均为`MISSING`，夹具文件残留0、瞬态残留0、Player进程残留0。聚合证据：`Generated/OriginalRoleUi/Role02/role02_player_acceptance_report.json`；构建证据：同目录`role02_player_build_report.json`。
 - 用户复现的`Original Lua role model already has one live proxy`已修复。原Lua的属性/背包子页会各自创建`ModelAniNode`，Unity现在由新子页接管唯一代理；真实Play模式`属性→背包→属性→背包`及关闭重开回归后，活动窗口模型1、活动代理1、Console `0/0`。
 - 结论：Role02当前可实施的非Development Player跨进程A/B门禁真正通过。属性/战力公式仍冻结，直到取得同版本真实`role_info.equipment + package + 角色属性/战力`fixture或可恢复服务器fixture；不得据此开始程序集拆分或新业务模块。
+
+## 2026-08-14 迁移规范v1.3与兼容层职责边界
+
+- 新增 `MigrationSpecs/COMPATIBILITY_LAYER_BOUNDARY_STANDARD_V1.md`，汇总人物/背包阶段的兼容层越权、双重所有者、Prefab覆盖、事务影响集合丢失、0基/1基错位、动态对象残留和存档验收污染风险。
+- 核心规则：兼容层只能做 Cocos→Unity API翻译、数据桥接、纯平台视觉适配和生命周期，不得替原 View Lua 决定页签、显隐、装备、背包或弹窗业务。
+- 用户以“`1.2版本不要升到1.3么？`”明确确认版本升级。`MIGRATION_STANDARD_V1.md`现为v1.3，兼容层规范状态为“已确认”；`AGENTS.md`、源码审计模板和代码调整备注模板已同步强制所有权矩阵、四类兼容范围、完整事务影响集合及单一索引转换门禁。
+- 本轮只修改治理文档，没有因此修改业务代码、Prefab、程序集或回归范围。
 - 未读取/启动/修改`steam_game`，未执行696截图或Build And Run；受保护报告、Prefab、场景、截图、Captures继续隔离。

@@ -188,7 +188,9 @@ function Utils:ShowAttrLabel(typeLabel, attrType, valueLabel, value)
     -- 避免动态窗口关闭后由全局兼容表保留已销毁对象。
     if attrType == 33 then roleAttrTextStyleSource = nil end
 end
-function Utils:CheckModelNotOpened(_) return false end
+-- 功能开放属于单机服务状态，不由兼容层假定“全部开放”。当前只放行已完成的
+-- 人物与背包；原RoleMainUI仍负责拒绝切页并恢复原页签。
+function Utils:CheckModelNotOpened(moduleId) return not data:IsRoleModuleAvailable(moduleId) end
 function Utils:InitUI(module, _, payload)
     LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.InitUI, module, payload)
     LUIManager:SendMsg(LGameMsg.m_initUIMsg)
@@ -324,7 +326,7 @@ for index=0,data:GetBagItemCount()-1 do
         data:GetBagItemId(index), data:GetBagItemType(index), data:GetBagItemNum(index), position + 1,
         false, index)
 end
-function LRoleDataMgr:GetPacSize() return data.BagCapacity end
+function LRoleDataMgr:GetPacSize() return data.UnlockedBagCapacity end
 function LRoleDataMgr:GetPItemFromBagById(itemId)
     for _, item in pairs(self.Equip.PackageList) do if item.m_id == itemId then return item end end
 end
@@ -378,34 +380,6 @@ function ModelAniNode:create(...) return __unityBridge:CreateRoleModelProxy(...)
 function ProjectXApplyRoleAttrCompatibility(roleAttr)
     if roleAttr == nil or roleAttr.__projectXStandalonePatched then return end
     roleAttr.__projectXStandalonePatched = true
-    local sourceSetAttrPanelVisible = roleAttr.SetAttrPanelVisible
-    function roleAttr:SetAttrPanelVisible()
-        sourceSetAttrPanelVisible(self)
-        -- 最终Prefab子节点的普通setVisible受布局保护；属性页签是已审计的真实业务显隐，
-        -- 必须显式维持“基础/进阶只显示一个”的原Lua不变量。
-        local showBase = self.m_curAttrInd == 1
-        self.m_pAttr1Panel:setRuntimeVisible(showBase)
-        self.m_pAttr2Panel:setRuntimeVisible(not showBase)
-    end
-    local sourceSetCurAttrTab = roleAttr.SetCurAttrTab
-    function roleAttr:SetCurAttrTab(ind)
-        sourceSetCurAttrTab(self, ind)
-        -- 即使重复点击当前页签，仍重放显隐状态，修复外部刷新后状态漂移。
-        self:SetAttrPanelVisible()
-    end
-    local sourceShowEquip = roleAttr.ShowEquip
-    function roleAttr:ShowEquip()
-        sourceShowEquip(self)
-        -- 原客户端、协议和单机存档的装备位上限均为8。EquipIcon9/10只是导入Prefab
-        -- 中无Lua绑定、无数据来源、无点击事务的遗留占位，不能伪造装备数据。
-        local equipPanel = self.m_pEquipPanels[1] and self.m_pEquipPanels[1]:getParent() or nil
-        if equipPanel ~= nil then
-            local slot9 = equipPanel:getChildByName("EquipIcon9")
-            local slot10 = equipPanel:getChildByName("EquipIcon10")
-            if slot9 ~= nil then slot9:setRuntimeVisible(false) end
-            if slot10 ~= nil then slot10:setRuntimeVisible(false) end
-        end
-    end
     local sourceShowRoleName = roleAttr.ShowRoleName
     function roleAttr:ShowRoleName()
         sourceShowRoleName(self)
@@ -441,17 +415,6 @@ function ProjectXApplyRoleAttrCompatibility(roleAttr)
             end
             self.__projectXTypographyOffsetApplied = true
         end
-    end
-    local sourceShowRoleHp = roleAttr.ShowRoleHp
-    function roleAttr:ShowRoleHp()
-        local role = LRoleDataMgr.MyHeroInfo
-        if role ~= nil and role.DetailData ~= nil and role.DetailData.hpKnown == false then
-            local maxHp = role.DetailData.attrs[AppDef.EAttrType.EAT_HP] or 0
-            self.m_pHpLabel:setString("-/" .. maxHp)
-            self.m_pHpBar:setPercent(0)
-            return
-        end
-        return sourceShowRoleHp(self)
     end
 end
 
@@ -516,11 +479,21 @@ end
 local function dispatchEquipSuccess(eventId)
     if data.LastTransactionReplayed then return end
     local slot = data.LastTransactionSlot
+    local bagPosition = data.LastTransactionBagPosition
+    local displacedBagPosition = data.LastDisplacedBagPosition
     syncRoleInventory()
     LGameMsg.m_baseMsgWithOne:Change(eventId, slot)
     LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
-    LGameMsg.m_baseMsgWithOne:Change(LUIBagEvent.BagDataChanged, data.LastDisplacedBagPosition)
-    LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+    -- 原协议穿戴会同时改变“来件原格”和“旧装备落点”。本地事务也必须把
+    -- 两个位置分别通知原RoleBagUI，否则来件格只改了存档却保留旧图标。
+    if bagPosition >= 0 then
+        LGameMsg.m_baseMsgWithOne:Change(LUIBagEvent.BagDataChanged, bagPosition + 1)
+        LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+    end
+    if displacedBagPosition >= 0 and displacedBagPosition ~= bagPosition then
+        LGameMsg.m_baseMsgWithOne:Change(LUIBagEvent.BagDataChanged, displacedBagPosition + 1)
+        LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+    end
     if slot == 5 then hero:SendHeroModelChangedMsg() end
 end
 

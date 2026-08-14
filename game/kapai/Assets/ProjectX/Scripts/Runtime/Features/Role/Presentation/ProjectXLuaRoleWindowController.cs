@@ -67,23 +67,23 @@ namespace ProjectX.Migration
             if (firstClassFrame != null) firstClassFrame.SetActive(true);
             legacyController?.SuspendLegacyBagForLua();
             ClearLegacyBusinessButtonListeners();
-            BindButtons();
             runtime.BindOriginalRolePrefab(legacyCharacterPage, legacyItemInfo, legacyQuantityInput);
             runtime.OpenOriginalRoleMain(Mathf.Clamp(tab, 1, 5), transform);
-            ApplySelectedTab(Mathf.Clamp(tab, 1, 5), false);
             gameObject.SetActive(true);
         }
 
         public void SelectTab(int tab)
         {
             int value = Mathf.Clamp(tab, 1, 5);
-            runtime.SelectOriginalRoleTab(value);
-            ApplySelectedTab(value, true);
+            // FClassBg页签控件先更新按钮选中态，再把索引交给原Lua回调；如果原Lua
+            // 拒绝切页，会通过SelectTab消息把按钮恢复到原索引。
+            ApplyLuaSelectedTab(value);
+            runtime.InvokeOriginalRoleTabCallback(value);
         }
 
         public void Close()
         {
-            CloseCore(true);
+            if (runtime == null || !runtime.InvokeOriginalRoleCloseCallback()) CloseCore(true);
         }
 
         public void CloseSilently()
@@ -95,25 +95,58 @@ namespace ProjectX.Migration
         {
             runtime?.CloseOriginalRoleMain();
             runtime?.UnbindOriginalRolePrefab();
+            ClearFrameButtonListeners();
             gameObject.SetActive(false);
             Action callback = closed;
             closed = null;
             if (notify) callback?.Invoke();
         }
 
-        private void BindButtons()
+        public void ConfigureLuaTabs(string[] names)
         {
-            if (closeButton != null)
-            {
-                closeButton.onClick.RemoveAllListeners();
-                closeButton.onClick.AddListener(Close);
-            }
             for (int i = 0; i < (tabButtons?.Length ?? 0); i++)
             {
                 int tab = i + 1;
-                tabButtons[i].onClick.RemoveAllListeners();
+                Button button = tabButtons[i];
+                if (button == null) continue;
+                button.onClick.RemoveAllListeners();
+                if (names != null && i < names.Length && !string.IsNullOrEmpty(names[i]))
+                {
+                    Text[] labels = button.GetComponentsInChildren<Text>(true);
+                    for (int labelIndex = 0; labelIndex < labels.Length; labelIndex++)
+                        labels[labelIndex].text = names[i];
+                }
                 tabButtons[i].onClick.AddListener(() => SelectTab(tab));
             }
+        }
+
+        public void ConfigureLuaCloseCallback()
+        {
+            if (closeButton == null) return;
+            closeButton.onClick.RemoveAllListeners();
+            closeButton.onClick.AddListener(Close);
+        }
+
+        public void ApplyLuaTitle(string value)
+        {
+            if (title != null) title.text = value ?? string.Empty;
+        }
+
+        public void ApplyLuaSelectedTab(int tab)
+        {
+            ApplySelectedTab(Mathf.Clamp(tab, 1, 5));
+        }
+
+        public void CloseFromLua()
+        {
+            CloseCore(true);
+        }
+
+        private void ClearFrameButtonListeners()
+        {
+            if (closeButton != null) closeButton.onClick.RemoveAllListeners();
+            for (int i = 0; i < (tabButtons?.Length ?? 0); i++)
+                if (tabButtons[i] != null) tabButtons[i].onClick.RemoveAllListeners();
         }
 
         private void ClearLegacyBusinessButtonListeners()
@@ -130,7 +163,7 @@ namespace ProjectX.Migration
             }
         }
 
-        private void ApplySelectedTab(int tab, bool updateTitle)
+        private void ApplySelectedTab(int tab)
         {
             selectedTab = tab;
             for (int i = 0; i < (tabButtons?.Length ?? 0); i++)
@@ -143,11 +176,6 @@ namespace ProjectX.Migration
                 button.interactable = !selected;
                 Transform prompt = button.transform.Find("Prompt");
                 if (prompt != null) prompt.gameObject.SetActive(false);
-            }
-            if (title != null && updateTitle)
-            {
-                string[] names = { "人物", "背包", "合成", "炼化", "分解" };
-                title.text = names[tab - 1];
             }
         }
 

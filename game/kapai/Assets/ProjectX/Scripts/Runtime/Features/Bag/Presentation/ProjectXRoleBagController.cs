@@ -7,9 +7,8 @@ using UnityEngine.UI;
 namespace ProjectX.Migration
 {
     /// <summary>
-    /// 主角 200 格背包的虚拟列表控制器。
-    /// 预制体只保留一个 BagIcon1 模板；运行时按“可见行 + 一屏缓冲”创建对象池，
-    /// 滚动时复用这些格子，因此背包容量增加也不会线性增加 GameObject 数量。
+    /// 主角 200 格背包控制器。
+    /// 预制体只保留一个隐藏 BagIcon 模板；真正打开背包时一次生成 200 个独立格子。
     /// 每格严格区分：有道具、已解锁空格、未解锁格三种 Cocos 状态。
     /// </summary>
     public sealed class ProjectXRoleBagController : MonoBehaviour
@@ -24,10 +23,10 @@ namespace ProjectX.Migration
 
         private ProjectXRoleItemViewCatalog catalog;
         private ProjectXMainCharacterInventoryState state;
+        private Button templateButton;
         private GameObject[] lockIcons;
         private int[] logicalPositions;
-        private int firstRow = -1;
-        private bool poolInitialized;
+        private bool cellsInitialized;
 
         public event Action<int> ItemClicked;
         public event Action ArrangeRequested;
@@ -45,6 +44,7 @@ namespace ProjectX.Migration
             layout = bagLayout;
             arrangeButton = targetArrangeButton;
             catalog = itemCatalog;
+            if (buttons != null && buttons.Length == 1) templateButton = buttons[0];
             BindStaticEvents();
         }
 
@@ -57,11 +57,6 @@ namespace ProjectX.Migration
                 arrangeButton.onClick.RemoveAllListeners();
                 arrangeButton.onClick.AddListener(() => ArrangeRequested?.Invoke());
             }
-            if (scroll != null)
-            {
-                scroll.onValueChanged.RemoveListener(OnScrolled);
-                scroll.onValueChanged.AddListener(OnScrolled);
-            }
             BindPoolButtons();
         }
 
@@ -71,64 +66,41 @@ namespace ProjectX.Migration
         /// </summary>
         public void SuspendForLua()
         {
-            if (scroll != null) scroll.onValueChanged.RemoveListener(OnScrolled);
+            ReleaseGeneratedCells();
             enabled = false;
         }
 
         public void SetState(ProjectXMainCharacterInventoryState inventoryState)
         {
             state = inventoryState;
-            EnsurePool();
             Refresh(true);
         }
 
         public void Refresh(bool force)
         {
-            if (state == null || cellButtons == null || cellButtons.Length == 0) return;
-            if (!Application.isPlaying || !poolInitialized)
-            {
-                BindCell(0, 0);
-                return;
-            }
-
-            float strideY = layout.cellSize.y + layout.spacing.y;
-            int columns = Mathf.Max(1, layout.constraintCount);
-            int totalRows = Mathf.CeilToInt(state.bagCapacity / (float)columns);
-            int poolRows = Mathf.CeilToInt(cellButtons.Length / (float)columns);
-            int visibleFirstRow = Mathf.Clamp(Mathf.FloorToInt(scroll.content.anchoredPosition.y /
-                Mathf.Max(1f, strideY)), 0, Mathf.Max(0, totalRows - poolRows));
-            if (!force && visibleFirstRow == firstRow) return;
-            firstRow = visibleFirstRow;
-
-            // GridLayoutGroup 仍负责排版；动态 padding 把复用池定位到当前逻辑行。
-            layout.padding.top = Mathf.RoundToInt(firstRow * strideY);
-            for (int poolIndex = 0; poolIndex < cellButtons.Length; poolIndex++)
-                BindCell(poolIndex, firstRow * columns + poolIndex);
+            if (!Application.isPlaying || !enabled || state == null || scroll == null || layout == null ||
+                !scroll.gameObject.activeInHierarchy) return;
+            EnsureCells();
+            for (int cellIndex = 0; cellIndex < cellButtons.Length; cellIndex++)
+                BindCell(cellIndex, cellIndex);
             LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);
         }
 
-        private void EnsurePool()
+        private void EnsureCells()
         {
-            if (!Application.isPlaying || poolInitialized) return;
-            if (layout == null || scroll == null || cellButtons == null || cellButtons.Length != 1)
-                throw new InvalidOperationException("RoleBag prefab must contain exactly one BagIcon1 template.");
+            if (!Application.isPlaying || cellsInitialized) return;
+            if (layout == null || scroll == null || templateButton == null)
+                throw new InvalidOperationException("RoleBag prefab must contain exactly one hidden BagIcon template.");
 
-            Canvas.ForceUpdateCanvases();
-            float strideY = layout.cellSize.y + layout.spacing.y;
-            int visibleRows = Mathf.Max(1, Mathf.CeilToInt(scroll.viewport.rect.height / Mathf.Max(1f, strideY)));
-            int columns = Mathf.Max(1, layout.constraintCount);
-            int poolCount = Mathf.Min(ProjectXStandaloneMainCharacterInventoryService.BagCapacity,
-                visibleRows * 2 * columns);
-
-            Button template = cellButtons[0];
-            var buttons = cellButtons.ToList();
-            var icons = cellIcons.ToList();
-            var frames = cellQualityFrames.ToList();
-            var counts = cellCounts.ToList();
-            for (int i = 1; i < poolCount; i++)
+            var buttons = new List<Button>(ProjectXStandaloneMainCharacterInventoryService.BagCapacity);
+            var icons = new List<Image>(ProjectXStandaloneMainCharacterInventoryService.BagCapacity);
+            var frames = new List<Image>(ProjectXStandaloneMainCharacterInventoryService.BagCapacity);
+            var counts = new List<Text>(ProjectXStandaloneMainCharacterInventoryService.BagCapacity);
+            for (int i = 0; i < ProjectXStandaloneMainCharacterInventoryService.BagCapacity; i++)
             {
-                GameObject cell = Instantiate(template.gameObject, layout.transform, false);
+                GameObject cell = Instantiate(templateButton.gameObject, layout.transform, false);
                 cell.name = "BagIcon" + (i + 1);
+                cell.SetActive(true);
                 buttons.Add(cell.GetComponent<Button>());
                 icons.Add(cell.transform.Find("MainCharacterBagIcon_Runtime").GetComponent<Image>());
                 frames.Add(cell.transform.Find("MainCharacterBagQualityFrame_Runtime").GetComponent<Image>());
@@ -139,9 +111,35 @@ namespace ProjectX.Migration
             cellQualityFrames = frames.ToArray();
             cellCounts = counts.ToArray();
             lockIcons = cellButtons.Select(value => value.transform.Find("CloseIcon")?.gameObject).ToArray();
-            logicalPositions = Enumerable.Repeat(-1, poolCount).ToArray();
-            poolInitialized = true;
+            logicalPositions = Enumerable.Repeat(-1, cellButtons.Length).ToArray();
+            cellsInitialized = true;
             BindPoolButtons();
+        }
+
+        private void ReleaseGeneratedCells()
+        {
+            if (!cellsInitialized) return;
+            for (int i = 0; i < (cellButtons?.Length ?? 0); i++)
+            {
+                GameObject cell = cellButtons[i] != null ? cellButtons[i].gameObject : null;
+                if (cell == null || cell == templateButton?.gameObject) continue;
+                cell.SetActive(false);
+                cell.transform.SetParent(null, false);
+                Destroy(cell);
+            }
+            cellButtons = templateButton != null ? new[] { templateButton } : Array.Empty<Button>();
+            cellIcons = templateButton != null
+                ? new[] { templateButton.transform.Find("MainCharacterBagIcon_Runtime")?.GetComponent<Image>() }
+                : Array.Empty<Image>();
+            cellQualityFrames = templateButton != null
+                ? new[] { templateButton.transform.Find("MainCharacterBagQualityFrame_Runtime")?.GetComponent<Image>() }
+                : Array.Empty<Image>();
+            cellCounts = templateButton != null
+                ? new[] { templateButton.transform.Find("MainCharacterBagCount_Runtime")?.GetComponent<Text>() }
+                : Array.Empty<Text>();
+            lockIcons = null;
+            logicalPositions = null;
+            cellsInitialized = false;
         }
 
         private void BindPoolButtons()
@@ -160,26 +158,33 @@ namespace ProjectX.Migration
             }
         }
 
-        private void OnScrolled(Vector2 _) => Refresh(false);
-
-        private void BindCell(int poolIndex, int position)
+        private void BindCell(int cellIndex, int position)
         {
             bool inRange = position >= 0 && position < state.bagCapacity;
-            cellButtons[poolIndex].gameObject.SetActive(inRange);
+            cellButtons[cellIndex].gameObject.SetActive(inRange);
             if (!inRange) return;
-            if (logicalPositions != null) logicalPositions[poolIndex] = position;
+            if (logicalPositions != null) logicalPositions[cellIndex] = position;
 
             ProjectXMainCharacterBagItem item = state.bag.SingleOrDefault(value => value.pos == position);
             bool locked = position >= state.unlockedBagCapacity;
             Sprite sprite = item == null || locked ? null : catalog.Sprite(item.id);
             int quality = item == null || locked ? 0 : catalog.Definition(item.id).quality;
-            catalog.ApplyIcon(cellIcons[poolIndex], cellQualityFrames[poolIndex], sprite, quality);
-            cellCounts[poolIndex].text = item != null && !locked && item.num > 1 ? item.num.ToString() : string.Empty;
-            cellButtons[poolIndex].interactable = !locked && item != null;
+            catalog.ApplyIcon(cellIcons[cellIndex], cellQualityFrames[cellIndex], sprite, quality);
+            bool occupied = item != null && !locked;
+            bool showCount = occupied && item.num > 1;
+            cellIcons[cellIndex].gameObject.SetActive(occupied);
+            cellQualityFrames[cellIndex].gameObject.SetActive(occupied);
+            cellCounts[cellIndex].text = showCount ? item.num.ToString() : string.Empty;
+            cellCounts[cellIndex].gameObject.SetActive(showCount);
+            cellButtons[cellIndex].interactable = occupied;
 
-            if (lockIcons == null || poolIndex >= lockIcons.Length || lockIcons[poolIndex] == null) return;
-            lockIcons[poolIndex].SetActive(locked);
-            if (locked) lockIcons[poolIndex].transform.SetAsLastSibling();
+            Transform select = cellButtons[cellIndex].transform.Find("SelectIcon");
+            Transform unlock = cellButtons[cellIndex].transform.Find("UnlockIcon");
+            if (select != null) select.gameObject.SetActive(false);
+            if (unlock != null) unlock.gameObject.SetActive(false);
+            if (lockIcons == null || cellIndex >= lockIcons.Length || lockIcons[cellIndex] == null) return;
+            lockIcons[cellIndex].SetActive(locked);
+            if (locked) lockIcons[cellIndex].transform.SetAsLastSibling();
         }
     }
 }

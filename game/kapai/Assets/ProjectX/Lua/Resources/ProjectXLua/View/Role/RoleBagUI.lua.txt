@@ -709,39 +709,13 @@ end
 
 
 function RoleBagUI:ShowBagGridLock(parent,idx)
-    if parent == nil then return end 
-    local pro = parent:getChildByTag(9999)
-    local cell = parent:getChildByName("CloseIcon")
+    if parent == nil then return end
     self.m_openPackageNum = LRoleDataMgr:GetPacSize()
-    if idx <= self.m_openPackageNum then
-        cell:setVisible(false)
-        if  pro ~= nil then
-           pro:setVisible(false)
-        end
-        return
-    end
-    cell:setVisible(true)
-    if idx == self.m_openPackageNum +1 then          
-        local opTime = LRoleDataMgr.MyHeroInfo.nextOpenPackageTime
-		local t = 100*opTime/((self.m_openPackageNum - 25 + 1)*40*60)          
-        if pro == nil then
-            local unlockSprite = cc.Sprite:createWithSpriteFrame(AppDef.spriteFrameCache:getSpriteFrame("res/UI/ui_hecheng/ui_juese_icon_shijian.png"))
-            --unlockSprite:setTextureRect(cc.rect(0,0,88,88))
-            pro = cc.ProgressTimer:create(unlockSprite)	
-			pro:setPosition(0, 0)
-            pro:setAnchorPoint(cc.p(0,0))
-			pro:setType(kCCProgressTimerTypeRadial)--顺时针旋转
-			pro:setReverseProgress(true)
-			pro:setPercentage(t)--开始位置
-            pro:setTag(9999)
-			parent:addChild(pro)
-        else
-            pro:setPercentage(t)
-            pro:setVisible(true)
-        end
-    elseif pro ~= nil then
-        pro:setVisible(false)
-    end
+    local closeIcon = parent:getChildByName("CloseIcon")
+    if closeIcon ~= nil then closeIcon:setVisible(idx > self.m_openPackageNum) end
+    -- 最终BagIcon以CloseIcon作为唯一锁格表现，不再创建旧Sprite/ProgressTimer。
+    local oldProgress = parent:getChildByTag(9999)
+    if oldProgress ~= nil then oldProgress:setVisible(false) end
 end
 function  RoleBagUI:IsDisplayWorldLevelBtn()
     for k,v in pairs(LRoleDataMgr.MyHeroInfo.m_BufferList) do 

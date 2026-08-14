@@ -982,9 +982,9 @@ namespace ProjectX.Migration.Editor
             ScrollRect scroll = viewport.GetComponent<ScrollRect>();
             Transform content = viewport.transform.Find("MainCharacterBagRows_Runtime");
             GridLayoutGroup layout = content != null ? content.GetComponent<GridLayoutGroup>() : null;
-            Transform cell = content != null ? content.Find("BagIcon1") : null;
+            Transform cell = content != null ? content.Find("BagIcon") : null;
             if (mask == null || scroll == null || layout == null || cell == null || scroll.content != content)
-                throw new InvalidOperationException("RoleCharacterPage virtualized bag structure is invalid.");
+                throw new InvalidOperationException("RoleCharacterPage 200-cell bag structure is invalid.");
 
             var result = new MainCharacterBagUi
             {
@@ -996,7 +996,7 @@ namespace ProjectX.Migration.Editor
                 layout = layout,
             };
             if (result.buttons[0] == null || result.icons[0] == null || result.qualityFrames[0] == null || result.counts[0] == null)
-                throw new InvalidOperationException("RoleCharacterPage BagIcon1 runtime bindings are incomplete.");
+                throw new InvalidOperationException("RoleCharacterPage BagIcon template runtime bindings are incomplete.");
             return result;
         }
 

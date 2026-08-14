@@ -60,6 +60,10 @@ namespace ProjectX.Migration
         private Transform liveRoleHost;
         private LuaCocosNode liveRoleModelProxy;
         private ProjectXRoleModelController liveRoleModelController;
+        private LuaFunction liveRoleCloseCallback;
+        private LuaFunction liveRoleTabCallback;
+        private int liveRoleCallbackDepth;
+        private bool releaseLiveRoleCallbacksPending;
         [SerializeField] private TextAsset roleBackpackProfile;
         [SerializeField] private TextAsset roleBackpackInventorySeed;
         [SerializeField] private ProjectXMainCharacterItemDefinition[] roleBackpackItemDefinitions;
@@ -253,12 +257,14 @@ namespace ProjectX.Migration
             {
                 ReleaseLiveRoleModel();
                 liveRoleHost = null;
+                ReleaseLiveRoleCallbacks();
                 throw;
             }
             if (values == null || values.Length != 1 || !(values[0] is LuaTable table))
             {
                 ReleaseLiveRoleModel();
                 liveRoleHost = null;
+                ReleaseLiveRoleCallbacks();
                 throw new InvalidOperationException("Original Lua RoleMainUI was not created.");
             }
             LuaCocosNode layer = table.Get<LuaCocosNode>("m_pUILayer");
@@ -267,6 +273,7 @@ namespace ProjectX.Migration
                 table.Dispose();
                 ReleaseLiveRoleModel();
                 liveRoleHost = null;
+                ReleaseLiveRoleCallbacks();
                 throw new InvalidOperationException("Original Lua RoleMainUI has no Unity layer.");
             }
             if (host != null) AttachRoleLayer(layer.GameObject, host, true);
@@ -284,9 +291,30 @@ namespace ProjectX.Migration
             finally { function.Dispose(); }
         }
 
+        public void InvokeOriginalRoleTabCallback(int tab)
+        {
+            if (liveRoleTabCallback == null)
+            {
+                SelectOriginalRoleTab(tab);
+                return;
+            }
+            InvokeLiveRoleCallback(liveRoleTabCallback, tab);
+        }
+
+        public bool InvokeOriginalRoleCloseCallback()
+        {
+            if (liveRoleCloseCallback == null) return false;
+            InvokeLiveRoleCallback(liveRoleCloseCallback);
+            return true;
+        }
+
         public void CloseOriginalRoleMain()
         {
-            if (liveRoleMain == null) return;
+            if (liveRoleMain == null)
+            {
+                ReleaseLiveRoleCallbacks();
+                return;
+            }
             CloseOriginalRoleOverlay();
             LuaTable table = liveRoleMain;
             liveRoleMain = null;
@@ -296,6 +324,7 @@ namespace ProjectX.Migration
             table.Dispose();
             ReleaseLiveRoleModel();
             liveRoleHost = null;
+            ReleaseLiveRoleCallbacks();
         }
 
         private void ReleaseLiveRoleModel()
@@ -344,9 +373,93 @@ namespace ProjectX.Migration
                     throw new InvalidOperationException("Unsupported original role overlay request.");
                 OpenOriginalRoleOverlay("View.Role.GaiMingUI", arguments.Get<object>(2));
             }
-            else if (msgId == 132) CloseOriginalRoleOverlay();
+            else if (msgId == 132)
+            {
+                string module = FirstLuaString(payload);
+                if (string.Equals(module, "Role.RoleMainUI", StringComparison.Ordinal))
+                    LiveRoleWindow()?.CloseFromLua();
+                else
+                    CloseOriginalRoleOverlay();
+            }
             else if (msgId == 133) OpenOriginalRoleOverlay("View.Common.ItemInfoUI", payload);
             else if (msgId == 134) OpenOriginalRoleOverlay("View.Common.InputNumUI", payload);
+            else if (msgId == 140) LiveRoleWindow()?.ApplyLuaTitle(payload as string);
+            else if (msgId == 141)
+            {
+                ReplaceLiveRoleCallback(ref liveRoleCloseCallback, payload as LuaFunction);
+                LiveRoleWindow()?.ConfigureLuaCloseCallback();
+            }
+            else if (msgId == 142) ConfigureLiveRoleTabs(payload as LuaTable);
+            else if (msgId == 143 && payload != null)
+                LiveRoleWindow()?.ApplyLuaSelectedTab(Convert.ToInt32(payload));
+        }
+
+        private ProjectXLuaRoleWindowController LiveRoleWindow() =>
+            liveRoleHost != null ? liveRoleHost.GetComponent<ProjectXLuaRoleWindowController>() : null;
+
+        private void ConfigureLiveRoleTabs(LuaTable values)
+        {
+            if (values == null) throw new InvalidOperationException("Original RoleMainUI tab payload is missing.");
+            LuaTable titles = values.Get<LuaTable>(1);
+            LuaFunction callback = values.Get<LuaFunction>(2);
+            if (titles == null || callback == null)
+            {
+                titles?.Dispose();
+                callback?.Dispose();
+                throw new InvalidOperationException("Original RoleMainUI tab payload is invalid.");
+            }
+            try
+            {
+                int count = Math.Min(5, titles.Length);
+                string[] names = new string[count];
+                for (int i = 0; i < count; i++) names[i] = titles.Get<string>(i + 1);
+                ReplaceLiveRoleCallback(ref liveRoleTabCallback, callback);
+                callback = null;
+                LiveRoleWindow()?.ConfigureLuaTabs(names);
+            }
+            finally
+            {
+                callback?.Dispose();
+                titles.Dispose();
+            }
+        }
+
+        private static string FirstLuaString(object payload)
+        {
+            if (payload is string value) return value;
+            return payload is LuaTable values ? values.Get<string>(1) : null;
+        }
+
+        private static void ReplaceLiveRoleCallback(ref LuaFunction target, LuaFunction value)
+        {
+            target?.Dispose();
+            target = value;
+        }
+
+        private void InvokeLiveRoleCallback(LuaFunction callback, params object[] arguments)
+        {
+            liveRoleCallbackDepth++;
+            try { callback.Call(arguments); }
+            finally
+            {
+                liveRoleCallbackDepth--;
+                if (liveRoleCallbackDepth == 0 && releaseLiveRoleCallbacksPending)
+                    ReleaseLiveRoleCallbacks();
+            }
+        }
+
+        private void ReleaseLiveRoleCallbacks()
+        {
+            if (liveRoleCallbackDepth > 0)
+            {
+                releaseLiveRoleCallbacksPending = true;
+                return;
+            }
+            releaseLiveRoleCallbacksPending = false;
+            liveRoleCloseCallback?.Dispose();
+            liveRoleCloseCallback = null;
+            liveRoleTabCallback?.Dispose();
+            liveRoleTabCallback = null;
         }
 
         private void OpenOriginalRoleOverlay(string module, object payload)
@@ -391,7 +504,14 @@ namespace ProjectX.Migration
             liveRoleOverlay = null;
             liveRoleBackpackViews.Remove(view);
             LuaCocosNode layer = view.Get<LuaCocosNode>("m_pUILayer");
+            GameObject overlayRoot = layer != null && layer.IsAlive ? layer.GameObject : null;
+            bool transientRuntimeRoot = overlayRoot != null &&
+                                        overlayRoot.name.EndsWith("__CocosRuntime", StringComparison.Ordinal);
             if (layer != null && layer.IsAlive) layer.destroy();
+            // CSLoader运行实例也带Prefab绑定标记，LuaCocosNode.destroy会保护最终Prefab而
+            // 不销毁它；NameLayer等真正的运行弹窗必须按运行根命名显式回收。
+            if (transientRuntimeRoot && overlayRoot != null)
+                compatibilityRuntime?.DestroyOriginalView(overlayRoot);
             view.Dispose();
         }
 
@@ -676,6 +796,7 @@ namespace ProjectX.Migration
             LuaEnv environment = luaEnv;
             if (environment == null)
                 return;
+            ReleaseLiveRoleCallbacks();
             luaEnv = null;
             try
             {
@@ -1395,6 +1516,7 @@ namespace ProjectX.Migration
                     rect.anchoredPosition = Vector2.zero;
                 }
             }
+            if (added) child.FitRoleBagItemLayerToParent(child.GameObject.name);
             return added;
         }
 
@@ -1516,6 +1638,31 @@ namespace ProjectX.Migration
             CocosLuaRuntimeNodeState state = State();
             state.runtimeName = value ?? string.Empty;
             GameObject.name = state.runtimeName;
+            FitRoleBagItemLayerToParent(state.runtimeName);
+        }
+
+        /// <summary>
+        /// 原 ItemIconLayer.csb 根节点为 88x88，而最终角色背包格由 BagIcon 模板定义为 80x80。
+        /// 该动态层完成命名后贴合父格四边，使运行时道具显示尺寸只受 BagIcon 控制；
+        /// 不影响其他界面复用 ItemIconLayer.csb 时保留的原始 Cocos 尺寸。
+        /// </summary>
+        private void FitRoleBagItemLayerToParent(string runtimeName)
+        {
+            if (!string.Equals(runtimeName, "ItemIconLayer.csb", StringComparison.Ordinal)) return;
+            Transform parent = GameObject.transform.parent;
+            if (parent == null || !parent.name.StartsWith("BagIcon", StringComparison.Ordinal)) return;
+            // 命名发生在原 Lua 行容器扁平化之前，不能依赖最终宿主路径；CloseIcon 是
+            // 角色背包格模板的稳定结构标记，可避免影响其他界面的普通 BagIcon。
+            if (parent.Find("CloseIcon") == null) return;
+
+            RectTransform rect = GameObject.GetComponent<RectTransform>();
+            if (rect == null) return;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            rect.localScale = Vector3.one;
         }
 
         public string getName() => GameObject != null ? GameObject.name : string.Empty;
@@ -1669,12 +1816,14 @@ namespace ProjectX.Migration
         public void setScale(float value)
         {
             if (prefabBound) return;
+            if (KeepsAuthoredItemIconScale()) return;
             if (GameObject != null) GameObject.transform.localScale = new Vector3(value, value, 1f);
         }
 
         public void setScaleX(float value)
         {
             if (prefabBound) return;
+            if (KeepsAuthoredItemIconScale()) return;
             if (GameObject == null) return;
             Vector3 scale = GameObject.transform.localScale; scale.x = value; GameObject.transform.localScale = scale;
         }
@@ -1682,8 +1831,29 @@ namespace ProjectX.Migration
         public void setScaleY(float value)
         {
             if (prefabBound) return;
+            if (KeepsAuthoredItemIconScale()) return;
             if (GameObject == null) return;
             Vector3 scale = GameObject.transform.localScale; scale.y = value; GameObject.transform.localScale = scale;
+        }
+
+        /// <summary>
+        /// ItemCellUI.ShowItem 会把 Icon 硬编码 setScale(1)，但最终 Unity Prefab 已由用户
+        /// 重新排版。该节点的缩放以 csd_ItemIconLayer.prefab 序列化值为准，避免旧 Lua
+        /// 在加载贴图时覆盖美术配置；其他动态节点仍保留原 Cocos setScale 语义。
+        /// </summary>
+        private bool KeepsAuthoredItemIconScale()
+        {
+            if (GameObject == null) return false;
+            CocosNodeMetadata metadata = GameObject.GetComponent<CocosNodeMetadata>();
+            if (metadata == null || !string.Equals(metadata.path, "Layer/Icon", StringComparison.Ordinal))
+                return false;
+            for (Transform current = GameObject.transform; current != null; current = current.parent)
+            {
+                CocosUiBinding binding = current.GetComponent<CocosUiBinding>();
+                if (binding != null)
+                    return string.Equals(binding.Source, "csd/ItemIconLayer.csb", StringComparison.Ordinal);
+            }
+            return false;
         }
 
         public void setPosition(object value)
@@ -1846,7 +2016,7 @@ namespace ProjectX.Migration
         public void setVisible(bool visible)
         {
             bridge?.RecordVisibleSet();
-            if (!string.IsNullOrEmpty(logicalPath)) return;
+            if (!string.IsNullOrEmpty(logicalPath) && !AllowsOriginalRoleViewVisibility()) return;
             if (visibilityTargets != null)
             {
                 for (int i = 0; i < visibilityTargets.Length; i++)
@@ -1855,6 +2025,17 @@ namespace ProjectX.Migration
             }
             if (visible) compatibility.Show(GameObject);
             else compatibility.Hide(GameObject);
+        }
+
+        /// <summary>
+        /// 人物与背包最终Prefab只保护布局字段；业务显隐必须继续由原View Lua决定。
+        /// 这里仅开放已审计页面路径的setVisible转译，不编码基础/进阶、装备槽或锁格规则。
+        /// </summary>
+        private bool AllowsOriginalRoleViewVisibility()
+        {
+            return logicalPath.StartsWith("Layer/Panel_12/RoleAttribute/", StringComparison.Ordinal) ||
+                   logicalPath.StartsWith("Layer/Panel_12/RoleEquip/", StringComparison.Ordinal) ||
+                   logicalPath.StartsWith("Layer/Panel_12/RoleBag/", StringComparison.Ordinal);
         }
 
         public bool isVisible()
@@ -1958,6 +2139,7 @@ namespace ProjectX.Migration
                         // GraphicRaycaster 能收到真实 EventSystem 点击。
                         icons[iconIndex].gameObject.SetActive(false);
                         icons[iconIndex].SetParent(content, false);
+                        icons[iconIndex].name = "BagIcon" + (index * icons.Length + iconIndex + 1);
                         icons[iconIndex].gameObject.SetActive(true);
                     }
                     cell.GameObject.SetActive(false);

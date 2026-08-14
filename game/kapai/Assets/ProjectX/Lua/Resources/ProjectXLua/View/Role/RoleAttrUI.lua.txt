@@ -289,6 +289,16 @@ function RoleAttrUI:ShowEquip()
             self.m_pEquipLists[i]:UpdateItem(nil)
         end
     end
+
+    -- 当前角色装备协议和单机存档均只有1..8槽。9/10是最终Prefab保留的无数据
+    -- 占位，由人物View明确隐藏；兼容层不再替人物页决定装备槽显隐。
+    local equipPanel = self.m_pEquipPanels[1] and self.m_pEquipPanels[1]:getParent() or nil
+    if equipPanel ~= nil then
+        local slot9 = equipPanel:getChildByName("EquipIcon9")
+        local slot10 = equipPanel:getChildByName("EquipIcon10")
+        if slot9 ~= nil then slot9:setVisible(false) end
+        if slot10 ~= nil then slot10:setVisible(false) end
+    end
 end
 
 function RoleAttrUI:ShowAttr()
@@ -347,12 +357,15 @@ function RoleAttrUI:SetAttrBtnState()
 end
 
 function RoleAttrUI:SetAttrPanelVisible()
-    if self.m_curAttrInd == 1 then
-        self.m_pAttr1Panel:setVisible(true)
-        self.m_pAttr2Panel:setVisible(false)
-    else
-        self.m_pAttr1Panel:setVisible(false)
-        self.m_pAttr2Panel:setVisible(true)
+    local showAdvance = self.m_curAttrInd == 2
+    self.m_pAttr1Panel:setVisible(not showAdvance)
+    -- AdvancBg同时承担最终Prefab的共用边框，因此基础页也保留背景；
+    -- 进阶属性15行仍由人物View按当前页签显隐，不能随背景一起常显。
+    self.m_pAttr2Panel:setVisible(true)
+    for i = 1, 15 do
+        if self.m_pAttr2TypeLabels[i] ~= nil then
+            self.m_pAttr2TypeLabels[i]:setVisible(showAdvance)
+        end
     end
 end
 
@@ -539,6 +552,13 @@ function RoleAttrUI:ShowRoleHp()
         return
     end
     local maxHp = data.DetailData.attrs [AppDef.EAttrType.EAT_HP]
+    -- 单机冻结快照可能没有服务器1004中的当前生命。显示策略属于人物View：
+    -- 明确显示“未知/最大生命”，不把桥接占位0冒充角色死亡。
+    if data.DetailData.hpKnown == false then
+        self.m_pHpLabel:setString("-/" .. (maxHp or 0))
+        self.m_pHpBar:setPercent(0)
+        return
+    end
     if maxHp == nil or maxHp == 0 then
         self.m_pHpLabel:setString(""..data.DetailData.hp.."/0")
         self.m_pHpBar:setPercent(0)
