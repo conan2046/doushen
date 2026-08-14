@@ -13,9 +13,9 @@
 
 | 项目 | 当前结果 | 判断 |
 |---|---:|---|
-| ProjectX C#脚本 | 143个 | 规模已不适合继续集中在迁移目录 |
-| `Migration/Runtime` | 85个脚本 | 正式业务、兼容层、验收代码混在一起 |
-| `Migration/Editor` | 58个脚本 | 导入、构建、来源门禁、验收构建器混在一起 |
+| ProjectX C#脚本 | 144个，已全部迁入 `Assets/ProjectX/Scripts` | 纯目录移动于2026-08-14通过，详见 `ProjectStructure/01-CSharp脚本目录整改.md` |
+| `Migration/Runtime` | 0个脚本，空目录已删除 | 正式运行代码已按Core/Infrastructure/Shared/Features分层 |
+| `Migration/Editor` | 0个脚本，空目录已删除 | 正式Editor工具与验收代码已分离 |
 | 程序集定义文件 | 0个 | 任意脚本变化会扩大重编译范围，依赖边界不可见 |
 | YooAsset | 未安装、0处代码引用 | 当前没有统一资源服务 |
 | Easy Save 3（ES3） | 未安装；仅有2处预留注释 | 当前正式后端仍是原子写入的明文 JSON |

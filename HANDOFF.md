@@ -1127,3 +1127,24 @@
 - `IDNum` 当前正式 Prefab 已绑定 `Assets/ProjectX/CocosAssets/Fonts/STXINWEI.TTF`，未改写 Prefab。存档身份改为 `<Unix秒级时间戳>-<同秒序号>`，界面只显示时间戳主体；现有日期格式和v1 Unix纪元100纳秒格式均支持加法迁移。
 - 正式默认v2档已从 `20260814083429382-0000` 原子迁移为 `1786696469-0000`；revision=`12`、equip=`8`、bag=`17`。真实EventSystem点击Head后：`IDNum.text=1786696469`、`font=STXINWEI`、10位时间戳断言通过。
 - 验收截图：`game/kapai/Captures/Role02/role02_unix_timestamp_stxinwei_verified.png`；InventoryService SHA-256=`A1FC55D249624318E6913C0B121D8225EA22B27411AB9401E98C259D16604CC4`，Bridge SHA-256=`8CA5F6A88C1A78B3CC4F43C33A4C740047CE429627B4713CA7DCE9A741151066`；Console=`0 error / 0 warning`。
+
+## 2026-08-14 CSharp脚本目录整改审计
+
+- 用户要求“目前cs脚本很多了，还是尽快进行项目目录整理”。已建立独立分支 `feature/project-structure-cleanup`，未混入角色业务修复。
+- 当前 `Assets/ProjectX/Migration` 共144个C#：Runtime 85、Editor 59；缺失同名`.meta`为0、Runtime引用`UnityEditor`为0、项目`.asmdef`为0。
+- 已创建 `MigrationSpecs/ProjectStructure/01-CSharp脚本目录整改.md` v0.1，完整登记144个脚本的目标分层，并规定纯路径移动、GUID/SHA不变、分批编译回归和最终全UI保护回归。
+- 本轮目录移动不同时增加asmdef；程序集拆分在目录稳定后独立审计。角色02仍保持原门禁状态，不因目录整理升级为完全通过。
+- 用户已回复“确认”，授权按v0.1进入G0-G6纯路径移动；程序集仍须另行审计。当前开始建立144个脚本的SHA/meta GUID基线。
+- 目录纯移动的G6门禁已纠正为模块级验证，不要求696截图全UI回归。本轮曾因旧表述误触发一次受保护自动验收；未重复触发，等待Unity自行结束，后续以GUID/SHA、编译0/0、ModelAni、Role02和关键菜单为准。
+- 用户进一步明确：“后续除非我告知，要不然不用跑696截图”。已写入项目 `AGENTS.md` 作为硬规则；任何模块或全局改动都不得自行把696截图作为默认回归。
+- CSharp纯目录移动G0-G6已完成：144/144脚本迁入 `Assets/ProjectX/Scripts`，缺失meta=0，脚本SHA/meta GUID聚合指纹始终为 `CBCC98E36C7999FE33C3E73B5E1129514299836F83F57CF29184CAEE093D5037`；旧空 `Migration/Runtime`、`Migration/Editor` 已删除。
+- 最终模块回归：ModelAni源码等价16/16、Role02 10/10 PASS、关键Editor菜单可发现、Console 0错误/0警告。程序集仍为0个，后续必须另建asmdef审计，不得与本次纯移动混批。
+- 误触发的696截图任务自行结束并报告6个既有视觉差异，均来自本轮未修改的RoleLayer及本地隔离UImain；该重任务不属于目录整改门禁，未据此修改任何Prefab或场景。
+
+## 2026-08-14 UI人工细化与节点文档
+
+- 用户明确后续 UI 视觉细化由其本人完成；Codex 只处理用户无法自行调试的操作、行为故障和明确指定的界面调整，不得主动覆盖人工 Prefab 改动。
+- 用户进一步纠正：节点文档不用一次性覆盖全部界面，必须在每个界面迁移前按需准备。本轮临时生成的233份全量文档已撤出工作树，不纳入提交。
+- 新增 Unity 菜单 `ProjectX/Documentation/Generate Selected Cocos UI Node Markdown`。在 Project 窗口选中本次目标 Prefab 后，只生成该界面的节点级 Markdown。
+- 单界面文档包含完整层级路径、激活状态、RectTransform、组件、资源引用、交互配置和人工调整入口；Prefab 结构或关键节点属性改变时，与该界面变更同批更新。
+- 重新导入生成 Prefab 前先保护用户人工细化，禁止未经授权批量覆盖。工具编译与抽样生成验证均为 Console 0错误/0警告，未运行696截图。
