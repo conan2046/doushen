@@ -1,0 +1,452 @@
+ItemCellUI = {}
+ItemCellUI.__index = ItemCellUI
+
+--local this = LTcpSocket
+--[[
+itemValues数据结构：
+{
+	（二选一）itemData:PItem
+	（二选一）userDefine:{picFilePath, quality, num, level(Pet), star(Pet,PetEquip),career(Pet),strengthenLv(PetEquip),suitId(PetEquip)}
+	（可选）isShowQualityBg:true,false,默认false
+	（可选）isShowNum:是否显示道具数量：true,false,默认false
+	（可选）isChangeSize:是否缩放已匹配父节点大小
+}
+]]
+function ItemCellUI:New(parent, itemValues)
+	local o = {}
+	setmetatable(o,ItemCellUI)	
+    o:Init(parent, itemValues)
+	return o
+end
+
+function ItemCellUI:onNodeEvent(event)       
+    if "exit" == event then
+        self:onExit(false)
+    end
+end
+
+
+function ItemCellUI:Init(parent, itemValues)
+    --self.m_pNode = cc.Node:create()
+    self.m_pNode = parent
+    self.m_bCanClick = false
+    self.m_pUILayer = self.m_pNode:getChildByName("ItemIconLayer.csb")
+    if self.m_pUILayer == nil then
+    	self.m_pUILayer = cc.CSLoader:createNode("csd/ItemIconLayer.csb")
+    	self.m_pUILayer:setName("ItemIconLayer.csb")
+    	self.m_pNode:addChild(self.m_pUILayer)
+    	if itemValues and itemValues.isChangeSize then
+    		local pSize = self.m_pNode:getContentSize()
+    		local cSize = self.m_pUILayer:getContentSize()
+    		local xScale = pSize.width/cSize.width
+    		local yScale = pSize.height/cSize.height
+    		self.m_pUILayer:setScale(math.min(xScale, yScale))
+    	end
+
+        
+        self.m_pUILayer:registerScriptHandler(handler(self,ItemCellUI.onNodeEvent))
+
+        local iconImg = self.m_pUILayer:getChildByName("Touch")
+        iconImg:setSwallowTouches(false)
+        iconImg:addClickEventListener(handler(self, ItemCellUI.ClickCallback))
+    end
+   	
+    self:UpdateItem(itemValues)
+	
+end
+
+function ItemCellUI:setTag(tag)
+    -- body
+    self.m_pUILayer:setTag(tag)
+end
+
+function ItemCellUI:onExit(isNonAuto)
+    self:UnbindAsyncImg()
+    self:UnbindAsyncImg2()
+    if isNonAuto or self.m_isNonAutoFree == nil then
+        self:Destory()
+        self.m_suitImg = nil
+        self.m_pUILayer = nil
+        self.m_pNode = nil
+        self.m_bCanClick = nil
+        self.m_pItem = nil
+        self.m_pUserDefine = nil
+        self.m_isShowQuityBg = nil
+        self.m_isShowNum = nil
+        self.m_pUserDefine = nil
+    end
+end
+
+--设置是否主动释放
+function ItemCellUI:SetIsNonAutoFree(IsNonAutoFree)
+	self.m_isNonAutoFree = IsNonAutoFree
+end
+
+--[[
+itemValues数据结构：
+{
+	（二选一）itemData:PItem
+	（二选一）userDefine:{picFilePath, num}
+	（可选）isShowQualityBg:true,false,默认false
+	（可选）isShowNum:是否显示道具数量：true,false,默认false
+}
+]]
+function ItemCellUI:UpdateItem(itemValues)
+	-- print("UpdateItem")
+	if itemValues == nil then
+		self.m_pUILayer:setVisible(false)
+		return
+	end
+	self.m_pUILayer:setVisible(true)
+	if self.m_pItem ~= nil then
+		self.m_pItem = nil
+	end
+	self.m_pItem = itemValues["itemData"]
+	self.m_pUserDefine = itemValues["userDefine"]
+
+	self.m_isShowQuityBg = itemValues["isShowQualityBg"]
+	if self.m_isShowQuityBg == nil then
+		self.m_isShowQuityBg = false
+	end
+	self.m_isShowNum = itemValues["isShowNum"]
+	if self.m_isShowNum == nil then
+		self.m_isShowNum = false
+	end
+	if self.m_pItem ~= nil then
+		self:ShowItem()
+	elseif self.m_pUserDefine ~= nil then
+		self:ShowUserDefineData()
+	end
+	itemValues["itemData"] = nil
+	itemValues["isShowQualityBg"] = nil
+	itemValues["userDefine"] = nil
+end
+
+function ItemCellUI:ShowUserDefineData()
+	self.m_pUserDefine.num = self.m_pUserDefine.num or 0
+	self.m_pUserDefine.quality = self.m_pUserDefine.quality or 0
+    self.m_pUserDefine.level = self.m_pUserDefine.level or 0
+    self.m_pUserDefine.star = self.m_pUserDefine.star or 0
+    self.m_pUserDefine.career = self.m_pUserDefine.career or 0
+    self.m_pUserDefine.strengthenLv = self.m_pUserDefine.strengthenLv or 0
+    self.m_pUserDefine.itemId = self.m_pUserDefine.itemId or 0
+    self.m_pUserDefine.itemType = self.m_pUserDefine.itemType or 0
+    self.m_pUserDefine.suitId = self.m_pUserDefine.suitId or 0
+	self.m_pUserDefine.locked = self.m_pUserDefine.locked or 0
+    
+	local qualityImg = self.m_pUILayer:getChildByName("ItemQuality")
+	local numLabel = self.m_pUILayer:getChildByName("ItemNum")
+	local stateImg = self.m_pUILayer:getChildByName("ItemState")
+    local iconImg = self.m_pUILayer:getChildByName("Icon")
+    local itemIcon = self.m_pUILayer:getChildByName("ItemIcon")
+    local levelLabel = self.m_pUILayer:getChildByName("Level")
+    local petQualityImg = self.m_pUILayer:getChildByName("Quality")
+    local petCareerImg = self.m_pUILayer:getChildByName("Career")
+    local petStarList = self.m_pUILayer:getChildByName("StarsList")
+    local petStar = petStarList:getChildByName("Star")
+    local petEquipLevelLable = self.m_pUILayer:getChildByName("Strengthen")--宠物装备强化等级
+    local touchPanel = self.m_pUILayer:getChildByName("Touch")
+    local suitImg = self.m_pUILayer:getChildByName("PetEquip")--套装
+	local clock = self.m_pUILayer:getChildByName("Clock")
+
+    itemIcon:setVisible(false)
+	stateImg:setVisible(false)
+    iconImg:setVisible(true)
+    levelLabel:setVisible(false)
+	petQualityImg:setVisible(false)
+    petCareerImg:setVisible(false)
+    petStarList:setVisible(false)
+    petStarList:setTouchEnabled(false)
+    petEquipLevelLable:setVisible(false)
+    touchPanel:setVisible(self:GetCanClick())
+    suitImg:setVisible(false)
+	if clock ~= nil then
+		clock:setVisible(false)
+	end
+
+	if self.m_isShowNum == true and self.m_pUserDefine.num >= 0 then
+		numLabel:setVisible(true)
+        numLabel:setString(tostring(self.m_pUserDefine.num))
+	else
+		numLabel:setVisible(false)
+	end
+	if self.m_pUserDefine.quality > 0 then	--品质框
+        local colorId = self.m_pUserDefine.quality
+        if self.m_pUserDefine.level > 0 then--神将特殊处理
+            colorId = AppDef:GetPetQualityColorId(self.m_pUserDefine.quality)
+            petQualityImg:setVisible(true)
+            AppDef:GetPetQualityScore(petQualityImg,self.m_pUserDefine.quality)
+            petQualityImg:setScale(0.4)
+        end
+		local str = AppDef.ColorKuangArr[colorId]
+        Utils:SafeLoadTexture(qualityImg, str,ccui.TextureResType.plistType)
+		--qualityImg:loadTexture(str,ccui.TextureResType.plistType)
+		qualityImg:setVisible(true)
+	else
+		qualityImg:setVisible(false)
+	end
+    --神将特殊处理
+    if self.m_pUserDefine.level > 0 then
+        levelLabel:setVisible(true)
+        levelLabel:setString("Lv."..self.m_pUserDefine.level)
+    end
+	if self.m_pUserDefine.locked > 0 then
+		clock:setVisible(true)
+	end
+    if self.m_pUserDefine.career > 0 then
+        petCareerImg:setVisible(true)
+        AppDef:ShowPetType(petCareerImg,self.m_pUserDefine.career)
+    end
+    if self.m_pUserDefine.star > 0 then
+        petStarList:setVisible(true)
+        petStarList:setPosition(cc.p(2,0))
+        for i=2,self.m_pUserDefine.star do
+            local starP = petStarList:getChildByTag(i)
+            if starP == nil then
+                starP = petStar:clone()
+                starP:setTag(i)
+                petStarList:pushBackCustomItem(starP)
+            end 
+        end
+        for i=self.m_pUserDefine.star+1,6 do
+            local starP = petStarList:getChildByTag(i)
+            if starP ~= nil then
+                starP:removeFromParent()
+            end
+        end
+    end
+    --end
+   
+    if self.m_pUserDefine.itemId >= AppDef.AwrdItem.AWRD_ITEM_COIN then
+        if self.m_isShowQuityBg == true then
+            self.m_pUserDefine.quality = 3
+			local str = AppDef.ColorKuangArr[self.m_pUserDefine.quality]
+            if str ~= nil then
+                Utils:SafeLoadTexture(qualityImg, str, ccui.TextureResType.plistType)
+			    --qualityImg:loadTexture(str,ccui.TextureResType.plistType)
+			    qualityImg:setVisible(true)
+            end
+        end
+    end
+
+    if self.m_pUserDefine.strengthenLv > 0 then
+        petEquipLevelLable:setVisible(true)
+        petEquipLevelLable:setString("+"..self.m_pUserDefine.strengthenLv)
+    end
+
+    local size = itemIcon:getContentSize()
+    self.m_value = math.max(size.width,size.height)
+    local str = self.m_pUserDefine.picFilePath   
+    
+    self.m_iconImg = iconImg
+
+    if self.m_filepathKey ~= str then
+        self:UnbindAsyncImg()
+        self.m_filepathKey = str
+        Utils:AsyncLoadImg(self.m_iconImg, str, function(pTexture)
+            self.m_iconImg:initWithTexture(pTexture)
+            --self.m_iconImg:setTextureRect(cc.rect(0,0,self.m_iconSize.width,self.m_iconSize.height))
+            local size = self.m_iconImg:getContentSize()
+            local value = math.max(size.width,size.height)
+            if value < 1 then value = 1 end
+            local scale = self.m_value/value
+            self.m_iconImg:setScale(scale)
+        end)
+    end
+
+    --Utils:AsyncLoadImg(self.m_iconImg,str)
+    
+    
+    self.m_suitImg = suitImg
+    if self.m_pUserDefine.suitId > 0 then
+        
+        local resFile = string.format("res2/Icon/ui_pet_icon/ui_tuteng_dongwu_%d.png", self.m_pUserDefine.suitId)
+        if self.m_filepathKey2 ~= resFile then
+            self:UnbindAsyncImg2()
+            self.m_filepathKey2 = resFile
+            Utils:AsyncLoadImg(suitImg, resFile, function(pTexture)
+                self.m_suitImg:setVisible(true)
+                Utils:SafeLoadTexture(self.m_suitImg, resFile, UI_TEX_TYPE_LOCAL)
+                --self.m_suitImg:loadTexture(resFile, UI_TEX_TYPE_LOCAL)
+              end)
+        else
+            self.m_suitImg:setVisible(true)
+        end
+    end
+end
+
+function ItemCellUI:ShowItem()
+	local item = self.m_pItem
+    if item == nil then return end
+    if item.m_item == nil and item.m_id <= 0 then 
+        item.m_item = LItemMgr:getItem(item.m_id)
+    end
+    if item.m_item == nil then return end
+	local qualityImg = self.m_pUILayer:getChildByName("ItemQuality")
+	--local itemImg = self.m_pUILayer:getChildByName("ItemIcon")
+	local numLabel = self.m_pUILayer:getChildByName("ItemNum")
+	local stateImg = self.m_pUILayer:getChildByName("ItemState")
+    local iconImg = self.m_pUILayer:getChildByName("Icon")
+    local levelLabel = self.m_pUILayer:getChildByName("Level")
+    local petQualityImg = self.m_pUILayer:getChildByName("Quality")
+    local petCareerImg = self.m_pUILayer:getChildByName("Career")
+    local petStarList = self.m_pUILayer:getChildByName("StarsList")
+    local touchPanel = self.m_pUILayer:getChildByName("Touch")
+    local suitImg = self.m_pUILayer:getChildByName("PetEquip")--套装
+	--itemImg:setVisible(false)
+    levelLabel:setVisible(false)
+	petQualityImg:setVisible(false)
+    petCareerImg:setVisible(false)
+    petStarList:setVisible(false)
+    petStarList:setTouchEnabled(false)
+	stateImg:setVisible(false)
+    iconImg:setVisible(true)
+    touchPanel:setVisible(self:GetCanClick())
+    suitImg:setVisible(false)
+
+    local size = qualityImg:getContentSize()
+    --iconImg:setTextureRect(cc.rect(0,0,size.width,size.height))
+	if self.m_isShowNum == true and item.m_num >= 0 then
+		numLabel:setVisible(true)
+        numLabel:setString(tostring(item.m_num))
+	else
+		numLabel:setVisible(false)
+	end
+	if item:IsEquip() == true then	-- 装备
+		
+		local colorIdx = item.m_quality
+		if self.m_isShowQuityBg == true then
+			local str = AppDef.ColorKuangArr[colorIdx]
+            if str ~= nil then
+                Utils:SafeLoadTexture(qualityImg, str,ccui.TextureResType.plistType)
+			    --qualityImg:loadTexture(str,ccui.TextureResType.plistType)
+			    qualityImg:setVisible(true)
+            end
+        else
+            qualityImg:setVisible(false)
+		end
+
+		local str = "item/equip" .. item.m_item.m_pic .. ".png"
+		--itemImg:loadTexture(str,ccui.TextureResType.localType)
+        if self.m_filepathKey ~= str then
+            self:UnbindAsyncImg()
+            self.m_filepathKey = str
+            Utils:AsyncLoadImg(iconImg,str)
+        end
+        
+        
+        local imod = iconImg:getChildByTag(666)
+        if imod ~= nil then
+            imod:removeFromParent()
+        end
+        if colorIdx > 8 then
+			local imod = ImodAnim:createWithFileSync("item/equipLight")
+			imod:PlayActionRepeat(0,0.1)
+			size = iconImg:getContentSize()
+			imod:setPosition(cc.p(size.width/2, size.height/2))
+			iconImg:addChild(imod,5,666)
+		end
+	else
+		if self.m_isShowQuityBg then
+			local colorIdx = item.m_item.m_quality
+            local str = AppDef.ColorKuangArr[colorIdx]
+			if colorIdx and str ~= nil then			
+                Utils:SafeLoadTexture(qualityImg, str, ccui.TextureResType.plistType)
+				--qualityImg:loadTexture(str, ccui.TextureResType.plistType)
+				qualityImg:setVisible(true)
+            else
+                qualityImg:setVisible(false)
+			end
+		else
+			qualityImg:setVisible(false)
+		end
+
+		if item.m_item ~= nil then
+			local str = "item/equip" .. item.m_item.m_pic .. ".png"
+            -- print("ShowItem str ==>", str, self.m_filepathKey)
+			--itemImg:loadTexture(str,ccui.TextureResType.localType)
+            if self.m_filepathKey ~= str then
+                self:UnbindAsyncImg()
+                self.m_filepathKey = str
+                Utils:AsyncLoadImg(iconImg,str)
+            end
+		end
+	end
+    iconImg:setScale(1)
+	--itemImg:setContentSize(self.m_pNode:getContentSize())
+end
+
+function ItemCellUI:UnbindAsyncImg()
+    if self.m_filepathKey then
+        Utils:UnbindAsyncImg(self.m_filepathKey)
+        self.m_filepathKey = nil
+    end
+end
+
+function ItemCellUI:UnbindAsyncImg2()
+    if self.m_filepathKey2 then
+        Utils:UnbindAsyncImg(self.m_filepathKey2)
+        self.m_filepathKey2 = nil
+    end
+end
+
+function ItemCellUI:ClickCallback(sender)
+	if not self.m_bCanClick then
+		return
+	end
+	print("ClickCallback *************************************************")
+	if self.m_pItem ~= nil then
+		local item = 
+		{
+		    itemType = "CItem",
+		    itemData = self.m_pItem.m_item,
+		}
+      
+		LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.ShowItemInfo, item)
+		LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+    elseif self.m_pUserDefine ~= nil and self.m_pUserDefine.itemId ~= nil then
+       
+        if self.m_pUserDefine.itemType ~= nil and self.m_pUserDefine.itemType > 0 then
+            if self.m_pUserDefine.itemType == AppDef.AwrdItem.AWRD_ITEM_WINDS then
+                Utils:OpenWearTips("Wing", self.m_pUserDefine.itemId)
+            elseif self.m_pUserDefine.itemType == AppDef.AwrdItem.AWRD_ITEM_HORSE then
+                Utils:OpenWearTips("Mount", self.m_pUserDefine.itemId)
+            elseif self.m_pUserDefine.itemType == AppDef.AwrdItem.AWRD_ITEM_ARTIFACT then
+                Utils:OpenWearTips("Artifact", self.m_pUserDefine.itemId)
+            elseif self.m_pUserDefine.itemType == AppDef.AwrdItem.AWRD_ITEM_PETEQUIP then            
+                Utils:ShowPetEquidTips(self.m_pUserDefine.itemType,self.m_pUserDefine.quality,self.m_pUserDefine.star,self.m_pUserDefine.itemId)
+            elseif self.m_pUserDefine.itemType == AppDef.AwrdItem.AWRD_ITEM_CHENGHAO then
+                --称号特殊处理           
+                Utils:OpenWearTips("Title", self.m_pUserDefine.itemId)
+            end
+        elseif self.m_pUserDefine.itemId >= AppDef.AwrdItem.AWRD_ITEM_COIN then
+          
+            Utils:ShowGoldTips(self.m_pUserDefine.itemId, self.m_pUserDefine.quality)
+        end
+
+	end
+end
+
+function ItemCellUI:Destory()
+	self.m_pUILayer = nil
+	self.m_pNode = nil
+	self.m_pItem = nil
+	self.m_pUserDefine = nil
+	self.m_isShowQuityBg = nil
+	self.m_isShowNum = nil
+	self.m_isNonAutoFree = nil
+	self.m_bCanClick = nil
+end
+
+--[[
+设置是否能点击显示详情
+]]
+function ItemCellUI:SetCanClick(canClick)
+	self.m_bCanClick = canClick
+    local touchPanel = self.m_pUILayer:getChildByName("Touch")
+    touchPanel:setVisible(canClick)
+end
+
+function ItemCellUI:GetCanClick()
+    return self.m_bCanClick
+end

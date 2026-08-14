@@ -1,0 +1,956 @@
+--[[
+lua里面的游戏逻辑控制
+未上阵神将、神将碎片分解
+]]
+
+local RoleResolve = LUIBase:New()
+RoleResolve.__index = RoleResolve
+--local this = LTcpSocket
+function RoleResolve:New()
+	local o = LUIBase:New()
+	setmetatable(o,RoleResolve)	
+    o:Init()
+	return o
+end
+
+
+function RoleResolve:Init()
+    AppDef.spriteFrameCache:addSpriteFrames("res/csd/Plist/ui_zuoqiPlist.plist","res/csd/Plist/ui_zuoqiPlist.png")
+
+    self.m_pUILayer = cc.CSLoader:createNode("csd/FenjieLayer.csb")
+    self.m_pUILayer:setContentSize(AppDef.frameSize)
+    ccui.Helper:doLayout(self.m_pUILayer)
+
+   -- self:addChild(self.m_pUILayer)
+   local function onNodeEvent(event)        
+        if "exit" == event then
+            self:onExit()
+        end
+    end
+    self.m_pUILayer:registerScriptHandler(onNodeEvent)
+
+    self:RegistMsgs()
+    self:InitData()
+    self:AddTouchEvt()
+    self:ShowMoney()
+
+end
+
+function RoleResolve:onExit()
+    AppDef.spriteFrameCache:removeSpriteFramesFromFile("res/csd/Plist/ui_zuoqiPlist.plist")
+    self:Destory()
+    for key,value in pairs(self.m_pItemLists) do 
+       if self.m_pPackageList[key] ~= nil then
+           local index = self.m_pPackageList[key].pos
+           if index ~= nil and index ~= 0 then
+               value:onExit(true)
+           end
+       elseif  key > self.m_itemGridNum and self.m_pPetList[key-self.m_itemGridNum] ~= nil then
+           value:onExit(true) 
+       end
+
+    end
+    self.m_pItemLists = nil
+    self.m_pRightTableView = nil
+    self.m_pUILayer = nil
+    
+
+    self.m_selectIdx = nil
+    self.m_checkBoxs = nil
+    if self.m_pGridCell then
+        self.m_pGridCell:release()
+        self.m_pGridCell = nil
+    end
+    
+    self.m_pItemLists = nil
+    self.m_itemGridNum = nil
+    self.m_effectPanel = nil
+    self.m_getListView = nil
+    if self.m_getItemCell then
+        self.m_getItemCell:release()
+        self.m_getItemCell = nil
+    end
+    --分解按钮
+    self.m_resolveBtn = nil
+    --帮住
+    self.m_helpBtn = nil
+    --潜能数值
+    self.m_qnLabel = nil
+
+    self.m_qualityStates = nil
+    self.m_pGetItems = nil
+    self.m_petGetItems = nil
+end
+
+--[[
+注册UI消息
+]]
+function RoleResolve:RegistMsgs()
+    self.msgIds = 
+    {
+        LUIBagEvent.BagDataChanged,
+        --LUIBagEvent.BagUnLock,--背包格解锁
+        LUIBagEvent.ResolveSucess,
+        LUIRoleDataChangeEvent.ShenHunChanged,
+        LUIPetEvent.PetResolveInfo,
+        LUIPetEvent.ResolveSucess,
+    }
+    self:RegistSelf(self,self.msgIds)
+end
+
+function RoleResolve:ProcessEvent(msg)
+    if msg.msgId == LUIRoleDataChangeEvent.ShenHunChanged then
+        self:ShowMoney()
+--    elseif msg.msgId == LUIBagEvent.ResolveSucess then
+--        self:RefreshPage()
+    elseif msg.msgId == LUIPetEvent.PetResolveInfo then
+        self:UpdatePetResolveInfo(msg.value)
+    elseif msg.msgId == LUIPetEvent.ResolveSucess or msg.msgId == LUIBagEvent.ResolveSucess then
+        --self.m_resolveBtn:setEnabled(true)
+        self:ADAndRefreshPage()    
+        self.m_effectPlaying = false
+        self.m_resolveBtn:setEnabled(true)   
+    end
+end
+
+--function RoleResolve:RefreshPage()
+--     self.m_resolveBtn:setEnabled(true)
+--     self:ClearResolveInfo()
+--end
+
+function RoleResolve:ShowEffect()  
+     --local function callback(frame)
+        --动画播放完成
+        --LuaNetSendMsg:QueryResolveItem(self.m_pos)
+        --self.m_effectPlaying = false
+        --self.m_resolveBtn:setEnabled(true)
+        --self.m_action = nil   
+     --end
+     if self.m_action == nil then
+         self.m_action = cc.CSLoader:createTimeline("csd/FenjieLayer.csb")     
+         local timeline = ccs.Timeline:create()
+         local frame = ccs.EventFrame:create()
+         frame:setEvent("End")
+         frame:setFrameIndex(300)
+         timeline:addFrame(frame)
+         self.m_action:addTimeline(timeline)
+         self.m_pUILayer:runAction(self.m_action)
+     end
+     self.m_action:pause()
+     --self.m_action:clearFrameEventCallFunc()    
+     self.m_action:gotoFrameAndPlay(0,300,false)
+     --self.m_action:setFrameEventCallFunc(callback)
+
+     self.m_resolveBtn:setEnabled(false)
+     self.m_effectPlaying = true
+end
+
+function RoleResolve:UpdateBagCell(idx,item)
+    --print("UpdateBagCell",idx)
+    if item == nil or idx < 1 then
+        return
+    end
+
+    if self.m_pPackageList[idx] == nil or self.m_pPackageList[idx].pos == 0 then
+        if idx >= #self.m_pPackageList then
+            item:UpdateItem(nil)
+        else
+            self:UpdateBagAll()
+        end
+        table.remove(self.m_pPackageList,idx)
+        return
+    end
+
+    local pos = self.m_pPackageList[idx].pos
+    local itemValue = {
+        itemData = LRoleDataMgr.Equip.PackageList[pos],
+        isShowQualityBg = true,
+        isShowNum = true
+    }
+    item:UpdateItem(itemValue)
+end
+
+function RoleResolve:UpdateBagAll()
+    if self.m_pItemLists == nil or self.m_pPackageList == nil then
+        return
+    end
+    local i = 1
+    while i<#self.m_pPackageList do
+        local pos = self.m_pPackageList[i].pos
+        local info = LRoleDataMgr.Equip.PackageList[pos]
+        if info == nil or info.m_pos == 0 then
+            table.remove(self.m_pPackageList,i)
+        else
+            i = i+1
+        end
+    end
+    for i=1,#self.m_pItemLists do
+        local temp = self.m_pPackageList[i]
+        if temp ~= nil then
+            local itemValue = {
+                itemData = LRoleDataMgr.Equip.PackageList[temp.pos],
+                isShowQualityBg = true,
+                isShowNum = true
+            }
+            self.m_pItemLists[i]:UpdateItem(itemValue)
+        end
+    end 
+end
+
+function RoleResolve:CheckBagItemList(value)
+    for i = 1, #self.m_pPackageList do
+        if self.m_pPackageList[i].pos == value then
+            return i
+        end
+    end
+    return nil
+end
+
+function RoleResolve:IsSelected(ind)
+    if ind < 1 or self.m_selectIdx[ind] == nil or self.m_selectIdx[ind] == 0 then
+        return false
+    end
+    return true
+end
+
+function RoleResolve:ShowBag()
+    for i = 1,#self.m_pItemLists do
+        local parent = self.m_pItemLists[i].m_pUILayer:getParent()
+        local count = parent:getTag()
+        if count <= self.m_itemGridNum then    
+           self:UpdateBagCell(count,self.m_pItemLists[i]) 
+        else
+           local ind = count -self.m_itemGridNum
+           self:UpdatePetCell(ind,self.m_pItemLists[i]) 
+        end 
+    end
+end
+
+function RoleResolve:UpdateBag()
+    self:RefreshIconItem()
+    self:ClearResolveInfo()
+    self.m_petGetItems = {}
+end
+
+--function RoleResolve:UpdateUnlock(num)
+--    local max = LRoleDataMgr:GetPacSize()
+--    local min = max - num +1
+--    for i = min,max do
+--        self:UpdateBagGridLock(i) 
+--    end
+--end
+
+function RoleResolve:InitData()
+    self.m_selectIdx = {} --背包选中(多选)
+
+    local panel = self.m_pUILayer:getChildByName("Panel")
+    --背包部分
+    local bagPanel = panel:getChildByName("RoleBag")
+    --筛选按钮
+    local btnPanel = bagPanel:getChildByName("Screen")
+    self.m_checkBoxs = {}
+    for i = 1,AppDef.MAX_PET_QUALITY do
+        self.m_checkBoxs[i] = btnPanel:getChildByName("CheckBox_"..i)
+        self.m_checkBoxs[i].userObject = i
+    end
+    --背包格
+    local viewPanel = bagPanel:getChildByName("BagCheck")
+    local rightView = viewPanel:getChildByName("BagCheck")
+    self.m_pGridCell = rightView:getChildByName("Row")
+    self.m_pGridCell:setTouchEnabled(false)
+    self.m_pGridCell:retain()
+    self.m_pGridCell:removeFromParent()
+    
+    self.m_pItemLists = {}
+    self:InitRightTabView(rightView)
+    self:RefreshIconItem()
+    if self.m_itemGridNum == 0 and self.m_petGridNum == 0 then        
+        Utils:ShowScrollTips(GUITips.UI_Resolve_Tip_1)
+    end
+   
+    --分解部分
+    local resolvePanel = panel:getChildByName("Fenjie")
+    self.m_effectPanel = resolvePanel:getChildByName("Bg")
+    --获取列表
+    local getPanel = resolvePanel:getChildByName("RewardBg")
+    self.m_getListView = getPanel:getChildByName("List")
+    self.m_getItemCell = self.m_getListView:getChildByName("IconBg_1")
+    self.m_getItemCell:retain()
+    self.m_getItemCell:removeFromParent()
+    --分解按钮
+    self.m_resolveBtn = resolvePanel:getChildByName("Btn")
+    --帮住
+    self.m_helpBtn = resolvePanel:getChildByName("Button_1")
+    --潜能数值
+    self.m_qnLabel = resolvePanel:getChildByName("QiannengBg"):getChildByName("Value")
+
+    self.m_qualityStates = {}
+    self.m_pGetItems = {}
+    self.m_petGetItems = {}
+end
+
+
+function RoleResolve:ShowMoney()
+    self.m_qnLabel:setString(LRoleDataMgr.MyHeroInfo:GetDetailData().shenHun)
+end
+
+function RoleResolve:AddTouchEvt()  
+    local function onResolve(sender)
+        local function FunResolve()
+			if self.m_selectIdx == nil or next(self.m_selectIdx) == nil then
+				return
+			end
+            self.m_pos = {}
+            self.m_petIds = {}
+            for k,v in pairs(self.m_selectIdx) do
+                if v == 1 then
+                    if k > self.m_itemGridNum then
+                        local ind = k - self.m_itemGridNum
+                        if self.m_pPetList[ind] ~= nil and self.m_pPetList[ind].id > 0 then
+                            table.insert(self.m_petIds,self.m_pPetList[ind].id)
+                        end
+                    else
+                        table.insert(self.m_pos,self.m_pPackageList[k].pos)
+                    end
+                end
+            end
+            if #self.m_pos > 0 or #self.m_petIds > 0 then
+                self:ShowEffect()
+            end
+            if #self.m_pos > 0 then               
+                LuaNetSendMsg:QueryResolveItem(self.m_pos)
+            end   
+            if #self.m_petIds > 0 then   
+                LuaNetSendMsg:QueryResolvePet(12,self.m_petIds)
+            end
+            self.m_pos = {} 
+            self.m_petIds = {}
+        end
+
+        if self.m_selectIdx == nil or next(self.m_selectIdx) == nil then
+            return
+        end
+
+        local b = false
+        for k,v in pairs(self.m_selectIdx) do
+            if v == 1 and k > self.m_itemGridNum then
+                b = true
+                break
+            end
+        end
+        if b then
+            Utils:ShowDialogOKCancel(GUITips.RSI_RESOLVE_TIP_1,FunResolve)
+            return
+        end
+        FunResolve()                
+    end
+    self.m_resolveBtn:addClickEventListener(onResolve)
+	self:MarkIntaractCObj(self.m_resolveBtn)
+    local function callback(sender,eventType)
+        local value = sender.userObject
+        if self.m_effectPlaying then
+            sender:setSelected(eventType == ccui.CheckBoxEventType.unselected)
+            return
+        end
+        if eventType == ccui.CheckBoxEventType.selected then
+            self:SelectQuality(value,true)
+        elseif eventType == ccui.CheckBoxEventType.unselected then
+            self:SelectQuality(value,false)           
+        end
+    end
+    for i=1,AppDef.MAX_PET_QUALITY do
+        self.m_checkBoxs[i]:addEventListener(callback)
+    end
+
+    local function onHelp(sender)
+        local function OKCallback()
+        end
+        local str = string.format("%s%s%s%s%s", GUITips.RSI_FENJIE_TIP1, GUITips.RSI_FENJIE_TIP2, GUITips.RSI_FENJIE_TIP3, GUITips.RSI_FENJIE_TIP4, GUITips.RSI_FENJIE_TIP5) 
+        Utils:ShowDialogOKCancel(str,OKCallback)
+    end
+    self.m_helpBtn:addClickEventListener(onHelp)
+	self:MarkIntaractCObj(self.m_helpBtn)
+end
+
+function RoleResolve:SelectQuality(quality,isSelected)
+    if isSelected then 
+        local sign = true
+        for i=1,AppDef.MAX_PET_QUALITY do
+           if self.m_qualityStates[i] == 1 then
+               sign = false
+               break
+           end
+        end
+        if sign then
+            self:ClearResolveInfo()
+        end
+        self.m_qualityStates[quality] = 1      
+        self:LoadSelectInfo(quality,true)
+        self:LoadGetItem()
+    else
+        self.m_qualityStates[quality] = 0
+        self:LoadSelectInfo(quality,false)
+        self:LoadGetItem()
+    end
+end
+
+function RoleResolve:SelectBagGrid(ind,isSelected)
+    if self.m_selectIdx == nil then 
+        self.m_selectIdx = {}
+    end
+    if isSelected then
+        self.m_selectIdx[ind] = 1
+    else
+        self.m_selectIdx[ind]  = 0
+    end
+end
+
+function RoleResolve:RefreshIconItem()
+    local function packageSort(a,b)
+        if a.quality == b.quality then
+            return a.id <b.id
+        end
+        return a.quality < b.quality
+    end
+    --背包中神将碎片
+    --self.m_indexTable = {}--key为m_pItemList索引，value为m_pPackageList索引
+    --self.m_indexPetTable = {}--key为m_pItemList索引，value为m_pPetList索引
+    local info = LRoleDataMgr.Equip.PackageList
+    local max = #info
+    self.m_pPackageList = {}
+    for i = 1, max do
+        if info[i].m_id > 0 and LItemMgr:IsResolveItem(info[i].m_id) then
+            local values = {}
+            values.pos = info[i].m_pos
+            values.quality = info[i].m_quality-2
+            values.id = info[i].m_id
+            if values.quality > 4 then
+                values.quality = 4
+            end
+            table.insert (self.m_pPackageList,values)
+        end
+    end
+    self.m_itemGridNum = #self.m_pPackageList --碎片格子数量
+    if self.m_itemGridNum > 0 then
+        table.sort(self.m_pPackageList,packageSort)
+    end
+    
+    --未上阵神将
+    self.m_pPetList = {}
+    local petList = LRoleDataMgr.Pet.petlist
+    for i = 1, #petList do
+        if petList[i].fightPos == 0 and petList[i].id > 0 and petList[i].id ~= LRoleDataMgr.Pet.followPetId then
+            local values = {}
+            values.id = petList[i].id
+            values.quality = petList[i].baseData.quality
+            values.pic = petList[i].baseData.pic
+            values.level = petList[i].level
+            values.star = petList[i].star
+            values.career = petList[i].baseData.petType
+            table.insert (self.m_pPetList,values)
+        end
+    end
+    self.m_petGridNum = #self.m_pPetList
+    if self.m_petGridNum > 0 then
+        table.sort(self.m_pPetList,packageSort)
+    end    
+    if self.m_itemGridNum + self.m_petGridNum > max then
+        max = self.m_itemGridNum + self.m_petGridNum
+    end
+    self.m_curGridNum = math.ceil(max/5)
+
+    self:ShowBag()
+    self.m_pRightTableView:reloadData()
+end
+
+function RoleResolve:InitRightTabView(rightView)
+    local tableView = cc.TableView:create(rightView:getContentSize())
+    tableView:setDirection(cc.SCROLLVIEW_DIRECTION_VERTICAL)   --cc.SCROLLVIEW_DIRECTION_HORIZONTAL
+    tableView:setAnchorPoint(rightView:getAnchorPoint())
+    tableView:setPosition(rightView:getPosition())
+    tableView:setDelegate()
+    tableView:setSwallowsTouches(false)
+    tableView:setBounceable(false)
+    tableView:setVerticalFillOrder(cc.TABLEVIEW_FILL_TOPDOWN)
+    rightView:getParent():addChild(tableView)
+    
+    
+    local function tableCellTouched(sender,cell)
+        --print("tableCellTouched",sender,cell,cell:getIdx())
+        self:RightTableCellTouched(cell)
+    end
+    local function cellSizeForTable(sender,idx)
+        local width = self.m_pGridCell:getContentSize().width
+        local height = self.m_pGridCell:getContentSize().height
+        --print("width=",width, "height",height)
+        return width, height
+    end
+    local function tableCellAtIndex(sender, idx)
+        return self:RightTableCellAtIndex(sender, idx)
+    end
+
+    local function numberOfCellsInTableView() 
+        return self.m_curGridNum
+    end
+
+    local function scrollViewDisScroll(view)
+        self.m_isDragging = view:isDragging()
+    end
+
+    local function onTvTouchEnded(touch,event)
+        local pos = touch:getLocation()
+    end
+
+    --tableView:registerScriptHandler(tableCellTouched, cc.TABLECELL_TOUCHED)   --TableView被触摸的时候的回调，主要用于选择TableView中的Cell
+    tableView:registerScriptHandler(cellSizeForTable, cc.TABLECELL_SIZE_FOR_INDEX)   --此回调需要返回TableView中Cell的尺寸大小
+    tableView:registerScriptHandler(tableCellAtIndex, cc.TABLECELL_SIZE_AT_INDEX)   --此回调需要为TableView创建在某个位置的Cell
+    tableView:registerScriptHandler(numberOfCellsInTableView, cc.NUMBER_OF_CELLS_IN_TABLEVIEW)  --此回调需要返回TableView中Cell的数量
+
+    tableView:registerScriptHandler(scrollViewDisScroll,cc.SCROLLVIEW_SCRIPT_SCROLL)
+    tableView:registerScriptHandler(onTvTouchEnded,cc.Handler.EVENT_TOUCH_ENDED)
+    --tableView:reloadData()
+    self.m_pRightTableView = tableView
+end
+
+
+
+function RoleResolve:RightTableCellTouched(cell)
+    local ind = cell:getIdx()
+    local cellChild = cell:getChildByTag(123)
+    --print("tableview touched " ..ind.." ") 
+end 
+
+--背包格点击
+function RoleResolve:BagGridClicked(sender)
+    if self.m_isDragging then return end
+
+    local selectIcon = sender:getChildByName("SelectIcon")
+    local state = not selectIcon:isVisible()
+    
+    local ind = sender:getTag()
+    if ind > self.m_itemGridNum+self.m_petGridNum then
+        return 
+    end
+    
+    if ind <= self.m_itemGridNum then
+        local temp = self.m_pPackageList[ind]     
+        if temp == nil then return end 
+        self:SelectBagGrid(ind,state)
+        self:UpdateResolveInfo()  
+    else
+        local petIds = {}
+        petIds[1] = self.m_pPetList[ind-self.m_itemGridNum].id
+        local aType = 2
+        if state then
+            aType = 1
+        end
+        self:SelectBagGrid(ind,state)
+        LuaNetSendMsg:QueryResolvePet(13,petIds,aType)
+    end
+    
+    selectIcon:setVisible(state)
+    if state then
+        selectIcon:setLocalZOrder(9)
+    end
+end
+
+function RoleResolve:BagGridTouched(sender, event)
+    -- dump({event, sender:getName()}, "event-->")
+    if self.m_effectPlaying then return end
+    local ind = sender:getTag()
+    -- dump(ind, "ind---->")
+    if ind > self.m_itemGridNum + self.m_petGridNum then
+        return 
+    end
+
+    if event == 0 then
+        sender:stopActionByTag(0xfe)
+        local ac = performWithDelay(sender, function(sender)
+            -- dump(self.m_startCheck, "self.m_startCheck--->")
+            if self.m_startCheck == nil or self.m_startCheck == false then
+                return
+            end
+            if ind <= self.m_itemGridNum then
+                local temp = self.m_pPackageList[ind]
+                if temp == nil then
+                    return
+                end
+                local index = sender.userObject
+                local pItem = self.m_pItemLists[index]
+                if pItem then
+                    local temp = pItem:GetCanClick()
+                    pItem:SetCanClick(true)
+                    pItem:ClickCallback(nil)
+                    pItem:SetCanClick(temp)
+                end
+            else
+                local id = self.m_pPetList[ind-self.m_itemGridNum].id
+                Utils:SendMsg(LUILogicEvent.ShowPetInfo, {id})
+            end
+            -- dump(os.time(), "ShowPetInfo-->")
+            self.m_startCheck = false
+        end, 1)
+        ac:setTag(0xfe)
+        self.m_startCheck = true
+        return
+    end
+    if self.m_startCheck then
+        if event == 1 then
+            local start = cc.p(sender:getTouchBeganPosition())
+            local move = cc.p(sender:getTouchMovePosition())
+            local dis = cc.pGetDistance(move, start)
+            if dis > 10 then
+                sender:stopActionByTag(0xfe)
+                self.m_startCheck = false
+            end
+        elseif event == 2 then
+            sender:stopActionByTag(0xfe)
+            self.m_startCheck = false
+            local point = cc.p(sender:getTouchEndPosition())
+            point = sender:convertToNodeSpace(point)
+            local rect = cc.rect(0, 0, sender:getContentSize().width, sender:getContentSize().height)
+            if cc.rectContainsPoint(rect, point) then
+                self:BagGridClicked(sender)
+            end
+        end
+    end
+    if event == 3 then
+        sender:stopActionByTag(0xfe)
+        self.m_startCheck = false
+    end
+end
+
+function RoleResolve:RightTableCellAtIndex(sender, idx)
+    local cell = sender:dequeueCell()
+    local cellChild
+    if cell == nil then
+        cell = cc.TableViewCell:new()
+        cellChild = self.m_pGridCell:clone()
+        cellChild:setTag(123)
+        cellChild:setPosition(cc.p(0, 0))
+        cell:addChild(cellChild)
+        for i=1,5 do
+            local bagGrid = cellChild:getChildByName("BagIcon"..i)
+            bagGrid:setSwallowTouches(false)
+            local index = idx*5+i
+            bagGrid:setTag(index)   
+            local item = ItemCellUI:New(bagGrid)
+            item:SetIsNonAutoFree(true)
+            table.insert(self.m_pItemLists, item)
+            local ind = #self.m_pItemLists
+            bagGrid.userObject = ind
+            -- bagGrid:addClickEventListener(handler(self, RoleResolve.BagGridClicked))
+            bagGrid:addTouchEventListener(handler(self, RoleResolve.BagGridTouched))
+			self:MarkIntaractCObj(bagGrid)
+        end
+    else
+        cellChild = cell:getChildByTag(123)
+        for i=1,5 do
+            local bagGrid = cellChild:getChildByName("BagIcon"..i)
+            local index = idx*5+i
+            bagGrid:setTag(index)
+        end
+    end
+    self:ShowRightCellInfo(cellChild, idx)
+    return cell
+end
+
+function RoleResolve:ShowRightCellInfo(cellChild, idx)
+    --print("cell idx"..idx)
+    --local min = idx * 5;
+    for i = 1,  5 do  
+        local bagGrid = cellChild:getChildByName("BagIcon"..i)
+        local index = bagGrid:getTag()
+        local num = bagGrid.userObject
+        local item = self.m_pItemLists[num]
+        if index > self.m_itemGridNum then
+            local ind = index - self.m_itemGridNum
+            self:UpdatePetCell(ind,item)
+        else
+            self:UpdateBagCell(index,item)
+            --self.m_indexTable[num] = index   
+        end   
+        self:ShowBagGridSelect(bagGrid)
+    end
+end
+
+function RoleResolve:ShowSelectIcon(grid,idx)
+    if grid == nil then 
+        return
+    end
+    if self.m_selectIdx[idx] ~= nil and self.m_selectIdx[idx] == 1 then
+        grid:setVisible(true)
+        grid:setLocalZOrder(9)
+    else
+        grid:setVisible(false)
+    end
+end
+
+----更新解锁背包格
+--function RoleResolve:UpdateBagGridLock(index)
+--    local idx = self:GetItemIndex(index)
+--    if idx == nil then return end
+--    local item = self.m_pItemLists[idx]
+--    if item == nil then return end
+--    local grid = item.m_pUILayer:getParent()
+--    local lockImage = grid:getChildByName("CloseIcon")
+--    if lockImage ~= nil then
+--        lockImage:setVisible(false)
+--    end
+--end
+
+function RoleResolve:ShowBagGridSelect(parent)
+    if parent == nil then
+        return
+    end
+    --    local  cell = parent:getChildByName("CloseIcon")
+    --    self.m_openPackageNum = LRoleDataMgr:GetPacSize()
+    --    if idx > self.m_openPackageNum then
+    --        cell:setVisible(true)
+    --    else
+    --        cell:setVisible(false)
+    --    end
+
+    local grid = parent:getChildByName("SelectIcon")
+    if grid == nil then return end
+    self:ShowSelectIcon(grid,parent:getTag())
+end
+
+function RoleResolve:ClearResolveInfo()
+    if self.m_pItemLists == nil then 
+        self.m_pItemLists =  {}
+    end
+    for i=1,#self.m_pItemLists do
+        local temp = self.m_pItemLists[i]
+        if temp ~= nil then
+            local selectIcon = temp.m_pUILayer:getParent():getChildByName("SelectIcon")
+            selectIcon:setVisible(false)
+        end
+    end
+    self.m_selectIdx = {}
+    if self.m_getItems ~= nil then
+        for k,v in ipairs(self.m_getItems) do
+            v = 0
+        end
+    end
+    local max = self.m_getListView:getChildrenCount()
+    for i = 1,max do
+        if self.m_pGetItems[i] ~= nil then
+            self.m_pGetItems[i]:UpdateItem(nil)
+            self.m_pGetItems[i].m_pUILayer:getParent():setVisible(false)
+        end
+    end
+end
+
+--选中or取消
+function RoleResolve:BagGridSelect(ind,state)
+    local data = self.m_pPackageList[ind]     
+    if data == nil then return end 
+    self:SelectBagGrid(ind,state) 
+end
+
+--刷新选中数据
+function RoleResolve:LoadSelectInfo(quality,isSelected)
+    if self.m_pPackageList == nil or quality < 1 then return end
+    --修改选中信息
+    for i=1,self.m_itemGridNum do
+        local data = self.m_pPackageList[i]
+        if data ~= nil and data.quality == quality then
+            self:BagGridSelect(i,isSelected)
+        end
+    end
+    for i=1,#self.m_pItemLists do
+        local parent = self.m_pItemLists[i].m_pNode
+        local ind = parent:getTag()
+        local value = self.m_pPackageList[ind]
+        if value ~= nil and value.quality == quality then
+             self:ShowBagGridSelect(parent)
+        end
+    end
+end
+
+--[[
+   合成部分数据更新
+]]
+function RoleResolve:UpdateResolveInfo()
+    if self.m_selectIdx == nil or next(self.m_selectIdx) == nil then
+        self:ClearResolveInfo()
+        return
+    end
+    self:LoadGetItem()
+    --self:LoadPetGetItem()
+end
+
+--加载道具分解获得道具
+function RoleResolve:UpdateGetItem()
+    local info = LRoleDataMgr.Equip.PackageList
+    if info == nil then return end
+    self.m_getItems = {}
+    for k,v in pairs(self.m_selectIdx) do
+        local temp = self.m_pPackageList[k]
+        if self.m_selectIdx[k] == 1 and temp ~= nil and temp.pos ~= 0 then  
+            local itemInfo = info[temp.pos]
+            if itemInfo.m_id ~= 0 then
+                local data = LDataConstMgr:GetResolveData(itemInfo.m_id)
+                if data ~= nil then
+                    if self.m_getItems[data.targetId] == nil then
+                        self.m_getItems[data.targetId] = data.petLv*itemInfo.m_num
+                    else
+                        self.m_getItems[data.targetId] = self.m_getItems[data.targetId]+ data.petLv*itemInfo.m_num
+                    end
+                end
+            end
+        end
+    end
+    local count = 1
+    for k,v in pairs(self.m_getItems) do
+        
+        if v ~= 0  then  
+            local item = nil
+            if self.m_pGetItems[count] == nil then
+                item = self.m_getItemCell:clone()
+                self.m_getListView:pushBackCustomItem(item)
+            else
+                item = self.m_pGetItems[count].m_pUILayer:getParent()
+                item:setVisible(true)
+            end
+            self.m_pGetItems[count] = Utils:GetItemCellValue(item, 0, k, true, true, v, self.m_pGetItems[count], false, true)
+            count = count +1
+        end
+    end
+    local max = self.m_getListView:getChildrenCount()
+    for i = count,max do
+        if self.m_pGetItems[i] ~= nil then
+            self.m_pGetItems[i]:UpdateItem(nil)
+            self.m_pGetItems[i].m_pUILayer:getParent():setVisible(false)
+        end
+    end
+end
+
+function RoleResolve:UpdatePetResolveInfo(info)
+    if self.m_selectIdx == nil or next(self.m_selectIdx) == nil then
+        self:ClearResolveInfo()
+        return
+    end
+    if info == nil or info.aType == nil or info.items == nil or #info.items == 0 then return end
+
+    for i=1,#info.items do
+        self:UpdatePetGetItem(info.items[i],info.aType)
+    end
+    self:LoadGetItem()
+end
+
+--神将分解获得道具展示
+function RoleResolve:UpdatePetGetItem(info,aType)
+    --self.m_petGetItems = {}
+    local temp = self.m_petGetItems[info.id]
+    if aType == 1 then
+        if temp ~= nil then
+            temp = temp + info.num
+        else
+            self.m_petGetItems[info.id] = info.num
+        end
+    elseif temp ~= nil then
+        temp = temp - info.num
+        if temp <= 0 then
+            self.m_petGetItems[info.id] = nil
+        end
+    end
+end
+
+function RoleResolve:LoadGetItem()  
+    self:UpdateGetItem()
+    local items = {}
+    --碎片
+    for k,v in pairs(self.m_getItems) do    
+        if v > 0  then  
+            items[k] = v 
+        end
+    end
+    --神将
+    for k,v in pairs(self.m_petGetItems) do
+        if v > 0  then  
+            if items[k] == nil then
+                items[k] = v 
+            else
+                items[k] = items[k]+v
+            end
+        end
+    end
+    local count = 1
+    for k,v in pairs(items) do
+        local item = nil
+        if self.m_pGetItems[count] == nil then
+            item = self.m_getItemCell:clone()
+            self.m_getListView:pushBackCustomItem(item)
+        else
+            item = self.m_pGetItems[count].m_pUILayer:getParent()
+            item:setVisible(true)
+        end
+        local isOpenTouch = false
+        if k < AppDef.AwrdItem.AWRD_ITEM_COIN then
+            isOpenTouch = true
+        end
+        self.m_pGetItems[count] = Utils:GetItemCellValue(item, 0, k, true, true, v, self.m_pGetItems[count], isOpenTouch, true)
+        count = count +1
+    end 
+    local max = self.m_getListView:getChildrenCount()
+    for i = count,max do
+        if self.m_pGetItems[i] ~= nil then
+            self.m_pGetItems[i]:UpdateItem(nil)
+            self.m_pGetItems[i].m_pUILayer:getParent():setVisible(false)
+        end
+    end
+end
+
+--加载神将Icon
+function RoleResolve:UpdatePetCell(idx,item)
+    --print("UpdateBagCell",idx)
+    if item == nil or idx < 0 then return end
+    
+    if self.m_pPetList[idx] == nil or self.m_pPetList[idx].id <= 0 then
+        if idx >= #self.m_pPetList then
+            item:UpdateItem(nil)
+        else
+            --self:UpdateBagAll()
+        end
+        table.remove(self.m_pPetList,idx)
+        return
+    end
+    local picName = "res2/Monster_Bust/" .. self.m_pPetList[idx].pic.. "_tou.png" 
+    local userDefine ={
+        picFilePath = picName, 
+        quality = self.m_pPetList[idx].quality,
+        level = self.m_pPetList[idx].level,
+        star = self.m_pPetList[idx].star,
+        career = self.m_pPetList[idx].career,
+    }
+    local itemValue = {}
+    itemValue.userDefine = userDefine
+    itemValue.isShowQualityBg = true
+    item:UpdateItem(itemValue)
+end
+
+function RoleResolve:ADAndRefreshPage()
+    local offset = self.m_pRightTableView:getContentOffset()
+
+    self:UpdateBag()  
+    self:ClearChooseQuality()  
+    local min = self.m_pRightTableView:minContainerOffset().y
+    local max = self.m_pRightTableView:maxContainerOffset().y
+    local cellHeight = self.m_pGridCell:getContentSize().height
+    offset.y = math.max(math.min(offset.y--[[+cellHeight]], max), min)
+    self.m_pRightTableView:setContentOffset(offset)
+end
+
+function RoleResolve:ClearChooseQuality()
+    if self.m_qualityStates == nil then return end
+    for k,v in pairs(self.m_qualityStates) do
+        if v == 1 then    
+            v = 0
+            self.m_checkBoxs[k]:setSelected(false) 
+        end      
+    end
+end
+
+return RoleResolve

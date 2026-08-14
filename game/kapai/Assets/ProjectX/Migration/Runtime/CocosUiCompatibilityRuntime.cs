@@ -30,8 +30,8 @@ namespace ProjectX.Migration
                 return null;
             GameObject instance = Instantiate(prefab);
             instance.name = prefab.name + "__CocosRuntime";
-            if (defaultHost != null)
-                instance.transform.SetParent(defaultHost, false);
+            // cc.CSLoader:createNode 只创建未挂接节点；由原 Lua 的 addChild 决定归属。
+            // 直接挂到 Canvas 会导致 RoleMainUI 再 addChild 时失败并改变原生命周期。
             instance.SetActive(true);
             return instance;
         }
@@ -57,15 +57,34 @@ namespace ProjectX.Migration
             if (parent == null || string.IsNullOrEmpty(parent.path))
                 return null;
             CocosUiBinding binding = originalParent.GetComponentInParent<CocosUiBinding>(true);
-            return binding != null ? binding.FindOriginalChildByName(originalParent, childName) : null;
+            if (binding != null)
+                return binding.FindOriginalChildByName(originalParent, childName);
+
+            // clone() 只复制原模板子树，不携带原 Prefab 根上的 CocosUiBinding。
+            // 仍按 metadata.path 解析，绝不退回已经调整过的 Transform 名称。
+            string expectedPath = parent.path + "/" + childName;
+            GameObject resolved = null;
+            CocosNodeMetadata[] descendants = originalParent.GetComponentsInChildren<CocosNodeMetadata>(true);
+            for (int i = 0; i < descendants.Length; i++)
+            {
+                if (!string.Equals(descendants[i].path, expectedPath, StringComparison.Ordinal)) continue;
+                if (resolved != null && resolved != descendants[i].gameObject) return null;
+                resolved = descendants[i].gameObject;
+            }
+            return resolved;
         }
 
         public GameObject CloneOriginalTemplate(GameObject originalTemplate)
         {
-            if (originalTemplate == null || originalTemplate.GetComponent<CocosNodeMetadata>() == null)
+            if (originalTemplate == null)
+                return null;
+            CocosUiTransientContainer transient = originalTemplate.GetComponent<CocosUiTransientContainer>();
+            if (originalTemplate.GetComponent<CocosNodeMetadata>() == null &&
+                (transient == null || !transient.IsOwnedBy(this)))
                 return null;
             GameObject clone = Instantiate(originalTemplate);
             clone.name = originalTemplate.name + "__CocosClone";
+            clone.AddComponent<CocosLuaCloneRoot>();
             clone.transform.SetParent(null, false);
             return clone;
         }
@@ -74,12 +93,20 @@ namespace ProjectX.Migration
         {
             if (string.IsNullOrEmpty(cocosTypeName))
                 return null;
-            GameObject container = new GameObject("__CocosTransient__" + cocosTypeName.Replace('.', '_'));
+            GameObject container = new GameObject("__CocosTransient__" + cocosTypeName.Replace('.', '_'),
+                typeof(RectTransform));
             CocosUiTransientContainer marker = container.AddComponent<CocosUiTransientContainer>();
             marker.Initialize(this, cocosTypeName);
             Transform parent = host != null ? host : defaultHost;
             if (parent != null)
+            {
                 container.transform.SetParent(parent, false);
+                RectTransform rect = (RectTransform)container.transform;
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = Vector2.zero;
+                rect.offsetMax = Vector2.zero;
+            }
             return container;
         }
 
@@ -89,7 +116,10 @@ namespace ProjectX.Migration
                 return false;
             CocosUiTransientContainer transient = originalParent.GetComponent<CocosUiTransientContainer>();
             bool validParent = originalParent.GetComponent<CocosNodeMetadata>() != null || (transient != null && transient.IsOwnedBy(this));
-            if (!validParent || originalChild.GetComponent<CocosNodeMetadata>() == null)
+            CocosUiTransientContainer childTransient = originalChild.GetComponent<CocosUiTransientContainer>();
+            bool validChild = originalChild.GetComponent<CocosNodeMetadata>() != null ||
+                              (childTransient != null && childTransient.IsOwnedBy(this));
+            if (!validParent || !validChild)
                 return false;
             if (originalChild.transform.parent != null || originalParent.transform.IsChildOf(originalChild.transform))
                 return false;
@@ -141,4 +171,6 @@ namespace ProjectX.Migration
             localCallbacks.Clear();
         }
     }
+
+    public sealed class CocosLuaCloneRoot : MonoBehaviour { }
 }

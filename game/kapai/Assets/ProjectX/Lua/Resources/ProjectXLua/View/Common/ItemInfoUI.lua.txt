@@ -1,0 +1,1377 @@
+--[[
+lua里面的游戏逻辑控制
+
+userData数据结构：
+{
+    （必选）itemType：字符串，可选值有： "Equip"--     装备
+                                         "Bag"--       背包
+                                         "Skill"       技能
+                                         "PetSkill"    宠物技能
+                                         "CItem"       道具基础数据
+                                         "PreView"     预览
+                                         "Wing"        翅膀
+                                         "Mount"       坐骑
+                                         "Money"       金币or神魄
+                                         ...按需添加
+    （必选）itemData:  LPItem数据结构或者LPetSkill数据结构获取CItem数据结构--CItem必须对应CItem类型
+    （可选）pos:       item的位置，比如在装备栏的位置,下标从1开始
+    （可选）fromShop:  是否来自商城道具：true,false,nil
+    （可选）petQuality：宠物品质
+     (可选）profession：拥有者职业,用于物攻法攻显示，不赋值默认显示攻击
+    （可选）showFrom: 显示来源（隐藏右侧按钮，暂只支持"CItem",默认为true）
+     (可选）skLevel：宠物技能等级
+    ...后续按需要添加
+}
+]]
+local ShopDef = require("View.Shop.ShopDef")
+
+local ItemInfoUI = LUIBase:New()
+ItemInfoUI.__index = ItemInfoUI
+--local this = LTcpSocket
+function ItemInfoUI:New(userData)
+   
+	local o = LUIBase:New()
+	setmetatable(o,ItemInfoUI)	
+    o:Init(userData)
+ 
+	return o
+end
+
+
+function ItemInfoUI:Init(userData)
+    --self.m_pNode = cc.Node:create()
+   print("执行3.1")
+    self.m_pUILayer = cc.CSLoader:createNode("csd/ItemInfoLayer.csb")
+    self.m_pUILayer:setContentSize(AppDef.frameSize)
+    ccui.Helper:doLayout(self.m_pUILayer)
+   -- self:addChild(self.m_pUILayer)
+   local function onNodeEvent(event)        
+        if "exit" == event then
+            self:onExit()
+        end
+    end
+    self.m_pUILayer:registerScriptHandler(onNodeEvent)
+    self:InitData()
+    self:InitTouchEvt()
+    self:RegistMsgs()
+        print("执行3.3")
+    self:ShowItem(userData)
+
+    --self:ShowVersion()
+end
+
+function ItemInfoUI:InitData()
+    self.m_bgClosePanel = self.m_pUILayer:getChildByName("Panel")
+    local panel = self.m_pUILayer:getChildByName("Panel_1")
+    panel:setTouchEnabled(false)
+    local bgPanel = panel:getChildByName("Panel_1_0")
+    self.m_pItemIconPanel = bgPanel:getChildByName("Image_2")
+    self.m_pSkillIconPanel = bgPanel:getChildByName("Image_4")
+    self.m_signImg = bgPanel:getChildByName("Image_3")
+    self.m_signImg:setVisible(false)
+    self.m_pNameLabel = bgPanel:getChildByName("nameLabel")
+    self.m_pNameLabel:disableEffect()
+    self.m_pTypeLabel = bgPanel:getChildByName("typeLabel")
+    self.m_pTypeLabel:setString("")
+    self.m_pPowerLabel =  bgPanel:getChildByName("powerLabel")
+    self.m_pInfoListView = bgPanel:getChildByName("infoListView")
+    self.m_pInfoListView:setItemsMargin(5)
+    self.m_pLineImg = bgPanel:getChildByName("Line")
+    self.m_pLineImg:retain()
+    self.m_pLineImg:removeFromParent()
+    self.m_pCloseBtn = bgPanel:getChildByName("closeBtn")
+    self.m_pBtnListPanel = bgPanel:getChildByName("Btn_ListView")
+    self.m_pBtmBtnListPanel = bgPanel:getChildByName("Btn_ListView_0")
+    self.m_pBaseBtn = self.m_pBtnListPanel:getChildByName("commonBtn1")
+    self.m_pBaseBtn:retain()
+    self.m_pBaseBtn:removeFromParent()
+    self.m_pFromPanel = bgPanel:getChildByName("Btn_ListView2") 
+    self.m_pFromLabel = self.m_pFromPanel:getChildByName("Text")
+    self.m_pFromList = self.m_pFromPanel:getChildByName("List")
+    self.m_pFromBtn = bgPanel:getChildByName("SystemBtn")
+    self.m_pFromBtn:getChildByName("Name"):setVisible(false)
+    self.m_pFromBtn:setAnchorPoint(0,0)
+    self.m_pFromBtn:retain()
+    self.m_pFromBtn:removeFromParent()
+
+    self.m_itemType = 0
+    self.m_itemData = nil
+    self.m_isShopItem = false
+    self.m_isShowFrom = false
+    self.m_pos = 0
+end
+
+function ItemInfoUI:InitTouchEvt()
+    local function closeCallback(sender)
+        self:CloseUI()
+    end
+    self.m_pCloseBtn:addClickEventListener(closeCallback)
+	self:MarkIntaractCObj(self.m_pCloseBtn)
+    self.m_bgClosePanel:addClickEventListener(closeCallback)
+	self:MarkIntaractCObj(self.m_bgClosePanel)
+end
+
+--[[
+显示道具
+userData数据结构：
+{
+    （必选）itemType：字符串，可选值有： "Equip"--     装备
+                                         "Bag"--       背包
+                                         "Skill"       技能
+                                         "PetSkill"    宠物技能
+                                         "CPetSkill"   宠物技能基础数据
+                                         "CItem"       道具基础数据
+                                         "PreView"     预览
+                                         "Wing"        翅膀
+                                         "Mount"       坐骑
+                                         "Money"       金币or神魄
+                                         "PetEuqid"    宠物道具
+                                         ...按需添加
+    （必选）itemData:  LPItem数据结构或者LPetSkill数据结构获取CItem数据结构--CItem必须对应CItem类型
+    （可选）pos:       item的位置，比如在装备栏的位置,下标从1开始
+    （可选）fromShop:  是否来自商城道具：true,false,nil
+    （可选）petQuality：宠物品质
+     (可选）profession：拥有者职业,用于物攻法攻显示，不赋值默认显示攻击
+     (可选）showForm: 显示来源（隐藏右侧按钮，暂只支持"CItem"）
+     (可选）skLevel：宠物技能等级
+    ...后续按需要添加
+}
+]]
+function ItemInfoUI:ShowItem(userData)
+      print("执行3.2")
+    if userData == nil then
+        return
+    end
+    -- Suppress popup for materials that would otherwise steal focus during
+    -- testing: 凡品经验丹(2341), 极品经验丹(2342), 神将升级材料(833-837).
+    -- The user can still use these from their proper UI panel (PetKaPaiLvUpUI
+    -- "使用" button or backpack click); only the auto-popup tooltip is hidden.
+    if userData.itemType == "CItem" and userData.itemData ~= nil then
+        local mid = userData.itemData.m_id
+        if mid == 2341 or mid == 2342 or (mid >= 833 and mid <= 837) then
+            print("执行3.2 suppressed popup for material id=" .. tostring(mid))
+            return
+        end
+    end
+    self.m_itemType = userData["itemType"]
+    self.m_itemData = userData["itemData"]
+    self.m_quality = userData["quality"]
+    self.m_isShopItem = userData["fromShop"]
+    self.m_pos = userData["pos"]
+    self.m_petQuality = userData["petQuality"]
+    self.m_profession = userData["profession"]
+    self.m_isShowFrom = userData["showFrom"]
+    self.m_skillLevel = userData["skLevel"] or AppDef.Pet.MaxBornSkillLv
+    if self.m_isShowFrom == nil then
+        self.m_isShowFrom = true
+    end
+    if self.m_isShopItem == nil then
+        self.m_isShopItem = false
+    end
+
+    if self.m_pos == nil then
+        self.m_pos = 0
+    end
+    userData["itemType"] = nil
+    userData["itemData"] = nil
+    userData["quality"] = nil
+    userData["fromShop"] = nil
+    userData["pos"] = nil
+    userData["petQuality"] = nil
+    userData["profession"] = nil
+    userData["showFrom"] = nil
+    self:InitItemBtns()
+    if self.m_itemType == "PetSkill" then
+        self.m_pItemIconPanel:setVisible(false)
+        self.m_pSkillIconPanel:setVisible(true)
+        self:ShowPetSkillInfo(self.m_itemData)
+    elseif self.m_itemType == "CPetSkill" then
+        self.m_pItemIconPanel:setVisible(false)
+        self.m_pSkillIconPanel:setVisible(true)
+        self:ShowCPetSkillInfo(self.m_itemData)
+    elseif self.m_itemType == "CItem" then
+        self.m_pItemIconPanel:setVisible(true)
+        self.m_pSkillIconPanel:setVisible(false)
+        self:ShowCItemInfo(self.m_itemData)
+    elseif self.m_itemType == "Wing" then
+        self.m_pItemIconPanel:setVisible(true)
+        self.m_pSkillIconPanel:setVisible(false)
+        self:ShowWingInfo(self.m_itemData)
+    elseif self.m_itemType == "Mount" then
+        self.m_pItemIconPanel:setVisible(true)
+        self.m_pSkillIconPanel:setVisible(false)
+        self:ShowMountInfo(self.m_itemData)
+    elseif self.m_itemType == "Money" then
+        self.m_pItemIconPanel:setVisible(true)
+        self.m_pSkillIconPanel:setVisible(false)
+        self:ShowMoneyInfo(self.m_itemData)
+    elseif self.m_itemType == "PetEuqid" then
+        self.m_pItemIconPanel:setVisible(true)
+        self.m_pSkillIconPanel:setVisible(false)
+        self:ShowPetEquidInfo(userData)
+    else
+        self.m_pItemIconPanel:setVisible(true)
+        self.m_pSkillIconPanel:setVisible(false)
+        self:ShowBaseInfo(self.m_itemData)
+        self:ShowDetailInfo(self.m_itemData,self.m_isShopItem)
+    end
+    
+end
+
+--[[
+显示citem信息
+]]
+function ItemInfoUI:ShowCItemInfo(itemData)
+   
+    if itemData == nil or type(itemData) ~= "table" then return end
+    self.m_pNameLabel:setString(itemData.m_name)
+    local color = AppDef:GetItemQualityColor(itemData.m_quality)
+    self.m_pNameLabel:setTextColor(color)
+
+    self.m_pItemIconPanel:removeAllChildren()
+
+    local str = AppDef.ColorKuangArr[itemData.m_quality]
+    if itemData.m_quality and str ~= nil then
+        local qualityImg = ccui.ImageView:create(str, UI_TEX_TYPE_PLIST)
+        local size = self.m_pItemIconPanel:getContentSize()
+        local itemSize = qualityImg:getContentSize()
+        qualityImg:setScale(size.width/itemSize.width,size.height/itemSize.height)
+        qualityImg:setPosition(size.width/2, size.height/2)
+        self.m_pItemIconPanel:addChild(qualityImg)
+    end
+  
+    local str = "item/equip" .. itemData.m_pic .. ".png"
+    local itemImg = ccui.ImageView:create(str,ccui.TextureResType.localType)
+    local size = self.m_pItemIconPanel:getContentSize()
+    local itemSize = itemImg:getContentSize()
+    itemImg:setScale(size.width/itemSize.width,size.height/itemSize.height)
+    itemImg:setPosition(size.width/2, size.height/2)
+    self.m_pItemIconPanel:addChild(itemImg)
+
+    --self.m_pTypeLabel:setString(GUITips.Item_Info_Type_Daoju)
+    --self.m_pTypeLabel:setTextColor(UICOLOR_ORANGE) --CCWHITE
+    if itemData.m_item ~= nil and itemData.m_item.m_sell > 0 then
+        local str = GUITips.RSI_SELL_ITEMS_TIPS .. tostring(itemData.m_item.m_sell)
+        self.m_pPowerLabel:setString(str)
+    else
+        self.m_pPowerLabel:setString("")
+    end
+   
+    --self:AddLine()
+    local label = self:AddLabel(itemData.m_desc, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE) 
+    self:TextLineFeed(label,305)
+
+    if string.len(itemData.m_from) > 0 then
+        self:AddLine()
+        local label = self:AddLabel(itemData.m_from, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE) 
+        self:TextLineFeed(label,305)    
+    end
+
+    if self.m_isShowFrom and #itemData.m_source > 0 then
+        self.m_pBtnListPanel:setVisible(false)
+        self.m_pBtmBtnListPanel:setVisible(false)
+        self.m_pFromPanel:setVisible(true)
+        self:ShowFromInfo()
+    end
+end
+
+function ItemInfoUI:ShowPetSkillInfo(skData)
+    self.m_pNameLabel:setString(skData.skDetail.name)
+    self.m_pNameLabel:setTextColor(UICOLOR_YELLOW) --CCWHITE
+    if skData.level == 0 and self.m_pos <= AppDef.Pet.MaxBornSkillNum then
+        self.m_pTypeLabel:setString(GUITips.Activity_Cnt_1)
+        self.m_pTypeLabel:setTextColor(AppDef.UIColor.RED) --CCWHITE
+    else
+        -- self.m_pTypeLabel:setString("Lv." .. skData.level)
+        -- self.m_pTypeLabel:setTextColor(UICOLOR_ORANGE) --CCWHITE
+        self.m_pTypeLabel:setString("")
+    end
+    
+    self.m_pPowerLabel:setString("")
+
+    self.m_pSkillIconPanel:removeAllChildren()
+
+    --parent, skData, quality,isBronSkill, showLv, scale
+    SkillCellUI:New(self.m_pSkillIconPanel,skData, self.m_petQuality, self.m_pos < AppDef.Pet.MaxBornSkillNum,false,1.0)
+    
+
+
+    self:AddLine()
+
+    self:AddLabel(GUITips.Skill_Info_DescTitle, AppDef.FNT_NAMEC, AppDef.FNT_SIZE_M, UICOLOR_YELLOW_PALE)
+
+    local curDesc = LDataConstMgr:GetHeroSkillDesc(skData.skDetail.id, skData.level)
+    local label = self:AddLabel(curDesc, AppDef.FNT_NAMEC, AppDef.FNT_SIZE_M, UICOLOR_YELLOW_PALE)     
+    local labelHeight = self:TextLineFeed(label,305)
+    local pos = cc.p(label:getPosition())
+    --label:setVisible(false)
+    local newLabel = CCAysLabel:createWithString(curDesc, 280, 22, UICOLOR_YELLOW_PALE)
+    label:addChild(newLabel)
+    label:setString("")
+    newLabel:setPositionY(labelHeight)
+
+    if skData.level == 0 then
+        self:AddLine()
+        self:AddLabel(GUITips.Skill_Info_UnlockTitle, AppDef.FNT_NAMEC, AppDef.FNT_SIZE_M, UICOLOR_YELLOW_PALE)
+
+        local tips = string.format(GUITips.UI_Pet_Born_Skill_UnLock_Tip,self.m_pos)
+        self:AddLabel(tips, AppDef.FNT_NAMEC, AppDef.FNT_SIZE_M, AppDef.UIColor.RED)     
+    end
+    
+
+    -- local size = self.m_pSkillIconPanel:getContentSize()
+    -- local sp = cc.Sprite:create(string.format("Skill/UI/skill_%d.png", skData.skDetail.id))
+    -- self.m_pSkillIconPanel:addChild(sp)
+    -- local spSize = sp:getContentSize()
+    -- sp:setContentSize(size)
+    -- sp:setPosition(cc.p(size.width/2,size.height/2))
+end
+
+function ItemInfoUI:ShowCPetSkillInfo(skData)
+    self.m_pNameLabel:setString(skData.name)
+    self.m_pNameLabel:setTextColor(UICOLOR_YELLOW) --CCWHITE
+
+    self.m_pTypeLabel:setString("Lv." .. (self.m_skillLevel or AppDef.Pet.MaxBornSkillLv))
+    self.m_pTypeLabel:setTextColor(UICOLOR_ORANGE) --CCWHITE
+    self.m_pPowerLabel:setString("")
+
+    self.m_pSkillIconPanel:removeAllChildren()
+    local size = self.m_pSkillIconPanel:getContentSize()
+    local iconImg = ccui.ImageView:create()
+    iconImg:loadTexture(string.format("Skill/UI/skill_%d.png", skData.id), ccui.TextureResType.localType)
+    iconImg:setScale(0.88)
+    iconImg:setPosition(size.width/2, size.height/2)
+    self.m_pSkillIconPanel:addChild(iconImg)
+
+
+    self:AddLine()
+
+    self:AddLabel(GUITips.Skill_Info_DescTitle, AppDef.FNT_NAMEC, AppDef.FNT_SIZE_M, UICOLOR_YELLOW_PALE)
+
+    local curDesc = LDataConstMgr:GetHeroSkillDesc(skData.id, self.m_skillLevel or AppDef.Pet.MaxBornSkillLv)
+    local label = self:AddLabel(curDesc, AppDef.FNT_NAMEC, AppDef.FNT_SIZE_M, UICOLOR_YELLOW_PALE)   
+    local labelHeight = self:TextLineFeed(label,305)
+    local pos = cc.p(label:getPosition())
+    local newLabel = CCAysLabel:createWithString(curDesc, 280, 22, UICOLOR_YELLOW_PALE)
+    label:addChild(newLabel)
+    label:setString("")
+    newLabel:setPositionY(labelHeight)  
+    --self:TextLineFeed(label,300)
+end
+
+function ItemInfoUI:AddLabel(str,fontname,fontsize,color)
+    local label = ccui.Text:create(str,fontname,fontsize)
+    label:setColor(color)
+    self.m_pInfoListView:pushBackCustomItem(label)
+    return label
+end
+
+--[[
+显示物品详细信息
+]]
+function ItemInfoUI:ShowDetailInfo(pItem, shopItem)
+
+    if pItem == nil or pItem.m_item == nil then
+        return false
+    end
+    local pHero = LRoleDataMgr.MyHeroInfo    
+    local contentStr = ""
+    local lastHight = 0
+    local findAttrType = false
+    local XiangXing = {
+                        GUITips.Item_Info_Xian2,
+                        GUITips.Item_Info_Ren,
+                        GUITips.Item_Info_Mo
+                    }
+    local newLabel
+    local function AddLabel(str,fontname,fontsize,color)
+        local label = ccui.Text:create(str,fontname,fontsize)
+        label:setColor(color)
+        self.m_pInfoListView:pushBackCustomItem(label)
+        return label
+    end
+
+    local function AddSubLabel(parent, str,fontname,fontsize,color, pos)
+        local label = ccui.Text:create(str,fontname,fontsize)
+        label:setAnchorPoint(cc.p(0, 0.5))
+        label:setColor(color)
+        parent:addChild(label)
+        label:setPosition(pos)
+        return label
+    end
+
+    local function AddImage(str,authpos)
+        local img = ccui.ImageView:create(str)
+        if authpos == nil then
+            authpos = cc.p(0,1)
+        end
+        img:setAnchorPoint(authpos)
+        self.m_pInfoListView:pushBackCustomItem(img)
+    end
+    local contentStr
+    local function AddUseLvText(color)
+        contentStr = GUITips.Item_UseLv .. pItem.m_roleLevel
+        if color == nil then
+            if pHero.level < pItem.m_roleLevel then
+                color = CCNORMAL_RED
+            else
+                color = UICOLOR_YELLOW_PALE
+            end
+        end
+        AddLabel(contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, color)
+    end
+
+    local function AddShopPriceText()
+        if shopItem and pItem.m_price > 0 then
+            contentStr = GUITips.Item_Price .. pItem.m_price
+            AddLabel(contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE)
+            return true
+        end
+        return false
+    end
+
+    local function AddAttrText()
+        local findAttrType = false
+        for i = 1, pItem.addCuiLianAttrNum do
+            if pItem.addCuiLianAttrType[i] > 0 then
+                if findAttrType == false then
+                    findAttrType = true
+                    contentStr = GUITips.Item_Info_Cuilian_Attr
+                    AddLabel(contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE)
+                end
+                contentStr = LDataConstMgr:GetItemAttrName(pItem.addCuiLianAttrType[i],self.m_profession) .." ".. pItem.addCuiLianAttrVal[i]
+                AddLabel(contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, CCBLUE)
+            end
+        end
+        if findAttrType == true then
+            self:AddLine()
+        end
+        findAttrType = false
+        for i = 1, pItem.addXiLianAttrNum do
+            if pItem.addXiLianAttrType[i] > 0 then
+                if findAttrType == false then
+                    findAttrType = true
+                    contentStr = GUITips.Item_Info_Xilian_Attr
+                    AddLabel(contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE)
+                end
+                contentStr = LDataConstMgr:GetItemAttrName(pItem.addXiLianAttrType[i],self.m_profession)
+                if pItem.addXiLianAttrType[i] > AppDef.EAttrType.EAT_RESISIT_CRIT then
+                    contentStr = contentStr.." "..string.format("%.2f",pItem.addXiLianAttrVal[i]/100).."%"
+                else
+                    contentStr = contentStr.." "..pItem.addXiLianAttrVal[i]
+                end
+                AddLabel(contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, DZ_GetAttrQualityColor(pItem.addXiLianAttrStar[i]))
+            end
+        end
+
+        if findAttrType == true then
+            self:AddLine()
+        end
+    end
+
+    local testColor
+    if LItemMgr:IsEquip(pItem.m_type) then --装备
+--使用等级移除显示
+--        AddUseLvText()
+--耐久度移除显示        
+--        contentStr = GUITips.Item_Naojiu .. pItem.m_naijiu
+--        if pHero.level < pItem.m_roleLevel then
+--            testColor = CCNORMAL_RED
+--        else
+--            testColor = UICOLOR_YELLOW_PALE
+--        end
+--        AddLabel(contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, testColor)
+
+        local prof = pItem.m_type % 10
+        if prof < 1 then
+            prof = 1
+        elseif prof > AppDef.HeroPro.Jiuli then
+            prof = AppDef.HeroPro.Jiuli
+        end
+
+        contentStr = GUITips.Item_Need_Zhongzu ..GUITips["HeroPro"..prof] 
+        if pHero.professional ~= prof then
+            testColor = AppDef.UIColor.RED
+        else
+            testColor = UICOLOR_YELLOW_PALE
+        end
+        AddLabel(contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, testColor) --职业
+        self:AddLine()
+
+        if AddShopPriceText() then
+           self:AddLine()
+        end
+
+        for i=1,#pItem.m_item.m_baseAttrTypes do
+            local attrType = pItem.m_item.m_baseAttrTypes[i]
+            local attrValue = pItem.m_item.m_baseAttrValues[i]
+            if attrType > 0 and attrValue > 0 then
+               contentStr = LDataConstMgr:GetItemAttrName(attrType,self.m_profession).."：" .. attrValue  --基础属性
+               newLabel = AddLabel(contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE)
+			   
+               --强化属性
+               local attrValue = LItemMgr:GetQiangHuaVal(pItem.m_qhLevel,pItem.m_type,attrType)
+               if attrValue > 0 then
+                   contentStr = "+" .. attrValue
+                   AddSubLabel(newLabel, contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, CCGREEN1, cc.p(newLabel:getContentSize().width + 4, newLabel:getContentSize().height / 2))
+               end
+            end
+        end
+        self:AddLine()
+        AddAttrText() 
+    elseif pItem.m_type == AppDef.EItemType.EITJieZhi_JieHun then
+        if pItem.m_item.m_id == 475 or pItem.m_item.m_id == 476 then
+            if string.len(pItem.m_name) > 0 then
+                contentStr = pItem.m_name .. GUITips.Item_Yu .. pHero.name ..GUITips.Item_Info_Dingqingxinwu
+                AddLabel(contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, CCGREEN1)
+                self:AddLine()
+            end
+        end
+
+    else
+        if AddShopPriceText() then
+           self:AddLine()
+        end
+    end
+
+    if string.len(pItem.m_item.m_desc) > 0 then
+        --self:AddLine()
+        local label = AddLabel(pItem.m_item.m_desc, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE)     
+        self:TextLineFeed(label,305)
+    end
+
+--低级藏宝图,高级藏宝图
+    if pItem.m_item.m_id == 2441 or pItem.m_item.m_id == 2442 then
+        if pItem.m_targetPos > 0 then
+            self:AddLine()
+--            print("藏宝图数据", pItem.m_targetPos)
+            local mapId, posX, posY, name = LDataConstMgr:getCangBaoTuPosData(pItem.m_targetPos)
+--            print("TextLineFeed mapId", mapId, posX, posY)
+            local str = string.format("坐标:%s(%d, %d)", name, math.floor(posX / 32), math.floor(posY / 32)) 
+            local label = AddLabel(str, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE)
+            self:TextLineFeed(label,305)
+        end
+    
+    end
+
+    if string.len(pItem.m_item.m_from) > 0 then
+        self:AddLine()
+        local label = AddLabel(pItem.m_item.m_from, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE) 
+        self:TextLineFeed(label ,305)    
+    end
+end
+
+--文本换行
+function ItemInfoUI:TextLineFeed(label,maxWidth)
+   if label == nil then
+       return 0
+   end
+   local size = label:getAutoRenderSize()
+   local row = math.ceil(size.width/maxWidth)
+   label:ignoreContentAdaptWithSize(false)
+   local height = row*size.height+size.height/2
+   label:setContentSize(cc.size(maxWidth,height))
+   return height
+end
+
+function ItemInfoUI:AddLine()
+    local line = self.m_pLineImg:clone()
+    self.m_pInfoListView:addChild(line)
+end
+
+function ItemInfoUI:InitItemBtns()
+     if self.m_pBtnListPanel then
+        self.m_pBtnListPanel:removeAllItems()
+     end
+     if self.m_pBtmBtnListPanel then
+        self.m_pBtmBtnListPanel:removeAllItems()
+     end
+     if self.m_itemType == "Equip" then
+        self:AddEquipedBtns()
+     elseif self.m_itemType == "Bag" then
+        if self.m_itemData:IsEquip() == true then
+            self:AddBagEquipBtns()
+        elseif LItemMgr:CanUse(self.m_itemData) then
+            self:AddBagUseBtns()
+        else
+             local targetId = LItemMgr:GetCompoundItemTargetId(self.m_itemData.m_id)
+             if targetId > 0 then
+                 self:AddBagHechengBtns()
+             end
+        end
+        if self.m_itemData.m_num > 0 then
+
+            print("self.m_itemData.m_item.m_sell ==>", self.m_itemData.m_item.m_sell)
+            if self.m_itemData.m_item.m_sell > 0 then
+                self:AddBagSellItemsBtns()
+            end
+
+            if LItemMgr:IsResolveItem(self.m_itemData.m_id) then
+                self:AddBagFenjieBtns()
+            elseif LItemMgr:CanDiscard(self.m_itemData) then
+                self:AddBagDisCardBtns()
+            end
+        end
+
+        if self.m_itemData.m_item ~= nil and #self.m_itemData.m_item.m_source > 0 then
+            self:AddBagFromBtns()
+        end
+     end
+     local function SetBtnList(list)
+        if list == nil then
+            return
+        end
+        local num = list:getChildrenCount()
+        list:setVisible(num > 0)
+        if list:isVisible() then
+            list:setContentSize(cc.size(self.m_pBaseBtn:getContentSize().width,self.m_pBaseBtn:getContentSize().height*num+(num-1)*5))
+        end
+     end
+     SetBtnList(self.m_pBtnListPanel)
+     SetBtnList(self.m_pBtmBtnListPanel)
+end
+
+function ItemInfoUI:CloseUI()
+    LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.DeleteUI, "Common.ItemInfoUI")
+    self:SendMsg(LGameMsg.m_initUIMsg)
+end
+
+--[[
+添加已装备道具的按钮事件
+]]
+function ItemInfoUI:AddEquipedBtns()
+    if self.m_pos == nil or self.m_pos <= 0 then
+        return
+    end
+    local function unEquipCallback(sender)
+        LuaNetSendMsg:QueryPutOffEquip(self.m_pos - 1)
+        self:CloseUI()
+    end
+    local btn = self.m_pBaseBtn:clone()
+    btn:setTitleText(GUITips.UI_Btn_Equip_PutOff)
+    self.m_pBtnListPanel:pushBackCustomItem(btn)
+    btn:addClickEventListener(unEquipCallback)
+	self:MarkIntaractCObj(btn)
+end
+
+--[[
+添加背包内装备道具的按钮事件
+]]
+function ItemInfoUI:AddBagEquipBtns()
+    local function unEquipCallback(sender)
+        LuaNetSendMsg:QueryPutOnEquip(self.m_pos - 1)
+        self:CloseUI()
+    end
+    local btn = self.m_pBaseBtn:clone()
+    btn:setTitleText(GUITips.UI_Btn_Equip_PutOn)
+    self.m_pBtnListPanel:pushBackCustomItem(btn)
+    btn:addClickEventListener(unEquipCallback)
+	self:MarkIntaractCObj(btn)
+end
+
+--[[
+添加背包内道具的丢弃按钮事件
+]]
+function ItemInfoUI:AddBagDisCardBtns()
+    local function DisCardCallback(sender)
+        --丢弃按钮，选择数量后返回
+        local function NumInputCallback(num)
+            if num == 0 or self.m_pos == nil then
+               self:CloseUI()
+               return
+            end
+            LuaNetSendMsg:SendDiscardItemReq(self.m_pos - 1,num)
+            self:CloseUI()
+        end
+        if self.m_itemData.m_num > 1 then
+            LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.ShowNumInputUI, {self.m_itemData.m_num,NumInputCallback})
+            self:SendMsg(LGameMsg.m_baseMsgWithOne)
+        else
+           LuaNetSendMsg:SendDiscardItemReq(self.m_pos - 1,1)
+            self:CloseUI()
+        end
+    end
+    local btn = self.m_pBaseBtn:clone()
+    btn:setTitleText(GUITips.UI_Btn_Item_Discard)
+    self.m_pBtmBtnListPanel:pushBackCustomItem(btn)
+    btn:addClickEventListener(DisCardCallback)
+	self:MarkIntaractCObj(btn)
+end
+
+--[[
+添加背包内道具的丢弃按钮事件
+]]
+function ItemInfoUI:AddBagSellItemsBtns( ... )
+    -- body
+    local function sellItemsCallback(sender)
+        --丢弃按钮，选择数量后返回
+        local function NumInputCallback(num)
+            if num == 0 or self.m_pos == nil then
+               self:CloseUI()
+               return
+            end
+            LuaNetSendMsg:SendSellItemReq(self.m_pos - 1,num)
+            self:CloseUI()
+        end
+        if self.m_itemData.m_num > 1 then
+            LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.ShowNumInputUI, {self.m_itemData.m_num,NumInputCallback})
+            self:SendMsg(LGameMsg.m_baseMsgWithOne)
+        else
+           LuaNetSendMsg:SendSellItemReq(self.m_pos - 1,1)
+           self:CloseUI()
+        end
+    end
+
+    local btn = self.m_pBaseBtn:clone()
+    btn:setTitleText(GUITips.UI_Btn_Item_Sale)
+    self.m_pBtmBtnListPanel:pushBackCustomItem(btn)
+    btn:addClickEventListener(sellItemsCallback)
+    self:MarkIntaractCObj(btn)
+end
+
+--[[
+添加背包内道具的使用按钮事件
+]]
+function ItemInfoUI:AddBagUseBtns()
+    local function UseCallback(sender)
+        local function NumInputCallback(num)
+            if num == 0 or self.m_pos == nil then
+               self:CloseUI()
+               return
+            end
+            LuaNetSendMsg:SendItemUseReq(self.m_pos-1,num,0)
+            self:CloseUI()
+        end
+        local heroInfo = LRoleDataMgr.MyHeroInfo
+		if self.m_itemData.m_locked then
+			Utils:ShowScrollTips(GUITips.RSI_ITEM_MSG_LOCKED)
+            self:CloseUI()
+			return
+		end
+		if self.m_itemData.m_id == 1816 then	
+			--建帮令
+		    if RoleDataMgr.MyHeroInfo.FactionId > 0 then
+                Utils:ShowScrollTips(GUITips.RSI_ITEM_MSG_1)
+                self:CloseUI()
+			    return
+			end
+            --TODO暂无 打开建帮界面
+            return
+		end
+		if self.m_itemData.m_id == 1834 then
+            --宠物解除绑定
+            Utils:ShowScrollTips(GUITips.RSI_ITEM_MSG_2)
+            self:CloseUI()
+			return
+        end
+
+        -- dump(self.m_itemData, "self.m_itemData ==>")
+        if self.m_itemData.m_type == AppDef.EItemType.EIT_HuoYueBox then
+            if self.m_itemData.isUseHueYue ~= nil and self.m_itemData.isUseHueYue > 0 then
+                Utils:ShowScrollTips(string.format(GUITips.RSI_HUOYUELIHE_RES3, self.m_itemData.alreadyUseTime))
+                self:CloseUI()
+                return
+            end
+        end
+
+--藏宝图寻路
+        if self.m_itemData.m_id == 2441 or self.m_itemData.m_id == 2442 then
+
+            if LRoleDataMgr.isInBattle then
+                Utils:ShowScrollTips(GUITips.RSI_TARGET_RD_TIPS17)
+                self:CloseUI()
+                return
+            end
+
+            if self.m_itemData.m_targetPos <= 0 then
+                Utils:ShowScrollTips(GUITips.RSI_TARGET_RD_TIPS18)
+                self:CloseUI()
+                return
+            end
+
+            LRoleDataMgr:useCangbaotu(self.m_pos)
+            LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.DeleteUI, "Role.RoleMainUI")
+            self:SendMsg(LGameMsg.m_initUIMsg)
+            self:CloseUI()
+
+            return
+        end
+
+--百花礼盒、锻造礼盒、帮派掠夺礼盒
+        if LItemMgr:IsGiftBox(self.m_itemData.m_id) then
+            LRoleDataMgr.m_isShowRandPetUI = true
+        end
+			
+		if self.m_itemData.m_num > 1 and LItemMgr:isNeedShowInputNumDialog(self.m_itemData.m_type) then
+		    LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.ShowNumInputUI, {self.m_itemData.m_num,NumInputCallback})
+            self:SendMsg(LGameMsg.m_baseMsgWithOne)
+        else
+            LuaNetSendMsg:SendItemUseReq(self.m_pos-1,1,0)
+            self:CloseUI()
+        end
+        --self:CloseUI()
+    end
+    local btn = self.m_pBaseBtn:clone()
+    btn:setTitleText(GUITips.UI_Btn_Item_Use)
+    self.m_pBtnListPanel:pushBackCustomItem(btn)
+    btn:addClickEventListener(UseCallback)
+	self:MarkIntaractCObj(btn)
+end
+
+--来源按钮
+--@param itemData Item表数据
+function ItemInfoUI:AddBagFromBtns()
+    local function Callback(sender)
+        --隐藏按钮页面
+        self.m_pBtnListPanel:setVisible(false)
+        self.m_pFromPanel:setVisible(true)
+        self:ShowFromInfo()
+    end
+    local btn = self.m_pBaseBtn:clone()
+    btn:setTitleText(GUITips.UI_Btn_Item_From)
+    self.m_pBtnListPanel:pushBackCustomItem(btn)
+    btn:addClickEventListener(Callback)
+	self:MarkIntaractCObj(btn)
+end
+
+--合成按钮
+--@param itemData Item表数据
+function ItemInfoUI:AddBagHechengBtns()
+    local function Callback(sender)
+        self:CloseUI()
+        --跳转合成界面
+        if LUILogic:GetUIInBufferInd("Role.RoleMainUI") ~= 0 then
+            LGameMsg.m_baseMsgWithOne:Change(LUIBagEvent.SelectTab, 3)
+            self:SendMsg(LGameMsg.m_baseMsgWithOne)       
+            return
+        end
+        Utils:OpenFunction(AppDef.EModuleID.EMID_HECHENG)
+    end
+    local btn = self.m_pBaseBtn:clone()
+    btn:setTitleText(GUITips.UI_Btn_Item_Hecheng)
+    self.m_pBtnListPanel:pushBackCustomItem(btn)
+    btn:addClickEventListener(Callback)
+	self:MarkIntaractCObj(btn)
+end
+
+--分解按钮
+--@param itemData Item表数据
+function ItemInfoUI:AddBagFenjieBtns()
+    local function Callback(sender)
+        self:CloseUI()
+        --跳转分解界面
+        if LUILogic:GetUIInBufferInd("Role.RoleMainUI") ~= 0 then
+            LGameMsg.m_baseMsgWithOne:Change(LUIBagEvent.SelectTab, 4)
+            self:SendMsg(LGameMsg.m_baseMsgWithOne)       
+            return
+        end
+        Utils:OpenFunction(AppDef.EModuleID.EMID_FENJIE)
+    end
+    local btn = self.m_pBaseBtn:clone()
+    btn:setTitleText(GUITips.UI_Btn_Item_Fenjie)
+    self.m_pBtnListPanel:pushBackCustomItem(btn)
+    btn:addClickEventListener(Callback)
+	self:MarkIntaractCObj(btn)
+end
+
+
+
+--来源面板
+function ItemInfoUI:ShowFromInfo(sources)
+    local function showIcon(sourceBtn,sourceInfo)
+        --显示来源Icon
+        if sourceBtn == nil or sourceInfo == nil or sourceInfo.id == 0 then
+            return
+        end
+--        local data = LDataConstMgr:GetFunctionLevelData(sourceInfo.id)
+--        if data == nil then return end
+        local res = AppDef:GetItemFromIcon(sourceInfo.id)
+        if res == nil then return end
+        local size = self.m_pFromBtn:getContentSize()
+        --sourceBtn:ignoreContentAdaptWithSize(false)   
+        sourceBtn:loadTextureNormal(res) 
+        local curSize  = sourceBtn:getVirtualRendererSize()  
+        sourceBtn:setScale(size.width/curSize.width)
+    end
+
+    local function onClick(sender)
+        --来源Icon点击
+        local source = sender.userObject
+        if source == nil or source.id == nil or source.id == 0 then
+            return
+        end
+        if Utils:CheckModelNotOpened(source.id,false) and source.id ~= AppDef.EModuleID.EMID_DRUGSTORE and source.id ~= AppDef.EModuleID.EMID_SEEDSTORE then
+            return
+        end
+        local itemId = 0
+        if type(self.m_itemData) == "table" and self.m_itemData ~= nil then 
+            itemId = self.m_itemData.m_id
+        end
+        if not (source.id == AppDef.EModuleID.EMID_HECHENG and LUILogic:GetUIInBufferInd("Role.RoleMainUI") ~= 0) then       
+             LGameMsg.m_baseMsg:ChangeEventId(LUILogicEvent.CloseAllPopup)
+             self:SendMsg(LGameMsg.m_baseMsg)
+        end
+        
+        if source.id == AppDef.EModuleID.EMID_FUBEN then --副本
+            if source.value ~= nil and source.value > 0 then
+                self:CloseUI()
+                if LUILogic:GetUIInBufferInd("Instances.InstancesMainUI") == 0 then
+                    Utils:OpenInstance(source.value)
+                end
+            end
+        elseif source.id == AppDef.EModuleID.EMID_HECHENG then --合成
+            if LUILogic:GetUIInBufferInd("Role.RoleMainUI") ~= 0 then
+               LGameMsg.m_baseMsgWithOne:Change(LUIBagEvent.SelectTab, 3)
+               self:SendMsg(LGameMsg.m_baseMsgWithOne)     
+               self:CloseUI()     
+               return
+            end
+            self:CloseUI()
+            Utils:OpenFunction(source.id)
+         elseif source.id == AppDef.EModuleID.EMID_HECHENG then --分解
+            if LUILogic:GetUIInBufferInd("Role.RoleMainUI") ~= 0 then
+               LGameMsg.m_baseMsgWithOne:Change(LUIBagEvent.SelectTab, 4)
+               self:SendMsg(LGameMsg.m_baseMsgWithOne)     
+               self:CloseUI()     
+               return
+            end
+            self:CloseUI()
+            Utils:OpenFunction(source.id)
+        elseif source.id == AppDef.EModuleID.EMID_CHOUKA then --神将招募       
+            Utils:OpenFunction(source.id)
+            LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.DeleteUI, "Role.RoleMainUI")
+            self:SendMsg(LGameMsg.m_initUIMsg)
+            LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.DeleteUI, "Pet.PetMainUI")
+            self:SendMsg(LGameMsg.m_initUIMsg)
+            self:CloseUI() 
+--        elseif source.id == AppDef.EModuleID.EMID_BPSHANGDIAN then--帮贡商店
+--            self:CloseUI()
+--            Utils:OpenFunction(source.id)
+        elseif source.id == AppDef.EModuleID.EMID_DRUGSTORE then --药店
+            LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.DeleteUI, "Role.RoleMainUI")
+            self:SendMsg(LGameMsg.m_initUIMsg)
+            LGameMsg.m_autoPathMsg:ChangeToStart(11,-1,-1,0,bit.lshift(9,16),true,true, nil)
+            self:SendMsg(LGameMsg.m_autoPathMsg)
+			LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.IsAutoPath, true)
+			self:SendMsg(LGameMsg.m_baseMsgWithOne)
+            self:CloseUI()
+        elseif source.id == AppDef.EModuleID.EMID_SEEDSTORE then --种子店
+            local bangPai = LRoleDataMgr.Faction.Info
+            if bangPai ~= nil and bangPai.id > 0 then
+                if LRoleDataMgr.MyHeroInfo.sid ~= 47 then
+                    LuaNetSendMsg:QueryBangPaiEnterZone(bangPai.id)
+                else
+                    LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.DeleteUI, "Role.RoleMainUI")
+                    self:SendMsg(LGameMsg.m_initUIMsg)
+                end
+                LGameMsg.m_autoPathMsg:ChangeToStart(47,-1,-1,0,bit.lshift(169,16),true,false, nil)
+                self:SendMsg(LGameMsg.m_autoPathMsg)
+				LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.IsAutoPath, true)
+				self:SendMsg(LGameMsg.m_baseMsgWithOne)
+            else
+                LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.InitUI, "BangPai.BangPaiUI",AppDef.UIType.FirstClassLayer)
+                self:SendMsg(LGameMsg.m_initUIMsg)
+            end
+            self:CloseUI()
+        elseif source.id == AppDef.EModuleID.EMID_BPSHANGDIAN then --帮贡商店
+            Utils:OpenShop(ShopDef.MK_TP.GONGOFFER,itemId)   
+            self:CloseUI()
+        elseif source.id == AppDef.EModuleID.EMID_SCCHANGYONG then --商城
+            Utils:OpenShop(ShopDef.MK_TP.CHANGYONG,itemId)   
+            self:CloseUI()
+        elseif source.id == AppDef.EModuleID.EMID_SCSHENMI then--神秘商店
+            Utils:OpenShop(ShopDef.MK_TP. MYSTERY)
+            self:CloseUI()
+        elseif source.id == AppDef.EModuleID.EMID_SCBANGDING then --绑定商店
+            Utils:OpenShop(ShopDef.MK_TP.BANGDING,itemId)   
+            self:CloseUI()
+        elseif source.id == AppDef.EModuleID.EMID_SCTEGONG then --神魂商店
+            Utils:OpenShop(ShopDef.MK_TP.SHENPO)   
+            self:CloseUI()
+        elseif source.id < AppDef.EActivityID.EAID_MAX then --玩法
+            self:CloseUI()   
+            Utils:OpenWanfaUI(source.id)
+		elseif source.id == AppDef.EModuleID.EMID_SJEQUIP then
+			self:CloseUI()
+			LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.InitUI, "Pet.PetMainUI",AppDef.UIType.FirstClassLayer, 4)
+			self:SendMsg(LGameMsg.m_initUIMsg)
+        else
+            self:CloseUI()
+            Utils:OpenFunction(source.id)
+        end
+    end
+    local list = nil
+    if sources ~= nil then
+        list = sources
+    elseif self.m_itemData ~= nil and self.m_itemData.m_id > 0 then
+        local itemData = LItemMgr:getItem(self.m_itemData.m_id)
+        if itemData == nil or #itemData.m_source == 0 then return end
+        list = itemData.m_source
+    end
+    if list == nil or #list == 0 then return end
+
+    local max = #list
+    local line = math.ceil(max/3)  
+    for i=1,max do
+        local row = line - math.floor((i-1)/3)-1
+        local low = (i-1)%3
+        local btn = self.m_pFromBtn:clone()
+        btn.userObject = list[i]
+        self.m_pFromList:addChild(btn)
+        btn:setPosition(cc.p(low*100,row*100))
+        showIcon(btn,list[i])
+        btn:addClickEventListener(onClick)
+		self:MarkIntaractCObj(btn)
+    end
+    local size = self.m_pFromPanel:getContentSize()
+    local height = 90+line*100
+    local width = size.width
+    if max < 3 then width = max * math.floor(size.width/3) + 20 end
+    self.m_pFromPanel:setContentSize(cc.size(width,height))
+    self.m_pFromLabel:setPosition(cc.p(35,height-30))
+end
+
+function ItemInfoUI:ShowWingInfo(id)
+    local icon = ccui.ImageView:create()
+    icon.userObject = id
+    icon:loadTexture("res2/Wing_Bust/"..id.."_tou.png",ccui.TextureResType.localType)
+    local parentHeight = self.m_pItemIconPanel:getContentSize().height
+    local itemHeight = icon:getContentSize().height
+    local temp = (parentHeight-itemHeight)/2
+    icon:setAnchorPoint(cc.p(0,0))
+    icon:setPosition(cc.p(temp,temp))
+    self.m_pItemIconPanel:addChild(icon)
+
+    local data = LDataConstMgr:GetWingConfigData(id)
+    if data == nil then return end
+    self.m_pNameLabel:setString(data.name)
+    self.m_pTypeLabel:setString("")
+    self.m_pPowerLabel:setString("")
+end
+
+function ItemInfoUI:ShowMountInfo(id)
+    local icon = ccui.ImageView:create()
+    icon.userObject = id
+    icon:loadTexture("res2/Horse_Bust/"..id.."_tou.png",ccui.TextureResType.localType)
+    local parentHeight = self.m_pItemIconPanel:getContentSize().height
+    local itemHeight = icon:getContentSize().height
+    local temp = (parentHeight-itemHeight)/2
+    icon:setAnchorPoint(cc.p(0,0))
+    icon:setPosition(cc.p(temp,temp))
+    self.m_pItemIconPanel:addChild(icon)
+
+    local data = LDataConstMgr:GetHorseConfigData(id)
+    if data == nil then return end
+    self.m_pNameLabel:setString(data.name)
+    self.m_pTypeLabel:setString("")
+    self.m_pPowerLabel:setString("")
+end
+
+function ItemInfoUI:ShowMoneyInfo(id)
+    local strPath = ""
+    local strDesc = ""
+    local strFrom = ""
+    local sourceTable = {}
+    if id == AppDef.AwrdItem.AWRD_ITEM_COIN then
+        --金币
+        strPath = "res/UI/ui_common/ui_icon_jinbi.png"
+        strDesc = GUITips.RSI_MONEY_TIP_DESC_GOLD
+        strFrom = GUITips.RSI_MONEY_TIP_RROM_GOLD
+        sourceTable = {{id = 240,value = 203},{id = 35},{id = 32},{id = 3},{id = 28},{id = 210}}
+    elseif id == AppDef.AwrdItem.AWRD_ITEM_SHENPO then
+        --神魄
+        strPath = "res/UI/ui_common/ui_icon_shenjiang_shenhun.png"
+        strDesc = GUITips.RSI_MONEY_TIP_DESC_SP
+        strFrom = GUITips.RSI_MONEY_TIP_RROM_SP
+        sourceTable = {{id =14},{id =113},{id =240,value =1}}
+    elseif id == AppDef.AwrdItem.AWRD_ITEM_BDYB then
+        --绑元
+        strPath = "res/UI/ui_common/ui_icon_bangyuan.png"
+        strDesc = GUITips.RSI_MONEY_TIP_DESC_BIND_CASH
+        strFrom = GUITips.RSI_MONEY_TIP_RROM_BIND_CASH
+        sourceTable = {{id =35}}
+    elseif id == AppDef.AwrdItem.AWRD_ITEM_LTJIFEN then
+        strPath = "res/UI/ui_common/ui_icon_jifen.png"
+        strDesc = GUITips.RSI_MONEY_TIP_DESC_LTJIFEN
+        strFrom = GUITips.RSI_MONEY_TIP_RROM_LTJIFEN
+        sourceTable = {{id =250},{id =26}}
+    elseif id == AppDef.AwrdItem.AWRD_ITEM_XINXIUJINHUA then
+		--星宿精华
+        strPath = "res/UI/ui_common/ui_icon_qianneng.png"
+        strDesc = GUITips.RSI_MONEY_TIP_DESC_XINXIUJINGHUA
+        strFrom = GUITips.RSI_MONEY_TIP_RROM_XINXIUJINGHUA
+        sourceTable = {{id = 114},{id = 240, value = 102}}
+    elseif id == AppDef.AwrdItem.AWRD_ITEM_BPMONEY then
+        --星宿精华
+        strPath = "res/UI/ui_common/ui_icon_qianneng.png"
+        strDesc = GUITips.RSI_MONEY_TIP_DESC_BPMONEY
+        strFrom = GUITips.RSI_MONEY_TIP_RROM_BPMONEY
+        sourceTable = {{id = 114},{id = 240, value = 102}}
+	else		
+        return
+    end
+    local parentSize = self.m_pItemIconPanel:getContentSize()
+    local parentHeight = parentSize.height
+    if self.m_quality then
+        local str = AppDef.ColorKuangArr[self.m_quality]
+        if str ~= nil then
+            local qualityImg = ccui.ImageView:create(str, UI_TEX_TYPE_PLIST)
+            local itemSize = qualityImg:getContentSize()
+            qualityImg:setScale(itemSize.width/parentSize.width, itemSize.height/parentSize.height)
+            qualityImg:setPosition(parentSize.width/2, parentSize.height/2)
+            self.m_pItemIconPanel:addChild(qualityImg)
+        end
+        local color = AppDef:GetItemQualityColor(self.m_quality)
+        self.m_pNameLabel:setTextColor(color)
+    end
+
+    local icon = ccui.ImageView:create()
+    icon.userObject = id
+    icon:setContentSize(cc.size(parentHeight,parentHeight))
+    icon:ignoreContentAdaptWithSize(false)
+    icon:loadTexture(strPath,ccui.TextureResType.plistType)
+    icon:setAnchorPoint(cc.p(0,0))
+    icon:setPosition(cc.p(0,0))
+    self.m_pItemIconPanel:addChild(icon)
+
+    self.m_pNameLabel:setString(AppDef.AwrdItemName[id])
+
+    self.m_pTypeLabel:setString("")
+    self.m_pPowerLabel:setString("")
+    --来源描述
+    local label = self:AddLabel(strDesc, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE) 
+    self:TextLineFeed(label,305)
+
+    
+    self:AddLine()
+    local label = self:AddLabel(strFrom, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE) 
+    self:TextLineFeed(label,305)    
+    --来源跳转界面
+    if self.m_isShowFrom then
+        self.m_pBtnListPanel:setVisible(false)
+        self.m_pFromPanel:setVisible(true)
+        self:ShowFromInfo(sourceTable)
+    end
+end
+-- Data.Awrdid 奖励类型
+-- Data.quality 品质
+-- Data.star  星级
+-- Data.pid 道具id
+function ItemInfoUI:ShowPetEquidInfo(Data)
+    local info = LDataConstMgr:GetPetEquipCfgData(Data.pid)
+    local suitCfgData = LDataConstMgr:GetPetSuitCfgData(info.suitType)
+    local strPath = ""
+    local strDesc = ""
+    local strFrom = ""
+    local sourceTable = {}
+   
+     for i=1 ,#info.from do
+       local from = {}
+       from.id=info.from[i]
+       table.insert(sourceTable,from)
+     end
+   
+    strPath=string.format("item/%s.png", info.pic) 
+    strDesc=info.unKnowDesc
+    local userDefine ={picFilePath = strPath,quality = self.m_quality, star = Data.star}
+    local itemValue = {}
+    itemValue.userDefine = userDefine
+    ItemCellUI:New(self.m_pItemIconPanel, itemValue)
+    self.m_pNameLabel:setString(info.name)
+    local color = AppDef:GetItemQualityColor(self.m_quality)
+    self.m_pNameLabel:setTextColor(color)
+    self.m_pTypeLabel:setString("")
+    if info.m_item ~= nil and info.m_item.m_sell > 0 then
+        local str = GUITips.RSI_SELL_ITEMS_TIPS .. tostring(info.m_item.m_sell)
+        self.m_pPowerLabel:setString(str)
+    else
+        self.m_pPowerLabel:setString("")
+    end
+    --未获取描述
+     local label = self:AddLabel(strDesc, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE) 
+     self:TextLineFeed(label,305) 
+     self:AddLine()
+     --套装属性
+    if suitCfgData == nil then return end
+    local contentStr = string.format(GUITips.RSI_PET_SUIT_TIPS4,suitCfgData.name)
+    self:AddLabel(contentStr, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_PURPLE_TIPS)
+    
+    for i = 1, suitCfgData.maxAttrNum do
+        local suitStr = LDataConstMgr:GetHeroSkillDesc(suitCfgData.skillId[i], suitCfgData.skillLv[i])
+        local color = UICOLOR_GRAY_TIPS
+       
+        local numStr = string.format(GUITips.RSI_PET_SUIT_TIPS9,suitCfgData.suitNum[i])
+        local label = self:AddLabel(numStr..Utils:DeleteString(suitStr,"%[","%]"), AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, color)
+        self:TextLineFeed(label,305)
+       local label = self:AddLabel(strFrom, AppDef.FNT_NAMEC, AppDef.UIFONTSIZELB, UICOLOR_YELLOW_PALE) 
+        self:TextLineFeed(label,305)   
+    end 
+    --来源跳转界面
+    if self.m_isShowFrom then
+        self.m_pBtnListPanel:setVisible(false)
+        self.m_pFromPanel:setVisible(true)
+        self:ShowFromInfo(sourceTable)
+    end
+end
+
+function ItemInfoUI:ShowBaseInfo(itemData)
+    if itemData:IsEquip()== true or itemData.m_type == 22 then
+        self:ShowEquipBaseInfo(itemData)
+--    elseif itemData.m_type == 13 then
+--        self:ShowMaterialBaseInfo(itemData)
+    else
+        self:ShowCommonItemBaseinfo(itemData)
+    end
+    self.m_pItemIconPanel:removeAllChildren()
+    local itemValue = {
+                itemData = itemData,
+                isShowQualityBg = true,
+            }
+    ItemCellUI:New(self.m_pItemIconPanel, itemValue)
+
+end
+
+--[[
+显示常用道具基础信息
+]]
+function ItemInfoUI:ShowCommonItemBaseinfo(pItem)
+    self.m_pNameLabel:setString(pItem.m_name)
+    local color = AppDef:GetItemQualityColor(pItem.m_quality)
+    self.m_pNameLabel:setTextColor(color)
+    --self.m_pNameLabel:setColor(UICOLOR_ORANGE)
+    --self.m_pTypeLabel:setString(GUITips.Item_Info_Type_Daoju)
+    --self.m_pTypeLabel:setColor(UICOLOR_YELLOW_PALE) --CCWHITE
+    if pItem.m_item ~= nil and pItem.m_item.m_sell > 0 then
+        local str = GUITips.RSI_SELL_ITEMS_TIPS .. tostring(pItem.m_item.m_sell)
+        self.m_pPowerLabel:setString(str)
+    else
+        self.m_pPowerLabel:setString("")
+    end
+    
+end
+
+--[[
+显示材料道具基础信息
+]]
+function ItemInfoUI:ShowMaterialBaseInfo(pItem)
+    if pItem.m_id == 615 then
+        if pItem.addCuiLianAttrNum > 0 then
+            self.m_pNameLabel:setString(pItem.m_item.m_name)
+            if LItemMgr:IsWeapon(pItem.addCuiLianAttrType[1]) == true then
+                self.m_pNameLabel:setColor(CCNORMAL_RED)
+            else
+                self.m_pNameLabel:setColor(CCBLUE)
+            end
+        else
+            self.m_pNameLabel:setString(pItem.m_item.m_name .. GUITips.Item_Info_Unidentified)
+            self.m_pNameLabel:setColor(UICOLOR_ORANGE)
+        end
+    else
+        self.m_pNameLabel:setString(pItem.m_item.m_name)
+        self.m_pNameLabel:setColor(UICOLOR_ORANGE)
+    end
+    --self.m_pTypeLabel:setString(GUITips.Item_Info_Type_Cailiao)
+    --self.m_pTypeLabel:setColor(UICOLOR_YELLOW_PALE)
+    if pItem.m_item ~= nil and pItem.m_item.m_sell > 0 then
+        local str = GUITips.RSI_SELL_ITEMS_TIPS .. tostring(pItem.m_item.m_sell)
+        self.m_pPowerLabel:setString(str)
+    else
+        self.m_pPowerLabel:setString("")
+    end
+end
+
+--[[
+显示装备道具基础信息
+]]
+function ItemInfoUI:ShowEquipBaseInfo(itemData)
+    local nameStr = itemData.m_name
+    local color = AppDef:GetItemQualityColor(itemData.m_quality)
+    if itemData.m_qhLevel > 0 then
+        nameStr = itemData.m_item.m_name.."		+" .. itemData.m_qhLevel
+--        if itemData.redAttrNum > 0 then
+--            nameStr = nameStr .. GUITips.Item_Info_Xian
+--        end
+    else
+        nameStr = itemData.m_item.m_name
+    end
+    self.m_pNameLabel:setString(nameStr)
+    self.m_pNameLabel:setTextColor(color)
+--    if LItemMgr:IsEquip(itemData.m_type) and itemData.m_item ~= nil then
+--       self.m_pTypeLabel:setString(GUITips["Item_Info_EquipPos"..itemData.m_item.m_pos])
+--    end
+--    self.m_pTypeLabel:setColor(UICOLOR_YELLOW_PALE)  --CCWHITE
+    local power = LItemMgr:CalcFTP(itemData)
+    if tonumber(power) > 0 then
+        self.m_pPowerLabel:setString(GUITips.Item_Power..":"..power)
+    else
+        self.m_pPowerLabel:setString("")
+    end
+    
+end
+--[[
+注册UI消息
+]]
+function ItemInfoUI:RegistMsgs()
+   
+end
+
+function ItemInfoUI:ProcessEvent(msg)
+    
+end
+
+--function ItemInfoUI:GetItemColorByLevel(level)
+--    local color = math.floor(level/10)--0 1 2 4 5 6 7 8
+--    if color == 0 then
+--        return UICOLOR_YELLOW_PALE--UICOLOR_BROWN,UICOLOR_YELLOW_PALE,UICOLOR_WHITE
+--    elseif color < 4 then
+--        color = color - 1
+--    elseif color <= 9 then
+--        color = color - 2
+--    else
+--        color = 7
+--    end
+--    return AppDef:GetItemQualityColor(color)
+--end
+
+function ItemInfoUI:onExit()
+    self:Destory()
+    self.m_pUILayer = nil
+    self.m_itemType = nil
+    self.m_itemData = nil
+    self.m_isShopItem = nil
+    self.m_pos = nil
+    self.m_bgClosePanel = nil
+    self.m_pItemIconPanel = nil
+    self.m_pSkillIconPanel = nil
+    self.m_signImg = nil
+    self.m_pNameLabel = nil
+    self.m_pTypeLabel = nil
+    self.m_pPowerLabel =  nil
+    self.m_pInfoListView =nil
+    if self.m_pLineImg then
+        self.m_pLineImg:release()
+        self.m_pLineImg = nil
+    end
+    self.m_pCloseBtn = nil
+    self.m_pBtnListPanel = nil
+    self.m_pBtmBtnListPanel = nil
+    if self.m_pBaseBtn then
+        self.m_pBaseBtn:release()
+        self.m_pBaseBtn = nil
+    end
+    self.m_pFromPanel = nil
+    self.m_pFromLabel = nil
+    self.m_pFromList = nil
+    if self.m_pFromBtn then
+        self.m_pFromBtn:release()
+        self.m_pFromBtn = nil
+    end
+
+    self.m_itemType = nil
+    self.m_itemData = nil
+    self.m_isShopItem = nil
+    self.m_isShowFrom = nil
+    self.m_pos = nil
+end
+
+return ItemInfoUI

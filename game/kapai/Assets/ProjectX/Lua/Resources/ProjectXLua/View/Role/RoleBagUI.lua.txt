@@ -1,0 +1,761 @@
+--[[
+lua里面的游戏逻辑控制
+]]
+
+local RoleBagUI = LUIBase:New()
+RoleBagUI.__index = RoleBagUI
+--local this = LTcpSocket
+function RoleBagUI:New()
+	local o = LUIBase:New()
+	setmetatable(o,RoleBagUI)	
+    o:Init()
+	return o
+end
+
+
+function RoleBagUI:Init()
+    self.m_pUILayer = cc.CSLoader:createNode("csd/BagLayer.csb")
+    self.m_pUILayer:setContentSize(AppDef.frameSize)
+    ccui.Helper:doLayout(self.m_pUILayer)
+   -- self:addChild(self.m_pUILayer)
+   local function onNodeEvent(event)        
+        if "exit" == event then
+            self:onExit()
+        end
+    end
+    self.m_pUILayer:registerScriptHandler(onNodeEvent)
+
+    self:RegistMsgs()
+    self:InitData()
+    self:AddTouchEvt()
+    self:ShowEquip()
+    self:ShowMoney()
+    self:ShoRoleInfo()
+end
+
+function RoleBagUI:onExit()
+    self:Destory()
+    for key,value in pairs(self.m_pItemLists) do 
+       if index ~= nil and index ~= 0 then
+           value:onExit(true)
+       end
+    end
+    self.m_pUILayer = nil
+    self.m_pRightTableView = nil
+    self.m_pDelBtn =  nil
+    self.m_pSortBtn = nil
+
+    self.m_pMoneyLables = nil
+    self.m_pMoneyAddBtns= nil
+    
+    self.m_pGridCell = nil
+    self.m_pItemLists = nil
+    self.m_pRoleModel = nil
+    self.m_pRoleNode = nil
+    self.m_pNameLabel = nil
+    self.m_pPowerLabel = nil
+
+    self.m_pEquipPanels = nil
+    self.m_pEquipLists = nil
+    self.worldLevelBtn = nil
+    
+end
+
+--[[
+注册UI消息
+]]
+function RoleBagUI:RegistMsgs()
+    self.msgIds = 
+    {
+        LUIRoleEquipChangeEvent.UnEquip,
+        LUIRoleEquipChangeEvent.Equiped,
+        LUIBagEvent.BagDataChanged,
+        LUIRoleDataChangeEvent.PowerChanged,
+        LUIRoleDataChangeEvent.TongBaoChanged,--元宝改变了
+        LUIRoleDataChangeEvent.BindTongBaoChanged,--绑定元宝改变了
+        LUIRoleDataChangeEvent.MoneyChanged,--金币改变了
+        LUIRoleDataChangeEvent.CompeteScoreChanged,
+        LUIRoleDataChangeEvent.ShenHunChanged,
+        LUIBagEvent.BagUnLock,--背包格解锁
+        LUIBagEvent.RefreshUnLockTime,--背包格解锁时间更新
+    }
+    self:RegistSelf(self,self.msgIds)
+end
+
+
+function RoleBagUI:ProcessEvent(msg)
+    if msg.msgId == LUIRoleEquipChangeEvent.UnEquip then
+        self:UnEquip(msg.value)
+    elseif msg.msgId == LUIRoleEquipChangeEvent.Equiped then
+        self:Equiped(msg.value)
+    elseif msg.msgId == LUIBagEvent.BagDataChanged then
+        self:UpdateBag(msg.value)
+    elseif msg.msgId == LUIRoleDataChangeEvent.PowerChanged then
+        self:ShowPower()
+    elseif msg.msgId == LUIRoleDataChangeEvent.TongBaoChanged 
+        or msg.msgId == LUIRoleDataChangeEvent.BindTongBaoChanged 
+        or msg.msgId == LUIRoleDataChangeEvent.MoneyChanged 
+        or msg.msgId == LUIRoleDataChangeEvent.CompeteScoreChanged 
+        or msg.msgId == LUIRoleDataChangeEvent.ShenHunChanged then
+        self:ShowMoney(msg.msgId)
+    elseif msg.msgId ==  LUIBagEvent.BagUnLock then
+        self:UpdateUnlock(msg.value)
+    elseif msg.msgId ==  LUIBagEvent.RefreshUnLockTime then
+        self:UpdateUnLockTime()
+    end
+end
+
+function RoleBagUI:Equiped(ind)
+    local data = LRoleDataMgr.MyHeroInfo
+    if data.EquipList[ind].m_id == 0 then
+        return
+    end
+    local itemValue = {
+        itemData = data.EquipList[ind],
+        isShowQualityBg = true,
+    }
+    self.m_pEquipLists[ind]:UpdateItem(itemValue)
+
+    if ind == 5 then--武器
+        self:ShowRoleModel()
+    end
+end
+
+function RoleBagUI:UnEquip(ind)
+    local data = LRoleDataMgr.MyHeroInfo
+    if data.EquipList[ind].m_id ~= 0 then
+        return
+    end
+    self.m_pEquipLists[ind]:UpdateItem(nil)
+    if ind == 5 then--武器
+        self:ShowRoleModel()
+    end
+end
+
+function RoleBagUI:UpdateBagCell(pos,item)
+    if item == nil then
+        return
+    end
+    local info = LRoleDataMgr.Equip.PackageList[pos]
+    if info == nil or info.m_id == 0 then
+        item:UpdateItem(nil)
+        return
+    end
+
+    local itemValue = {
+        itemData = LRoleDataMgr.Equip.PackageList[pos],
+        isShowQualityBg = true,
+        isShowNum = true
+    }
+    item:UpdateItem(itemValue)
+end
+
+--function RoleBagUI:CheckBagItemList(value)
+--    for i = 1, #self.m_pPackageList do
+--        if self.m_pPackageList[i] == value then
+--            return i
+--        end
+--    end
+--    return nil
+--end
+
+function RoleBagUI:GetItemIndex(idx)
+    for k,v in pairs(self.m_indexTable) do
+        if v == idx then
+            return k
+        end
+    end
+    return nil
+end
+
+--function RoleBagUI:ShowBag()
+--    for i = 1,#self.m_pItemLists do
+--        self:UpdateBagCell(i,self.m_pItemLists[i]) 
+--    end
+--end
+function RoleBagUI:UpdateBag(ind)
+    if ind == 0 then
+       self:RefreshIconItem()
+       --self:ShowBag()
+       return
+    end
+    local info = LRoleDataMgr.Equip.PackageList
+    if info[ind] == nil or info[ind].m_id == 0 then
+        -- 删除
+        local itemIndex = self:GetItemIndex(ind)  
+        if itemIndex ~= nil then
+            self:UpdateBagCell(ind,self.m_pItemLists[itemIndex])
+        end
+    else
+        --增、改
+        local itemIndex = self:GetItemIndex(ind)  
+        if itemIndex ~= nil then
+            self:UpdateBagCell(ind,self.m_pItemLists[itemIndex])
+            self:UpdateHuoYueBoxInfo(self.m_pItemLists[itemIndex])
+        end
+    end
+    --self.m_pRightTableView:reloadData()
+end
+
+function RoleBagUI:UpdateHuoYueBoxInfo(info)
+    -- body
+    -- dump(info, "UpdateHuoYueBoxInfo")
+    -- print("UpdateHuoYueBoxInfo 2222 =====>", info.m_pItem.m_id, info.m_pItem.m_type)
+    if info.m_pItem.m_type == AppDef.EItemType.EIT_HuoYueBox then
+        LRoleDataMgr.isUseHueYue = 1
+        LRoleDataMgr.alreadyUseTime = LRoleDataMgr.alreadyUseTime + 1
+        info.m_pItem.isUseHueYue = LRoleDataMgr.isUseHueYue
+        info.m_pItem.alreadyUseTime = LRoleDataMgr.alreadyUseTime
+        local extraDes
+        if LRoleDataMgr.isUseHueYue > 0 then
+            extraDes = string.format(GUITips.RSI_HUOYUELIHE_RES1, info.m_pItem.alreadyUseTime)
+        else
+            extraDes = string.format(GUITips.RSI_HUOYUELIHE_RES2, info.m_pItem.alreadyUseTime)
+        end
+        info.m_pItem.m_item.m_desc = info.m_pItem.m_item.m_desc .. extraDes
+    end
+end
+
+function RoleBagUI:UpdateUnlock(num)
+    local max = LRoleDataMgr:GetPacSize()
+    local min = max - num +1
+    for i = min,max do
+        self:UpdateBagGridLock(i) 
+    end
+end
+
+function RoleBagUI:InitData()
+    local panel = self.m_pUILayer:getChildByName("Panel_12")
+    --背包部分
+    local bagPanel = panel:getChildByName("RoleBag")
+    local btnPanel = bagPanel:getChildByName("BtnCheck")
+    self.m_pDelBtn =  btnPanel:getChildByName("DiscardBtn")--丢弃按钮
+    self.m_pSortBtn = btnPanel:getChildByName("ArrangeBtn")--整理按钮
+    --背包金钱
+    local moneyPanel = bagPanel:getChildByName("GoldCheck")
+    self.m_pMoneyLables = {}
+    self.m_pMoneyAddBtns= {}
+    local moneyIocns = {};
+    for i = 1,5 do
+        moneyIocns[i] = moneyPanel:getChildByName("GoldIcon" .. i)
+        self.m_pMoneyLables[i] = ccui.Helper:seekWidgetByName(moneyIocns[i],"Num")
+        self.m_pMoneyAddBtns[i] = moneyIocns[i]:getChildByName("AddBtn")
+        self.m_pMoneyAddBtns[i]:setTag(i)
+    end
+    --背包格
+    local viewPanel = bagPanel:getChildByName("BagCheck")
+    local rightView = viewPanel:getChildByName("BagCheck")
+    self.m_pGridCell = rightView:getChildByName("Row")
+    self.m_pGridCell:setVisible(false)
+    self.m_pGridCell:setEnabled(false)
+    rightView:setEnabled(false)
+    
+    self.m_pItemLists = {}
+    self:InitRightTabView(rightView)
+    self:RefreshIconItem()
+   
+    --装备栏部分
+    local equipPanel = panel:getChildByName("RoleEquip")
+    local rolePanel = equipPanel:getChildByName("Role")
+    self.m_pRoleModel = nil
+    self.m_pRoleNode = rolePanel:getChildByName("RoleNode")
+    self.m_pNameLabel = rolePanel:getChildByName("RoleName"):getChildByName("Name")
+    self.m_pPowerLabel = equipPanel:getChildByName("RolePower"):getChildByName("RolePowerBase"):getChildByName("PowerNum")
+
+    self.m_pEquipPanels = {}
+    self.m_pEquipLists = {}
+    for i = 1,LRoleData.MAX_EQUIP_NUM do
+        self.m_pEquipPanels[i] = equipPanel:getChildByName("EquipIcon" .. i)
+        self.m_pEquipPanels[i]:setTag(i)
+
+        table.insert(self.m_pEquipLists, ItemCellUI:New(self.m_pEquipPanels[i]))
+    end
+
+
+    local titleBtn = equipPanel:getChildByName("OtherBtns"):getChildByName("Button1")
+    self.worldLevelBtn=equipPanel:getChildByName("OtherBtns"):getChildByName("Button6")
+    local function OnBtnTitleButtonClick(sender)
+        LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.InitUI, "Role.RoleTitleUI", AppDef.UIType.FirstClassLayer)
+        self:SendMsg(LGameMsg.m_initUIMsg)
+    end
+    titleBtn:addClickEventListener(OnBtnTitleButtonClick)
+	self:MarkIntaractCObj(titleBtn)
+    local pHelpBtn = equipPanel:getChildByName("OtherBtns"):getChildByName("Button4")
+    pHelpBtn:addClickEventListener(function(sender)
+        self:helpButtonCallback(2)
+    end)
+	self:MarkIntaractCObj(pHelpBtn)
+    local function worldLevelBtnClick(sender)
+        LGameMsg.m_baseMsgWithOne:Change(LUIRoleDataChangeEvent.ClickBuffItem)
+        self:SendMsg(LGameMsg.m_baseMsgWithOne)
+        LuaNetSendMsg:QueryWorldLevel()   
+       --Utils:ShowWorldLevel()
+    end
+    self.worldLevelBtn:addClickEventListener(worldLevelBtnClick)
+    self:MarkIntaractCObj(self.worldLevelBtn)
+
+
+end
+
+function RoleBagUI:helpButtonCallback(num)
+    local type = num
+    local str
+    if type == 1 then 
+        str = GUITips.UI_Role_Base_Attr1..GUITips.UI_Role_High_Attr1 
+    elseif type == 2 then
+        str = string.format("%s%s%s%s%s%s", GUITips.UI_Role_Msg3, GUITips.UI_Role_Msg4, GUITips.UI_Role_Msg5, GUITips.UI_Role_Msg6, GUITips.UI_Role_Msg7, GUITips.UI_Role_Msg8) 
+    end
+    local function OKCallback()
+    end
+    local msgData = {
+        okCallback = OKCallback,
+        desc = str
+    }
+    LGameMsg.m_baseMsgWithOne:Change(LUIMsgBoxEvent.ShowMsgBox, msgData)
+    self:SendMsg(LGameMsg.m_baseMsgWithOne)
+end
+
+function RoleBagUI:ShowEquip()
+    local data = LRoleDataMgr.MyHeroInfo
+
+    for i = 1,LRoleData.MAX_EQUIP_NUM do
+        if data.EquipList[i].m_id ~= 0 and data.EquipList[i].m_item ~= nil then
+            local itemValue = {
+                itemData = data.EquipList[i],
+                isShowQualityBg = true,
+            }
+            self.m_pEquipLists[i]:UpdateItem(itemValue)
+            -- ItemQualityBack *EquipSpr = ItemQualityBack::create(&_HeroData.EquipList[i],false);
+            -- //获取坐标位
+            -- CCMenuItemImage *MenuItem = (CCMenuItemImage *)_Menu->getChildByTag(TAG_EQUIPDESC_TEXT_MIN + i);
+            -- EquipSpr->setPosition(MenuItem->getPosition());
+            -- this->addChild(EquipSpr,2,TAG_EQUIPDESC_TEXT_MIN + i);
+            -- _BkgSprite[i]->setVisible(false);
+        else
+            self.m_pEquipLists[i]:UpdateItem(nil)
+        end
+    end
+end
+
+function RoleBagUI:ShowRoleModel()
+    local data = LRoleDataMgr.MyHeroInfo
+    if self.m_pRoleModel == nil then
+        self.m_pRoleModel = ModelAniNode:create(AppDef.CEnum.ModelAniType.Hero, 
+                                            data.professional, 
+                                            data:GetWeaponId(), 
+                                            data.LightEffect,
+                                            data.WingsId,
+                                            data:GetHorseId(),
+                                            data:GetShenQiId())
+        self.m_pRoleNode:addChild(self.m_pRoleModel)
+    else
+        self.m_pRoleModel:InitAni(AppDef.CEnum.ModelAniType.Hero, 
+                                            data.professional, 
+                                            data:GetWeaponId(), 
+                                            data.LightEffect,
+                                            data.WingsId,
+                                            data:GetHorseId(),
+                                            data:GetShenQiId())
+    end
+    self.m_pRoleModel:PlayStand(0)
+    
+end
+
+function RoleBagUI:ShowRoleName()
+    self.m_pNameLabel:setString(LRoleDataMgr.MyHeroInfo.name)
+end
+
+function RoleBagUI:ShowPower()
+    self.m_pPowerLabel:setString(LRoleDataMgr.MyHeroInfo.zhanDouLi)
+end
+
+function RoleBagUI:ShoRoleInfo()
+    self:ShowRoleModel()
+    self:ShowRoleName()
+    self:ShowPower()
+    self:IsDisplayWorldLevelBtn()
+end
+
+
+
+function RoleBagUI:ShowMoney(t)
+    if t == nil then
+        self:ShowMoney(LUIRoleDataChangeEvent.TongBaoChanged)
+        self:ShowMoney(LUIRoleDataChangeEvent.BindTongBaoChanged)
+        self:ShowMoney(LUIRoleDataChangeEvent.MoneyChanged)
+        self:ShowMoney(LUIRoleDataChangeEvent.CompeteScoreChanged)
+        self:ShowMoney(LUIRoleDataChangeEvent.ShenHunChanged)
+        return
+    end
+    if t == LUIRoleDataChangeEvent.TongBaoChanged then
+        self.m_pMoneyLables[3]:setString(LRoleDataMgr.MyHeroInfo:GetDetailData().TongBao)
+    elseif t == LUIRoleDataChangeEvent.BindTongBaoChanged then
+        self.m_pMoneyLables[2]:setString(LRoleDataMgr.MyHeroInfo:GetDetailData().BindTongBao)
+    elseif t == LUIRoleDataChangeEvent.MoneyChanged then
+        self.m_pMoneyLables[1]:setString(LRoleDataMgr.MyHeroInfo:GetDetailData().Money)
+    elseif t == LUIRoleDataChangeEvent.CompeteScoreChanged then
+        self.m_pMoneyLables[5]:setString(LRoleDataMgr.MyHeroInfo:GetDetailData().CompeteScore)    
+    elseif t == LUIRoleDataChangeEvent.ShenHunChanged then
+        self.m_pMoneyLables[4]:setString(LRoleDataMgr.MyHeroInfo:GetDetailData().shenHun)
+    end
+end
+
+function RoleBagUI:AddTouchEvt()
+    local function AddBtnTouched(sender)--按钮（金钱+）点击
+        local ind = sender:getTag()
+        if ind == 1 or ind == 2 then
+            if Utils:CheckModelNotOpened(AppDef.EActivityID.EAID_SHAKEMONEYTREE,true) then
+                if ind == 1 then
+                    Utils:OpenShop(1,2386)
+                else
+                    Utils:ShowScrollTips(GUITips.RSI_ITEM_MSG_5)
+                end
+                return
+            end
+            LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.InitUI, "Activity.MoneyTreeMainUI",AppDef.UIType.FirstClassLayer)
+            self:SendMsg(LGameMsg.m_initUIMsg)
+        elseif ind == 3 then
+            Utils:OpenRechargeMainUI()  
+        elseif ind == 4 then
+            if Utils:CheckModelNotOpened(AppDef.EActivityID.EAID_TOWER) then
+                return
+            end
+            EnterBtnTouched(AppDef.EActivityID.EAID_TOWER)
+            LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.DeleteUI, "Role.RoleMainUI")
+            self:SendMsg(LGameMsg.m_initUIMsg)
+        elseif ind == 5 then
+            Utils:OpenFunction(AppDef.EModuleID.EMID_JINGJI)
+        end
+    end
+
+    for i=1,#self.m_pMoneyAddBtns do
+        self.m_pMoneyAddBtns[i]:addClickEventListener(AddBtnTouched) 
+		self:MarkIntaractCObj(self.m_pMoneyAddBtns[i])
+    end
+    
+    local function DelBtnTouched(sender)--按钮（丢弃）点击
+        --print("DelBtnTouched")
+    end
+
+    local function SortBtnTouched(sender)--按钮（整理）点击
+        --print("SortBtnTouched")
+        LuaNetSendMsg:QuerySortPackage()
+    end
+
+    self.m_pDelBtn:addClickEventListener(DelBtnTouched)
+	self:MarkIntaractCObj(self.m_pDelBtn)
+    self.m_pSortBtn:addClickEventListener(SortBtnTouched)
+	self:MarkIntaractCObj(self.m_pSortBtn)
+    local function EquipBtnTouched(sender)
+        local ind = sender:getTag()
+        
+        local data = LRoleDataMgr.MyHeroInfo.EquipList[ind]
+        --print("EquipBtnTouched",ind,data.m_id)
+        if data.m_id == 0 then
+            return
+        end
+        local userdata = 
+        {
+            itemType = "Equip",
+            itemData = data,
+            pos = ind,
+            profession = LRoleDataMgr.MyHeroInfo.professional
+        }
+        LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.ShowItemInfo, userdata)
+        self:SendMsg(LGameMsg.m_baseMsgWithOne)
+
+    end
+    for i = 1,LRoleData.MAX_EQUIP_NUM do
+        self.m_pEquipPanels[i]:addClickEventListener(EquipBtnTouched)
+		self:MarkIntaractCObj(self.m_pEquipPanels[i])
+    end
+end
+
+function RoleBagUI:RefreshIconItem()
+    self.m_indexTable = {}--key为m_pItemList索引,value为背包索引
+    local info = LRoleDataMgr.Equip.PackageList
+    local max = #info
+--    self.m_pPackageList = info
+--    for i = 1, max do
+--        if info[i].m_id ~= 0 then
+--            table.insert (self.m_pPackageList,info[i].m_pos)
+--        end
+--    end
+    self.m_curGridNum = math.ceil(max/5)
+    --self:ShowBag()
+    self.m_pRightTableView:reloadData()
+end
+
+function RoleBagUI:InitRightTabView(rightView)
+    local tableView = cc.TableView:create(rightView:getContentSize())
+    tableView:setDirection(cc.SCROLLVIEW_DIRECTION_VERTICAL)   --cc.SCROLLVIEW_DIRECTION_HORIZONTAL
+    tableView:setAnchorPoint(rightView:getAnchorPoint())
+    tableView:setPosition(rightView:getPosition())
+    tableView:setDelegate()
+    tableView:setSwallowsTouches(false)
+    tableView:setBounceable(false)
+    tableView:setVerticalFillOrder(cc.TABLEVIEW_FILL_TOPDOWN)
+    rightView:getParent():addChild(tableView)
+    
+    local function tableCellTouched(sender,cell)
+        --print("tableCellTouched",sender,cell,cell:getIdx())
+        self:RightTableCellTouched(cell)
+    end
+    local function cellSizeForTable(sender,idx)
+        local width = self.m_pGridCell:getContentSize().width
+        local height = self.m_pGridCell:getContentSize().height
+        --print("width=",width, "height",height)
+        return width, height
+    end
+    local function tableCellAtIndex(sender, idx)
+        return self:RightTableCellAtIndex(sender, idx)
+    end
+
+    local function numberOfCellsInTableView() 
+        return self.m_curGridNum
+    end
+
+    local function scrollViewDisScroll(view)
+        self.m_isDragging = view:isDragging()
+    end
+
+    --tableView:registerScriptHandler(tableCellTouched, cc.TABLECELL_TOUCHED)   --TableView被触摸的时候的回调，主要用于选择TableView中的Cell
+    tableView:registerScriptHandler(cellSizeForTable, cc.TABLECELL_SIZE_FOR_INDEX)   --此回调需要返回TableView中Cell的尺寸大小
+    tableView:registerScriptHandler(tableCellAtIndex, cc.TABLECELL_SIZE_AT_INDEX)   --此回调需要为TableView创建在某个位置的Cell
+    tableView:registerScriptHandler(numberOfCellsInTableView, cc.NUMBER_OF_CELLS_IN_TABLEVIEW)  --此回调需要返回TableView中Cell的数量
+
+    tableView:registerScriptHandler(scrollViewDisScroll,cc.SCROLLVIEW_SCRIPT_SCROLL)
+    --tableView:reloadData()
+    self.m_pRightTableView = tableView
+end
+
+
+
+--function RoleBagUI:RightTableCellTouched(cell)
+--    local ind = cell:getIdx()
+--    local cellChild = cell:getChildByTag(123)
+--    print("tableview touched " ..ind.." ") 
+--end 
+
+
+function RoleBagUI:RightTableCellAtIndex(sender, idx)
+
+    local function BagGridTouched(sender)--背包格点击
+        --背包格解锁
+        local function BagUnLock()
+            if self.m_unLockCnt == nil or self.m_unLockCnt <= 0 then return end
+            LuaNetSendMsg:SendOpenPackageReq(self.m_unLockCnt)
+        end
+        local function OnItemUse()
+            local function NumInputCallback(num)
+                if num == 0 then
+                   return
+                end
+                local item = LRoleDataMgr:GetPItemFromBagById(2928)
+                if item ~= nil and item.m_num > 0 then
+                   LuaNetSendMsg:SendItemUseReq(item.m_pos-1,num,0)
+                end
+            end
+
+            local item = LRoleDataMgr:GetPItemFromBagById(2928)
+            if item.m_num > 1 and LItemMgr:isNeedShowInputNumDialog(item.m_type) then
+                LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.ShowNumInputUI, {item.m_num,NumInputCallback})
+                self:SendMsg(LGameMsg.m_baseMsgWithOne)
+            end                       
+        end
+
+        local function OnCancelCallBack()
+            LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.DeleteUI, "Common.MsgBoxUI")
+            self:SendMsg(LGameMsg.m_initUIMsg)
+        end
+
+        if self.m_isDragging then
+            return
+        end
+        local index = sender:getTag()
+--        local index = self.m_pPackageList[ind]
+--        if index == self.m_selectIdx then
+--            return
+--        end
+        local info = LRoleDataMgr.Equip.PackageList
+        print("RightTableCellAtIndex ====> 1111111111111111111111", index, info[index].m_id)
+        if info == nil or info[index] == nil then return end
+        if info[index].m_id ~= 0 then
+            local userdata = {
+                itemType = "Bag",
+                itemData = LRoleDataMgr.Equip.PackageList[index],
+                pos = index,
+            }
+            --Tips弹出
+            LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.ShowItemInfo, userdata)
+            self:SendMsg(LGameMsg.m_baseMsgWithOne)
+        elseif index > LRoleDataMgr:GetPacSize() then
+--            --检查是否有扩容道具
+--            local item = LRoleDataMgr:GetPItemFromBagById(2928)
+--            --询问是否开启格子
+--            if item ~= nil then
+--                Utils:ShowDialogOKCancel(GUITips.RSI_ITEM_MSG_3,OnItemUse,nil)
+--            else  
+             self.m_unLockCnt = index - LRoleDataMgr:GetPacSize()
+             local info = LRoleDataMgr.Equip.PackageList
+             local count = #info - LRoleDataMgr:GetPacSize()
+             if self.m_unLockCnt > count then self.m_unLockCnt = count end
+             local str = Utils:JointString(GUITips.RSI_ITEM_MSG_4,self.m_unLockCnt*29*10,self.m_unLockCnt)
+             Utils:ShowDialogOKCancel(str,BagUnLock,nil)
+            --end
+
+        end
+    end
+
+    local cell = sender:dequeueCell()
+    local cellChild
+    if cell == nil then
+        cell = cc.TableViewCell:new()
+
+        cellChild = self.m_pGridCell:clone()
+
+        cellChild:setTag(123)
+        cellChild:setPosition(cc.p(0, 0))
+        cellChild:setVisible(true)
+        cellChild:setEnabled(true)
+        cell:addChild(cellChild)
+        cellChild:setTouchEnabled(false)
+        
+        for i=1,5 do
+            local bagGrid = cellChild:getChildByName("BagIcon"..i)
+            bagGrid:setSwallowTouches(false)
+            local index = idx*5+i
+            bagGrid:setTag(index)
+            local item = ItemCellUI:New(bagGrid)
+            item:SetIsNonAutoFree(true)
+            table.insert(self.m_pItemLists, item)
+	        bagGrid.userObject = #self.m_pItemLists
+--            self.m_pItemLists[tostring(index)] = ItemCellUI:New(bagGrid)
+--            self.m_pItemLists[tostring(index)]:SetIsNonAutoFree(true)
+            bagGrid:addClickEventListener(BagGridTouched)
+			self:MarkIntaractCObj(bagGrid)
+        end
+        
+    else
+        cellChild = cell:getChildByTag(123)
+
+        for i=1,5 do
+            local bagGrid = cellChild:getChildByName("BagIcon"..i)
+            local index = idx*5+i
+            bagGrid:setTag(index)
+        end
+    end
+    self:ShowRightCellInfo(cellChild, idx)
+    return cell
+end
+
+
+
+function RoleBagUI:ShowRightCellInfo(cellChild, idx)
+    --print("cell idx"..idx)
+    local min = idx * 5;
+    for i = 1,  5 do
+        local index = i+min
+        local bagGrid = cellChild:getChildByName("BagIcon"..i)
+        local num = bagGrid.userObject
+        local item = self.m_pItemLists[num]
+        --local pos = self.m_pPackageList[index];
+        --local info = LRoleDataMgr.Equip.PackageList[pos]
+        self:UpdateBagCell(index,item)
+        self:ShowBagGridLock(bagGrid,index)
+        self.m_indexTable[num] = index
+
+--        if info == nil or info.m_id == 0 then
+--            if item ~= nil then
+--               item:UpdateItem(nil)
+--               self:ShowBagGridLock(bagGrid,index)
+--            end
+--        else 
+--            if item ~= nil then
+--                 self:UpdateBagCell(index,item)
+--                 self:ShowBagGridLock(bagGrid,index)
+--            end
+--        end        
+    end
+end
+
+--更新解锁背包格
+function RoleBagUI:UpdateBagGridLock(index)
+    local idx = self:GetItemIndex(index)
+    if idx == nil then return end
+    local item = self.m_pItemLists[idx]
+    if item == nil then return end
+    local grid = item.m_pUILayer:getParent()
+    local pro = grid:getChildByTag(9999)
+    local lockImage = grid:getChildByName("CloseIcon")
+    if lockImage ~= nil then
+        lockImage:setVisible(false)
+    end
+    if pro ~= nil then
+        pro:setVisible(false)
+    end
+end
+
+--更新背包格倒计时
+function RoleBagUI:UpdateUnLockTime()
+    local max = LRoleDataMgr:GetPacSize()
+    local idx = self:GetItemIndex(max+1)
+    if idx == nil then return end
+    local item = self.m_pItemLists[idx]
+    if item == nil then return end
+    local grid = item.m_pUILayer:getParent()
+    self:ShowBagGridLock(grid,max+1)
+end
+
+
+function RoleBagUI:ShowBagGridLock(parent,idx)
+    if parent == nil then return end 
+    local pro = parent:getChildByTag(9999)
+    local cell = parent:getChildByName("CloseIcon")
+    self.m_openPackageNum = LRoleDataMgr:GetPacSize()
+    if idx <= self.m_openPackageNum then
+        cell:setVisible(false)
+        if  pro ~= nil then
+           pro:setVisible(false)
+        end
+        return
+    end
+    cell:setVisible(true)
+    if idx == self.m_openPackageNum +1 then          
+        local opTime = LRoleDataMgr.MyHeroInfo.nextOpenPackageTime
+		local t = 100*opTime/((self.m_openPackageNum - 25 + 1)*40*60)          
+        if pro == nil then
+            local unlockSprite = cc.Sprite:createWithSpriteFrame(AppDef.spriteFrameCache:getSpriteFrame("res/UI/ui_hecheng/ui_juese_icon_shijian.png"))
+            --unlockSprite:setTextureRect(cc.rect(0,0,88,88))
+            pro = cc.ProgressTimer:create(unlockSprite)	
+			pro:setPosition(0, 0)
+            pro:setAnchorPoint(cc.p(0,0))
+			pro:setType(kCCProgressTimerTypeRadial)--顺时针旋转
+			pro:setReverseProgress(true)
+			pro:setPercentage(t)--开始位置
+            pro:setTag(9999)
+			parent:addChild(pro)
+        else
+            pro:setPercentage(t)
+            pro:setVisible(true)
+        end
+    elseif pro ~= nil then
+        pro:setVisible(false)
+    end
+end
+function  RoleBagUI:IsDisplayWorldLevelBtn()
+    for k,v in pairs(LRoleDataMgr.MyHeroInfo.m_BufferList) do 
+        if  LRoleDataMgr.MyHeroInfo.level>=v.limitLevel  then 
+            if v.dic2<=0 then
+            self.worldLevelBtn:loadTextures("res/UI/ui_juese/ui_fenxiang_06.png","","",ccui.TextureResType.plistType)
+            else
+            self.worldLevelBtn:loadTextures("res/UI/ui_juese/ui_fenxiang_07.png","","",ccui.TextureResType.plistType)
+            end
+            self.worldLevelBtn:setVisible(true)
+            return
+        end
+    end       
+    self.worldLevelBtn:setVisible(false)
+end
+
+return RoleBagUI

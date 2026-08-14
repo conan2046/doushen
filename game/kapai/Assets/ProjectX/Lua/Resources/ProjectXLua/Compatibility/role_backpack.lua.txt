@@ -1,0 +1,479 @@
+-- 原 Role/Bag Lua 在 Unity 中运行所需的最小 Cocos、消息和数据边界。
+-- 这里不实现页签、装备、背包或弹窗业务；这些仍由原 View Lua 决定。
+
+local data = assert(__roleBackpackData, "role/backpack data bridge missing")
+
+function handler(owner, method)
+    return function(...) return method(owner, ...) end
+end
+
+ccui.TextureResType = ccui.TextureResType or { localType = 0, plistType = 1 }
+cc.p = cc.p or function(x, y) return { x = x, y = y } end
+cc.rect = cc.rect or function(x, y, width, height) return { x=x, y=y, width=width, height=height } end
+cc.pGetDistance = cc.pGetDistance or function(a, b)
+    local dx, dy = (a.x or 0) - (b.x or 0), (a.y or 0) - (b.y or 0)
+    return math.sqrt(dx * dx + dy * dy)
+end
+cc.rectContainsPoint = cc.rectContainsPoint or function(rect, point)
+    local x, y = point.x or 0, point.y or 0
+    return x >= rect.x and y >= rect.y and x <= rect.x + rect.width and y <= rect.y + rect.height
+end
+function performWithDelay(_, _, _)
+    -- Unity Button 的一次点击会由适配层连续派发 began/ended；ended 会取消长按动作。
+    -- 当前页不需要另建计时 GameObject，只保留原 Lua 要求的 action/tag 接口。
+    return __unityBridge:CreateNode()
+end
+cc.SCROLLVIEW_DIRECTION_VERTICAL = 1
+cc.TABLEVIEW_FILL_TOPDOWN = 1
+cc.TABLECELL_SIZE_FOR_INDEX = 1
+cc.TABLECELL_SIZE_AT_INDEX = 2
+cc.NUMBER_OF_CELLS_IN_TABLEVIEW = 3
+cc.SCROLLVIEW_SCRIPT_SCROLL = 4
+cc.Handler = cc.Handler or { EVENT_TOUCH_ENDED = 5 }
+cc.TableView = cc.TableView or {}
+function cc.TableView:create(size) local node=__unityBridge:CreateTableView(); node:setContentSize(size); return node end
+cc.TableViewCell = cc.TableViewCell or {}
+function cc.TableViewCell:new() return __unityBridge:CreateNode() end
+ccui.Text = ccui.Text or {}
+function ccui.Text:create(value, _, _) return __unityBridge:CreateText(value) end
+ccui.ImageView = ccui.ImageView or {}
+function ccui.ImageView:create(path, _)
+    local node = __unityBridge:CreateImage()
+    local quality = tonumber(string.match(path or "", "quality_(%d+)"))
+    if quality then
+        data:ApplyQualityTexture(node, quality)
+    else
+        local itemId = tonumber(string.match(path or "", "equip(%d+)"))
+        if itemId then data:ApplyItemTexture(node, itemId) end
+    end
+    return node
+end
+CCAysLabel = CCAysLabel or {}
+function CCAysLabel:createWithString(value, _, _, _) return __unityBridge:CreateText(value) end
+
+local function message()
+    return {
+        Change = function(self, msgId, value) self.msgId = msgId; self.value = value end,
+        ChangeWithMsgId = function(self, msgId, ...) self.msgId = msgId; self.value = {...} end,
+    }
+end
+
+LGameMsg = LGameMsg or {
+    m_baseMsgWithOne = message(),
+    m_initUIMsg = message(),
+    m_deleteUIMsg = message(),
+}
+LUIManager = LUIManager or {}
+function LUIManager:SendMsg(message) __unityBridge:RecordMessageDispatch(message) end
+LUIRoleEquipChangeEvent = { UnEquip=101, Equiped=102 }
+LUIRoleDataChangeEvent = {
+    AttrChanged=110, PowerChanged=111, TongBaoChanged=112, BindTongBaoChanged=113,
+    MoneyChanged=114, CompeteScoreChanged=115, ShenHunChanged=116, ClickBuffItem=117,
+    HeroModelChanged=118,
+}
+LUIBagEvent = { BagDataChanged=120, BagUnLock=121, RefreshUnLockTime=122, SelectTab=123, ResolveSucess=124 }
+LUIPetEvent = { PetResolveInfo=125, ResolveSucess=126, PetEquipResolveSuc=127, GotPetEquip=128 }
+LUILogicEvent = { changeNameSuc=130, InitUI=131, DeleteUI=132, ShowItemInfo=133, ShowNumInputUI=134 }
+LUIFClassBgEvent = { SetTitle=140, SetCloseCallback=141, AddTabBtn=142, SelectTab=143 }
+LUIMsgBoxEvent = { ShowMsgBox=150 }
+
+GUITips = GUITips or {
+    Common_None = "无", Item_Info_Attr178 = "物攻", Item_Info_Attr179 = "法攻",
+    UI_Title_Role_TabName1="人物", UI_Title_Role_TabName2="背包", UI_Title_Role_TabName3="合成",
+    UI_Title_Role_TabName4="炼化", UI_Title_Role_TabName5="分解",
+    UI_Role_Base_Attr1="基础属性", UI_Role_High_Attr1="高级属性",
+    UI_Role_Msg3="装备说明", UI_Role_Msg4="", UI_Role_Msg5="", UI_Role_Msg6="",
+    UI_Role_Msg7="", UI_Role_Msg8="",
+    Item_Power="战斗力", RSI_SELL_ITEMS_TIPS="售价：",
+    HeroPro1="镇国", HeroPro2="八景宫", HeroPro3="玉虚宫", HeroPro4="碧游宫",
+    HeroPro5="昆仑", HeroPro6="九黎", Item_Need_Zhongzu="需求职业：",
+    Item_Info_Cuilian_Attr="【淬炼属性】", Item_Info_Xilian_Attr="【洗炼属性】",
+    UI_Btn_Equip_PutOff="卸下", UI_Btn_Equip_PutOn="穿戴",
+    UI_Btn_Item_Discard="丢弃", UI_Btn_Item_Fenjie="分解", UI_Btn_Item_From="来源",
+    UI_Btn_Item_Hecheng="合成", UI_Btn_Item_Sale="出售", UI_Btn_Item_Use="使用",
+}
+UICOLOR_YELLOW_PALE = UICOLOR_YELLOW_PALE or {r=255,g=238,b=180}
+UICOLOR_PURPLE_TIPS = UICOLOR_PURPLE_TIPS or {r=210,g=140,b=255}
+UICOLOR_GRAY_TIPS = UICOLOR_GRAY_TIPS or {r=180,g=180,b=180}
+
+AppDef.UIType = { PopWindow=1, FirstClassLayer=2 }
+AppDef.MAX_PET_QUALITY = 4
+AppDef.MAX_PET_EQUIP_STAR = 6
+AppDef.spriteFrameCache = AppDef.spriteFrameCache or { addSpriteFrames=function(...) end }
+AppDef.EItemType = { EIT_HuoYueBox=-1, EITJieZhi_JieHun=-2 }
+-- 原 AppHeroDef.lua 的职业枚举。这里只补 Cocos 全局数据结构，不改原 ItemInfoUI 逻辑。
+AppDef.HeroPro = {
+    Zhenguo=1, Bajinggong=2, Yuxugong=3, Biyougong=4, Kunlun=5, Jiuli=6,
+}
+AppDef.CEnum = { ModelAniType = { Hero=1 } }
+AppDef.Pet = {
+    AttackType = { Physical=1, Magic=2 },
+    MaxEquipPosNum = 6,
+    MaxSuitTypeNum = 10,
+}
+AppDef.EAttrType = {
+    EAT_ATTACK=1, EAT_DEFENSE=2, EAT_MAGICD_EFENSE=3, EAT_HP=4, EAT_SPEED=5,
+    EAT_HIT=6, EAT_DODGE=7, EAT_CRIT=8, EAT_RESISIT_CRIT=9,
+    EAT_DAMAGE_RATE=19, EAT_WM_RATE=20, EAT_FM_RATE=21, EAT_CRIT_DAMAGE=22,
+    EAT_COUNTER_RATE=23, EAT_RCOUNTER_RATE=24, EAT_COUNTER_DAMAGE=25,
+    EAT_DOUBLE_RATE=26, EAT_RDOUBLE_RATE=27, EAT_DOUBLE_DAMAGE=28,
+    EAT_SHOCK_RATE=29, EAT_RSHOCK_RATE=30, EAT_SHOCK_DAMAGE=31,
+    EAT_FUMIANQIANGHUA=32, EAT_FUMIANDIKANG=33,
+}
+AppDef.ColorKuangArr = {
+    "quality_1", "quality_2", "quality_3", "quality_4", "quality_5",
+    "quality_6", "quality_7", "quality_8", "quality_8", "quality_8",
+}
+AppDef.FNT_NAMEC = ""
+AppDef.FNT_SIZE_M = 22
+AppDef.UIFONTSIZELB = 22
+function AppDef:GetItemQualityColor(quality)
+    local colors = {
+        {r=255,g=255,b=255}, {r=74,g=220,b=105}, {r=77,g=178,b=255}, {r=202,g=110,b=255},
+        {r=255,g=180,b=76}, {r=255,g=104,b=104}, {r=255,g=92,b=170}, {r=255,g=224,b=120},
+    }
+    return colors[quality or 1] or colors[1]
+end
+AppDef.EModuleID = { EMID_HERO=1, EMID_BEIBAO=2, EMID_HECHENG=3, EMID_SJEQUIP=4, EMID_JINGJI=5 }
+function AppDef:GetHeroProfessionalName(_) return data.ProfessionalName end
+function AppDef:ShowHeroProAttrImg(_, _) end
+
+Utils = Utils or {}
+-- 原 Utils:ShowAttrLabel 从 arrt_type.xml 取属性中文名，并写入名称和值。
+-- 当前最终 Prefab 的进阶属性行保留了导入时隐藏态，因此适配原函数时还需恢复
+-- 被实际填充的15行可见性；不修改 Prefab，也不显示源码明确冻结的第16行。
+local roleAttrNames = {
+    [1]="攻击", [2]="物防", [3]="法防", [4]="生命", [5]="速度",
+    [6]="命中", [7]="闪避", [8]="暴击", [9]="抗暴",
+    [19]="增伤率", [20]="物免率", [21]="法免率", [22]="暴击伤害",
+    [23]="反击率", [24]="抗反率", [25]="反击伤害", [26]="连击率",
+    [27]="抗连率", [28]="连击伤害", [29]="反震率", [30]="抗震率",
+    [31]="反震伤害", [32]="负面强化", [33]="负面抵抗",
+}
+local roleAttrTextStyleSource = nil
+function Utils:ShowAttrLabel(typeLabel, attrType, valueLabel, value)
+    local typeWidth = 0
+    if typeLabel ~= nil then
+        typeLabel:setVisible(true)
+        typeLabel:setString((roleAttrNames[attrType] or "") .. "：")
+        if roleAttrTextStyleSource == nil then roleAttrTextStyleSource = typeLabel end
+        typeLabel:copyRuntimeTextStyleFrom(roleAttrTextStyleSource)
+        typeWidth = typeLabel:fitRuntimeTextToPreferredWidth()
+    end
+    if valueLabel ~= nil then
+        valueLabel:setVisible(true)
+        valueLabel:setString(value or 0)
+        valueLabel:copyRuntimeTextStyleFrom(roleAttrTextStyleSource or typeLabel)
+        valueLabel:fitRuntimeTextToPreferredWidth()
+        if typeLabel ~= nil then valueLabel:setRuntimeTextPositionX(typeWidth) end
+    end
+    -- 33是本页最后一项进阶属性；完成一次基础+进阶刷新后释放窗口节点引用，
+    -- 避免动态窗口关闭后由全局兼容表保留已销毁对象。
+    if attrType == 33 then roleAttrTextStyleSource = nil end
+end
+function Utils:CheckModelNotOpened(_) return false end
+function Utils:InitUI(...) end
+function Utils:OpenFunction(...) end
+function Utils:ShowScrollTips(...) end
+function Utils:SafeLoadTexture(node, path, _)
+    local quality = tonumber(string.match(path or "", "quality_(%d+)"))
+    if quality then return data:ApplyQualityTexture(node, quality) end
+    return false
+end
+function Utils:AsyncLoadImg(node, path, callback)
+    local itemId = tonumber(string.match(path or "", "equip(%d+)"))
+    local loaded = itemId and data:ApplyItemTexture(node, itemId) or false
+    if callback then callback(nil) end
+    return loaded
+end
+function Utils:UnbindAsyncImg(_) end
+
+LRoleData = { MAX_EQUIP_NUM=8 }
+local function makeItem(itemId, itemType, number, position, equip)
+    if not itemId or itemId <= 0 then return { m_id=0, m_num=0, m_pos=position or 0, IsEquip=function() return false end } end
+    local baseTypes, baseValues = {}, {}
+    for attrType=1,9 do
+        local value = data:GetItemBaseAttribute(itemId, attrType)
+        if value and value > 0 then
+            table.insert(baseTypes, attrType)
+            table.insert(baseValues, value)
+        end
+    end
+    local item = {
+        m_id=itemId, m_type=itemType, m_num=number or 1, m_pos=position or 0,
+        m_quality=data:GetItemQuality(itemId), m_name=data:GetItemName(itemId),
+        m_desc=data:GetItemDescription(itemId), m_qhLevel=0, m_locked=false, m_targetPos=0,
+        m_roleLevel=data:GetItemRequiredLevel(itemId), m_from=data:GetItemOrigin(itemId), m_source={},
+        addCuiLianAttrNum=0, addCuiLianAttrType={}, addCuiLianAttrVal={},
+        addXiLianAttrNum=0, addXiLianAttrType={}, addXiLianAttrVal={},
+        m_item={ m_id=itemId, m_type=data:GetItemType(itemId), m_quality=data:GetItemQuality(itemId),
+                 m_pic=itemId, m_name=data:GetItemName(itemId), m_desc=data:GetItemDescription(itemId),
+                 m_sell=data:GetItemSell(itemId), m_source={}, m_from=data:GetItemOrigin(itemId),
+                 m_baseAttrTypes=baseTypes, m_baseAttrValues=baseValues },
+    }
+    function item:IsEquip() return equip == true end
+    return item
+end
+
+local detail = { attrs={}, hp=data.CurrentHp, hpKnown=data.CurrentHpKnown, exp=data.Experience,
+    Money=data.Money, BindTongBao=data.BindTongBao, TongBao=data.TongBao,
+    shenHun=data.ShenHun, CompeteScore=data.CompeteScore }
+for i=1,9 do detail.attrs[i] = data:GetBaseAttribute(i) end
+local advancedTypes = {19,20,21,22,23,25,24,26,28,27,29,31,30,32,33}
+for i=1,#advancedTypes do detail.attrs[advancedTypes[i]] = data:GetAdvancedBasisPoints(i) / 100 end
+
+local hero = {
+    id=data.RoleId, name=data.PlayerName, professional=data.Professional, level=data.Level,
+    zhanDouLi=data.CombatPower, attackType=data.AttackType, DetailData=detail,
+    LightEffect=0, WingsId=0, m_BufferList={}, nextOpenPackageTime=data.NextOpenPackageTime,
+    EquipList={},
+}
+function hero:GetWeaponId() return data:GetEquipItemId(5) end
+function hero:GetHorseId() return 0 end
+function hero:GetShenQiId() return 0 end
+function hero:GetDetailData() return self.DetailData end
+function hero:SendHeroModelChangedMsg()
+    LGameMsg.m_baseMsgWithOne:Change(LUIRoleDataChangeEvent.HeroModelChanged, self:GetWeaponId())
+    LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+end
+for slot=1,LRoleData.MAX_EQUIP_NUM do
+    local id = data:GetEquipItemId(slot)
+    hero.EquipList[slot] = makeItem(id, data:GetEquipType(slot), 1, slot, id > 0)
+end
+
+LRoleDataMgr = {
+    MyHeroInfo=hero,
+    Faction={Info={
+        id=data.FactionKnown and data.FactionId or -1,
+        rank=data.FactionKnown and data.FactionRank or 0,
+        name=data.FactionKnown and data.FactionName or "-",
+        isShowBPName=data.FactionKnown and data.ShowFactionName or false,
+    }},
+    Equip={PackageList={}},
+    -- 当前独立端尚未建立神将阵容存档时，原协议语义就是空列表，不能伪造测试神将。
+    Pet={petlist={}, followPetId=0},
+}
+-- 原协议 8 返回固定容量 PackageList，空格也有占位 PItem；不能只构造稀疏的
+-- 已占用格，否则原 RoleBagUI 使用 #PackageList 时会截断背包。
+for position=1,data.BagCapacity do
+    LRoleDataMgr.Equip.PackageList[position] = makeItem(0, 0, 0, position, false)
+end
+for index=0,data:GetBagItemCount()-1 do
+    local position = data:GetBagItemPosition(index)
+    LRoleDataMgr.Equip.PackageList[position + 1] = makeItem(
+        data:GetBagItemId(index), data:GetBagItemType(index), data:GetBagItemNum(index), position + 1,
+        data:GetBagItemIsEquip(index))
+end
+function LRoleDataMgr:GetPacSize() return data.BagCapacity end
+function LRoleDataMgr:GetPItemFromBagById(itemId)
+    for _, item in pairs(self.Equip.PackageList) do if item.m_id == itemId then return item end end
+end
+
+LItemMgr = {}
+function LItemMgr:getItem(itemId)
+    return { m_id=itemId, m_type=data:GetItemType(itemId), m_quality=data:GetItemQuality(itemId),
+             m_pic=itemId, m_name=data:GetItemName(itemId), m_desc=data:GetItemDescription(itemId),
+             m_sell=data:GetItemSell(itemId), m_source={}, m_from="", m_baseAttrTypes={}, m_baseAttrValues={} }
+end
+function LItemMgr:isNeedShowInputNumDialog(_) return true end
+function LItemMgr:CanUse(item) return item and data:GetItemCanUse(item.m_id) or false end
+function LItemMgr:CanDiscard(item) return item and not data:GetItemIsEquipment(item.m_id) or false end
+function LItemMgr:IsResolveItem(itemId) return data:GetItemResolveTargetId(itemId) > 0 end
+function LItemMgr:GetCompoundItemTargetId(itemId) return data:GetItemCompoundTargetId(itemId) end
+function LItemMgr:IsCompoundItem(itemId) return data:GetItemCompoundTargetId(itemId) > 0 end
+function LItemMgr:IsEquip(itemType)
+    return itemType == 1 or itemType == 31 or itemType == 41 or itemType == 51 or
+           itemType == 61 or itemType == 71 or itemType == 81 or itemType == 91
+end
+function LItemMgr:CalcFTP(item) return item and data:GetItemBasePower(item.m_id) or 0 end
+function LItemMgr:GetQiangHuaVal(...) return 0 end
+function LItemMgr:IsGiftBox(itemId) return data:GetItemCanUse(itemId) end
+
+LDataConstMgr = {}
+function LDataConstMgr:GetItemAttrName(attrType, _) return data:GetAttributeName(attrType) end
+-- 原 AppHeroDef.lua::HeroExp 的100级完整表。人物页仍由原 RoleAttrUI.lua
+-- 按等级索引；这里只补齐单机兼容数据，不在 C# 重写经验显示逻辑。
+local heroExp = {
+    45000,60000,75000,90000,105000,120000,135000,150000,165000,180000,195000,210000,225000,240000,255000,270000,285000,300000,
+    315000,330000,345000,360000,375000,390000,405000,420000,435000,450000,465000,520000,503500,510000,525000,537500,550000,570000,
+    610000,615000,620000,1102500,1157000,1709000,2280000,3000000,3290000,3360000,1746495,1822500,1858150,1932800,1969200,2005600,2042000,
+    3688320,2744700,2900550,2949525,2998500,3047475,4540750,3585510,3641280,3697050,3752820,5366140,4496440,4561270,4626100,6668710,5758240,
+    5836660,8660840,5993500,6071920,9004820,16871600,25033200,33392000,41948000,50701200,32534250,48748500,65332500,82286250,99609750,67596000,
+    101858250,136860000,172601250,209082000,106355250,160514250,215782500,272160000,329646750,148812000,224716500,302100000,380962500,461304000,
+}
+function LDataConstMgr:GetHeroLevelUpExp(level) return heroExp[level] or 100 end
+-- 最终 RoleCharacterPage 已移除宠物装备套装筛选的可视下拉框，但原
+-- PetEquipResolveUI 初始化仍会读取 1..10 的套装配置来填充逻辑选项。
+-- 当前独立服尚未接入宠物装备配置表；返回 nil 保持原客户端“配置不存在则
+-- 不写名称”的分支，不能在兼容层伪造套装数据。
+function LDataConstMgr:GetPetSuitCfgData(_) return nil end
+
+ModelAniNode = {}
+function ModelAniNode:create(...) return __unityBridge:CreateRoleModelProxy(...) end
+
+-- 原服务器1004始终提供当前生命；单机冻结快照没有该字段。保持原
+-- RoleAttrUI 为唯一显示控制者，只在 Lua 兼容层为“来源未知”增加明确分支，
+-- 避免把桥接占位0误显示成角色死亡。
+function ProjectXApplyRoleAttrCompatibility(roleAttr)
+    if roleAttr == nil or roleAttr.__projectXStandalonePatched then return end
+    roleAttr.__projectXStandalonePatched = true
+    local sourceSetAttrPanelVisible = roleAttr.SetAttrPanelVisible
+    function roleAttr:SetAttrPanelVisible()
+        sourceSetAttrPanelVisible(self)
+        -- 最终Prefab子节点的普通setVisible受布局保护；属性页签是已审计的真实业务显隐，
+        -- 必须显式维持“基础/进阶只显示一个”的原Lua不变量。
+        local showBase = self.m_curAttrInd == 1
+        self.m_pAttr1Panel:setRuntimeVisible(showBase)
+        self.m_pAttr2Panel:setRuntimeVisible(not showBase)
+    end
+    local sourceSetCurAttrTab = roleAttr.SetCurAttrTab
+    function roleAttr:SetCurAttrTab(ind)
+        sourceSetCurAttrTab(self, ind)
+        -- 即使重复点击当前页签，仍重放显隐状态，修复外部刷新后状态漂移。
+        self:SetAttrPanelVisible()
+    end
+    local sourceShowEquip = roleAttr.ShowEquip
+    function roleAttr:ShowEquip()
+        sourceShowEquip(self)
+        -- 原客户端、协议和单机存档的装备位上限均为8。EquipIcon9/10只是导入Prefab
+        -- 中无Lua绑定、无数据来源、无点击事务的遗留占位，不能伪造装备数据。
+        local equipPanel = self.m_pEquipPanels[1] and self.m_pEquipPanels[1]:getParent() or nil
+        if equipPanel ~= nil then
+            local slot9 = equipPanel:getChildByName("EquipIcon9")
+            local slot10 = equipPanel:getChildByName("EquipIcon10")
+            if slot9 ~= nil then slot9:setRuntimeVisible(false) end
+            if slot10 ~= nil then slot10:setRuntimeVisible(false) end
+        end
+    end
+    local sourceShowRoleName = roleAttr.ShowRoleName
+    function roleAttr:ShowRoleName()
+        sourceShowRoleName(self)
+        -- RoleName/Name是竖排容器；姓名内容仍由原Lua读取，只做一字符一行的Prefab适配。
+        self.m_pNameLabel:setRuntimeVerticalText(LRoleDataMgr.MyHeroInfo.name)
+    end
+    local sourceShowBaseAttr = roleAttr.ShowBaseAttr
+    function roleAttr:ShowBaseAttr()
+        sourceShowBaseAttr(self)
+        -- 原ShowBaseAttr的第一行攻击属性是单独赋值，未经过Utils:ShowAttrLabel。
+        -- 用第二行已经统一的样式补齐第一行，避免基本页仍残留Best Fit缩字。
+        local typeLabel = self.m_pAttr1TypeLabels[1]
+        local valueLabel = self.m_pAttr1ValueLabels[1]
+        local styleSource = self.m_pAttr1TypeLabels[2]
+        if typeLabel ~= nil and valueLabel ~= nil and styleSource ~= nil then
+            typeLabel:copyRuntimeTextStyleFrom(styleSource)
+            local typeWidth = typeLabel:fitRuntimeTextToPreferredWidth()
+            valueLabel:copyRuntimeTextStyleFrom(styleSource)
+            valueLabel:fitRuntimeTextToPreferredWidth()
+            valueLabel:setRuntimeTextPositionX(typeWidth)
+        end
+    end
+    local sourceShowAdvanceAttr = roleAttr.ShowAdvanceAttr
+    function roleAttr:ShowAdvanceAttr()
+        sourceShowAdvanceAttr(self)
+        -- 进阶背景与边框保持最终Prefab基准，仅把15行文字整体下移12像素，
+        -- 避免第一行压进页签边框；每个动态窗口只应用一次，刷新不会累积偏移。
+        if not self.__projectXTypographyOffsetApplied then
+            for i = 1, 15 do
+                if self.m_pAttr2TypeLabels[i] ~= nil then
+                    self.m_pAttr2TypeLabels[i]:offsetRuntimeLayoutPositionY(-12)
+                end
+            end
+            self.__projectXTypographyOffsetApplied = true
+        end
+    end
+    local sourceShowRoleHp = roleAttr.ShowRoleHp
+    function roleAttr:ShowRoleHp()
+        local role = LRoleDataMgr.MyHeroInfo
+        if role ~= nil and role.DetailData ~= nil and role.DetailData.hpKnown == false then
+            local maxHp = role.DetailData.attrs[AppDef.EAttrType.EAT_HP] or 0
+            self.m_pHpLabel:setString("-/" .. maxHp)
+            self.m_pHpBar:setPercent(0)
+            return
+        end
+        return sourceShowRoleHp(self)
+    end
+end
+
+local function syncRoleInventory()
+    data:Reload()
+    hero.zhanDouLi = data.CombatPower
+    detail.Money, detail.shenHun = data.Money, data.ShenHun
+    hero.EquipList = {}
+    for slot=1,LRoleData.MAX_EQUIP_NUM do
+        local id = data:GetEquipItemId(slot)
+        hero.EquipList[slot] = makeItem(id, data:GetEquipType(slot), 1, slot, id > 0)
+    end
+    LRoleDataMgr.Equip.PackageList = {}
+    for position=1,data.BagCapacity do
+        LRoleDataMgr.Equip.PackageList[position] = makeItem(0, 0, 0, position, false)
+    end
+    for index=0,data:GetBagItemCount()-1 do
+        local position = data:GetBagItemPosition(index)
+        LRoleDataMgr.Equip.PackageList[position + 1] = makeItem(
+            data:GetBagItemId(index), data:GetBagItemType(index), data:GetBagItemNum(index),
+            position + 1, data:GetBagItemIsEquip(index))
+    end
+end
+
+local transactionErrors = {
+    BAG_FULL="背包已满",
+    WRONG_PROFESSION="职业不符，无法穿戴",
+    INVALID_BAG_POSITION="背包位置无效",
+    NOT_EQUIPMENT="该位置没有可穿戴装备",
+    INVALID_EQUIPMENT_TYPE="装备部位无效",
+    INVALID_EQUIPMENT_SLOT="装备槽无效",
+    EMPTY_EQUIPMENT_SLOT="该装备槽为空",
+    INVALID_TRANSACTION_ID="事务编号无效",
+    SAVE_FAILED="存档失败，本次操作未生效",
+}
+
+local function dispatchTransactionError(code)
+    LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.ShowSrcollTips or 135,
+        transactionErrors[code] or code)
+    LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+end
+
+local function dispatchEquipSuccess(eventId)
+    if data.LastTransactionReplayed then return end
+    local slot = data.LastTransactionSlot
+    syncRoleInventory()
+    LGameMsg.m_baseMsgWithOne:Change(eventId, slot)
+    LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+    LGameMsg.m_baseMsgWithOne:Change(LUIBagEvent.BagDataChanged, data.LastDisplacedBagPosition)
+    LUIManager:SendMsg(LGameMsg.m_baseMsgWithOne)
+    if slot == 5 then hero:SendHeroModelChangedMsg() end
+end
+
+LuaNetSendMsg = {
+    QueryWorldLevel=function() end,
+    SendOpenPackageReq=function() end,
+    QuerySortPackage=function(_)
+        data:SortBag(); syncRoleInventory()
+    end,
+    QueryPutOnEquip=function(_, position)
+        local errorCode = data:PutOnEquipment(data:CreateTransactionId(), position)
+        if errorCode == "" then dispatchEquipSuccess(LUIRoleEquipChangeEvent.Equiped)
+        else dispatchTransactionError(errorCode) end
+    end,
+    QueryPutOffEquip=function(_, position)
+        local errorCode = data:PutOffEquipment(data:CreateTransactionId(), position)
+        if errorCode == "" then dispatchEquipSuccess(LUIRoleEquipChangeEvent.UnEquip)
+        else dispatchTransactionError(errorCode) end
+    end,
+    SendDiscardItemReq=function(_, position, amount)
+        data:DiscardItem(position, amount); syncRoleInventory()
+    end,
+    SendSellItemReq=function(_, position, amount)
+        data:SellItem(position, amount); syncRoleInventory()
+    end,
+    SendItemUseReq=function(_, position, amount, _)
+        data:UseItem(position, amount); syncRoleInventory()
+    end,
+    QuerySynthesisItem=function(_, position, operation)
+        data:SynthesizeItem(position, operation); syncRoleInventory()
+    end,
+    QueryResolveItem=function() end,
+    QueryResolvePet=function() end,
+    QueryPetEquip=function() end,
+    SendPetEquipFenjieReq=function() end,
+}

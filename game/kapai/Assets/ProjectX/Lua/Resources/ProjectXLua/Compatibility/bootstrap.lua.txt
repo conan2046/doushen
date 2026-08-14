@@ -5,11 +5,33 @@ function cc.CSLoader:createNode(path)
     return __unityBridge:LoadCsb(path)
 end
 
+cc.Node = cc.Node or {}
+function cc.Node:create()
+    return __unityBridge:CreateNode()
+end
+cc.size = cc.size or function(width, height) return { width = width, height = height } end
+
+cc.DelayTime = cc.DelayTime or {}
+function cc.DelayTime:create(seconds) return function() end end
+cc.CallFunc = cc.CallFunc or {}
+function cc.CallFunc:create(callback) return callback end
+cc.Sequence = cc.Sequence or {}
+function cc.Sequence:create(...)
+    local actions = {...}
+    return function()
+        for i = 1, #actions do if actions[i] then actions[i]() end end
+    end
+end
+
 ccui = ccui or {}
 ccui.Helper = ccui.Helper or {}
 
 function ccui.Helper:doLayout(node)
     return node ~= nil
+end
+
+function ccui.Helper:seekWidgetByName(node, name)
+    return node and node:seekWidgetByName(name) or nil
 end
 
 AppDef = AppDef or {}

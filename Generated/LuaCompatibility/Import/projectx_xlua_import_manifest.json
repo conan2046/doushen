@@ -1,6 +1,6 @@
 {
   "schema": "projectx-xlua-import-manifest-v2",
-  "generated_at": "2026-08-13T14:57:47+08:00",
+  "generated_at": "2026-08-14T06:18:43+08:00",
   "xlua": {
     "repository": "https://github.com/Tencent/xLua.git",
     "tag": "v2.1.16",
@@ -65,6 +65,66 @@
       "source": "View/Pet/PetEquipSubUI.lua",
       "source_sha256": "B7686EB35B9381AA996481CC7E36E3BCC9EB2EF618F7D835B217CDA2872C6E78",
       "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Pet/PetEquipSubUI.lua.txt"
+    },
+    {
+      "module": "View.Role.RoleMainUI",
+      "source": "View/Role/RoleMainUI.lua",
+      "source_sha256": "F11543F20A04182BDA8AF0B8233D9032254F8D3F25187243C76BE2949A320126",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Role/RoleMainUI.lua.txt"
+    },
+    {
+      "module": "View.Role.RoleAttrUI",
+      "source": "View/Role/RoleAttrUI.lua",
+      "source_sha256": "1A2BED1530AA1AEB70783728CD164C3FB1C2D325B4808AB58E7C2741ED46DBC0",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Role/RoleAttrUI.lua.txt"
+    },
+    {
+      "module": "View.Role.RoleBagUI",
+      "source": "View/Role/RoleBagUI.lua",
+      "source_sha256": "0102B5E18D885D5BBA1F189AF5E1673BEB6C61321F4183591AAF36507BDD8BCD",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Role/RoleBagUI.lua.txt"
+    },
+    {
+      "module": "View.Role.RoleSynthesisUI",
+      "source": "View/Role/RoleSynthesisUI.lua",
+      "source_sha256": "28AF13B3CBE21CC17A63847E007AEECF4F54543D22D525DCB8EC9779FAF6481E",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Role/RoleSynthesisUI.lua.txt"
+    },
+    {
+      "module": "View.Role.RoleResolve",
+      "source": "View/Role/RoleResolve.lua",
+      "source_sha256": "35472F4AE6A20374507524578DC522EC3C1DE41D128ADAFB2C33CCFA49123062",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Role/RoleResolve.lua.txt"
+    },
+    {
+      "module": "View.Role.PetEquipResolveUI",
+      "source": "View/Role/PetEquipResolveUI.lua",
+      "source_sha256": "BD37A6290EFFFA92CB7F44578B4513B4EF5A390EFCD023E2829802BB15ADD796",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Role/PetEquipResolveUI.lua.txt"
+    },
+    {
+      "module": "View.Common.ItemInfoUI",
+      "source": "View/Common/ItemInfoUI.lua",
+      "source_sha256": "6A6BF1F84FB9625137357C85DECDBA123F685FCD68C21A0713E35DBA49ED4636",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Common/ItemInfoUI.lua.txt"
+    },
+    {
+      "module": "View.Common.InputNumUI",
+      "source": "View/Common/InputNumUI.lua",
+      "source_sha256": "D9120CA26FA901B9188B05BB91B756C3272FF9AD0DA56B6DA1AE6DF2BDC69B1F",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Common/InputNumUI.lua.txt"
+    },
+    {
+      "module": "View.Shop.ShopDef",
+      "source": "View/Shop/ShopDef.lua",
+      "source_sha256": "374E9776B3ACB34D101EC590E031EC8709845B9654BEA1CFBD5FF1CE184C8B67",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Shop/ShopDef.lua.txt"
+    },
+    {
+      "module": "View.Global.ItemCellUI",
+      "source": "View/Global/ItemCellUI.lua",
+      "source_sha256": "A7C8969F2B419757A4C09F12855EFDAE24013AA49521C088512EBC9C65C48101",
+      "destination": "Assets/ProjectX/Lua/Resources/ProjectXLua/View/Global/ItemCellUI.lua.txt"
     }
   ],
   "files": [
@@ -1129,6 +1189,96 @@
       "destination_sha256": "B7686EB35B9381AA996481CC7E36E3BCC9EB2EF618F7D835B217CDA2872C6E78",
       "copy_verified": true,
       "bytes": 47605
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Role\\RoleMainUI.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Role\\RoleMainUI.lua.txt",
+      "source_sha256": "F11543F20A04182BDA8AF0B8233D9032254F8D3F25187243C76BE2949A320126",
+      "destination_sha256": "F11543F20A04182BDA8AF0B8233D9032254F8D3F25187243C76BE2949A320126",
+      "copy_verified": true,
+      "bytes": 6960
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Role\\RoleAttrUI.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Role\\RoleAttrUI.lua.txt",
+      "source_sha256": "1A2BED1530AA1AEB70783728CD164C3FB1C2D325B4808AB58E7C2741ED46DBC0",
+      "destination_sha256": "1A2BED1530AA1AEB70783728CD164C3FB1C2D325B4808AB58E7C2741ED46DBC0",
+      "copy_verified": true,
+      "bytes": 22604
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Role\\RoleBagUI.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Role\\RoleBagUI.lua.txt",
+      "source_sha256": "0102B5E18D885D5BBA1F189AF5E1673BEB6C61321F4183591AAF36507BDD8BCD",
+      "destination_sha256": "0102B5E18D885D5BBA1F189AF5E1673BEB6C61321F4183591AAF36507BDD8BCD",
+      "copy_verified": true,
+      "bytes": 26758
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Role\\RoleSynthesisUI.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Role\\RoleSynthesisUI.lua.txt",
+      "source_sha256": "28AF13B3CBE21CC17A63847E007AEECF4F54543D22D525DCB8EC9779FAF6481E",
+      "destination_sha256": "28AF13B3CBE21CC17A63847E007AEECF4F54543D22D525DCB8EC9779FAF6481E",
+      "copy_verified": true,
+      "bytes": 22889
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Role\\RoleResolve.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Role\\RoleResolve.lua.txt",
+      "source_sha256": "35472F4AE6A20374507524578DC522EC3C1DE41D128ADAFB2C33CCFA49123062",
+      "destination_sha256": "35472F4AE6A20374507524578DC522EC3C1DE41D128ADAFB2C33CCFA49123062",
+      "copy_verified": true,
+      "bytes": 30583
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Role\\PetEquipResolveUI.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Role\\PetEquipResolveUI.lua.txt",
+      "source_sha256": "BD37A6290EFFFA92CB7F44578B4513B4EF5A390EFCD023E2829802BB15ADD796",
+      "destination_sha256": "BD37A6290EFFFA92CB7F44578B4513B4EF5A390EFCD023E2829802BB15ADD796",
+      "copy_verified": true,
+      "bytes": 31636
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Common\\ItemInfoUI.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Common\\ItemInfoUI.lua.txt",
+      "source_sha256": "6A6BF1F84FB9625137357C85DECDBA123F685FCD68C21A0713E35DBA49ED4636",
+      "destination_sha256": "6A6BF1F84FB9625137357C85DECDBA123F685FCD68C21A0713E35DBA49ED4636",
+      "copy_verified": true,
+      "bytes": 53471
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Common\\InputNumUI.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Common\\InputNumUI.lua.txt",
+      "source_sha256": "D9120CA26FA901B9188B05BB91B756C3272FF9AD0DA56B6DA1AE6DF2BDC69B1F",
+      "destination_sha256": "D9120CA26FA901B9188B05BB91B756C3272FF9AD0DA56B6DA1AE6DF2BDC69B1F",
+      "copy_verified": true,
+      "bytes": 3312
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Shop\\ShopDef.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Shop\\ShopDef.lua.txt",
+      "source_sha256": "374E9776B3ACB34D101EC590E031EC8709845B9654BEA1CFBD5FF1CE184C8B67",
+      "destination_sha256": "374E9776B3ACB34D101EC590E031EC8709845B9654BEA1CFBD5FF1CE184C8B67",
+      "copy_verified": true,
+      "bytes": 1213
+    },
+    {
+      "kind": "original-lua-allowlist",
+      "source": "D:\\xuancai\\Project-kapai\\client\\ProjectX\\src\\View\\Global\\ItemCellUI.lua",
+      "destination": "D:\\xuancai\\Project-kapai\\unity_game\\game\\kapai\\Assets\\ProjectX\\Lua\\Resources\\ProjectXLua\\View\\Global\\ItemCellUI.lua.txt",
+      "source_sha256": "A7C8969F2B419757A4C09F12855EFDAE24013AA49521C088512EBC9C65C48101",
+      "destination_sha256": "A7C8969F2B419757A4C09F12855EFDAE24013AA49521C088512EBC9C65C48101",
+      "copy_verified": true,
+      "bytes": 16244
     }
   ]
 }
