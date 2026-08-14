@@ -96,6 +96,14 @@ namespace ProjectX.Migration
         public int CurrentLevel => profile == null ? 0 : profile.level;
         public bool IsFunctionPanelExpanded => functionPanelExpanded;
 
+        /// <summary>装备穿脱重算后刷新主 HUD 战力；基础 Profile 仍由原数据源加载。</summary>
+        public void SetRuntimeCombatPower(int value)
+        {
+            if (profile == null) Load();
+            profile.combatPower = value;
+            SetText("Layer/Main_UI/Head/bg_CombatEffetiveness/Value", value.ToString());
+        }
+
         public void Configure(GameObject sourceHud, TextAsset sourceProfile, TextAsset sourceCatalog, Sprite[] headSprites)
         {
             hud = sourceHud;

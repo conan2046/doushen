@@ -29,6 +29,16 @@ ORIGINAL_LUA = (
     ("View.TouchUI", Path("View/TouchUI.lua")),
     ("View.Pet.PetUIDef", Path("View/Pet/PetUIDef.lua")),
     ("View.Pet.PetEquipSubUI", Path("View/Pet/PetEquipSubUI.lua")),
+    ("View.Role.RoleMainUI", Path("View/Role/RoleMainUI.lua")),
+    ("View.Role.RoleAttrUI", Path("View/Role/RoleAttrUI.lua")),
+    ("View.Role.RoleBagUI", Path("View/Role/RoleBagUI.lua")),
+    ("View.Role.RoleSynthesisUI", Path("View/Role/RoleSynthesisUI.lua")),
+    ("View.Role.RoleResolve", Path("View/Role/RoleResolve.lua")),
+    ("View.Role.PetEquipResolveUI", Path("View/Role/PetEquipResolveUI.lua")),
+    ("View.Common.ItemInfoUI", Path("View/Common/ItemInfoUI.lua")),
+    ("View.Common.InputNumUI", Path("View/Common/InputNumUI.lua")),
+    ("View.Shop.ShopDef", Path("View/Shop/ShopDef.lua")),
+    ("View.Global.ItemCellUI", Path("View/Global/ItemCellUI.lua")),
 )
 
 

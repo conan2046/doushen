@@ -1,0 +1,606 @@
+--[[
+lua里面的游戏逻辑控制
+]]
+
+local RoleAttrUI = LUIBase:New()
+RoleAttrUI.__index = RoleAttrUI
+--local this = LTcpSocket
+function RoleAttrUI:New()
+	local o = LUIBase:New()
+	setmetatable(o,RoleAttrUI)	
+    o:Init()
+	return o
+end
+
+
+function RoleAttrUI:Init()
+    --self.m_pNode = cc.Node:create()
+
+    self.m_pUILayer = cc.CSLoader:createNode("csd/RoleLayer.csb")
+    self.m_pUILayer:setContentSize(AppDef.frameSize)
+    ccui.Helper:doLayout(self.m_pUILayer)
+   -- self:addChild(self.m_pUILayer)
+   local function onNodeEvent(event)        
+        if "exit" == event then
+            self:onExit()
+        end
+    end
+    self.m_pUILayer:registerScriptHandler(onNodeEvent)
+    self:RegistMsgs()
+    self:InitData()
+    self:AddTouchEvt()
+    self:ShowAttr()
+    self:ShowEquip()
+    self:SetCurAttrTab(1)
+
+end
+
+--[[
+注册UI消息
+]]
+function RoleAttrUI:RegistMsgs()
+    self.msgIds = 
+    {
+        LUIRoleEquipChangeEvent.UnEquip,
+        LUIRoleEquipChangeEvent.Equiped,
+        LUIRoleDataChangeEvent.AttrChanged,
+        LUILogicEvent.changeNameSuc,
+    }
+    self:RegistSelf(self,self.msgIds)
+end
+
+function RoleAttrUI:ProcessEvent(msg)
+    if msg.msgId == LUIRoleEquipChangeEvent.UnEquip then
+        self:UnEquip(msg.value)
+    elseif msg.msgId == LUIRoleEquipChangeEvent.Equiped then
+        self:Equiped(msg.value)
+    elseif msg.msgId == LUIRoleDataChangeEvent.AttrChanged then
+        self:ShowAttr()
+    elseif msg.msgId == LUILogicEvent.changeNameSuc then
+        self:ShowRoleName()
+    end
+end
+
+function RoleAttrUI:Equiped(ind)
+    local data = LRoleDataMgr.MyHeroInfo
+    if data.EquipList[ind].m_id == 0 then
+        return
+    end
+    local itemValue = {
+        itemData = data.EquipList[ind],
+        isShowQualityBg = true,
+    }
+    self.m_pEquipLists[ind]:UpdateItem(itemValue)
+    if ind == 5 then--武器
+        self:ShowRoleModel()
+    end
+end
+
+function RoleAttrUI:UnEquip(ind)
+    local data = LRoleDataMgr.MyHeroInfo
+    if data.EquipList[ind].m_id ~= 0 then
+        return
+    end
+    self.m_pEquipLists[ind]:UpdateItem(nil)
+
+    if ind == 5 then--武器
+        self:ShowRoleModel()
+    end
+end
+
+function RoleAttrUI:onExit()
+    self:Destory()
+    self.m_pUILayer = nil
+    self.m_pEquipPanels = {}
+    self.m_pEquipLists = {}
+    for i = 1,LRoleData.MAX_EQUIP_NUM do
+        self.m_pEquipPanels[i] = nil
+        self.m_pEquipLists[i] = nil
+    end
+    self.m_pEquipPanels = nil
+    self.m_pEquipLists = nil
+    self.m_pIdLabel = nil
+    self.m_pLvLabel = nil
+    self.m_pFunctionLabel = nil
+    self.m_pHpBar = nil
+    self.m_pHpLabel = nil
+    self.m_pExpBar = nil
+    self.m_pAttr1Panel = nil
+    self.m_pAttr2Panel = nil
+    self.m_pAttr1TypeLabels = nil
+    self.m_pAttr2TypeLabels = nil
+    self.m_pAttr1ValueLabels = nil
+    self.m_pAttr2ValueLabels = nil
+    self.m_pAttr1Btn = nil
+    self.m_pAttr2Btn = nil
+    self.m_curAttrInd = nil
+    self.m_pRoleModel = nil
+    self.m_pNameLabel = nil
+    self.m_pPowerLabel = nil
+end
+
+function RoleAttrUI:InitData()
+    local panel = self.m_pUILayer:getChildByName("Panel_12")
+    local attrPanel = panel:getChildByName("RoleAttribute")
+    local baseAttrPanel = attrPanel:getChildByName("Attribute1")
+    self.m_pIdLabel = baseAttrPanel:getChildByName("IDNum")
+    self.m_pLvLabel = baseAttrPanel:getChildByName("RoleLevelNum")
+    self.m_pZhiyeImg = baseAttrPanel:getChildByName("RoleCareer")
+    self.m_pZhiyeLabel = baseAttrPanel:getChildByName("CareerName")
+    self.m_pFunctionLabel = baseAttrPanel:getChildByName("GuildName")
+    local hpPanel = baseAttrPanel:getChildByName("RoleLife")
+    self.m_pHpBar = hpPanel:getChildByName("LifeBar")
+    self.m_pHpLabel = hpPanel:getChildByName("LifeNum")
+
+    local expPanel = baseAttrPanel:getChildByName("RoleEXP")
+    self.m_pExpBar = expPanel:getChildByName("ExpBar")
+    self.m_pExpLabel = expPanel:getChildByName("ExpNum")
+    local attr2Panel = attrPanel:getChildByName("Attribute2")
+	local pHelpBtn = attr2Panel:getChildByName("AttributeBtn")
+    pHelpBtn:addClickEventListener(function(sender)
+        self:helpButtonCallback(1)
+    end)
+	self:MarkIntaractCObj(pHelpBtn)
+    self.m_pAttr1Panel = attr2Panel:getChildByName("BaseBg")
+    self.m_pAttr2Panel = attr2Panel:getChildByName("AdvancBg")
+
+    self.m_pAttr1TypeLabels = {}
+    self.m_pAttr2TypeLabels = {}
+    self.m_pAttr1ValueLabels = {}
+    self.m_pAttr2ValueLabels = {}
+    for i = 1, 9 do
+        self.m_pAttr1TypeLabels[i] = self.m_pAttr1Panel:getChildByName("Attribute" .. i)
+        self.m_pAttr1ValueLabels[i] = self.m_pAttr1TypeLabels[i]:getChildByName("AttributeNum" .. i)
+    end
+
+    for i = 1, 15 do
+        self.m_pAttr2TypeLabels[i] = self.m_pAttr2Panel:getChildByName("Attribute" .. i)
+        self.m_pAttr2ValueLabels[i] = self.m_pAttr2TypeLabels[i]:getChildByName("AttributeNum" .. i)
+    end
+
+    self.m_pAttr1Btn = attr2Panel:getChildByName("BasicBtn")
+    self.m_pAttr2Btn = attr2Panel:getChildByName("AdvancBtn")
+    self.m_curAttrInd = 0
+    local equipPanel = panel:getChildByName("RoleEquip")
+    local rolePanel = equipPanel:getChildByName("Role")
+    self.m_pRoleModel = nil
+    self.m_pRoleNode = rolePanel:getChildByName("RoleNode")
+    self.m_pNameLabel = rolePanel:getChildByName("RoleName"):getChildByName("Name")
+    self.m_pPowerLabel = equipPanel:getChildByName("RolePower"):getChildByName("RolePowerBase"):getChildByName("PowerNum")
+
+    local equipPanel = panel:getChildByName("RoleEquip")
+    self.m_pEquipPanels = {}
+    self.m_pEquipLists = {}
+    for i = 1,LRoleData.MAX_EQUIP_NUM do
+        self.m_pEquipPanels[i] = equipPanel:getChildByName("EquipIcon" .. i)
+        self.m_pEquipPanels[i]:setTag(i)
+
+        table.insert(self.m_pEquipLists, ItemCellUI:New(self.m_pEquipPanels[i]))
+    end
+
+    local gaiMingBtn = rolePanel:getChildByName("btn_gaiming")
+    local function gaiMingEvent( sender )
+        -- body
+        Utils:InitUI("Role.GaiMingUI", AppDef.UIType.PopWindow, 1)
+    end
+    gaiMingBtn:addClickEventListener(gaiMingEvent)
+
+    local OtherBtns = equipPanel:getChildByName("OtherBtns")
+    local titleBtn = OtherBtns:getChildByName("Button1")
+    self.worldLevelBtn=OtherBtns:getChildByName("Button6")
+    local qhBtn = OtherBtns:getChildByName("Button4")
+    qhBtn:addClickEventListener(function(sender)
+        self:helpButtonCallback(2)
+    end)
+	self:MarkIntaractCObj(qhBtn)
+    local function OnBtnTitleButtonClick(sender)
+        LGameMsg.m_initUIMsg:ChangeWithMsgId(LUILogicEvent.InitUI, "Role.RoleTitleUI", AppDef.UIType.FirstClassLayer)
+        self:SendMsg(LGameMsg.m_initUIMsg)
+    end
+    titleBtn:addClickEventListener(OnBtnTitleButtonClick)
+	self:MarkIntaractCObj(titleBtn)
+    local function worldLevelBtnClick(sender)
+        LGameMsg.m_baseMsgWithOne:Change(LUIRoleDataChangeEvent.ClickBuffItem)
+        self:SendMsg(LGameMsg.m_baseMsgWithOne)
+        LuaNetSendMsg:QueryWorldLevel()   
+    end
+    self.worldLevelBtn:addClickEventListener(worldLevelBtnClick)
+    self:MarkIntaractCObj(self.worldLevelBtn)
+end
+
+function RoleAttrUI:helpButtonCallback(num)
+    local type = num
+    local str
+    if type == 1 then 
+        str = GUITips.UI_Role_Base_Attr1..GUITips.UI_Role_High_Attr1 
+    elseif type == 2 then
+        str = string.format("%s%s%s%s%s%s", GUITips.UI_Role_Msg3, GUITips.UI_Role_Msg4, GUITips.UI_Role_Msg5, GUITips.UI_Role_Msg6, GUITips.UI_Role_Msg7, GUITips.UI_Role_Msg8) 
+    end
+    local function OKCallback()
+    end
+    local msgData = {
+        okCallback = OKCallback,
+        desc = str
+    }
+    LGameMsg.m_baseMsgWithOne:Change(LUIMsgBoxEvent.ShowMsgBox, msgData)
+    self:SendMsg(LGameMsg.m_baseMsgWithOne)
+end
+
+
+function RoleAttrUI:AddTouchEvt()
+    local function AttrBtnTouched(sender)
+        if sender == self.m_pAttr1Btn then
+            self:SetCurAttrTab(1)
+        else
+            self:SetCurAttrTab(2)
+        end
+    end
+    self.m_pAttr1Btn:addClickEventListener(AttrBtnTouched)
+	self:MarkIntaractCObj(self.m_pAttr1Btn)
+    self.m_pAttr2Btn:addClickEventListener(AttrBtnTouched)
+	self:MarkIntaractCObj(self.m_pAttr2Btn)
+
+    local function EquipBtnTouched(sender)
+        local ind = sender:getTag()
+        
+        local data = LRoleDataMgr.MyHeroInfo.EquipList[ind]
+        --print("EquipBtnTouched",ind,data.m_id)
+        if data.m_id == 0 then
+            return
+        end
+        local userdata = 
+        {
+            itemType = "Equip",
+            itemData = data,
+            pos = ind,
+            profession = LRoleDataMgr.MyHeroInfo.professional
+        }
+        LGameMsg.m_baseMsgWithOne:Change(LUILogicEvent.ShowItemInfo, userdata)
+        self:SendMsg(LGameMsg.m_baseMsgWithOne)
+
+    end
+    for i = 1,LRoleData.MAX_EQUIP_NUM do
+        self.m_pEquipPanels[i]:addClickEventListener(EquipBtnTouched)
+		self:MarkIntaractCObj(self.m_pEquipPanels[i])
+    end
+
+    
+
+
+end
+
+function RoleAttrUI:ShowEquip()
+    local data = LRoleDataMgr.MyHeroInfo
+
+    for i = 1,LRoleData.MAX_EQUIP_NUM do
+        if data.EquipList[i].m_id ~= 0 and data.EquipList[i].m_item ~= nil then
+            local itemValue = {
+                itemData = data.EquipList[i],
+                isShowQualityBg = true,
+            }
+            self.m_pEquipLists[i]:UpdateItem(itemValue)
+            -- ItemQualityBack *EquipSpr = ItemQualityBack::create(&_HeroData.EquipList[i],false);
+            -- //获取坐标位
+            -- CCMenuItemImage *MenuItem = (CCMenuItemImage *)_Menu->getChildByTag(TAG_EQUIPDESC_TEXT_MIN + i);
+            -- EquipSpr->setPosition(MenuItem->getPosition());
+            -- this->addChild(EquipSpr,2,TAG_EQUIPDESC_TEXT_MIN + i);
+            -- _BkgSprite[i]->setVisible(false);
+        else
+            self.m_pEquipLists[i]:UpdateItem(nil)
+        end
+    end
+end
+
+function RoleAttrUI:ShowAttr()
+    self:ShowBaseInfo()
+    self:ShowBaseAttr()
+    self:ShowAdvanceAttr()
+  
+end
+
+function RoleAttrUI:SetCurAttrTab(ind)
+    if self.m_curAttrInd == ind then
+        return
+    end
+    self.m_curAttrInd = ind
+    self:SetAttrBtnState()
+    self:SetAttrPanelVisible()
+
+end
+
+function RoleAttrUI:SetAttrBtnState()
+    local label1
+    local label2
+    if self.m_curAttrInd == 1 then
+        self.m_pAttr1Btn:setEnabled(false)
+        self.m_pAttr1Btn:setBright(false)
+
+        self.m_pAttr2Btn:setEnabled(true)
+        self.m_pAttr2Btn:setBright(true)
+
+        label1 = self.m_pAttr1Btn:getChildByName("BtnName1")
+        label1:setVisible(false)
+        label2 = self.m_pAttr1Btn:getChildByName("BtnName2")
+        label2:setVisible(true)
+
+        label1 = self.m_pAttr2Btn:getChildByName("BtnName1")
+        label1:setVisible(true)
+        label2 = self.m_pAttr2Btn:getChildByName("BtnName2")
+        label2:setVisible(false)
+    else
+        self.m_pAttr1Btn:setEnabled(true)
+        self.m_pAttr1Btn:setBright(true)
+
+        self.m_pAttr2Btn:setEnabled(false)
+        self.m_pAttr2Btn:setBright(false)
+
+        label1 = self.m_pAttr1Btn:getChildByName("BtnName1")
+        label1:setVisible(true)
+        label2 = self.m_pAttr1Btn:getChildByName("BtnName2")
+        label2:setVisible(false)
+
+        label1 = self.m_pAttr2Btn:getChildByName("BtnName1")
+        label1:setVisible(false)
+        label2 = self.m_pAttr2Btn:getChildByName("BtnName2")
+        label2:setVisible(true)
+    end
+end
+
+function RoleAttrUI:SetAttrPanelVisible()
+    if self.m_curAttrInd == 1 then
+        self.m_pAttr1Panel:setVisible(true)
+        self.m_pAttr2Panel:setVisible(false)
+    else
+        self.m_pAttr1Panel:setVisible(false)
+        self.m_pAttr2Panel:setVisible(true)
+    end
+end
+
+function RoleAttrUI:ShowBaseAttr()
+    local hero = LRoleDataMgr.MyHeroInfo
+    local heroData = hero.DetailData
+
+
+    
+    local attrTypes = {}
+    local attrValues = {}
+
+    -- table.insert(attrTypes,AppDef.EAttrType.EAT_ATTACK)
+    -- table.insert(attrValues,heroData.attrs[AppDef.EAttrType.EAT_ATTACK])
+
+    table.insert(attrTypes,AppDef.EAttrType.EAT_DEFENSE)
+    table.insert(attrValues,heroData.attrs[AppDef.EAttrType.EAT_DEFENSE])
+
+    table.insert(attrTypes,AppDef.EAttrType.EAT_MAGICD_EFENSE)
+    table.insert(attrValues,heroData.attrs[AppDef.EAttrType.EAT_MAGICD_EFENSE])
+
+    table.insert(attrTypes,AppDef.EAttrType.EAT_HP)
+    table.insert(attrValues,heroData.attrs[AppDef.EAttrType.EAT_HP])
+
+    table.insert(attrTypes,AppDef.EAttrType.EAT_SPEED)
+    table.insert(attrValues,heroData.attrs[AppDef.EAttrType.EAT_SPEED])
+
+    table.insert(attrTypes,AppDef.EAttrType.EAT_HIT)
+    table.insert(attrValues,heroData.attrs[AppDef.EAttrType.EAT_HIT])
+
+    table.insert(attrTypes,AppDef.EAttrType.EAT_DODGE)
+    table.insert(attrValues,heroData.attrs[AppDef.EAttrType.EAT_DODGE])
+
+    table.insert(attrTypes,AppDef.EAttrType.EAT_CRIT)
+    table.insert(attrValues,heroData.attrs[AppDef.EAttrType.EAT_CRIT])
+
+    table.insert(attrTypes,AppDef.EAttrType.EAT_RESISIT_CRIT)
+    table.insert(attrValues,heroData.attrs[AppDef.EAttrType.EAT_RESISIT_CRIT])
+
+    for i = 1, #attrTypes do
+        Utils:ShowAttrLabel(self.m_pAttr1TypeLabels[i + 1], attrTypes[i], self.m_pAttr1ValueLabels[i + 1], attrValues[i])
+    end
+
+    if hero.attackType == AppDef.Pet.AttackType.Physical then
+        --物攻
+        self.m_pAttr1TypeLabels[1]:setString(GUITips.Item_Info_Attr178 .. "：")
+
+    else
+        --法攻
+        self.m_pAttr1TypeLabels[1]:setString(GUITips.Item_Info_Attr179 .. "：")
+    end
+    self.m_pAttr1ValueLabels[1]:setString(heroData.attrs[AppDef.EAttrType.EAT_ATTACK])
+    
+
+end
+
+function RoleAttrUI:ShowAdvanceAttr()
+    local hero = LRoleDataMgr.MyHeroInfo
+    local heroData = hero.DetailData
+
+
+    
+    local attrTypes = {}
+    local attrValues = {}
+
+    table.insert(attrTypes,AppDef.EAttrType.EAT_DAMAGE_RATE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_DAMAGE_RATE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_DAMAGE_RATE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_WM_RATE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_WM_RATE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_WM_RATE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_FM_RATE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_FM_RATE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_FM_RATE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_CRIT_DAMAGE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_CRIT_DAMAGE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_CRIT_DAMAGE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_COUNTER_RATE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_COUNTER_RATE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_COUNTER_RATE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_COUNTER_DAMAGE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_COUNTER_DAMAGE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_COUNTER_DAMAGE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_RCOUNTER_RATE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_RCOUNTER_RATE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_RCOUNTER_RATE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_DOUBLE_RATE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_DOUBLE_RATE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_DOUBLE_RATE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_DOUBLE_DAMAGE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_DOUBLE_DAMAGE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_DOUBLE_DAMAGE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_RDOUBLE_RATE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_RDOUBLE_RATE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_RDOUBLE_RATE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_SHOCK_RATE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_SHOCK_RATE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_SHOCK_RATE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_SHOCK_DAMAGE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_SHOCK_DAMAGE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_SHOCK_DAMAGE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_RSHOCK_RATE)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_RSHOCK_RATE] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_RSHOCK_RATE] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_FUMIANQIANGHUA)
+    local_ = heroData.attrs[AppDef.EAttrType.EAT_FUMIANQIANGHUA] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_FUMIANQIANGHUA] .. "%")
+    table.insert(attrTypes,AppDef.EAttrType.EAT_FUMIANDIKANG)
+    local _ = heroData.attrs[AppDef.EAttrType.EAT_FUMIANDIKANG] and table.insert(attrValues,"" .. heroData.attrs[AppDef.EAttrType.EAT_FUMIANDIKANG] .. "%")
+
+
+
+    for i = 1, #attrTypes do
+        Utils:ShowAttrLabel(self.m_pAttr2TypeLabels[i], attrTypes[i], self.m_pAttr2ValueLabels[i], attrValues[i])
+        self.m_pAttr2ValueLabels[i]:setPositionX(self.m_pAttr2TypeLabels[i]:getContentSize().width)
+    end
+end
+
+function RoleAttrUI:ShowBaseInfo()
+    self:ShowRoleModel()
+    self:ShowRoleName()
+    self:ShowPower()
+    self:ShowRoleId()
+    self:ShowRoleZhiye()
+    self:ShowRoleLv()
+    self:ShowRoleFaction()
+    self:ShowRoleHp()
+    self:ShowRoleExp()
+    self:IsDisplayWorldLevelBtn()
+
+end
+
+function RoleAttrUI:ShowRoleModel()
+    local data = LRoleDataMgr.MyHeroInfo
+    if self.m_pRoleModel == nil then
+        self.m_pRoleModel = ModelAniNode:create(AppDef.CEnum.ModelAniType.Hero, 
+                                            data.professional, 
+                                            data:GetWeaponId(), 
+                                            data.LightEffect,
+                                            data.WingsId,
+                                            data:GetHorseId(),
+                                            data:GetShenQiId())
+        self.m_pRoleNode:addChild(self.m_pRoleModel)
+    else
+        self.m_pRoleModel:InitAni(AppDef.CEnum.ModelAniType.Hero, 
+                                            data.professional, 
+                                            data:GetWeaponId(), 
+                                            data.LightEffect,
+                                            data.WingsId,
+                                            data:GetHorseId(),
+                                            data:GetShenQiId())
+    end
+    self.m_pRoleModel:PlayStand(0)
+    
+end
+
+function RoleAttrUI:ShowRoleName()
+    self.m_pNameLabel:setString(LRoleDataMgr.MyHeroInfo.name)
+end
+
+function RoleAttrUI:ShowPower()
+    self.m_pPowerLabel:setString(LRoleDataMgr.MyHeroInfo.zhanDouLi)
+end
+
+function RoleAttrUI:ShowRoleFaction()
+    if LRoleDataMgr.Faction.Info.id == 0 then
+        self.m_pFunctionLabel:setString(GUITips.Common_None)
+    else
+        self.m_pFunctionLabel:setString(LRoleDataMgr.Faction.Info.name)
+    end
+end
+
+function RoleAttrUI:ShowRoleId()
+    local id = LRoleDataMgr.MyHeroInfo.id
+    self.m_pIdLabel:setString("" .. id)
+
+end
+
+function RoleAttrUI:ShowRoleZhiye()
+    local zhiye  = LRoleDataMgr.MyHeroInfo.professional
+
+    AppDef:ShowHeroProAttrImg(self.m_pZhiyeImg, zhiye)
+
+    local str = AppDef:GetHeroProfessionalName(zhiye)
+    self.m_pZhiyeLabel:setString(str)
+end
+
+function RoleAttrUI:ShowRoleLv()
+    local lv = LRoleDataMgr.MyHeroInfo.level
+    self.m_pLvLabel:setString("" .. lv)
+end
+
+function RoleAttrUI:ShowRoleHp()
+    local data = LRoleDataMgr.MyHeroInfo
+    if data.DetailData == nil or data.DetailData.attrs == nil then
+        self.m_pHpLabel:setString("0/0")
+        self.m_pHpBar:setPercent(0)
+        return
+    end
+    local maxHp = data.DetailData.attrs [AppDef.EAttrType.EAT_HP]
+    if maxHp == nil or maxHp == 0 then
+        self.m_pHpLabel:setString(""..data.DetailData.hp.."/0")
+        self.m_pHpBar:setPercent(0)
+        return
+    end
+    local hpRate = data.DetailData.hp/data.DetailData.attrs [AppDef.EAttrType.EAT_HP]
+    if hpRate < 0 or hpRate > 1 then
+        hpRate = 0
+    end
+    hpRate = hpRate * 100
+    self.m_pHpBar:setPercent(hpRate)
+    --hpRate = math.floor(hpRate*100)
+    local hp = string.format("%d/%d", data.DetailData.hp, data.DetailData.attrs [AppDef.EAttrType.EAT_HP])
+    -- local len = string.len(tmp07) 
+    -- if len > 12 then
+    --     tmp07 = string.format("%d\n/%d", data.DetailData.hp, data.DetailData.hpMax)
+    -- end    
+
+    self.m_pHpLabel:setString(hp)
+
+    
+end
+
+function RoleAttrUI:ShowRoleExp()
+    local data = LRoleDataMgr.MyHeroInfo
+
+    local nextExp = LDataConstMgr:GetHeroLevelUpExp(data.level)
+    local expRate = data.DetailData.exp/nextExp
+    if expRate < 0 or expRate > 1 then
+        expRate = 0
+    end
+    expRate = expRate * 100
+    self.m_pExpBar:setPercent(expRate)
+    local hp = string.format("%d/%d", data.DetailData.exp, nextExp)   
+    self.m_pExpLabel:setString(hp)
+end
+function  RoleAttrUI:IsDisplayWorldLevelBtn()
+    for k,v in pairs(LRoleDataMgr.MyHeroInfo.m_BufferList) do 
+        if  LRoleDataMgr.MyHeroInfo.level>=v.limitLevel  then 
+            if v.dic2<=0 then
+            self.worldLevelBtn:loadTextures("res/UI/ui_juese/ui_fenxiang_06.png","","",ccui.TextureResType.plistType)
+            else
+            self.worldLevelBtn:loadTextures("res/UI/ui_juese/ui_fenxiang_07.png","","",ccui.TextureResType.plistType)
+            end
+            self.worldLevelBtn:setVisible(true)
+            return
+        end
+    end       
+    self.worldLevelBtn:setVisible(false)
+end
+
+-- function RoleAttrUI:ShowVersion()
+--     local panel = self.m_pUILayer:getChildByName("UI_Login")
+--     local versionLabel = panel:getChildByName("Versions")
+
+
+--     local url = "Manifest/ad"..GameSdk.ChannelId.."/version.manifest"
+--     local str = cc.FileUtils:getInstance():getStringFromFile(url)
+--     local versionManifest = json.decode(str,1)
+
+--     local verStr = string.format(GUITips.Version, versionManifest["showVersion"])
+--     versionLabel:setString(verStr)
+-- end
+
+return RoleAttrUI

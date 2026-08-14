@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-13T23:59:45+08:00",
+  "scope": "standalone main-character backpack persistence, synthesis and authoritative item use",
+  "result": "PASS_FOR_COVERED_FUNCTIONS",
+  "storage": {
+    "contract": "projectx.standalone.main-character-inventory.v1",
+    "path": "Application.persistentDataPath/ProjectX/Profiles/main_character_inventory.json",
+    "format": "UTF-8 JSON",
+    "writeMode": "temporary file plus atomic replace",
+    "seedPolicy": "first creation only; seedRevision never overwrites an existing player state"
+  },
+  "quantityPersistence": {
+    "itemId": 1165,
+    "before": 12,
+    "eventSystemEnteredAmount": 10,
+    "afterFirstSession": 2,
+    "afterFreshPlaySession": 2,
+    "passed": true
+  },
+  "synthesisPersistence": {
+    "materialItemId": 501,
+    "materialBefore": 7,
+    "materialPerCraft": 3,
+    "targetItemId": 502,
+    "targetPerCraft": 1,
+    "operation": "all",
+    "materialAfter": 1,
+    "targetAfter": 2,
+    "afterFreshPlaySession": {
+      "material": 1,
+      "target": 2
+    },
+    "passed": true
+  },
+  "authoritativeItemUsePersistence": {
+    "fixturePolicy": "none; consumed the two items already present in the restored player save",
+    "eventPath": "EventSystem pointerClick on the visible bag cell and visible ItemInfo 使用 button",
+    "sourceChain": "server CUser::NoLockUseItem -> drop_matching.xml -> level_reward.xml -> reward.xml",
+    "cases": [
+      {
+        "itemId": 1121,
+        "before": 1,
+        "after": 0,
+        "rewardItemId": 834,
+        "rewardItemAfter": 40,
+        "shenHunBefore": 99999,
+        "shenHunAfter": 100074,
+        "passed": true
+      },
+      {
+        "itemId": 580,
+        "before": 1,
+        "after": 0,
+        "rewardItemId": 2251,
+        "rewardItemAfter": 1,
+        "moneyAfter": 10000,
+        "passed": true
+      }
+    ],
+    "revisionBefore": 8,
+    "revisionAfter": 10,
+    "saveShaAfterActions": "09F323DDF29FB6E784ADAD5BB140E844744A12EBABB92EE7FB5E53E96340C935",
+    "freshPlaySessionMatched": true,
+    "passed": true
+  },
+  "sourcePanelAcceptance": {
+    "itemId": 501,
+    "eventPath": "EventSystem pointerClick on real bag cell and visible 来源 action",
+    "parsedSourceIds": [211, 33, 17],
+    "visibleButtons": 3,
+    "originalIcons": 3,
+    "externalButtonsInteractable": 0,
+    "policy": "unmigrated external modules remain visibly disabled instead of accepting an ineffective click",
+    "passed": true
+  },
+  "stateRestore": {
+    "beforeSha256": "F1CF4AD68328E2EE9DBD843405F5ABBF1FB20BEABE7042902FB6959EB25BCECD",
+    "afterSha256": "F1CF4AD68328E2EE9DBD843405F5ABBF1FB20BEABE7042902FB6959EB25BCECD",
+    "residual": 0
+  },
+  "console": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "remaining": [
+    "sale currency transaction for a real item whose sell value is greater than zero",
+    "resolve selection, shenHun transaction and persistence",
+    "external source destinations (activity, shop and instance modules) are separate migration dependencies"
+  ]
+}

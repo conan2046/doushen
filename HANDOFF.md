@@ -952,3 +952,143 @@
 - 真实 EventSystem pointer click 验收：`locker` 从 expanded=true 切到 false，再由 false 切回 true；展开 X=`1245/1325/1325`，收起 X=`1925/2005/2005`，恰好各移动 `680`。点击 `locker` 同时被地图寻路 UI Raycast 拦截，目标、路径状态与节点数不变。
 - 收起/展开及紧凑排序以 EventSystem、坐标矩阵和寻路状态断言验收；Play Mode Console `0 error / 0 warning`，未执行 696 张全量回归。截图按用户要求不纳入提交；模块报告 SHA-256=`30BBE0C5DCCE7005D118FE9985C99346308C6FDC49F6C279A5E3A2341AAF0271`。
 - 提交前发现 `ProjectXOriginalRoleGame.unity` 为 `185157409` bytes（GitHub 显示约 `176.58 MB`）。用户明确要求本次不提交该场景及其 `.meta`；本地文件保留，可由 `ProjectX/Standalone Game/Build Original Role And Bag Scene` 重新生成。Prefab、构建器、控制器、运行资源、数据和无截图验收报告继续纳入提交。
+
+## 2026-08-13 Head → RoleWindow 来源梳理与第一批正式接入
+
+- 完整功能矩阵已写入 `Generated/OriginalRoleUi/role_window_function_matrix.md`；后续主角装备纠正与接入后的最新 SHA 见本节末尾追加记录。矩阵覆盖 Head 入口、关闭/重复打开/一级窗口互斥、5 个页签、人物页模型/主角装备槽/属性/战力/等级/经验/货币/按钮/红点、普通背包与神将伙伴装备边界、遮罩/层级/点击穿透，以及每项来源、数据依赖、Unity 状态、冻结原因和优先级。
+- 原版真实链路固定为 `MainUI.lua Head → InitUI("Role.RoleMainUI", FirstClassLayer, 1)`；`RoleMainUI` 的 5 个子页依次为 `RoleAttrUI/RoleBagUI/RoleSynthesisUI/RoleResolve/PetEquipResolveUI`，对应已导入原 Cocos Prefab `RoleLayer/BagLayer/PropSynthesis/FenjieLayer/Fenjie2Layer`。Source Gate 现同时固定这些 Lua、CSB 与 Prefab SHA，不再只覆盖人物/背包两页。
+- 10 级开放规则已按 `Function_Level.xml` 与 `RoleMainUI:TabClicked` 落地：人物 `110`、背包 `111`、合成/炼化 `112` 均为 `1-1`；分解页实际检查 `EMID_SJEQUIP=155`，为 `1-55`。因此 10 级点击“分解”会保留当前炼化页、记录 `lastRejectedTab=5`，不会错误选中或显示 `Fenjie2Layer`。
+- `ProjectXOriginalRoleUiBuilder` 已把 3 个缺失的正式原版页面接入同一 RoleWindow；`ProjectXOriginalRoleUiController` 统一管理 5 页唯一 active、标题、ChooseBg 选中态、基本/高级属性切换和锁定回退。未新画 UI，未把 M3 验收壳当作正式普通背包。
+- 新增 Unity-owned `Assets/ProjectX/Migration/Data/RoleWindow/role_window_profile.json`，SHA-256=`A3E7732A87581F2C30306F2C27F6DB136230C7CEC547909BEF07B13AAB1FA8A7`。人物页绑定真实 `10级 / 战力10006 / 镇国 / 攻击5473 / 最大生命38325` 与基础/高级属性；旧占位 `ID=1 / 80级 / 1149576 / 41725/41725 / 0/1932800` 已移除。角色 ID、当前 HP、下级经验缺乏单机权威数据，分别显示 `-`、`-/38325`、`0/-` 并在报告中冻结，不伪造值。
+- Play Mode 使用正式场景真实 Unity EventSystem Raycast + `pointerDown/pointerUp/pointerClick` 逐帧操作 11 步：Head 打开、基本/高级属性、Tab1-4、10级 Tab5 拒绝、关闭、重复打开/关闭。每步 EventSystem 命中 `1`、handler 精确解析到目标 Button、UI 点均阻止地图点击，地图目标/hasPath/pathNodeCount 均不变；RoleWindow 始终单实例，关闭恢复 MainHUD。
+- 页签状态实测：人物 `[1,0,0,0,0]`、背包 `[0,1,0,0,0]`、合成 `[0,0,1,0,0]`、炼化 `[0,0,0,1,0]`；尝试分解后仍为炼化状态。每态仅 1 个页面 active、仅 1 个 ChooseBg 选中，标题分别为人物/背包/合成/炼化。运行角色模型存在，Console `0 error / 0 warning`。
+- 无截图 JSON 报告 `Generated/OriginalRoleUi/role_window_acceptance_report.json`；后续主角装备纠正与背包数据接入后的最新 SHA 见本节末尾追加记录。合成、普通物品/未上阵神将伙伴炼化、神将装备分解奖励、改名/称号/世界等级仍按各自缺失的本地合同冻结。
+- 未执行 696 张全量回归，未执行 `Build And Run`；未读取、启动或修改 `steam_game`。本地大场景重建后仍保留且不提交；截图/Captures 与无关 `UniversalRP.asset` 继续排除。Git 未提交、未推送。
+
+## 下一步（RoleWindow 第一批之后）
+
+1. 主角装备/普通 RoleBag 独立单机合同已建立；下一批继续接正式 ItemInfo、等级/职业穿戴校验、道具使用效果、丢弃和开格。不得复用神将装备 M3 合同冒充主角装备或普通道具背包。
+2. 普通背包合同通过后再接合成：固定 `IsCompoundItem`/配方配置和 `QuerySynthesisItem(op=4/5)` 等价语义；随后单独建立 RoleResolve 的普通物品/未上阵神将选择与奖励预览合同。
+3. 神将装备分解必须在 55 级开放门槛之外另建分解奖励合同；M3 当前只证明神将装备目录、列表、穿/脱与跨进程保存，不能直接宣布 `PetEquipResolveUI` 业务可用。
+4. 后续每个纵切继续只做模块级验收：正式 EventSystem/Button、状态恢复、点击不寻路、Console `0/0`、无截图 JSON；除全局导入规则变化或用户明确要求外不跑 696 张回归，禁止 `Build And Run`。
+
+### 术语纠正与主角装备/普通背包第一批接入
+
+- 用户明确纠正：RoleWindow 的 `MyHeroInfo.EquipList` 是主角装备；“神将”是可上阵、与主角共同杀敌的宠物伙伴。M3 `projectx.standalone.pet-equipment.v1` 只属于神将伙伴装备，不得与主角装备混称。`PetEquipResolveUI` 是神将伙伴装备分解；`RoleResolve` 中的 Pet 分支是未上阵神将伙伴分解。
+- 原源码进一步固定有效主角装备位不是 Prefab 表面的 10 个，而是 `LRoleData.MAX_EQUIP_NUM=8`：帽、甲、带、鞋、武器、链、戒、腕。`RoleAttrUI`/`RoleBagUI` 只迭代 `1..8`；Prefab 的 `EquipIcon9/10` 不提升为业务槽。
+- 新增独立合同 `projectx.standalone.main-character-inventory.v1`，对应原协议 7 装备全量、8 普通背包、17 穿/脱交换、15 op=6 整理。Unity-owned seed 固定 `equip=8 / bag=34 / capacity=200`，来源为既有冻结快照 SHA-256=`A9959A26F2800903545E021B80A66E5B750F4D394A2BE5B0189CACA9073ED79E`；服务支持穿戴交换、卸下入包、整理、原子保存与重载。
+- 人物页与背包页同步显示主角装备 `8/8 + 8/8`；背包使用原 Row 模板按 `5格/行` 创建可滚动前 `40` 格，显示 `34` 项数据与数量，图标 `33/34`。物品 `2506` 的表图号 `2400` 在核对的 client 资源变体均没有 `equip2400.png`，保持空图标，不自造资源；恢复条件是补齐原资源或得到权威替代规则。
+- 正式 ArrangeBtn 经真实 EventSystem 执行整理：revision `+1`、格位连续、地图 requestedTarget/HasPath/PathNodeCount 不变；穿戴交换与卸下重载也通过。所有验收在 finally 后把本地状态字节级恢复。Head 打开、切背包、关闭继续通过，Console `0 error / 0 warning`。
+- 最新矩阵 SHA-256=`BCEF21ECB39CE1455C10AD367BDAB2AEE695DFC4F3F11C9F94811F9C9569E52C`；最新无截图报告 SHA-256=`E1FE9C70288276DF149B98D46E33DF33D7E591C7CADDC9A857747E5F82904B0F`；正式 Prefab SHA-256=`5DAC0086EF926098F222FE5A70DD66AE2437C28E9518C81439A012A58D1A5EE2`。
+- 本批未执行 696 张全量回归，未执行 Build And Run；未提交、未推送。大场景与 `.meta` 仍只在本地保留并排除，`UniversalRP.asset` 未触碰。
+
+### 正式 ItemInfo 与主角装备穿脱纵切
+
+- 原链路已按只读源码落地：`RoleBagUI` 的人物装备槽/背包格分别发送 `ShowItemInfo(itemType="Equip"/"Bag")`；`ItemInfoUI` 的“卸下/穿戴”分别发送协议 17 `op=0/1`。当前 Unity 复用已导入原 `csd_ItemInfoLayer.prefab`，没有把神将伙伴装备弹窗或验收壳冒充主角装备详情。
+- 构建器按 `LDataConstMgr:LoadItemData` 的真实二进制布局只读解码 `item_template.dat`，把当前 42 个物品定义序列化进正式 Prefab。人物装备和背包装备可见原图标、名称、品质名称色、职业要求、描述与来源；原 Lua 已注释“使用等级”显示，因此本轮不自创等级文本或前端等级拦截。
+- 人物页前 8 个有效装备槽均为正式 Button：有装备时打开 ItemInfo，动作“卸下”进入首个空背包格；背包前 40 格均为正式 Button，装备显示“穿戴”并按部位交换。动作完成后人物/背包两页装备与背包格同步刷新并原子保存。普通物品只显示详情；使用、出售、丢弃、合成、分解、来源跳转和开格仍按缺失业务合同冻结。
+- Play Mode 以 `PointerEventData(EventSystem.current)` 进入真实 `Button.OnPointerClick` 共 14 次，覆盖 Head 打开、已装备详情、详情关闭、背包详情、同部位交换、卸下、重复 Head 与 RoleWindow 关闭。地图 requestedTarget/HasPath/PathNodeCount 全程不变；Console `0 error / 0 warning`。
+- 验收存档在 finally 中按原字节恢复，前后 SHA-256 均为 `EDD98D6C7ED55046E8C903A36883D6AC1169D0327CC8A163138DE141B5F7381F`。最新矩阵 SHA-256=`A764AC8CA468C3EE9DB2BCE93D989DC8846132330B05E55992EB39237E9316DD`；无截图报告 SHA-256=`8184A8C98580BC124164591BDFD39EDC8881FF778529FF2FAE0E22796B77A3E0`；正式 Prefab SHA-256=`AA7B54722719EF80519F3C116043F8CC50AE0A77D05779F188CFD31AC8F84913`。
+- 项目未安装 Easy Save/ES3。现有 `projectx.standalone.main-character-inventory.v1` 保留为可审计领域合同，继续使用显式 schema/version、UTF-8 JSON 与临时文件原子替换；若后续确需 Easy Save，只允许在保持领域服务接口不变的前提下做可插拔存储后端小试验，不直接替换已经验收的合同。
+- 本批仍未执行 696 张全量回归、未执行 Build And Run、未读取/启动/修改 `steam_game`、未提交/推送。重建后的大场景与 `.meta` 只在本地保留；`UniversalRP.asset` SHA-256 仍为 `F292364559DFCCD9F89CAD8B446770D0FEAB16D3AD5B233C419E753D35F3E008`。
+
+## 下一步（正式 ItemInfo/主角穿脱之后）
+
+1. 先从 `ItemInfoUI:InitItemBtns` 的真实分支逐类梳理当前 34 个普通物品：`CanUse`、sell、`IsResolveItem`、`CanDiscard`、合成目标与来源列表；只为单机效果明确的物品建立本地命令，其他继续冻结。
+2. 优先补齐 ItemInfo 的装备基础属性、强化/淬炼/洗炼动态字段；必须先给当前快照增加对应状态，不能拿模板基础值冒充实例动态值。
+3. 普通物品动作验收继续使用模块级 EventSystem/Button、保存前后 SHA、地图不误触与 Console `0/0`；不跑 696 全量回归，不执行 Build And Run。
+
+### 用户实机图驱动的 RoleWindow 视觉纠偏
+
+- 用户提供 3 张原 Cocos 实机图，明确指出人物/背包在字体、颜色、角色尺寸上仍有差异，且背包左侧必须与人物页一致显示主角形象。只读复核 `RoleAttrUI.lua` 与 `RoleBagUI.lua` 后确认两页都显示同参数 `ModelAniNode`；后续公共层纠正已将 Unity 改为人物/主背包共用唯一模型与 `RoleEquip`，绑定同一权威 `CocosMainCharacterData`。当前档案已有坐骑/羽翼/神器，因此保留真实外观，不按截图旧账号状态擅自隐藏。
+- 模型缩放从无来源的 `1.1` 调整为 `0.65`，人物页与背包页同时生效；后续 Play Mode 实测共享模型总数=`1`。人物/主背包共用玩家名、战力与底部货币：金币=`10000`、绑定通宝=`0`、通宝=`0`、神魂=`99999`；竞技积分缺乏权威单机来源，显示 `-` 并保持冻结。
+- 原 `AppUIDef.lua` 的 `UICOLOR_BROWN=0x70,0x3b,0x33` 已用于人物/背包正文及侧边页签；顶部标题按实机图恢复为浅米白 `E6DAD2FF`；字体继续使用已导入原 `STXINWEI`。`RoleAttrUI:ShowBaseAttr` 会动态重写九项基础属性名，Unity 已从 CSD 占位词“力量/灵力/体质”等纠正为“物攻/物防/法防/生命/速度/命中/闪避/暴击/抗暴”。
+- 装备槽和背包格不再只叠裸图标，现显示来自原 `AppDef.ColorKuangArr` 的 `ui_dikuang_icon_01..08`；品质 `3/6/7` 已从原 atlas 补齐，所有品质均使用真实原框，物品数量保持白色覆盖文字。
+- 真实 EventSystem `pointerDown/pointerUp/pointerClick` 实测：Head 打开人物页、人物↔背包页签、进阶属性、关闭均通过；背包页战力=`10006`，UI 点击前后地图角色坐标不变。最终 Console=`0 error / 0 warning`，未运行 696 全量回归，未执行 Build And Run。
+- 无截图报告 `Generated/OriginalRoleUi/role_window_acceptance_report.json` SHA-256=`C1452382FC8EA4C1AC3B13B9AC19F8652FA98E811592161C042CD6E98A042799`；正式 Prefab SHA-256=`D56385F91F325A8742DD5EF7D1191AFF322643B469E8B445023A7E58E074AD80`。本地重建场景现为 `227797319` bytes，继续按用户要求保留但不提交；截图/Captures 不纳入 Git。
+- Git 仍为 `feature/standalone-acceptance-bot`，`HEAD==origin/main==eeaef93c57221a8367c8de471f324387565e05da`，未提交、未推送。`UniversalRP.asset` 保持 SHA-256=`F292364559DFCCD9F89CAD8B446770D0FEAB16D3AD5B233C419E753D35F3E008`，未触碰；未读取、启动或修改 `steam_game`。
+
+## 下一步（RoleWindow 视觉纠偏之后）
+
+1. 继续按用户实机图做模块级像素复核，优先处理仍可见的字距、字号和模型锚点；品质框 `1..8` 已补齐，不再列为资源缺口。
+2. 进入普通物品功能前，先从 `ItemInfoUI:InitItemBtns` 建立当前 34 个物品的动作矩阵；使用/出售/丢弃/合成/分解只接源码与单机数据都明确的分支。
+3. 继续只做当前模块 EventSystem、存档恢复、点击不寻路、Console `0/0` 验收；未经用户授权不提交、不推送。
+
+### RoleWindow 公共层级与完整品质框纠正（覆盖上一节模型实例结论）
+
+- 用户确认 `csd_RoleLayer.prefab` 当前 7 行差异是其本人修改，作为当前 Unity 基线保留；Source Gate 已固定当前 SHA，不回退、不覆盖。该修改仍属于用户资产，不宣称为原 Cocos 字节等价。
+- `AppUIDef.lua::ColorKuangArr` 与 `ui_commonPlist.plist/png` 证明品质框 `1..8` 全部存在。此前 Unity 静态引用提取只生成 `1/2/4/5/8`，不是源资源缺失；现已从原 atlas 精确导出品质 `3/6/7`，构建器绑定真实 `01..08`，不再用相邻品质代替。
+- `RoleCharacterPage/Panel_12` 现为整个 RoleWindow 的公共内容板：唯一 `RoleEquip`、唯一模型、唯一 `RoleAttribute`、唯一 `RoleBag`、唯一 `SharedCurrencyBar`，以及从三个原 Prefab 提升进来的左侧 `Synthesis/RoleResolve/PetEquipResolve`。后两者原节点都叫 `Fenjie`，合并后已按业务语义重命名，原 `CocosNodeMetadata.path` 保持不变；运行层级 `RoleResolve=1 / PetEquipResolve=1 / Fenjie=0`。
+- 切页规则固定为：人物=`RoleEquip + RoleAttribute`；背包=`RoleEquip + RoleBag`；合成=`Synthesis + RoleBag`；炼化=`Fenjie + RoleBag`；分解=`Fenjie2内容 + RoleBag`。右侧 `RoleBag` 在背包/合成/炼化/分解之间保持同一实例，仅左侧切换。原 `PropSynthesis/FenjieLayer/Fenjie2Layer` 外层及其 3 个重复 `RoleBag` 已销毁。10级分解仍按55级门槛拒绝，业务数据/动作继续冻结。
+- 重建正式 Prefab/场景成功。Play Mode 真实 `EventSystem` 依次发送 `pointerDown/pointerUp/pointerClick`，结果：`t1=True;t2=True;t3=True;t4=True;t5locked=True;sameRoleBag=True;parents=True;counts=True;oldRoots=False;closed=True;mapStable=True`。另临时把运行档案等级设为55验证分解页：`t5AtLevel55=True;sameRoleBag=True`，随后恢复 `level=10/tab4`，地图状态不变。最终 Console=`0 error / 0 warning`。
+- 无截图报告 `Generated/OriginalRoleUi/role_window_acceptance_report.json` SHA-256=`67D97DAC974452931B9EE896B3E99376ED8502F27D74DB280410BABF93AAE1A5`；矩阵 SHA-256=`408DE5823F3ED99C1935B0870D895DE96F7ECCBB79C9DC54BAECCBFFA119EB4F`；正式 Prefab SHA-256=`65B779E40D720348FDD49F11228C16AE555D90B4698970D6B8B69E67AC6DBDC1`。场景 `186795946` bytes，只在本地保留，不提交。
+- 本批未执行 696 张全量回归、未执行 `Build And Run`、未读取/启动/修改 `steam_game`、未提交/推送。分支仍为 `feature/standalone-acceptance-bot`，`HEAD==origin/main==eeaef93c57221a8367c8de471f324387565e05da`；`UniversalRP.asset` 与其他无关脏文件均保留。
+
+### 分解页签锁定反馈修复
+
+- 用户报告10级点击“分解”看似无效。源码确认不是按钮失效：`RoleMainUI:TabClicked(5)` 调用 `Utils:CheckModelNotOpened(EMID_SJEQUIP)`，Function_Level 155 为 `1-55`；未开放时原逻辑回退当前页，并通过 `RSI_PREVIEW_MSG2` 提示“%d级开启此功能”。此前 Unity只实现了回退，漏了提示。
+- 已用原 `ui_common_tipbg`、原 RoleWindow 字体与原黄色文字补齐2秒滚动提示。10级真实 EventSystem点击结果：`selected=4; rejected=5; tipActive=True; tipText=55级开启此功能; tipLastSibling=True`；临时55级仍可正常打开 `PetEquipResolve + 同一RoleBag`，随后恢复10级。
+- 正式 Prefab SHA-256=`AD9BC3064FF487F4196258BF670E355FC214CC6484C1485F1D319D13C0EC446C`；无截图报告 SHA-256=`21D4B3EDD6559C1C12EED655D4BAF47E95CC73DB5DB575F47C07BA8DC4682B74`；矩阵 SHA-256=`1036E51A6C15D7EF9B93952277C8C94447195DF1CAC68845FFCF8B0B8FEA97C5`。Console `0 error / 0 warning`；未提交、未推送。
+
+### 普通背包 200 格虚拟化与层级精简
+
+- 原源码证据固定：`LRoleDataMgr.lua` 的 `LCEquip.PACK_MAX=200`；`RoleBagUI:ShowRightCellInfo/ShowBagGridLock` 以 `GetPacSize()==MyHeroInfo.packageOpenNum` 区分已解锁格和 `CloseIcon` 锁格，首个锁格再按 `nextOpenPackageTime` 显示径向进度。因此普通背包状态是“有道具 / 已解锁空格 / 未解锁”，不是只生成已有道具节点。
+- 正式 Prefab 不再保存 8 个 `MainCharacterBagRow_Runtime_*`，也不保存 200 个格子。最终层级为 `RoleBag/BagViewport/MainCharacterBagRows_Runtime/BagIcon1`：`BagIcon1` 是唯一模板，`GridLayoutGroup=80×80 / spacing 5×5 / 5列`；原零尺寸冗余外层 `BagCheck` 已删除，实际滚动/裁剪节点改名 `BagViewport`，其原 `CocosNodeMetadata.path` 保留；提取 `BagIcon1` 后原 `Row` 整体删除。
+- 打开背包时按“可视区 + 一屏缓冲”创建对象池。当前 viewport 高 `420`，运行池固定 `50`；顶部绑定逻辑 `0..49`，滚到底复用同一批节点绑定 `150..199`，滚动前后 child count 均为 `50`。没有一次创建 200 个 GameObject。
+- 三态用运行态临时 `unlockedBagCapacity=40` 验收：同屏 `item=33 / emptyUnlocked=7 / locked=10`；随后恢复冻结快照的 `unlockedBagCapacity=200`。当前权威 player snapshot 的 `packageOpenNum=200`，所以默认界面没有锁格；开格购买与计时推进继续冻结，等待本地开格命令与时间服务。
+- 正式 Prefab SHA-256=`2A47FCE43CB67B7EE9C1CB2E6A35FAC7471DDFCB8D8B738985C54F830FC924E2`；Builder=`F0F07B9D1A8EDBADB2C1CFE39E7A9EC838607E4649EB2CBD971AAA2D71785ACD`；Controller=`7FF2553BDB288F09FCDC1A6BEAE34414047E793F05734FF123B13ED0CB3AA0CD`；InventoryService=`DB62C653A1666C6521A3210A393BF0F3AA47B4F31A5CFECF7F1EF5CE4844E12A`。
+- 功能矩阵 SHA-256=`217A579B09741E04B6C51E741EB493B5C346E268509BEA27E2A89E6FD39D98EA`；无截图报告 SHA-256=`7C36ABBF08B6339357F117B0331DB64E8145633AF34A47CD4BA0353EB038B4B5`。重建后 Play Mode Console `0 error / 0 warning`；未执行 696 全量回归、未执行 Build And Run、未读取/启动/修改 `steam_game`、未提交/推送。大场景 `185979223` bytes 继续仅本地保留，`UniversalRP.asset` 与所有无关脏文件未处理。
+
+### RoleWindow / RoleCharacterPage / RoleModel 三级动态加载
+
+- 用户制作的 `Assets/ProjectX/GeneratedPrefabs/CocosUi/csd_RoleCharacterPage.prefab` 已作为正式页面资产直接嵌入动态 RoleWindow，不再由构建器每次重新拼装 Role/Bag/Synthesis/Resolve。构建器只读取并校验页面中已有的装备、虚拟背包与公共页节点，不再重复创建运行子节点。
+- `RoleNode` 已还原为空挂点：`csd_RoleCharacterPage.prefab` 编辑态 child count=`0`。新增独立 `ProjectXRoleModelRuntime.prefab`，仅有 `RectTransform + CocosModelAniPlayer`，无 ANI 子层，`professional/mount/wing/artifact/weaponEffect` 均为 `0`，不携带默认角色数据。
+- RoleWindow 不再常驻主场景或 `ProjectXOriginalRoleScreen.prefab`。新增 `ProjectXRoleWindow.prefab`；正式链路为 `Head/Bag Button -> ProjectXOriginalStandaloneGameController 动态实例化 RoleWindow -> RoleUiController 从场景当前 CocosMainCharacterController.Character 取值 -> 在 RoleNode 实例化 RoleModel prefab 并 Configure`。关闭时先关闭模型再销毁整个 RoleWindow，HUD 恢复；再次打开创建新窗口/新模型实例。
+- 真实 EventSystem `pointerDown/pointerUp/pointerClick` 验收：点击 Head 前 active RoleWindow=`0`，点击后=`1`；模型父节点=`RoleNode`、`IsLoaded=true`、加载5层。模型 `[professional,mount,wing,artifact,weaponEffect]=[1,3,3,1,1]` 与地图当前主角完全一致。关闭按钮点击后 active RoleWindow=`0`、动态控制器引用清空、HUD恢复；再次点击 Head 创建不同 instance id，且仍只有1个窗口与1个已加载模型。
+- 正式主屏 Prefab SHA-256=`79C5AB2CCDF3D68AB75C8B6E30958DE12C879E575E238C6F913A403324BA6565`；RoleCharacterPage=`B90F05CCE777AA4E0B8E71D90BFBAC6C48F8E444D48D6F2713A57266EFB421F5`；RoleWindow=`201C5CAE6CA73AFBAAE95CAB45F0077CDAB610F0AA850CBDDA3F7AADD730DFC2`；RoleModel=`399DF6E129212459A5F56C61F8EF1F6921E23A9E30600483863898284CBDDF9C`。
+- Builder SHA-256=`89E0AC6420A23EDD6FD3D1F9D0AC763D44AF2023B2F625F1AE39BDF1F4B3A3F0`；RoleUiController=`C489EFB8D646C2FEA4B91F0AA532ADE3B338672F9E958819937404C8C5BB10C5`；StandaloneController=`9731E41F26567960594AD58F787C8CED219A326A41462649FE7D33EB8EFC2B91`。矩阵=`DD271FAC5AC7DC06FF2E448E6917B42CFA321BDD73E9447CF2BBBA9BC33292F2`；无截图报告=`90A41F6025E5A005C6572BE4B6967951049B2B0ADE9C3DE50626FF5BF08DBCBF`。
+- 重建后本地场景降为 `143377835` bytes，仍按用户要求不提交。Play Mode Console `0 error / 0 warning`；未执行696全量回归、未执行Build And Run、未读取/启动/修改`steam_game`、未提交/推送；`UniversalRP.asset`与其他无关脏文件均保留。
+
+### 主角背包分类样本、ItemInfo 全格点击与脚本拆分
+
+- 用户要求清空旧测试背包，并按原表每类只放一个代表物品。当前 seedRevision=`2`，背包 `17` 项：八类主角装备 `1/31/41/51/61/71/81/91`，以及婚戒/普通物品/可使用礼盒/自动使用/单次使用/批量使用/神将天书/改名卡/活跃礼盒 `101/13/15/16/17/19/21/22/23`；已穿戴主角装备 `8` 槽保留。定义、名称、描述、来源和 pictureId 均只读解码原 `item_template.dat`，图标全部来自原 `res/item`，缺图 `0`。
+- 旧存档只在 `seedRevision` 低于新种子时执行一次可控刷新；随后玩家穿戴、卸下和整理继续保留，不会每次打开重置。当前仍是开发期 UTF-8 明文 JSON。
+- `ProjectXOriginalRoleUiController` 已降为窗口/页签/数据服务编排器。子功能拆为 `ProjectXRoleBagController`（200 格虚拟池和三态）、`ProjectXRoleEquipmentController`（八槽显示/点击）、`ProjectXRoleItemInfoController`（原 ItemInfoLayer 字段与动作意图）、`ProjectXRoleModelController`（RoleNode 动态模型）；共用只读 `ProjectXRoleItemViewCatalog`。新脚本均补充中文 XML 职责说明与关键算法注释。
+- 用户纠正 C# 不得写死属性中文或另造文案表。已删除临时 `role_ui_text_catalog.json`：九项属性名称完全保留原 CSD/Prefab 文本，运行时只写 `AttributeNum` 数值；页标题取原页签 Button 文本；“穿戴/卸下/需求职业/职业名/级开启”由 Builder 直接读取原 `client/ProjectX/src/Common/Tips.lua` 键并序列化进正式 Prefab。Source Gate 新增 Tips.lua SHA，键缺失或源表漂移会阻止构建。
+- 原 `ItemInfoUI.lua` 的 Bag/Equip 分支会清空 `typeLabel`，Unity 同样保持空，不自创“类型/背包中/已装备”等标签。装备详情显示原图标、名称、品质名色、原表职业要求、`item_template` 描述与来源；普通道具使用/出售/丢弃/合成/炼化/来源跳转仍冻结，等待对应单机命令。
+- RoleEquip 点击详情已完整接入。Play Mode 用真实 `EventSystem` 的 `pointerDown/pointerUp/pointerClick` 验收：背包代表物 `17/17` 打开正确 itemId，RoleEquip `8/8` 打开正确已穿戴 itemId，详情关闭 `25/25`；总 UI pointer click=`53`。背包正式 Prefab 仍只有一个 `BagIcon1`，运行池=`50`，逻辑容量=`200`；全部点击前后地图 requestedTarget/HasPath/PathNodeCount 不变。Console=`0 error / 0 warning`。
+- 存档底层新增最小接口 `IProjectXSaveStore`，当前后端为 `ProjectXJsonFileSaveStore`（明文 JSON + 临时文件原子替换）。Easy Save 3 尚未安装、当前代码不引用 ES3；进入统一存档后端替换阶段时再通知用户安装，并新增 ES3/AES 适配器，领域服务与数据合同不改。
+- 正式 RoleWindow Prefab SHA-256=`E4E0E9EFA20BD7AEFD017BAD4B3CFA806668DBEFA8067B1C17A6EF11EF51A829`；Builder=`9AD19EC45284C587F22EAB73DB3D0CBAE88DB2E12914D81BE9CEC603E132A608`；窗口编排器=`5FBD1384E88B32266FA050D5E5996699CDB8D3489E3C7D774AC1E87D1FB84758`；InventoryService=`E17603D8C22FEEBE5CC5A4C394D1E8A74D8597ED33364EF32776CDE404DA4FFF`。本地重建场景 `143377106` bytes，继续不提交。
+- 无截图报告已更新：`Generated/OriginalRoleUi/role_window_acceptance_report.json`，SHA-256=`8B1F34C4A8EB2C27214277714E937EF0A73C273FB9C4E44E54CF06975F8C7625`。未执行 696 全量回归、未执行 Build And Run、未提交、未推送；分支/HEAD/originMain 仍为 `feature/standalone-acceptance-bot / eeaef93c... / eeaef93c...`。`UniversalRP.asset`、Captures、截图及其他无关脏文件均未处理。
+## 2026-08-13 普通背包正式持久化与合成闭环
+
+- 修正正式存档策略：`main_character_inventory_seed.json` 只在本地存档不存在时首次建档；已有 `standalone.main_character_inventory.state` 不再因 `seedRevision` 提升被测试种子覆盖。存档继续位于 `Application.persistentDataPath/ProjectX/Profiles/main_character_inventory.json`，UTF-8 JSON 通过临时文件 + `File.Replace` 原子写入。
+- 接入原 `Common.InputNumUI + EnterNumLayer.csb` 数量输入界面，来源 SHA 已纳入 `ProjectXOriginalUiSourceGate`。真实 EventSystem 输入 `10`：道具 1165 从临时夹具 `12` 扣至 `2`；退出 Play、重新进入并重新实例化 RoleWindow 后仍为 `2`，证明不是会话内存数据。
+- ItemInfo 按原 `InitItemBtns` 动作顺序支持多按钮：穿脱/使用/合成、出售、炼化或丢弃、来源。当前代表样本的 `sell` 全为 `0`，因此原规则不显示出售；501 实测显示 `合成/丢弃/来源`，来源文本来自原 `origin + structuredSource`。
+- 按原 `hecheng.dat` 与 `RoleSynthesisUI` 接入材料选择、单次合成(op=4)、全部合成(op=5)、材料扣除、产物堆叠/入首个空格和原子保存。夹具中 501×7 全部合成后为 501×1 + 502×2；退出 Play 重新进入后仍为同值。
+- 两组持久化验收均在 finally 语义下恢复测试前存档，前后 SHA-256 均为 `F1CF4AD68328E2EE9DBD843405F5ABBF1FB20BEABE7042902FB6959EB25BCECD`，残留 `0`；Unity Console `0 error / 0 warning`。报告：`Generated/OriginalRoleUi/backpack_persistence_acceptance_report.json`。
+- 尚未宣称普通背包全功能完成：道具具体使用奖励/效果、真实可出售样本的货币事务、炼化选择与神魂持久化、来源模块图标与实际跳转仍待补齐。未读取/启动/修改 `steam_game`，未执行 696 全量回归或 Build And Run，未提交/推送，未处理 `UniversalRP.asset` 与其他无关脏文件。
+
+## 2026-08-14 普通道具真实使用奖励与跨进程保存
+
+- 新增独立 `ProjectXRoleItemUseService`，不把使用、合成、穿脱等业务堆进同一脚本。Builder 从原服务器 `drop_matching.xml -> level_reward.xml -> reward.xml` 闭合奖励链并序列化到物品定义；运行时只有闭合成功的道具才显示“使用”，未接效果的类型不再伪装成单纯扣数量。
+- 本轮没有改存档造数量，也没有使用临时夹具。直接从恢复后的正式玩家存档 revision `8` 取已有 `1121x1` 与 `580x1`，经真实 EventSystem 点击可见背包格及 ItemInfo“使用”：`1121 -> 834x40 + 神魂75`，`580 -> 2251x1`；结果写入 revision `10`，动作后存档 SHA-256=`09F323DDF29FB6E784ADAD5BB140E844744A12EBABB92EE7FB5E53E96340C935`。
+- 停止 Play 后重新进入、再次通过 EventSystem 打开背包，新进程加载态仍为 `1121=0 / 834=40 / 神魂=100074 / 580=0 / 2251=1 / money=10000 / revision=10`，证明奖励与消耗均来自磁盘存档，不是会话内临时数据。
+- 验收结束已把原玩家存档精确恢复：前后 SHA-256 均为 `F1CF4AD68328E2EE9DBD843405F5ABBF1FB20BEABE7042902FB6959EB25BCECD`，revision 回到 `8`，`1121/580` 均恢复，残留 `0`。Console=`0 error / 0 warning`。
+- 正式 RoleWindow Prefab SHA-256=`29E450AD328090208610A6CCAAE1563418745B90038EEBE1518C4E740E2AA39A`；ItemUseService=`9B9555B0AC7DD4454ADC78D5F911089D137B588D2E5E99E100386DD9DA36BE31`；InventoryService=`3C167E8EA92D33967B50F9C1CBB8810B741DA365143285AAF2B7AD2CFC497C40`；Builder=`435E9463B72D74792FD3DA663DD2C4ACF9BA86F2BE21D63C502C587CA3841254`。
+- 普通背包仍未整体宣称完成：当前真实存档样本 `sell=0`，不能伪造出售通过；炼化需要真实可炼化物进入玩家存档；活动、商店、副本等外部来源目的地仍是独立迁移依赖。未执行 696 全量回归、未执行 Build And Run、未提交/推送，未处理 `UniversalRP.asset` 与其他无关脏文件。
+- 来源显示已继续拆成独立 `ProjectXRoleItemSourceController`。真实存档物品 `501` 经 EventSystem 打开来源面板后，按原 `m_source` 解析出 `211/33/17`，三枚原图标全部显示；这三个外部系统尚未迁移，因此按钮明确禁用，不再出现“可点但什么也没发生”。RoleWindow 内部 `112/113/114` 跳转已接到合成/炼化/分解页签，但当前正式存档没有含这些来源且可直接点击的真实物品，未用夹具宣称通过。
+
+## 2026-08-14 角色模块复盘后的迁移标准停点
+
+- 用户要求先总结角色大模块的错误与迭代方式，形成标准并确认后，才继续修 Bug 或迁移其他功能。当前实现工作已暂停，没有继续修改角色代码、Prefab 或正式存档。
+- 新增讨论稿 `MigrationSpecs/MIGRATION_STANDARD_V1.md`，固定最终 Prefab、原 Lua、真实协议/配置/存档和真实验收四个真相源，并规定一个页面/按钮/列表只能有一个业务所有者。
+- 用户补充两项强制门禁：所有代码调整必须留下函数级备注；每个小模块实施前必须核对前端代码、服务器代码、配置表、协议号和数据来源，详细说明迁移范围内每个函数，并形成 MD 交由用户确认。
+- 新增 `MigrationSpecs/SUBMODULE_SOURCE_AUDIT_TEMPLATE.md` 与 `MigrationSpecs/CODE_CHANGE_NOTE_TEMPLATE.md`；项目级 `AGENTS.md` 已引用上述门禁。
+- 迁移规范已于 `2026-08-14` 由用户以“确认规范 v1.1”正式确认。后续角色窗口、背包、合成、炼化、分解和其他模块必须执行 v1.1 门禁；每个小模块仍需先提交独立源码审计文档并单独获得用户确认。
+- 用户要求面向他的所有术语使用中文；规范、模板和项目规则已改为中文状态、中文数据来源、中文验收术语。代码类名和函数名必须保留原文时，首次出现补充中文解释。
+- 用户询问大模块验收后能否清除全部子节点上的 `CocosNodeMetadata`（Cocos 节点元数据组件）。只读审计确认角色页当前有 `242` 个该组件，原 Lua 节点查找、路径别名、逻辑适配器、控制器、构建器和来源门禁仍直接依赖，当前不能删除。
+- 规范新增“元数据解耦”门禁：大模块验收后可单独建立优化小模块，先生成集中节点绑定表并移除运行时依赖，再只清理发布运行版预制体；Cocos 导入源和用户视觉基准预制体继续保留，未经确认不得批量删除。
+- 用户继续要求明确是否引入 YooAsset、Easy Save 3（ES3），并规范 C#脚本与项目资源目录。只读审计确认：当前 ProjectX 有143个C#脚本，85个位于 `Migration/Runtime`、58个位于 `Migration/Editor`，程序集定义文件为0；YooAsset未安装，ES3未安装，当前只有 `IProjectXSaveStore` 抽象和 JSON 原子写入后端。
+- 已确认 `MigrationSpecs/PROJECT_STRUCTURE_AND_PLUGIN_STANDARD.md` v1.1。建议在角色大模块验收后、第二个大模块前独立引入 YooAsset；ES3 仅在用户提供正版授权资源包后作为 `IProjectXSaveStore` 后端引入。两者均禁止被业务脚本直接调用。
+- v1.1 同时规定目标 `Scripts/Runtime/Core/Infrastructure/Shared/Features`、`Editor`、`Tests` 目录，程序集最小拆分，以及正式运行资源、迁移源、生成资源、第三方插件和测试证据分区。插件安装、文件移动和程序集调整仍须各自先审计、再确认、后实施。
